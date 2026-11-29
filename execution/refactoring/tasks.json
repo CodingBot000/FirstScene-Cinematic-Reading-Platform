@@ -71,7 +71,7 @@
       "title": "삭제와 세대 전환 안전성",
       "priority": "P1",
       "severity": "HIGH_CONDITIONAL",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "RF-00"
       ],
@@ -89,26 +89,49 @@
         "INV-06",
         "INV-07"
       ],
-      "sourceEvidence": [],
-      "decisions": [],
-      "changedFiles": [],
-      "testEvidenceIds": [],
-      "codeCommits": [],
+      "sourceEvidence": [
+        "apps/web/features/reading-sync/store.ts",
+        "apps/web/app/settings/_components/SettingsPanel.tsx",
+        "tests/unit/reading-sync.test.ts",
+        "tests/e2e/deletion.spec.ts",
+        "tests/e2e/sync.spec.ts"
+      ],
+      "decisions": [
+        "docs/adr/0003-deletion-generations.md"
+      ],
+      "changedFiles": [
+        "apps/web/app/settings/_components/SettingsPanel.tsx",
+        "apps/web/features/reading-sync/reading-view.ts",
+        "apps/web/features/reading-sync/store.ts",
+        "contracts/reading-sync-state.md",
+        "docs/adr/0003-deletion-generations.md",
+        "tests/unit/reading-sync.test.ts"
+      ],
+      "testEvidenceIds": [
+        "RF01-EV-001",
+        "RF01-EV-002",
+        "RF01-EV-003",
+        "RF01-EV-004"
+      ],
+      "codeCommits": [
+        "044ca0c8d5839185647ab219c4dd6438f1be0b8f"
+      ],
       "prUrls": [],
       "blockers": [],
       "startedAt": "2026-11-29T16:31:56+09:00",
-      "finishedAt": null,
+      "finishedAt": "2026-11-29T16:36:08+09:00",
       "nextAction": "최종 deleted 마커만 실패하는 포트 회귀를 먼저 실행하고 PR #17과 비교",
       "startCommit": "e1b87c24bc3438782d8da2935c03d5866b3b1d87",
       "branch": "codex/firstscene-architecture-refactor",
-      "worker": "Codex"
+      "worker": "Codex",
+      "summary": "공유 세대·204·로컬 정리를 따로 확인"
     },
     {
       "id": "RF-02",
       "title": "콘텐츠 카탈로그 도메인 경계",
       "priority": "P1",
       "severity": "MEDIUM_HIGH",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "RF-00"
       ],
@@ -134,9 +157,12 @@
       "codeCommits": [],
       "prUrls": [],
       "blockers": [],
-      "startedAt": null,
+      "startedAt": "2026-11-29T16:35:49+09:00",
       "finishedAt": null,
-      "nextAction": "원본 3종의 ID·기능과 라우팅 판별을 대조하고 메타데이터와 카드 표현을 분리"
+      "nextAction": "원본 3종의 ID·기능과 라우팅 판별을 대조하고 메타데이터와 카드 표현을 분리",
+      "startCommit": "8d33eeeee7df05ae00999988853df79c526051fc",
+      "branch": "codex/firstscene-architecture-refactor",
+      "worker": "Codex"
     },
     {
       "id": "RF-07",

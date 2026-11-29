@@ -22,3 +22,20 @@
 
 - 상태는 IN_PROGRESS입니다. 기준은 `e1b87c24bc34`입니다.
 - 수락 기준은 RF01-A, RF01-B, RF01-C, RF01-D, RF01-E입니다. 최종 deleted 마커만 실패하는 포트 회귀를 먼저 실행하고 PR #17과 비교부터 진행합니다.
+
+## RF-02 — 콘텐츠 카탈로그 도메인 경계 / 2026-11-29T16:35:49+09:00
+
+- 상태는 IN_PROGRESS입니다. 기준은 `8d33eeeee7df`입니다.
+- 수락 기준은 RF02-A, RF02-B, RF02-C, RF02-D, RF02-E입니다. 원본 3종의 ID·기능과 라우팅 판별을 대조하고 메타데이터와 카드 표현을 분리부터 진행합니다.
+
+## RF-01 — 삭제와 세대 전환 안전성 / 2026-11-29T16:36:08+09:00
+
+- 상태는 DONE입니다. 시작 기준 `e1b87c24bc34`, 코드 `044ca0c8d583`입니다.
+- **재현과 원인** 기존 eraseOwned는 최종 마커 실패를 무시했고 초기 마커도 쓰지 못한 상태에서 DELETE를 실행했습니다. 이전 PR #17은 기준 main에 병합되지 않았습니다.
+- **선택과 불변식** 초기 persist 실패는 서버 작업 전에 중단합니다. 확인한 204와 해당 세대의 로컬 완료를 분리합니다. storage 키·포맷, HTTP·lock 순서는 유지합니다.
+- **실패와 재검증** 첫 타입 검사에서 새 상태를 화면 투영에 빠뜨렸습니다. 투영 추가 후 전체 검사가 통과했습니다. 브라우저 시작 시 UI Lab 결과가 없어 iframe 404가 발생했으며, 빌드 후 두 엔진을 완료했습니다.
+- **한계** 최종/실패 마커가 모두 저장 불가능한 환경에서는 다른 탭의 진행 중 표시가 새로고침까지 이어질 수 있습니다.
+- **수행 범위** 승인된 RF 범위를 Codex가 수정하고 검증했습니다. 제품 API·운영 데이터 변경은 없습니다.
+- **변경 경로** `apps/web/app/settings/_components/SettingsPanel.tsx`, `apps/web/features/reading-sync/reading-view.ts`, `apps/web/features/reading-sync/store.ts`, `contracts/reading-sync-state.md`, `docs/adr/0003-deletion-generations.md`, `tests/unit/reading-sync.test.ts`.
+- **증거** RF01-EV-001, RF01-EV-002, RF01-EV-003, RF01-EV-004 · INV-03, INV-04, INV-05, INV-06, INV-07.
+- **다음 작업** RF-02. 원본 3종의 ID·기능과 라우팅 판별을 대조하고 메타데이터와 카드 표현을 분리
