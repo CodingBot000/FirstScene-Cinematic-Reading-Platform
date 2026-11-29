@@ -339,6 +339,25 @@ it("P05 existing epoch401 never creates a new cookie or applies its queued inten
   expect(posts).toBe(0);
   expect(next.store.getSnapshot().queue).toHaveLength(1);
 });
+it("keeps the operation frozen when an unavailable response carries a conflict code", async () => {
+  vi.useFakeTimers();
+  const me = makeMe();
+  const writes: string[] = [];
+  const h = harness(async (_path, init) => {
+    if (init.method === "GET") return response(me);
+    writes.push(String(init.body));
+    if (writes.length === 1) return error("REVISION_CONFLICT", 503);
+    return response({ ...me.preferences, fontSize: 24, revision: 1 });
+  });
+  h.store.savePreferences({ ...defaultPreferences, fontSize: 24 });
+  await h.store.flush();
+  expect(writes).toHaveLength(1);
+  expect(h.store.getSnapshot().queue).toHaveLength(1);
+  await vi.advanceTimersByTimeAsync(1000);
+  await h.store.flush();
+  expect(writes).toEqual([writes[0], writes[0]]);
+  expect(h.store.getSnapshot().status).toBe("saved");
+});
 it("P05 new-session creation is single-flight; deletion waits for late cookie issuance before DELETE", async () => {
   const me = makeMe();
   let issued = false;

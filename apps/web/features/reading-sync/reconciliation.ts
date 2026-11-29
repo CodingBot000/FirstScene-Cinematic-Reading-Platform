@@ -1,5 +1,5 @@
 import type { ReadingAnchor } from "@firstscene/story-schema";
-import type { Durable, Pending } from "./outbox";
+import type { Durable, Pending, ResetPhase } from "./outbox";
 import { prefsFromDto } from "./selectors";
 import type { Me, ProgressWrite } from "./transport.generated";
 import { isTransport } from "./validate";
@@ -96,4 +96,8 @@ export function movedAfterCompletion(
     (latest.beatId !== sent.beatId ||
       Math.abs(latest.fraction - sent.fraction) >= 0.005)
   );
+}
+
+export function pendingReset(phase: ResetPhase) {
+  return phase === "deleting" || phase === "failed";
 }

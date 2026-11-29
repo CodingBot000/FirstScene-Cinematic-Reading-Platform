@@ -1,10 +1,19 @@
 import { createRequest, TransportFailure } from "./transport";
-import { anchorFromDto, prefsFromDto, desiredBookmarks } from "./selectors";
+import { anchorFromDto, desiredBookmarks } from "./selectors";
 import type { ReaderPrefs, ReadingAnchor } from "@firstscene/story-schema";
 import type { Me, Progress, FeedbackWrite } from "./transport.generated";
 import { isTransport } from "./validate";
 import {
+  feedbackFailure,
+  progressDelay,
+  retryDelay,
+  syncFailure,
+  writeDisposition,
+  type FeedbackSendResult,
+} from "./retry-policy";
+import {
   assessSnapshot,
+  pendingReset,
   movedAfterCompletion,
   receivedPreferences,
   reconcileAcknowledgement,
@@ -69,9 +78,7 @@ export const syncServerSnapshot: SyncSnapshot = {
   notice: null,
   storageError: false,
 };
-export type FeedbackSendResult =
-  | { status: "accepted" }
-  | { status: "retryable" | "rejected"; message: string; retryAt?: number };
+export type { FeedbackSendResult } from "./retry-policy";
 export type SyncPorts = {
   allowCreation?: () => boolean;
   storage: () => StoragePort;
@@ -191,7 +198,7 @@ export function createSyncStore(port: SyncPorts) {
     }
     recoverPreference();
     publish({ status: port.online() ? "local" : "offline" });
-    if (["deleting", "failed"].includes(reset.phase)) {
+    if (pendingReset(reset.phase)) {
       stopped = true;
       blocked = true;
       publish({
@@ -308,7 +315,7 @@ export function createSyncStore(port: SyncPorts) {
         notice:
           "다른 탭에서 독서 기록을 삭제했어요. 새로 읽으면 새 기록이 시작돼요.",
       });
-    } else if (["deleting", "failed"].includes(record.phase)) {
+    } else if (pendingReset(record.phase)) {
       try {
         const shared = decodeDurable(
           port.storage().getItem(SYNC_KEY),
@@ -441,37 +448,13 @@ export function createSyncStore(port: SyncPorts) {
     );
   }
   function failure(error: unknown) {
-    if (error instanceof TransportFailure && error.status === 401) {
+    const terminal = syncFailure(error);
+    if (terminal) {
       blocked = true;
-      publish({
-        status: "expired",
-        notice:
-          "세션이 만료되어 동기화를 멈췄어요. 임시 요청은 새 세션에 자동 적용하지 않아요.",
-      });
+      publish(terminal);
       return;
     }
-    if (
-      error instanceof TransportFailure &&
-      error.status < 500 &&
-      error.status !== 429
-    ) {
-      blocked = true;
-      publish({
-        status: "error",
-        notice:
-          error.code === "REVISION_CONFLICT"
-            ? "다른 탭과 저장이 겹쳤어요. 임시 기록을 유지하고 자동 재시도를 멈췄어요."
-            : error.code === "CONTENT_CHANGED"
-              ? "이야기가 갱신됐어요. 임시 기록을 유지하고 동기화를 멈췄어요."
-              : "기록을 서버에 저장하지 못했어요. 임시 기록은 유지돼요.",
-      });
-      return;
-    }
-    const delay = Math.max(
-      [1, 2, 4, 8, 16, 30][Math.min(retries++, 5)]! * 1000 +
-        port.random() * 250,
-      error instanceof TransportFailure ? error.retryAfter * 1000 : 0,
-    );
+    const delay = retryDelay(error, retries++, port.random());
     retryAt = port.now() + delay;
     publish({
       status: port.online() ? "error" : "offline",
@@ -559,19 +542,17 @@ export function createSyncStore(port: SyncPorts) {
       }
     } catch (error) {
       if (version !== generation || resetChanged()) return;
-      if (
-        error instanceof TransportFailure &&
-        error.code === "REVISION_CONFLICT" &&
-        data.queue.find((p) => p.key === item.key)?.body.operationId !==
-          item.body.operationId
-      ) {
+      const current = data.queue.find((pending) => pending.key === item.key);
+      const disposition = writeDisposition(
+        error,
+        current?.body.operationId === item.body.operationId,
+        item.conflicts,
+      );
+      if (disposition === "refresh") {
         await hydrate(false);
         return;
       }
-      if (
-        error instanceof TransportFailure &&
-        error.code === "BOOKMARK_LIMIT"
-      ) {
+      if (disposition === "bookmark-limit") {
         data.queue = data.queue.filter(
           (i) => i.body.operationId !== item.body.operationId,
         );
@@ -584,13 +565,7 @@ export function createSyncStore(port: SyncPorts) {
         });
         return;
       }
-      if (
-        error instanceof TransportFailure &&
-        error.code === "REVISION_CONFLICT" &&
-        item.conflicts === 0 &&
-        data.queue.find((i) => i.key === item.key)?.body.operationId ===
-          item.body.operationId
-      ) {
+      if (disposition === "rebase") {
         if (!(await hydrate(false))) return;
         if (
           !port.foreground() &&
@@ -742,9 +717,7 @@ export function createSyncStore(port: SyncPorts) {
       schedule(0);
     else if (progress) {
       progressFirstAt ||= port.now();
-      schedule(
-        Math.min(750, Math.max(0, 5000 - (port.now() - progressFirstAt))),
-      );
+      schedule(progressDelay(progressFirstAt, port.now()));
     } else schedule(0);
   }
   function sameCacheEpoch() {
@@ -1132,31 +1105,10 @@ export function createSyncStore(port: SyncPorts) {
             return rejected(
               "기록이 바뀌어 이전 전송 결과를 표시하지 않았어요.",
             );
-          if (error instanceof TransportFailure) {
-            if (error.status === 429) {
-              const until = port.now() + Math.max(1, error.retryAfter) * 1000;
-              feedbackRetryAt.set(input.storyId, until);
-              return {
-                status: "retryable",
-                message:
-                  error.code === "FEEDBACK_LIMIT"
-                    ? "이 작품의 오늘 평가는 5회까지예요. 한국 시간 자정 이후 다시 보내 주세요."
-                    : "요청이 많아요. 잠시 기다린 뒤 다시 보내 주세요.",
-                retryAt: until,
-              };
-            }
-            if (error.status < 500)
-              return rejected(
-                error.status === 401
-                  ? "세션이 만료됐어요. 이전 평가를 새 세션으로 보내지 않았어요."
-                  : "평가를 수락하지 못했어요. 현재 기록을 확인해 주세요.",
-              );
-          }
-          return {
-            status: "retryable",
-            message:
-              "전송 결과를 확인하지 못했어요. 같은 평가를 다시 보내면 중복 저장하지 않아요.",
-          };
+          const result = feedbackFailure(error, port.now());
+          if (result.status === "retryable" && result.retryAt !== undefined)
+            feedbackRetryAt.set(input.storyId, result.retryAt);
+          return result;
         }
       })
       .finally(() => {
