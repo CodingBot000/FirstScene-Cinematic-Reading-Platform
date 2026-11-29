@@ -17,7 +17,7 @@ const normalize = (value: string) =>
   value.normalize("NFC").toLocaleLowerCase("ko");
 
 export function canonicalFilters(
-  value: Partial<DiscoveryFilters>,
+  value: Partial<Record<keyof DiscoveryFilters, string | null>>,
 ): DiscoveryFilters {
   const mood =
     value.mood === "calm" || value.mood === "mystery" ? value.mood : "all";
@@ -25,9 +25,8 @@ export function canonicalFilters(
     value.status === "ready" || value.status === "coming"
       ? value.status
       : "all";
-  const genre = previewShelves.some((shelf) => shelf.id === value.genre)
-    ? value.genre!
-    : "all";
+  const genre =
+    previewShelves.find((shelf) => shelf.id === value.genre)?.id ?? "all";
   return {
     q: (value.q ?? "").normalize("NFC").slice(0, 80),
     mood,
@@ -37,16 +36,27 @@ export function canonicalFilters(
   };
 }
 
-export function parseDiscoverySearch(search: string): DiscoveryFilters {
-  const params = new URLSearchParams(
-    search.startsWith("?") ? search.slice(1) : search,
-  );
+export function parseDiscoveryParams(
+  params:
+    | URLSearchParams
+    | Readonly<Record<string, string | readonly string[] | undefined>>,
+): DiscoveryFilters {
+  const first = (key: keyof DiscoveryFilters) => {
+    if (params instanceof URLSearchParams) return params.get(key);
+    // Repeated form/query keys use the first URL value on both entry points.
+    const value = params[key];
+    return (typeof value === "string" ? value : value?.[0]) ?? null;
+  };
   return canonicalFilters({
-    q: params.get("q") ?? "",
-    mood: (params.get("mood") ?? "all") as DiscoveryMood,
-    status: (params.get("status") ?? "all") as Availability,
-    genre: params.get("genre") ?? "all",
+    q: first("q"),
+    mood: first("mood"),
+    status: first("status"),
+    genre: first("genre"),
   });
+}
+
+export function parseDiscoverySearch(search: string): DiscoveryFilters {
+  return parseDiscoveryParams(new URLSearchParams(search));
 }
 
 export function serializeDiscoverySearch(filters: DiscoveryFilters): string {

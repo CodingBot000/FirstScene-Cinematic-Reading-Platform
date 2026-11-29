@@ -21,8 +21,7 @@ import { useDiscoveryQuery } from "../../../components/useDiscoveryQuery";
 import { useCatalogFlip } from "../../../components/useCatalogFlip";
 import {
   filterDiscovery,
-  type Availability,
-  type DiscoveryMood,
+  type DiscoveryFilters,
 } from "../../../lib/discovery-model";
 
 function PreviewCard({
@@ -66,26 +65,15 @@ export function Discovery({
   classics,
   originalCovers,
   classicCovers,
-  initialQuery,
-  initialMood,
-  initialStatus = "all",
-  initialGenre = "all",
+  initialFilters,
 }: {
   originals: readonly OriginalEntry[];
   classics: readonly ClassicEntry[];
   originalCovers: Record<string, AssetProps>;
   classicCovers: Record<string, ClassicCover | undefined>;
-  initialQuery: string;
-  initialMood: string;
-  initialStatus?: Availability;
-  initialGenre?: string;
+  initialFilters: DiscoveryFilters;
 }) {
-  const query = useDiscoveryQuery({
-    q: initialQuery,
-    mood: initialMood as DiscoveryMood,
-    status: initialStatus,
-    genre: initialGenre,
-  });
+  const query = useDiscoveryQuery(initialFilters);
   const { search } = query;
   const attachSearchInput = useCallback(
     (input: HTMLInputElement | null) => {

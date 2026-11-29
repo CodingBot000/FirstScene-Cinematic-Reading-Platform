@@ -1,7 +1,7 @@
 import { SiteShell } from "../../components/SiteShell";
 import { Discovery } from "./_components/Discovery";
 import { asset, catalog } from "../../lib/catalog";
-import { previewShelves } from "../../lib/preview-catalog";
+import { parseDiscoveryParams } from "../../lib/discovery-model";
 import { classicCover } from "../../lib/classic-cover";
 
 const { originals, classics, previews } = catalog;
@@ -22,21 +22,7 @@ export default async function Discover({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const params = await searchParams;
-  const q =
-    typeof params.q === "string" ? params.q.normalize("NFC").slice(0, 80) : "";
-  const mood = ["calm", "mystery"].includes(String(params.mood))
-    ? String(params.mood)
-    : "all";
-  const status =
-    params.status === "ready" || params.status === "coming"
-      ? params.status
-      : "all";
-  const genre =
-    typeof params.genre === "string" &&
-    previewShelves.some((shelf) => shelf.id === params.genre)
-      ? params.genre
-      : "all";
+  const initialFilters = parseDiscoveryParams(await searchParams);
   return (
     <SiteShell>
       <div className="page-intro discovery-intro">
@@ -56,10 +42,7 @@ export default async function Discover({
         classics={classics}
         originalCovers={originalCovers}
         classicCovers={classicCovers}
-        initialQuery={q}
-        initialMood={mood}
-        initialStatus={status}
-        initialGenre={genre}
+        initialFilters={initialFilters}
       />
     </SiteShell>
   );

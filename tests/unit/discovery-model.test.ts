@@ -6,6 +6,7 @@ vi.mock("server-only", () => ({}));
 import {
   canonicalFilters,
   filterDiscovery,
+  parseDiscoveryParams,
   parseDiscoverySearch,
   selectAvailability,
   selectGenre,
@@ -48,6 +49,40 @@ describe("discovery model and state boundaries", () => {
     expect(serializeDiscoverySearch(parsed)).toBe(
       "?q=%ED%95%9C%EA%B8%80&status=ready",
     );
+  });
+  it("shares first-value semantics, NFC and the 80-unit limit across server and browser", () => {
+    const query = "동백꽃".normalize("NFD") + "가".repeat(100);
+    const server = parseDiscoveryParams({
+      q: [query, "다른 제목"],
+      status: ["ready", "coming"],
+      mood: ["invalid", "calm"],
+      genre: "city",
+    });
+    const browser = parseDiscoverySearch(
+      new URLSearchParams([
+        ["q", query],
+        ["q", "다른 제목"],
+        ["status", "ready"],
+        ["status", "coming"],
+        ["mood", "invalid"],
+        ["mood", "calm"],
+        ["genre", "city"],
+      ]).toString(),
+    );
+    expect(server).toEqual(browser);
+    expect(server).toEqual({
+      q: "동백꽃" + "가".repeat(77),
+      status: "ready",
+      mood: "all",
+      genre: "all",
+    });
+    expect(parseDiscoverySearch(serializeDiscoverySearch(server))).toEqual(
+      server,
+    );
+    expect(
+      parseDiscoveryParams({ q: [], mood: undefined, genre: "missing" }),
+    ).toEqual(canonicalFilters({}));
+    expect(parseDiscoveryParams({ q: ["", "제목"] }).q).toBe("");
   });
   it("changes filter choices without silently hiding every readable story", () => {
     let filters = canonicalFilters({ status: "ready" });
