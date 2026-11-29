@@ -85,3 +85,11 @@
 - **부분 체크포인트** ACK 검증, revision 비교와 최신 의도 분리에서 46개 표적 단위 검사를 확인했습니다. snapshot 채택의 epoch 비교와 완료 뒤 재독 비교는 순수 함수로 이동했습니다. await, 큐, 저장, notify는 store에 유지합니다.
 - **증거** RF03-EV-001, RF03-EV-002 · INV-03, INV-04, INV-05, INV-06, INV-07, INV-08, INV-10, INV-11, INV-12, INV-13.
 - **다음 작업** RF-03. 5xx와 409를 구별하는 새 회귀를 실행한 뒤 순수 retry 정책을 추출
+
+## RF-03 — Reading Sync 내부 책임 분리 / 2026-11-29T16:48:26+09:00
+
+- 상태는 IN_PROGRESS입니다. 시작 기준 `69dc67893fea`, 코드 `d68f45b8254f`입니다.
+- **부분 체크포인트** 503 오류의 코드를 확정 CAS로 읽어 재전송을 조기에 수행하는 동작을 재현했습니다. HTTP 409와 코드가 함께 확인될 때만 기존 한 번 rebase를 허용합니다. 피드백 분류와 retry 지연에 I/O를 넣지 않았습니다.
+- **복구** 첫 lint에서 기존 prefsFromDto import가 남아 제거한 뒤 전체 정적 검사와 단위 179건이 통과했습니다.
+- **증거** RF03-EV-001, RF03-EV-002, RF03-EV-003, RF03-EV-004 · INV-03, INV-04, INV-05, INV-06, INV-07, INV-08, INV-10, INV-11, INV-12, INV-13.
+- **다음 작업** RF-03. rf03-integration 실행 결과에서 ACK·DB receipt·세대·피드백과 브라우저 재실행 확인

@@ -881,6 +881,103 @@
       "artifactSha256": "0236462f08220bea67c84d432f8a1996550d9adf6af4e7f0252cff7e82fb6aeb",
       "ciRunUrl": null,
       "limitations": []
+    },
+    {
+      "evidenceId": "RF03-EV-003",
+      "taskId": "RF-03",
+      "acceptanceIds": [
+        "RF03-B"
+      ],
+      "invariants": [
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "FAIL",
+      "sourceCommit": "54e94deb7673de7a980872247190b5e2bd582a8d",
+      "sourceTreeFingerprint": "f02c0fc17bc114db3d5dc2208ed042d39f2f4c3c",
+      "command": "pnpm test:unit tests/unit/reading-sync.test.ts -t unavailable response carries a conflict code",
+      "testNames": [
+        "unavailable response carries a conflict code"
+      ],
+      "startedAt": "2026-11-29T07:45:58Z",
+      "finishedAt": "2026-11-29T07:45:59Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 1,
+      "expected": null,
+      "observed": "기준은 503의 코드만 보고 즉시 다른 operationId를 발급해 1회 기대와 달리 두 번 전송.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf03-conflict-red.log",
+      "artifactSha256": "110048dcf9c60af0eb1231557c102415468a414cf819f7cb338d609987b59243",
+      "ciRunUrl": null,
+      "limitations": [
+        "정책 변경 전 product code와 신규 회귀 assertion."
+      ]
+    },
+    {
+      "evidenceId": "RF03-EV-004",
+      "taskId": "RF-03",
+      "acceptanceIds": [
+        "RF03-A",
+        "RF03-B",
+        "RF03-C",
+        "RF03-F"
+      ],
+      "invariants": [
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "d68f45b8254f19a2f3214a85471e24f1581f347c",
+      "sourceTreeFingerprint": "241e16f53894450e16e5a9ee19dbe99b7facc3e9",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "Vitest 179 cases",
+        "generated contracts",
+        "boundaries",
+        "lint",
+        "typecheck"
+      ],
+      "startedAt": "2026-11-29T07:47:32Z",
+      "finishedAt": "2026-11-29T07:47:44Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "ACK, 확정 409와 불명 503, outbox·포맷·삭제·피드백 회귀가 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf03-static.log",
+      "artifactSha256": "1160dc8591af9b8ee8c02b8b591b7f99d49fb6bc8e16aa8bf704fe8764517734",
+      "ciRunUrl": null,
+      "limitations": []
     }
   ]
 }

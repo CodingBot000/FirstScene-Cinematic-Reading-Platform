@@ -298,10 +298,13 @@
       "changedFiles": [],
       "testEvidenceIds": [
         "RF03-EV-001",
-        "RF03-EV-002"
+        "RF03-EV-002",
+        "RF03-EV-003",
+        "RF03-EV-004"
       ],
       "codeCommits": [
-        "54e94deb7673de7a980872247190b5e2bd582a8d"
+        "54e94deb7673de7a980872247190b5e2bd582a8d",
+        "d68f45b8254f19a2f3214a85471e24f1581f347c"
       ],
       "prUrls": [],
       "blockers": [],

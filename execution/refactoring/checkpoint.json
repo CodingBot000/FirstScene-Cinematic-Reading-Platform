@@ -5,7 +5,7 @@
   "lastVerifiedCodeCommit": "efc041c86fb5f3ae586dcf7bb9318caed088f59b",
   "lastCompletedTask": "RF-07",
   "currentTask": "RF-03",
-  "currentSubstep": "retry 분류와 feedback 상태 판단 분리",
+  "currentSubstep": "격리 PostgreSQL, 실제 API, Chromium/WebKit 검증",
   "remainingTasks": [
     "RF-03",
     "RF-06",
@@ -15,10 +15,12 @@
     "RF-09",
     "RF-99"
   ],
-  "nextAction": "5xx와 409를 구별하는 새 회귀를 실행한 뒤 순수 retry 정책을 추출",
-  "lastCommand": "pnpm test:unit tests/unit/reading-sync.test.ts tests/unit/sync-reconciliation.test.ts tests/unit/local-preferences.test.ts tests/unit/reading-selectors.test.ts",
+  "nextAction": "rf03-integration 실행 결과에서 ACK·DB receipt·세대·피드백과 브라우저 재실행 확인",
+  "lastCommand": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
   "lastResult": "PASS",
-  "pendingValidation": [],
+  "pendingValidation": [
+    "owned PostgreSQL and real browser sync integration"
+  ],
   "blockers": [],
-  "updatedAt": "2026-11-29T16:45:48+09:00"
+  "updatedAt": "2026-11-29T16:48:26+09:00"
 }
