@@ -659,7 +659,7 @@
       "title": "최종 통합 검증 및 누락 감사",
       "priority": "P0",
       "severity": "REQUIRED",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "RF-00",
         "RF-01",
@@ -706,33 +706,40 @@
         "docs/refactoring/DECISIONS.md"
       ],
       "changedFiles": [
+        "PROGRESS.md",
+        "RELEASE_REPORT.md",
         "docs/public/architecture.md",
         "docs/public/case-study.md",
         "docs/public/runbook.md",
-        "PROGRESS.md",
-        "RELEASE_REPORT.md",
-        "execution/refactoring/audit.mjs"
+        "execution/refactoring/audit.mjs",
+        "execution/refactoring/integration-verification.json",
+        "docs/refactoring/FINAL_REPORT.md"
       ],
       "testEvidenceIds": [
         "RF99-EV-001",
         "RF99-EV-002",
         "RF99-EV-003",
         "RF99-EV-004",
-        "RF99-EV-005"
+        "RF99-EV-005",
+        "RF99-EV-006",
+        "RF99-EV-007"
       ],
       "codeCommits": [
-        "493e49a21ed5f45f594e9a3dc71e0163294026af"
+        "0c3e2c4f8069a8d2d96dd471f0afdb2823997298",
+        "493e49a21ed5f45f594e9a3dc71e0163294026af",
+        "066d8bb28414bceea735e6c27c3cd54f1bed7771"
       ],
       "prUrls": [
         "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35"
       ],
       "blockers": [],
       "startedAt": "2026-11-29T17:14:42+09:00",
-      "finishedAt": null,
+      "finishedAt": "2026-11-29T17:23:06+09:00",
       "nextAction": "최종 코드에서 전체 CI·컨테이너·시각 검수, 원장 감사, PR CI 및 최종 보고",
       "startCommit": "4c388c651aa978e4ce496d02c6816c5a77af9833",
       "branch": "codex/firstscene-architecture-refactor",
-      "worker": "Codex"
+      "worker": "Codex",
+      "summary": "같은 소스에서 전체·시각·Docker·원격 및 누락 감사 통과"
     }
   ]
 }

@@ -203,3 +203,15 @@
 - **변경 경로** `docs/public/architecture.md`, `docs/public/case-study.md`, `docs/public/runbook.md`, `PROGRESS.md`, `RELEASE_REPORT.md`, `execution/refactoring/audit.mjs`.
 - **증거** RF99-EV-001, RF99-EV-002, RF99-EV-003, RF99-EV-004, RF99-EV-005 · INV-01, INV-02, INV-03, INV-04, INV-05, INV-06, INV-07, INV-08, INV-09, INV-10, INV-11, INV-12, INV-13.
 - **다음 작업** RF-99. gh run view 46240963263에서 검증 완료를 확인하고 allowlisted 요약과 실제 tree를 대조한 뒤 보고서와 종료 감사를 커밋
+
+## RF-99 — 최종 통합 검증 및 누락 감사 / 2026-11-29T17:23:06+09:00
+
+- 상태는 DONE입니다. 시작 기준 `4c388c651aa9`, 코드 `066d8bb28414`입니다.
+- **원격 증거** GitHub Actions 19개와 Docker smoke 13개 PASS를 다운로드했습니다. 정확한 PR head와 합성 병합 SHA가 로컬에서 테스트한 tree와 일치합니다.
+- **검증 범위** 총 11개 RF와 수락 51개, V01~V12를 확인했습니다. 임시 DB를 소유 확인 후 제거했습니다. 제품 release ready 판정은 별도입니다.
+- **실패 기록** 감사에서 찾은 환경 설명 및 파일 소유권 누락을 보완했습니다. 지역 테스트의 QA 이미지 태그 충돌은 동일 기준 소스에 고정 이미지 확인 뒤 재검증했습니다.
+- **Git 상태** 초안 PR에서 사용자 검토 대기입니다. main 병합 및 운영 배포는 수행하지 않았습니다.
+- **검증 주체** 사용자는 실행계획을 승인했고 Codex가 코드·도구·시각 검토를 수행했습니다. 사람과 실제 기기 평가를 집계하지 않았습니다.
+- **변경 경로** `PROGRESS.md`, `RELEASE_REPORT.md`, `docs/public/architecture.md`, `docs/public/case-study.md`, `docs/public/runbook.md`, `execution/refactoring/audit.mjs`, `execution/refactoring/integration-verification.json`, `docs/refactoring/FINAL_REPORT.md`.
+- **증거** RF99-EV-001, RF99-EV-002, RF99-EV-003, RF99-EV-004, RF99-EV-005, RF99-EV-006, RF99-EV-007 · INV-01, INV-02, INV-03, INV-04, INV-05, INV-06, INV-07, INV-08, INV-09, INV-10, INV-11, INV-12, INV-13.
+- **다음 작업** 종료. RF 범위가 끝났습니다. 검토용 초안 PR #35가 열려 있으며 병합과 운영 배포에는 별도 승인이 필요합니다.

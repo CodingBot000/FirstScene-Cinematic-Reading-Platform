@@ -2089,6 +2089,100 @@
       "artifactSha256": "561578e4e05590b16ca8bcd50310d3dc244042cb4e4de024576eb63733840f4e",
       "ciRunUrl": null,
       "limitations": []
+    },
+    {
+      "evidenceId": "RF99-EV-006",
+      "taskId": "RF-99",
+      "acceptanceIds": [
+        "RF99-E"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "CI_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "e63724bcbe6d8e23ef3ff3242b5a7b2b035644f4",
+      "sourceTreeFingerprint": "8c82ce2edfc22ac2d8577ae8922ea757d5527f70",
+      "command": "gh run view 46240963263; gh run download 46240963263 -n firstscene-ci-summary; git fetch origin refs/pull/35/merge",
+      "testNames": [
+        "GitHub Actions complete 19 group workflow",
+        "Docker smoke 13",
+        "candidate tree parity"
+      ],
+      "startedAt": "2026-11-29T08:05:38Z",
+      "finishedAt": "2026-11-29T08:21:03Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "초안 PR head 0c3e2c4의 GitHub synthetic e63724b는 같은 tree. 이어진 독립 Actions와 Docker가 모두 통과. Vercel 미리보기 성공.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/ci-candidate/ci-public-summary.json",
+      "artifactSha256": "50f3b11e28b5a030604716708d729879c297e3e3f86e7a1b6a3a2e5837d93393",
+      "ciRunUrl": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46240963263",
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF99-EV-007",
+      "taskId": "RF-99",
+      "acceptanceIds": [
+        "RF99-F"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "066d8bb28414bceea735e6c27c3cd54f1bed7771",
+      "sourceTreeFingerprint": "8b9f6b4f5c7c7424bea07d2f56dbd62ba13d14fc",
+      "command": "node execution/refactoring/audit.mjs",
+      "testNames": [],
+      "startedAt": "2026-11-29T17:14:42+09:00",
+      "finishedAt": "2026-11-29T17:23:06+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "{\"status\":\"REFACTORING_LEDGER_VERIFIED\",\"tasks\":11,\"accepted\":51,\"criteria\":51,\"groups\":12,\"evidence\":52,\"changedFiles\":67}",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf99-final-audit.log",
+      "artifactSha256": "35dba2a37284f579a577844dbd108ce6f7fb90511684bede09b9c8e1ec9e22e0",
+      "ciRunUrl": null,
+      "limitations": []
     }
   ]
 }

@@ -377,13 +377,17 @@
     },
     "RF99-E": {
       "taskId": "RF-99",
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF99-EV-006"
+      ]
     },
     "RF99-F": {
       "taskId": "RF-99",
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF99-EV-007"
+      ]
     }
   },
   "groups": {
@@ -396,8 +400,15 @@
         "RF-06",
         "RF-09"
       ],
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF00-EV-002",
+        "RF02-EV-001",
+        "RF03-EV-004",
+        "RF06-EV-001",
+        "RF09-EV-002",
+        "RF99-EV-002"
+      ]
     },
     "V02": {
       "name": "콘텐츠·원문·라우트",
@@ -405,8 +416,13 @@
         "RF-02",
         "RF-07"
       ],
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF02-EV-002",
+        "RF02-EV-003",
+        "RF02-EV-004",
+        "RF07-EV-003"
+      ]
     },
     "V03": {
       "name": "검색과 URL",
@@ -414,8 +430,11 @@
         "RF-02",
         "RF-07"
       ],
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF07-EV-002",
+        "RF07-EV-003"
+      ]
     },
     "V04": {
       "name": "정합성·ACK·outbox",
@@ -424,8 +443,13 @@
         "RF-03",
         "RF-06"
       ],
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF01-EV-002",
+        "RF03-EV-004",
+        "RF03-EV-005",
+        "RF06-EV-002"
+      ]
     },
     "V05": {
       "name": "삭제·세대·복구",
@@ -434,8 +458,14 @@
         "RF-03",
         "RF-06"
       ],
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF01-EV-002",
+        "RF01-EV-003",
+        "RF03-EV-005",
+        "RF03-EV-006",
+        "RF06-EV-002"
+      ]
     },
     "V06": {
       "name": "실제 DB와 API",
@@ -444,8 +474,12 @@
         "RF-02",
         "RF-03"
       ],
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF02-EV-003",
+        "RF03-EV-005",
+        "RF99-EV-002"
+      ]
     },
     "V07": {
       "name": "리더·서재·설정",
@@ -455,8 +489,13 @@
         "RF-06",
         "RF-05"
       ],
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF05-EV-002",
+        "RF05-EV-003",
+        "RF06-EV-002",
+        "RF99-EV-002"
+      ]
     },
     "V08": {
       "name": "효과 정책과 수명주기",
@@ -465,8 +504,13 @@
         "RF-05",
         "RF-04"
       ],
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF04-EV-001",
+        "RF04-EV-002",
+        "RF05-EV-002",
+        "RF06-EV-002"
+      ]
     },
     "V09": {
       "name": "접근성·시각·패키지",
@@ -475,8 +519,12 @@
         "RF-04",
         "RF-08"
       ],
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF08-EV-003",
+        "RF99-EV-003",
+        "RF99-EV-004"
+      ]
     },
     "V10": {
       "name": "성능·지연 로딩",
@@ -487,8 +535,13 @@
         "RF-05",
         "RF-04"
       ],
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF02-EV-004",
+        "RF04-EV-003",
+        "RF05-EV-004",
+        "RF99-EV-002"
+      ]
     },
     "V11": {
       "name": "경계 위반 검출과 원복",
@@ -497,7 +550,8 @@
       ],
       "status": "PASS",
       "evidenceIds": [
-        "RF09-EV-002"
+        "RF09-EV-002",
+        "RF99-EV-001"
       ]
     },
     "V12": {
@@ -505,8 +559,11 @@
       "taskIds": [
         "RF-99"
       ],
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF99-EV-002",
+        "RF99-EV-006"
+      ]
     }
   }
 }
