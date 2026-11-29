@@ -415,9 +415,67 @@
     "deviceValidation": "NOT_RUN"
   },
   "release": {
-    "status": "MERGE_PENDING",
-    "mainCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
-    "productionDeployment": "NOT_RUN",
-    "previewCheck": "SUCCESS"
+    "status": "MERGED",
+    "mainCommit": "a22abc316641bee796590e0a95a5071715cce831",
+    "productionDeployment": "READY",
+    "previewCheck": "SUCCESS",
+    "pullRequest": {
+      "url": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35",
+      "head": "f313e7f00f19e9a95bd0d9500b688112d1e6b3dd",
+      "mergedAt": "2026-11-29T10:08:59Z"
+    },
+    "mainCi": {
+      "status": "CI_CHECKS_PASSED",
+      "sourceCommit": "a22abc316641bee796590e0a95a5071715cce831",
+      "runId": 46250868640,
+      "runUrl": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46250868640",
+      "groupsPassed": 19,
+      "containerSmoke": 13,
+      "testsPassed": {
+        "unit": 185,
+        "database": 24,
+        "api": 25,
+        "chromium": 96,
+        "webkit": 90,
+        "accessibility": 2
+      },
+      "evidenceSha256": "de35025e9083e67d389816cfd1178b9281493d9519b16124a520ac3a6c2905c3"
+    },
+    "vercel": {
+      "id": "dpl_8n59UNUxVJ1DQ24627nk3bk8SAmC",
+      "sha": "a22abc316641bee796590e0a95a5071715cce831",
+      "branch": "main",
+      "target": "production",
+      "deploymentUrl": "https://vercel.com/miracle3days-projects/firstscene/8n59UNUxVJ1DQ24627nk3bk8SAmC",
+      "productionUrl": "https://firstscene-one.vercel.app",
+      "readyAt": "2026-11-29T10:10:00.145Z",
+      "aliasConfirmedBeforeSmokeAt": "2026-11-29T10:10:38.584Z",
+      "aliasConfirmedAfterSmokeAt": "2026-11-29T10:13:59.012Z"
+    },
+    "productionSmoke": {
+      "status": "PASS",
+      "scope": "read-only",
+      "mutationPerformed": false,
+      "http": {
+        "passed": 32,
+        "total": 32,
+        "assets": 17,
+        "startedAt": "2026-11-29T10:11:30.267Z",
+        "finishedAt": "2026-11-29T10:11:36.447Z",
+        "evidenceSha256": "bafb71f2d0899b0cc9f94b925d06d2ad233226602ba677d2dd5cf649c1eea6db"
+      },
+      "browser": {
+        "passed": 5,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "javaScriptEnabled": false,
+        "startedAt": "2026-11-29T10:13:15Z",
+        "finishedAt": "2026-11-29T10:13:26Z",
+        "evidenceSha256": "da6701f237fbf085a5d0492c6d70dfacda5f661599abf4416295177093ad83b9",
+        "screenshotSha256": "e25ddc8e31ba599c7b076fcf32641266f2816ef04b6638e94d5f5c402ff1f452"
+      }
+    }
   }
 }
