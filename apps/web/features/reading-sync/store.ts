@@ -1,13 +1,15 @@
 import { createRequest, TransportFailure } from "./transport";
 import { anchorFromDto, prefsFromDto, desiredBookmarks } from "./selectors";
 import type { ReaderPrefs, ReadingAnchor } from "@firstscene/story-schema";
-import type {
-  Me,
-  Progress,
-  Bookmark,
-  FeedbackWrite,
-} from "./transport.generated";
+import type { Me, Progress, FeedbackWrite } from "./transport.generated";
 import { isTransport } from "./validate";
+import {
+  assessSnapshot,
+  movedAfterCompletion,
+  receivedPreferences,
+  reconcileAcknowledgement,
+  revisionForWrite,
+} from "./reconciliation";
 import {
   SYNC_KEY,
   RESET_KEY,
@@ -344,8 +346,8 @@ export function createSyncStore(port: SyncPorts) {
     return true;
   }
   async function adopt(me: Me) {
-    const changed = JSON.stringify(data.me) !== JSON.stringify(me);
-    if (data.epoch && data.epoch !== me.session.epoch) {
+    const adoption = assessSnapshot(data.epoch, data.me, me);
+    if (!adoption) {
       blocked = true;
       publish({
         status: "expired",
@@ -364,18 +366,13 @@ export function createSyncStore(port: SyncPorts) {
     cacheWrite((cache) => {
       cache.sessionEpoch = data.epoch;
       cache.expiresAt = data.expiresAt;
-      if (!data.queue.some((i) => i.key === "preferences"))
-        cache.preferences = prefsFromDto(me.preferences);
-      else {
-        const pending = data.queue.find((i) => i.key === "preferences")!;
-        if (isTransport("PreferencesWrite", pending.body))
-          cache.preferences = prefsFromDto(pending.body);
-      }
+      const preferences = receivedPreferences(me, data.queue);
+      if (preferences) cache.preferences = preferences;
       for (const progress of me.progress)
         if (!cache.anchors[progress.storyId])
           cache.anchors[progress.storyId] = anchorFromDto(progress);
     });
-    if (changed) port.changed();
+    if (adoption.changed) port.changed();
     return true;
   }
   async function hydrate(create: boolean, initial = false) {
@@ -486,53 +483,14 @@ export function createSyncStore(port: SyncPorts) {
   }
   async function ack(item: Pending, value: unknown) {
     const version = generation;
-    const me = data.me!;
-    if (item.key === "preferences") {
-      if (!isTransport("Preferences", value))
-        throw new Error("INVALID_PREFERENCES_RESPONSE");
-      data.me = {
-        ...me,
-        preferences:
-          value.revision >= me.preferences.revision ? value : me.preferences,
-      };
-    } else if (item.key.startsWith("progress:")) {
-      if (
-        !isTransport("Progress", value) ||
-        value.storyId !== item.key.slice(9)
-      )
-        throw new Error("INVALID_PROGRESS_RESPONSE");
-      data.me = {
-        ...me,
-        progress: [
-          ...me.progress.filter((p) => p.storyId !== value.storyId),
-          me.progress.find(
-            (p) => p.storyId === value.storyId && p.revision > value.revision,
-          ) ?? value,
-        ],
-      };
-    } else {
-      const [, storyId, targetId] = item.key.split(":");
-      if (
-        item.method === "PUT" &&
-        (!isTransport("Bookmark", value) ||
-          value.storyId !== storyId ||
-          value.targetId !== targetId)
-      )
-        throw new Error("INVALID_BOOKMARK_RESPONSE");
-      data.me = {
-        ...me,
-        bookmarks: [
-          ...me.bookmarks.filter(
-            (b) => b.storyId !== storyId || b.targetId !== targetId,
-          ),
-          ...(item.method === "PUT" ? [value as Bookmark] : []),
-        ],
-      };
-    }
-    // A delayed acknowledgement may update the known revision, never remove a newer intent.
-    data.queue = data.queue.filter(
-      (i) => i.key !== item.key || i.body.operationId !== item.body.operationId,
+    const confirmation = reconcileAcknowledgement(
+      data.me!,
+      data.queue,
+      item,
+      value,
     );
+    data.me = confirmation.me;
+    data.queue = confirmation.queue;
     retries = 0;
     retryAt = 0;
     await persist(item);
@@ -548,12 +506,7 @@ export function createSyncStore(port: SyncPorts) {
         cache?.anchors[storyId] ?? latestAnchors.get(storyId)?.anchor;
       const owner =
         cache?.anchorOwners[storyId] ?? latestAnchors.get(storyId)?.ownerId;
-      if (
-        latest &&
-        latest.contentHash === item.body.contentHash &&
-        (latest.beatId !== item.body.beatId ||
-          Math.abs(latest.fraction - item.body.fraction) >= 0.005)
-      )
+      if (movedAfterCompletion(latest, item.body))
         queueAnchor(latest, false, owner);
     }
     port.changed();
@@ -567,8 +520,7 @@ export function createSyncStore(port: SyncPorts) {
       item.key.startsWith("progress:") &&
       "expectedRevision" in body
     )
-      body.expectedRevision =
-        me.progress.find((p) => p.storyId === item.key.slice(9))?.revision ?? 0;
+      body.expectedRevision = revisionForWrite(me, item.key);
     // Freeze the exact payload for uncertain-outcome retries. New CAS payloads use a new id.
     item.body = body;
     item.sent = true;
@@ -662,12 +614,7 @@ export function createSyncStore(port: SyncPorts) {
             operationId: port.uuid(),
             ...("expectedRevision" in body
               ? {
-                  expectedRevision:
-                    item.key === "preferences"
-                      ? data.me!.preferences.revision
-                      : (data.me!.progress.find(
-                          (p) => p.storyId === item.key.slice(9),
-                        )?.revision ?? 0),
+                  expectedRevision: revisionForWrite(data.me!, item.key),
                 }
               : {}),
           },

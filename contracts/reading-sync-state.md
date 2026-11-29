@@ -27,3 +27,16 @@
 | SY-10 browser isolation | Session and database tests use separate isolated sessions. |
 
 Reproduce with `pnpm test:unit` and `pnpm test:e2e -- tests/e2e/sync.spec.ts` using an owned disposable database. The SY-01 test queries the mutation receipt with the owner role only after the test database marker check. The application uses its restricted runtime role.
+
+## Store-owned transitions
+
+| Event or phase | Snapshot and mutable fields | Side effects in `createSyncStore` |
+|---|---|---|
+| Mount, focus, or external hint | `booting` gates one GET. `initialProgress` is set only from initial hydration. `data.epoch` is restored from the validated outbox/cache or accepted session. | Read the authenticated snapshot, persist shared state, then project safe preferences and anchors to cache. Channel events never establish a session. |
+| Enqueue and flush | The store owns `flushing`, the durable queue, the latest anchors and the timer. Snapshot progresses through `local`/`offline`, `saving` and `saved`. | Persist, freeze operation ID and payload, send, validate ACK, merge with shared storage, then notify. A bookmark receipt is followed by GET because bookmarks have no revision. |
+| Transient or permanent failure | `retryAt` is an absolute deadline. `blocked` pauses sends on expiry, conflicts or permanent contract errors. `stopped` blocks new local writes across a reset. | Schedule a retry on the current operation or publish an error. A definitive CAS conflict alone may create one new operation ID after GET. |
+| Delete, reload, or resume | `erasing` and `resuming` hold distinct single flights. `generation` fences in-flight work. `resetPhase` mirrors the persisted marker. `deletionConfirmedFor` only remembers a received 204 in this document. | Persist the shared deleting marker, release the short storage lock, then acquire the network lock. Publish `deleted` after local cleanup and terminal marker. Resume verifies the exact retained epoch and records a fresh active marker. |
+| Feedback | `feedbackFlight` and the per-story retry deadline are in memory. | Validate and transmit the explicitly submitted operation under the network lock. It is never added to the durable queue. |
+| New recording or unmount | `beginNew` advances `generation` after an active marker is saved. Unmount clears `running` and the timer. | The browser hook owns subscriptions, visibility, online, pagehide and pageshow handling. It attaches one set of listeners for all mounted consumers. |
+
+The durable snapshot is `{schemaVersion, reset, epoch, expiresAt, me, queue, settled}`. Pending items have key, method, path, body, changedAt, conflicts (0 or 1), and optional sent, ownerId and intentId. The reset marker contains schemaVersion, id and phase. The local cache owns the optimistic current anchor and preferences. PostgreSQL owns confirmed records and atomic operation receipts. Pure policy functions return values to the store without changing those owners or the network → storage lock order.
