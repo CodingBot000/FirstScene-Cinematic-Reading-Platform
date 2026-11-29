@@ -94,6 +94,10 @@ export type SyncPorts = {
 };
 export { prefsFromDto, anchorFromDto, desiredBookmarks } from "./selectors";
 
+function transportFailure(error: unknown) {
+  return error instanceof TransportFailure ? error : null;
+}
+
 export function createSyncStore(port: SyncPorts) {
   const request = createRequest((...args) => port.fetch(...args));
   let state = syncServerSnapshot;
@@ -448,13 +452,14 @@ export function createSyncStore(port: SyncPorts) {
     );
   }
   function failure(error: unknown) {
-    const terminal = syncFailure(error);
+    const reason = transportFailure(error);
+    const terminal = syncFailure(reason);
     if (terminal) {
       blocked = true;
       publish(terminal);
       return;
     }
-    const delay = retryDelay(error, retries++, port.random());
+    const delay = retryDelay(reason, retries++, port.random());
     retryAt = port.now() + delay;
     publish({
       status: port.online() ? "error" : "offline",
@@ -544,7 +549,7 @@ export function createSyncStore(port: SyncPorts) {
       if (version !== generation || resetChanged()) return;
       const current = data.queue.find((pending) => pending.key === item.key);
       const disposition = writeDisposition(
-        error,
+        transportFailure(error),
         current?.body.operationId === item.body.operationId,
         item.conflicts,
       );
@@ -1105,7 +1110,7 @@ export function createSyncStore(port: SyncPorts) {
             return rejected(
               "기록이 바뀌어 이전 전송 결과를 표시하지 않았어요.",
             );
-          const result = feedbackFailure(error, port.now());
+          const result = feedbackFailure(transportFailure(error), port.now());
           if (result.status === "retryable" && result.retryAt !== undefined)
             feedbackRetryAt.set(input.storyId, result.retryAt);
           return result;

@@ -96,6 +96,29 @@ function browserGlobal(source, names) {
   return used;
 }
 
+function ambientEffect(source, names) {
+  let used;
+  function visit(node) {
+    if (
+      ts.isPropertyAccessExpression(node) &&
+      ts.isIdentifier(node.expression)
+    ) {
+      const property = node.expression.text + "." + node.name.text;
+      if (names.has(property)) used = property;
+    }
+    if (
+      ts.isIdentifier(node) &&
+      names.has(node.text) &&
+      !ts.isTypeQueryNode(node.parent) &&
+      !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node)
+    )
+      used = node.text;
+    if (!used) ts.forEachChild(node, visit);
+  }
+  visit(source);
+  return used;
+}
+
 function cycles(graph, report) {
   const active = new Set();
   const visited = new Set();
@@ -126,6 +149,13 @@ export function checkBoundaries(root, policy) {
   const packages = new Map();
   const relative = (file) => path.relative(root, file);
   const report = (file, message) => errors.add(relative(file) + ": " + message);
+  const pureModules = new Set(policy.webPure?.modules);
+  const pureTypes = new Set(policy.webPure?.typeEndpoints);
+  const pureData = new Set(policy.webPure?.data);
+  const effectGlobals = new Set(policy.webPure?.forbiddenGlobals);
+  const serverDataPaths = (policy.serverOnlyDataPaths ?? []).map((file) =>
+    path.resolve(root, file),
+  );
   for (const parent of ["packages", "apps"]) {
     const base = path.join(root, parent);
     for (const name of fs.readdirSync(base)) {
@@ -177,12 +207,20 @@ export function checkBoundaries(root, policy) {
         const used = browserGlobal(source, policy.forbiddenInCore);
         if (used) report(file, "Core browser global " + used);
       }
+      if (pureModules.has(relative(file))) {
+        const effect = ambientEffect(source, effectGlobals);
+        if (effect) report(file, "Pure web module ambient effect " + effect);
+      }
       modules.set(file, {
         owner,
         client: source.statements.some((node) => directive(node, "use client")),
         imports: imports(source),
       });
     }
+  }
+  for (const file of pureModules) {
+    const resolved = path.resolve(root, file);
+    if (!modules.has(resolved)) report(resolved, "Pure web module is missing");
   }
   const moduleGraph = new Map();
   const packageGraph = new Map();
@@ -208,7 +246,7 @@ export function checkBoundaries(root, policy) {
         [...packages.values()].find((candidate) =>
           owns(candidate.directory, fileName),
         );
-      let target;
+      let target, resolved;
       if (dependency) {
         if (dependency !== owner) dependencies.add(dependency.name);
         if (
@@ -252,8 +290,7 @@ export function checkBoundaries(root, policy) {
           owner.compiler,
           ts.sys,
         ).resolvedModule;
-        const resolved =
-          resolution && path.resolve(resolution.resolvedFileName);
+        resolved = resolution && path.resolve(resolution.resolvedFileName);
         const candidate = resolved && sourceOwner(resolved);
         if (candidate && candidate !== owner) {
           report(
@@ -267,11 +304,24 @@ export function checkBoundaries(root, policy) {
         }
         if (resolved && modules.has(resolved)) target = resolved;
       }
+      const resolvedPath = target || resolved;
+      const modulePath = resolvedPath ? relative(resolvedPath) : specifier;
+      if (
+        pureModules.has(relative(file)) &&
+        !pureModules.has(modulePath) &&
+        !pureData.has(modulePath) &&
+        !(typeOnly && (pureTypes.has(modulePath) || pureTypes.has(specifier)))
+      )
+        report(file, "Pure web module dependency " + specifier);
       const serverOnly =
         builtIn(specifier) ||
         specifier === "server-only" ||
         forbiddenClient.has(packageName(specifier)) ||
-        forbiddenClient.has(dependency?.name);
+        forbiddenClient.has(dependency?.name) ||
+        Boolean(
+          resolvedPath &&
+          serverDataPaths.some((folder) => owns(folder, resolvedPath)),
+        );
       if (
         browserPackages.has(owner.name) &&
         (serverOnly || packageName(specifier) === "next")

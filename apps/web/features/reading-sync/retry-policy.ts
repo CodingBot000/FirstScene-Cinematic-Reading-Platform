@@ -1,15 +1,17 @@
-import { TransportFailure } from "./transport";
+import type { TransportFailure } from "./transport";
+
+type Failure = Pick<TransportFailure, "status" | "code" | "retryAfter"> | null;
 
 export type FeedbackSendResult =
   | { status: "accepted" }
   | { status: "retryable" | "rejected"; message: string; retryAt?: number };
 
 export function writeDisposition(
-  error: unknown,
+  error: Failure,
   operationIsCurrent: boolean,
   conflicts: number,
 ) {
-  if (!(error instanceof TransportFailure)) return "propagate";
+  if (!error) return "propagate";
   if (error.status === 429 && error.code === "BOOKMARK_LIMIT")
     return "bookmark-limit";
   if (error.status !== 409 || error.code !== "REVISION_CONFLICT")
@@ -18,18 +20,14 @@ export function writeDisposition(
   return conflicts === 0 ? "rebase" : "propagate";
 }
 
-export function syncFailure(error: unknown) {
-  if (error instanceof TransportFailure && error.status === 401)
+export function syncFailure(error: Failure) {
+  if (error && error.status === 401)
     return {
       status: "expired" as const,
       notice:
         "세션이 만료되어 동기화를 멈췄어요. 임시 요청은 새 세션에 자동 적용하지 않아요.",
     };
-  if (
-    error instanceof TransportFailure &&
-    error.status < 500 &&
-    error.status !== 429
-  ) {
+  if (error && error.status < 500 && error.status !== 429) {
     let notice = "기록을 서버에 저장하지 못했어요. 임시 기록은 유지돼요.";
     if (error.code === "REVISION_CONFLICT")
       notice =
@@ -43,12 +41,11 @@ export function syncFailure(error: unknown) {
 
 const retrySeconds = [1, 2, 4, 8, 16, 30] as const;
 
-export function retryDelay(error: unknown, attempt: number, random: number) {
+export function retryDelay(error: Failure, attempt: number, random: number) {
   const backoff =
     retrySeconds[Math.min(attempt, retrySeconds.length - 1)]! * 1000 +
     random * 250;
-  const retryAfter =
-    error instanceof TransportFailure ? error.retryAfter * 1000 : 0;
+  const retryAfter = error ? error.retryAfter * 1000 : 0;
   return Math.max(backoff, retryAfter);
 }
 
@@ -57,10 +54,10 @@ export function progressDelay(firstQueuedAt: number, now: number) {
 }
 
 export function feedbackFailure(
-  error: unknown,
+  error: Failure,
   now: number,
 ): FeedbackSendResult {
-  if (error instanceof TransportFailure) {
+  if (error) {
     if (error.status === 429)
       return {
         status: "retryable",
