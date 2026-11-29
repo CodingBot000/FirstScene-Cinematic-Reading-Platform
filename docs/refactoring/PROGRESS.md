@@ -9,13 +9,13 @@
 | RF-02 | 콘텐츠 카탈로그 도메인 경계 | DONE | P1 | 5/5 | `9406fb2` | 공통 작품 판별·정적 params와 검색 입력 분리 |
 | RF-07 | 탐색 query 정책의 단일 원본 | DONE | P2 | 4/4 | `efc041c` | 반복 키 첫 값·NFC·필터 규칙을 두 진입점에서 공유 |
 | RF-03 | Reading Sync 내부 책임 분리 | DONE | P1 | 6/6 | `54e94de`, `d68f45b`, `90317b5` | ACK·스냅샷·backoff·feedback 판단과 effect 순서 분리 |
-| RF-06 | 읽기 기록 공개 인터페이스 세분화 | PENDING | P2 | 0/4 | — | 화면별 구독·명령 inventory 후 단일 store의 권한과 수명주기를 보존하며 facade 정리 |
+| RF-06 | 읽기 기록 공개 인터페이스 세분화 | DONE | P2 | 4/4 | `11213e9` | 화면별 조회·명령과 공용 수명주기 분리 |
 | RF-05 | ReaderController 책임 분리 | PENDING | P2 | 0/5 | — | viewport·앵커 복원과 dialog focus의 변경 전 동작을 검증하고 필요한 책임만 추출 |
 | RF-04 | 효과별 Motion Policy | PENDING | P2 | 0/4 | — | 각 효과의 OS·사용자 설정·장치 gate와 실행/해제 책임 비교 |
 | RF-08 | 디자인 시스템 계약 갱신 | PENDING | P3 | 0/4 | — | 실제 공개 export·props, UI Lab과 외부 tarball 소비 계약 대조 |
 | RF-09 | 기능 경계 자동 검증 | PENDING | P3 | 0/3 | — | 실제 import/pure 정책을 검사기에서 고정하고 실패·원복 fixture 확인 |
 | RF-99 | 최종 통합 검증 및 누락 감사 | PENDING | P0 | 0/6 | — | 최종 코드에서 전체 CI·컨테이너·시각 검수, 원장 감사, PR CI 및 최종 보고 |
 
-다음 작업은 **RF-06**입니다. 화면별 구독·명령 inventory 후 단일 store의 권한과 수명주기를 보존하며 facade 정리
+다음 작업은 **RF-05**입니다. viewport·앵커 복원과 dialog focus의 변경 전 동작을 검증하고 필요한 책임만 추출
 
 [작업 기록](WORK_LOG.md) · [설계 결정](DECISIONS.md) · [구조 비교](ARCHITECTURE_BEFORE_AFTER.md) · [상태 원장](../../execution/refactoring/tasks.json) · [검증 매트릭스](../../execution/refactoring/verification-matrix.json) · [증거 색인](../../execution/refactoring/evidence-index.json)

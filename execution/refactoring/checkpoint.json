@@ -2,22 +2,21 @@
   "planId": "FS-RF-001",
   "baselineCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
   "branch": "codex/firstscene-architecture-refactor",
-  "lastVerifiedCodeCommit": "90317b513b0533ac4206340d83694132f615b29a",
-  "lastCompletedTask": "RF-03",
-  "currentTask": "RF-06",
+  "lastVerifiedCodeCommit": "11213e9fd1467eeb915065fc3696d9a8844711a1",
+  "lastCompletedTask": "RF-06",
+  "currentTask": "RF-05",
   "currentSubstep": null,
   "remainingTasks": [
-    "RF-06",
     "RF-05",
     "RF-04",
     "RF-08",
     "RF-09",
     "RF-99"
   ],
-  "nextAction": "화면별 구독·명령 inventory 후 단일 store의 권한과 수명주기를 보존하며 facade 정리",
-  "lastCommand": "pnpm test:unit tests/unit/reading-sync.test.ts",
+  "nextAction": "viewport·앵커 복원과 dialog focus의 변경 전 동작을 검증하고 필요한 책임만 추출",
+  "lastCommand": "sh -c node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/public-domain-classics.spec.ts tests/e2e/library.spec.ts tests/e2e/completion.spec.ts tests/e2e/sync.spec.ts && node tools/database/ci-run.mjs pnpm test:e2e:webkit -- tests/e2e/public-domain-classics.spec.ts tests/e2e/deletion.spec.ts",
   "lastResult": "PASS",
   "pendingValidation": [],
   "blockers": [],
-  "updatedAt": "2026-11-29T16:49:55+09:00"
+  "updatedAt": "2026-11-29T16:53:41+09:00"
 }

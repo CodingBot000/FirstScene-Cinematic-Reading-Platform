@@ -103,3 +103,18 @@
 - **변경 경로** `apps/web/features/reading-sync/reconciliation.ts`, `apps/web/features/reading-sync/retry-policy.ts`, `apps/web/features/reading-sync/store.ts`, `contracts/reading-sync-state.md`, `tests/unit/reading-sync.test.ts`, `tests/unit/sync-reconciliation.test.ts`.
 - **증거** RF03-EV-001, RF03-EV-002, RF03-EV-003, RF03-EV-004, RF03-EV-005, RF03-EV-006 · INV-03, INV-04, INV-05, INV-06, INV-07, INV-08, INV-10, INV-11, INV-12, INV-13.
 - **다음 작업** RF-06. 화면별 구독·명령 inventory 후 단일 store의 권한과 수명주기를 보존하며 facade 정리
+
+## RF-06 — 읽기 기록 공개 인터페이스 세분화 / 2026-11-29T16:49:55+09:00
+
+- 상태는 IN_PROGRESS입니다. 기준은 `36cca70a34fe`입니다.
+- 수락 기준은 RF06-A, RF06-B, RF06-C, RF06-D입니다. 화면별 구독·명령 inventory 후 단일 store의 권한과 수명주기를 보존하며 facade 정리부터 진행합니다.
+
+## RF-06 — 읽기 기록 공개 인터페이스 세분화 / 2026-11-29T16:53:41+09:00
+
+- 상태는 DONE입니다. 시작 기준 `36cca70a34fe`, 코드 `11213e9fd146`입니다.
+- **분리 범위** 화면에 sync internals를 노출하지 않고 사용하는 조회/명령만 반환합니다. 기존 local cache와 하나의 createSyncStore, write gate와 mount ref count를 유지합니다.
+- **실패와 재검증** 첫 브라우저 fixture는 캐시와 큐를 지웠으나 기존 preference intent/binding을 남겨 정상적인 동일 요청 재전송이 있었습니다. 캐시 없는 조건을 일관되게 준비하고 GET-only 기대값 및 실제 수명주기를 통과했습니다.
+- **비교 한계** 비교 가능한 render/commit 측정은 하지 않았습니다. Codex가 구조와 브라우저 동작을 검증했습니다.
+- **변경 경로** `apps/web/app/read/[storyId]/_components/ClassicReader.tsx`, `apps/web/app/read/[storyId]/_components/ReaderController.tsx`, `apps/web/app/settings/_components/SettingsPanel.tsx`, `apps/web/app/stories/[storyId]/_components/ClassicOpenAction.tsx`, `apps/web/app/stories/[storyId]/_components/StoryActions.tsx`, `apps/web/features/completion/CompletionPanel.tsx`, `apps/web/features/completion/FeedbackForm.tsx`, `apps/web/features/library/Library.tsx`, `apps/web/features/reading-sync/reading-view.ts`, `apps/web/features/reading-sync/use-reading-records.ts`, `apps/web/features/reading-sync/use-reading-sync.ts`, `tests/e2e/public-domain-classics.spec.ts`.
+- **증거** RF06-EV-001, RF06-EV-002 · INV-03, INV-05, INV-06, INV-07, INV-08, INV-09, INV-11.
+- **다음 작업** RF-05. viewport·앵커 복원과 dialog focus의 변경 전 동작을 검증하고 필요한 책임만 추출

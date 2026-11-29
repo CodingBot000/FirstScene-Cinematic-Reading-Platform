@@ -1073,6 +1073,98 @@
       "artifactSha256": "f7d9587cbf45bb67229586ecf428140ac920fa09bd5da60be1cf42d1cce441da",
       "ciRunUrl": null,
       "limitations": []
+    },
+    {
+      "evidenceId": "RF06-EV-001",
+      "taskId": "RF-06",
+      "acceptanceIds": [
+        "RF06-A",
+        "RF06-D"
+      ],
+      "invariants": [
+        "INV-03",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-09",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "11213e9fd1467eeb915065fc3696d9a8844711a1",
+      "sourceTreeFingerprint": "32607f2cc5ffe68d97ddd34a41fd3581269c1adb",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "Vitest 180 cases",
+        "boundaries",
+        "generated contracts",
+        "typecheck",
+        "lint"
+      ],
+      "startedAt": "2026-11-29T07:51:14Z",
+      "finishedAt": "2026-11-29T07:51:27Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "범위가 제한된 조회와 같은 mutation owner. 고전 읽기 링크는 단일 로컬 boolean을 구독하고 그 밖의 read model은 구조적으로만 좁힘.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf06-static.log",
+      "artifactSha256": "3fef331f7aa073422e7162e63d2a93f43349e1d70f43b640503ceb55c2be0650",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF06-EV-002",
+      "taskId": "RF-06",
+      "acceptanceIds": [
+        "RF06-B",
+        "RF06-C"
+      ],
+      "invariants": [
+        "INV-03",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-09",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "11213e9fd1467eeb915065fc3696d9a8844711a1",
+      "sourceTreeFingerprint": "32607f2cc5ffe68d97ddd34a41fd3581269c1adb",
+      "command": "sh -c node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/public-domain-classics.spec.ts tests/e2e/library.spec.ts tests/e2e/completion.spec.ts tests/e2e/sync.spec.ts && node tools/database/ci-run.mjs pnpm test:e2e:webkit -- tests/e2e/public-domain-classics.spec.ts tests/e2e/deletion.spec.ts",
+      "testNames": [
+        "public-domain-classics.spec.ts",
+        "library.spec.ts",
+        "completion.spec.ts",
+        "sync.spec.ts",
+        "deletion.spec.ts"
+      ],
+      "startedAt": "2026-11-29T07:52:38Z",
+      "finishedAt": "2026-11-29T07:53:10Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "Chromium 25/25, Linux WebKit 9/9. 새 탭의 이전 서버 설정을 GET으로 복원하고 탐색 이동에서 channel 해제, 재진입에서 한 개 활성, 24px 유지. 저장·북마크·완독·삭제와 지연 ACK 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf06-verified.log",
+      "artifactSha256": "39a87ee02cc8477d7a1df51fe1111f5dd3fad68d77ccffbd78b265102359093a",
+      "ciRunUrl": null,
+      "limitations": []
     }
   ]
 }
