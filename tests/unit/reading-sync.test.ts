@@ -611,6 +611,81 @@ it("P05 HTTP200 is not a deletion acknowledgement and cannot clear local records
   expect(h.memory.get(LOCAL_CACHE_KEY)).toBeDefined();
   expect(decodeReset(h.memory.get(RESET_KEY)!).phase).toBe("failed");
 });
+it("keeps the deletion fence and retries local cleanup when only the final marker write fails", async () => {
+  const me = makeMe();
+  const handler = async (_path: string, init: RequestInit) =>
+    init.method === "DELETE"
+      ? new Response(null, { status: 204 })
+      : response(me);
+  const h = harness(handler);
+  h.store.start();
+  await vi.waitFor(() => expect(h.store.getSnapshot().status).toBe("saved"));
+  const peer = harness(handler, h.memory);
+  peer.store.getSnapshot();
+  const write = h.memory.set.bind(h.memory);
+  const denied = vi.spyOn(h.memory, "set").mockImplementation((key, value) => {
+    if (key === RESET_KEY && decodeReset(value).phase === "deleted")
+      throw new DOMException("denied", "QuotaExceededError");
+    return write(key, value);
+  });
+
+  expect(await h.store.erase()).toBe(false);
+  expect(h.store.getSnapshot()).toMatchObject({
+    status: "delete-error",
+    paused: true,
+    storageError: true,
+    me: null,
+    queue: [],
+  });
+  expect(h.store.getSnapshot().notice).toContain("서버 기록은 삭제했어요");
+  expect(h.memory.has(SYNC_KEY)).toBe(false);
+  expect(decodeReset(h.memory.get(RESET_KEY)!).phase).toBe("failed");
+  const reload = harness(handler, h.memory);
+  peer.store.external();
+  for (const tab of [peer, reload]) {
+    tab.store.start();
+    expect(tab.store.getSnapshot()).toMatchObject({
+      status: "delete-error",
+      paused: true,
+    });
+    expect(tab.store.canWriteLocal()).toBe(false);
+    await tab.store.flush(true);
+    expect(tab.calls).toHaveLength(0);
+  }
+  const requests = h.calls.length;
+  expect(await h.store.resumeAfterFailedDeletion()).toBe(false);
+  expect(await reload.store.resumeAfterFailedDeletion()).toBe(false);
+  denied.mockRestore();
+  expect(await h.store.erase()).toBe(true);
+  expect(h.calls).toHaveLength(requests);
+  peer.store.external();
+  reload.store.external();
+  expect(peer.store.getSnapshot().status).toBe("deleted");
+  expect(reload.store.getSnapshot().status).toBe("deleted");
+});
+it("retains pending records when a deletion fence cannot be shared", async () => {
+  const h = harness(async (_path, init) =>
+    init.method === "DELETE"
+      ? new Response(null, { status: 204 })
+      : response(makeMe()),
+  );
+  h.memory.set(LOCAL_CACHE_KEY, JSON.stringify({ retained: true }));
+  const write = h.memory.set.bind(h.memory);
+  const denied = vi.spyOn(h.memory, "set").mockImplementation((key, value) => {
+    if (key === RESET_KEY) throw new DOMException("denied", "SecurityError");
+    return write(key, value);
+  });
+  expect(await h.store.erase()).toBe(false);
+  expect(h.store.getSnapshot()).toMatchObject({
+    status: "delete-error",
+    paused: true,
+    storageError: true,
+  });
+  expect(h.calls).toHaveLength(0);
+  expect(h.memory.has(LOCAL_CACHE_KEY)).toBe(true);
+  denied.mockRestore();
+  expect(await h.store.erase()).toBe(true);
+});
 it("P05 local erasure denial after acknowledged204 is reported separately and never marked fully deleted", async () => {
   const memory = new Map<string, string>([[LOCAL_CACHE_KEY, "retained"]]);
   const store = createSyncStore({

@@ -34,6 +34,7 @@ import type { StoragePort } from "../../lib/reading-cache";
 export type SyncSnapshot = {
   paused: boolean;
   canRetry: boolean;
+  canResumeDeletion: boolean;
   initialProgress: readonly Progress[] | null;
   hydrated: boolean;
   ready: boolean;
@@ -56,6 +57,7 @@ export type SyncSnapshot = {
 export const syncServerSnapshot: SyncSnapshot = {
   paused: false,
   canRetry: false,
+  canResumeDeletion: false,
   initialProgress: null,
   hydrated: false,
   ready: false,
@@ -112,6 +114,7 @@ export function createSyncStore(port: SyncPorts) {
   >();
   let resetPhase: ResetPhase = "none";
   let erasing: Promise<boolean> | null = null;
+  let deletionConfirmedFor: string | null = null;
   let resuming: Promise<boolean> | null = null;
   const listeners = new Set<() => void>();
   function publish(patch: Partial<SyncSnapshot> = {}) {
@@ -123,6 +126,10 @@ export function createSyncStore(port: SyncPorts) {
       ...patch,
     };
     state.canRetry = !blocked && state.status === "error";
+    state.canResumeDeletion =
+      state.status === "delete-error" &&
+      data.epoch !== null &&
+      deletionConfirmedFor !== data.reset;
     state.paused = stopped;
     for (const listener of listeners) listener();
   }
@@ -189,7 +196,7 @@ export function createSyncStore(port: SyncPorts) {
         status: "delete-error",
         hydrated: true,
         notice:
-          "이전 삭제 요청의 완료를 확인하지 못했어요. 기록은 유지하고 자동 저장을 멈췄어요. 삭제를 다시 시도해 주세요.",
+          "이전 삭제 요청의 완료를 확인하지 못했어요. 자동 저장을 멈췄어요. 삭제를 다시 시도해 주세요.",
       });
     } else if (reset.phase === "deleted") {
       stopped = true;
@@ -325,7 +332,7 @@ export function createSyncStore(port: SyncPorts) {
           : {
               status: "delete-error",
               notice:
-                "독서 기록을 모두 삭제하지 못했어요. 이 기기의 임시 기록과 요청을 유지하고 저장을 멈췄어요. 설정에서 삭제를 다시 시도해 주세요.",
+                "독서 기록을 모두 삭제하지 못했어요. 완료를 확인할 때까지 자동 저장을 멈췄어요. 설정에서 삭제를 다시 시도해 주세요.",
             },
       );
     } else
@@ -938,56 +945,91 @@ export function createSyncStore(port: SyncPorts) {
   }
   async function eraseOwned() {
     initialize();
+    if (resetChanged() || state.status === "deleted") return false;
     stopped = true;
     blocked = true;
     generation++;
     clearTimeout(timer);
     publish({ status: "deleting", notice: null });
+    const finishingLocally = deletionConfirmedFor === data.reset;
     const marker: ResetRecord = {
       schemaVersion: 1,
-      id: port.uuid(),
+      id: finishingLocally ? data.reset : port.uuid(),
       phase: "deleting",
     };
-    if (!(await persist(undefined, marker))) writeReset(marker);
-    port.changed();
-    // Shared lock waits for an outstanding session Set-Cookie before deletion expires it.
-    try {
-      await port.lock(async () => {
-        await request("/api/v1/me", "DELETE", {});
-      });
-      try {
-        port.storage().removeItem(LOCAL_CACHE_KEY);
-        port.storage().removeItem(SYNC_KEY);
-        port.storage().removeItem(PREFERENCES_INTENT_KEY);
-        port.storage().removeItem(PREFERENCES_BINDING_KEY);
-      } catch {
+    if (!finishingLocally && !(await persist(undefined, marker))) {
+      if (currentReset() === marker.id)
         writeReset({ ...marker, phase: "failed" });
-        publish({
-          storageError: true,
-          status: "delete-error",
-          notice:
-            "서버 기록은 삭제했어요. 이 기기의 임시 기록은 지우지 못했어요. 브라우저의 사이트 데이터를 직접 지우거나 삭제를 다시 시도해 주세요.",
-        });
-        port.changed();
-        return false;
-      }
-      writeReset({ ...marker, phase: "deleted" });
-      data = {
-        schemaVersion: 1,
-        reset: currentReset(),
-        epoch: null,
-        expiresAt: new Date(port.now() + 30 * 86400000).toISOString(),
-        me: null,
-        queue: [],
-        settled: {},
-      };
+      else if (resetChanged()) return false;
       publish({
-        status: "deleted",
-        notice: "이 브라우저의 독서 기록을 삭제했어요.",
+        status: "delete-error",
+        notice:
+          "이 기기에서 삭제 준비를 완료하지 못했어요. 저장 공간을 확인한 뒤 삭제를 다시 시도해 주세요.",
       });
       port.changed();
-      return true;
+      return false;
+    }
+    port.changed();
+    // The fence pauses peers before the network lock drains outstanding Set-Cookie.
+    try {
+      return await port.lock(async () => {
+        if (currentReset() !== marker.id) {
+          resetChanged();
+          return false;
+        }
+        if (!finishingLocally) await request("/api/v1/me", "DELETE", {});
+        if (currentReset() !== marker.id) {
+          resetChanged();
+          return false;
+        }
+        deletionConfirmedFor = marker.id;
+        data = {
+          ...data,
+          epoch: null,
+          me: null,
+          queue: [],
+          settled: {},
+        };
+        latestAnchors.clear();
+        let cleanupNotice: string | null = null;
+        try {
+          const storage = port.storage();
+          storage.removeItem(LOCAL_CACHE_KEY);
+          storage.removeItem(SYNC_KEY);
+          storage.removeItem(PREFERENCES_INTENT_KEY);
+          storage.removeItem(PREFERENCES_BINDING_KEY);
+        } catch {
+          cleanupNotice =
+            "서버 기록은 삭제했어요. 이 기기의 임시 기록은 지우지 못했어요. 브라우저의 사이트 데이터를 직접 지우거나 삭제를 다시 시도해 주세요.";
+        }
+        if (!cleanupNotice && !writeReset({ ...marker, phase: "deleted" }))
+          cleanupNotice =
+            "서버 기록은 삭제했어요. 이 기기에 삭제 완료를 기록하지 못했어요. 삭제를 다시 시도해 주세요.";
+        if (cleanupNotice) {
+          writeReset({ ...marker, phase: "failed" });
+          publish({
+            storageError: true,
+            status: "delete-error",
+            initialProgress: null,
+            notice: cleanupNotice,
+          });
+          port.changed();
+          return false;
+        }
+        deletionConfirmedFor = null;
+        publish({
+          status: "deleted",
+          initialProgress: null,
+          notice: "이 브라우저의 독서 기록을 삭제했어요.",
+        });
+        port.changed();
+        return true;
+      });
     } catch {
+      if (currentReset() !== marker.id) {
+        resetChanged();
+        return false;
+      }
       writeReset({ ...marker, phase: "failed" });
       publish({
         status: "delete-error",
@@ -1007,7 +1049,7 @@ export function createSyncStore(port: SyncPorts) {
   }
   async function resumeOwned() {
     initialize();
-    if (state.status !== "delete-error" || erasing) return false;
+    if (!state.canResumeDeletion || erasing) return false;
     const version = ++generation;
     clearTimeout(timer);
     publish({
@@ -1259,12 +1301,13 @@ export function createSyncStore(port: SyncPorts) {
     resumeAfterFailedDeletion,
     sendFeedback,
     beginNew: () => {
-      if (state.status !== "deleted") return;
+      if (state.status !== "deleted" || resetChanged()) return;
+      if (!writeReset({ schemaVersion: 1, id: port.uuid(), phase: "active" }))
+        return;
       stopped = false;
       blocked = false;
       retryAt = 0;
       generation++;
-      writeReset({ schemaVersion: 1, id: port.uuid(), phase: "active" });
       data = {
         schemaVersion: 1,
         reset: currentReset(),

@@ -10,7 +10,7 @@
 | Receive a valid ACK | Settle the matching intent and show `saved` when the queue is clear | An older acknowledgement cannot erase a newer intent. A receipt and its mutation share one PostgreSQL transaction. |
 | Lose a response | `error` or `saving` while retrying the same operation and body | A committed write can be confirmed through a retry without a second mutation. A definitive revision conflict may safely rebase a new attempt. |
 | End session | `expired` for an expired epoch, or `deleting` while a delete is in flight | Fence earlier writes and use the same session and generation when reconciling. |
-| Finish deletion | Publish `deleted` only after the server confirms and local cleanup succeeds. Otherwise preserve `delete-error` and pause writes. | Pending state from the previous generation cannot become active again. |
+| Finish deletion | Publish `deleted` only after the server confirms, local cleanup succeeds, and the final reset marker is stored. Otherwise preserve `delete-error` and pause writes. | Pending state from the previous generation cannot become active again. |
 | Change reading position | Anchor follows the latest valid reading action | The furthest ordinal is monotonic and completion requires the explicit action. |
 
 | Cases | Evidence in the repository |

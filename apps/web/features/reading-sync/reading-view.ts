@@ -22,6 +22,7 @@ export function readingView(
     paused,
     hydrated,
     canRetry,
+    canResumeDeletion,
     notice,
     storageError,
   } = snapshot;
@@ -42,6 +43,7 @@ export function readingView(
     paused,
     hydrated,
     canRetry,
+    canResumeDeletion,
     notice,
     storageError,
     bookmarks: desiredBookmarks(snapshot),

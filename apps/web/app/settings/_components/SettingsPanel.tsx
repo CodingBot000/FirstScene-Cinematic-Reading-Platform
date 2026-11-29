@@ -32,7 +32,7 @@ export function SettingsPanel() {
           저장 상태 다시 확인
         </Button>
       ) : null}
-      {syncSnapshot.status === "delete-error" && !deleting ? (
+      {syncSnapshot.canResumeDeletion && !deleting ? (
         <Button
           variant="secondary"
           onClick={() => void sync.resumeAfterFailedDeletion()}
@@ -83,15 +83,13 @@ export function SettingsPanel() {
           disabled={syncSnapshot.status === "deleting"}
           onClick={async () => {
             if (
-              syncSnapshot.status !== "delete-error" ||
+              !syncSnapshot.canResumeDeletion ||
               (await sync.resumeAfterFailedDeletion())
             )
               setDeleting(false);
           }}
         >
-          {syncSnapshot.status === "delete-error"
-            ? "기존 기록 계속 사용"
-            : "취소"}
+          {syncSnapshot.canResumeDeletion ? "기존 기록 계속 사용" : "취소"}
         </Button>
         <Button
           disabled={syncSnapshot.status === "deleting"}
