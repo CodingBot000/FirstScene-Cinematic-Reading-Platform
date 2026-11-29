@@ -29,13 +29,21 @@ const acceptanceStatuses = [
   "BLOCKED",
   "NOT_APPLICABLE",
 ];
-const { tasks, baselineCommit, planId } = read("tasks");
+const { tasks, baselineCommit, planId, planSha256 } = read("tasks");
 const checkpoint = read("checkpoint");
 const { acceptance, groups } = read("verification-matrix");
 const { evidence } = read("evidence-index");
 const byEvidence = new Map(evidence.map((item) => [item.evidenceId, item]));
 
 assert.equal(planId, "FS-RF-001");
+assert.match(planSha256, /^[a-f0-9]{64}$/);
+const localPlan = "docs/exclusion/FIRSTSCENE_CODEX_REFACTORING_MASTER_PLAN.md";
+if (existsSync(localPlan))
+  assert.equal(
+    createHash("sha256").update(readFileSync(localPlan)).digest("hex"),
+    planSha256,
+    "Local execution plan differs from the approved digest",
+  );
 assert.equal(checkpoint.planId, planId);
 assert.equal(checkpoint.baselineCommit, baselineCommit);
 assert.deepEqual(
