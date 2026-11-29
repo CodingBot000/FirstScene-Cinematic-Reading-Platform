@@ -2,10 +2,14 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Tag } from "@firstscene/ui/primitives";
 import { ResponsiveAsset } from "@firstscene/ui/images";
-import { classicById, classicSummaries } from "../../../lib/classic-catalog";
 import { classicCover } from "../../../lib/classic-cover";
 import { StoryDetail } from "./_components/StoryDetail";
-import { stories, storyById, asset } from "../../../lib/catalog";
+import {
+  catalog,
+  storyById,
+  asset,
+  readableStaticParams,
+} from "../../../lib/catalog";
 import { ClassicOpenAction } from "./_components/ClassicOpenAction";
 import { StoryActions } from "./_components/StoryActions";
 
@@ -13,7 +17,7 @@ const detailCoverSizes =
   "(max-width: 359px) calc((100vw - 32px) * 0.7), (max-width: 411px) calc((100vw - 40px) * 0.7), (max-width: 860px) 260px, 320px";
 
 export function generateStaticParams() {
-  return [...stories, ...classicSummaries].map(({ id }) => ({ storyId: id }));
+  return readableStaticParams();
 }
 export async function generateMetadata({
   params,
@@ -21,7 +25,7 @@ export async function generateMetadata({
   params: Promise<{ storyId: string }>;
 }) {
   const { storyId } = await params;
-  const s = storyById(storyId) ?? classicById(storyId);
+  const s = catalog.readableById(storyId);
   return {
     title: s?.title ?? "이야기를 찾을 수 없어요",
     description: s?.summary,
@@ -33,8 +37,10 @@ export default async function StoryPage({
   params: Promise<{ storyId: string }>;
 }) {
   const { storyId } = await params;
-  const classic = classicById(storyId);
-  if (classic) {
+  const entry = catalog.readableById(storyId);
+  if (!entry) notFound();
+  if (entry.kind === "classic") {
+    const classic = entry;
     const cover = classicCover(classic.id, "detail");
     return (
       <StoryDetail
@@ -58,7 +64,7 @@ export default async function StoryPage({
       />
     );
   }
-  const story = storyById(storyId);
+  const story = storyById(entry.id);
   if (!story) notFound();
   return (
     <StoryDetail

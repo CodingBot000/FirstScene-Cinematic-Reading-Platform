@@ -95,17 +95,21 @@ function attach() {
   readingSync.start();
 }
 let detach = () => {};
-export function useReadingSync() {
-  const snapshot = useSyncExternalStore(
-    readingSync.subscribe,
-    readingSync.getSnapshot,
-    readingSync.getServerSnapshot,
-  );
+export function useReadingSyncLifecycle() {
   useEffect(() => {
     attach();
     return () => {
       if (--users === 0) detach();
     };
   }, []);
-  return { sync: readingSync, snapshot };
+}
+
+export function useReadingSync() {
+  const snapshot = useSyncExternalStore(
+    readingSync.subscribe,
+    readingSync.getSnapshot,
+    readingSync.getServerSnapshot,
+  );
+  useReadingSyncLifecycle();
+  return snapshot;
 }

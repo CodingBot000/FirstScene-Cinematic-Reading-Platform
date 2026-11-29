@@ -18,7 +18,7 @@ export function FeedbackForm({
   onSubmit,
 }: {
   storyId: string;
-  remote: ReadingView;
+  remote: Pick<ReadingView, "status" | "paused" | "hydrated" | "epoch">;
   onSubmit: (
     input: FeedbackWrite,
     epoch: string,

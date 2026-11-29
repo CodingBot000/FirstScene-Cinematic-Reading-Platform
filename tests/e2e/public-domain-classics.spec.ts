@@ -134,3 +134,73 @@ test("a classic card opens the shared story detail and reading screen", async ({
     page.getByRole("button", { name: "설정", exact: true }),
   ).toBeFocused();
 });
+
+test("classic navigation hydrates existing preferences and releases the shared sync subscription", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const OriginalChannel = window.BroadcastChannel;
+    const syncChannels = new Set<BroadcastChannel>();
+    Object.assign(window, {
+      activeReadingSyncChannels: () => syncChannels.size,
+    });
+    window.BroadcastChannel = class extends OriginalChannel {
+      constructor(name: string) {
+        super(name);
+        if (name === "firstscene:changes:v1") syncChannels.add(this);
+      }
+      close() {
+        syncChannels.delete(this);
+        super.close();
+      }
+    };
+  });
+  await page.goto("/settings");
+  await page.getByRole("radio", { name: "24px", exact: true }).check();
+  await expect(page.locator('.reading-note[role="status"]')).toHaveText(
+    "서버에 저장됨",
+  );
+  await page.evaluate(() => {
+    localStorage.removeItem("firstscene:cache:v1");
+    localStorage.removeItem("firstscene:sync:v1");
+    localStorage.removeItem("firstscene:preference-intent:v1");
+    localStorage.removeItem("firstscene:preference-binding:v1");
+  });
+  const methods: string[] = [];
+  page.on("request", (request) => {
+    const path = new URL(request.url()).pathname;
+    if (["/api/v1/me", "/api/v1/session", "/api/v1/preferences"].includes(path))
+      methods.push(request.method());
+  });
+  const active = () =>
+    page.evaluate(() =>
+      (
+        window as Window & { activeReadingSyncChannels: () => number }
+      ).activeReadingSyncChannels(),
+    );
+  await page.goto("/stories/classic-camellias");
+  await expect.poll(active).toBe(1);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          JSON.parse(localStorage.getItem("firstscene:cache:v1") ?? "{}")
+            .preferences?.fontSize,
+      ),
+    )
+    .toBe(24);
+  await page.getByRole("link", { name: "탐색", exact: true }).click();
+  await expect(page).toHaveURL(/\/discover$/);
+  await expect.poll(active).toBe(0);
+  await page.getByRole("link", { name: "동백꽃, 김유정 작품 소개" }).click();
+  await expect(page).toHaveURL(/\/stories\/classic-camellias$/);
+  await expect.poll(active).toBe(1);
+  await page.getByRole("link", { name: "처음부터 읽기" }).click();
+  await expect(page.locator("[data-classic-text] > p").first()).toHaveCSS(
+    "font-size",
+    "24px",
+  );
+  await expect.poll(active).toBe(1);
+  expect(methods.length).toBeGreaterThan(0);
+  expect([...new Set(methods)]).toEqual(["GET"]);
+});

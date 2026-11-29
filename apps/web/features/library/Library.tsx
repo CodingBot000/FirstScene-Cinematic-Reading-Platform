@@ -12,7 +12,7 @@ import {
 } from "@firstscene/ui/primitives";
 import { ResponsiveAsset } from "@firstscene/ui/images";
 import type { AssetProps } from "@firstscene/ui/images";
-import { useReadingRecords } from "../reading-sync/use-reading-records";
+import { useLibraryRecords } from "../reading-sync/use-reading-records";
 import { saveStatus } from "../reading-sync/reading-view";
 export type LibraryStory = {
   id: string;
@@ -25,14 +25,14 @@ export type LibraryStory = {
   }[];
 };
 export function Library({ catalog }: { catalog: readonly LibraryStory[] }) {
-  const { snapshot: local, syncSnapshot: remote, sync } = useReadingRecords();
+  const { anchors, remote, retry, setBookmark } = useLibraryRecords();
   const quoteHeading = useRef<HTMLHeadingElement>(null),
     storyHeading = useRef<HTMLHeadingElement>(null);
   const bookmarks = remote.bookmarks;
   const savedStories = bookmarks.filter((b) => b.targetId === "__story__");
   const quotes = bookmarks.filter((b) => b.targetId !== "__story__");
   const recent = catalog.flatMap((story) => {
-    const anchor = remote.recentAnchor(story.id, local.anchors[story.id]);
+    const anchor = remote.recentAnchor(story.id, anchors[story.id]);
     return anchor ? [{ story, anchor }] : [];
   });
   function remove(
@@ -42,7 +42,7 @@ export function Library({ catalog }: { catalog: readonly LibraryStory[] }) {
     nextKey: string | null,
     heading: typeof quoteHeading,
   ) {
-    if (!sync.setBookmark(storyId, version, targetId, false)) return;
+    if (!setBookmark(storyId, version, targetId, false)) return;
     requestAnimationFrame(() => {
       (nextKey
         ? [
@@ -84,7 +84,7 @@ export function Library({ catalog }: { catalog: readonly LibraryStory[] }) {
         <ErrorState
           title="서버 기록을 확인하지 못했어요."
           message="이 기기의 기록은 아래에서 확인할 수 있어요. 연결 후 다시 시도해 주세요."
-          onRetry={sync.retry}
+          onRetry={retry}
         />
       ) : null}
       {["expired", "delete-error"].includes(remote.status) ? (

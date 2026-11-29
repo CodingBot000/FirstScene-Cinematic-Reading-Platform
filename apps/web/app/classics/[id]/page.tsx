@@ -1,12 +1,12 @@
 import { notFound, permanentRedirect } from "next/navigation";
-import { classicById } from "../../../lib/classic-catalog";
+import { catalog } from "../../../lib/catalog";
 
 export default async function ClassicReadRedirect({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const story = classicById((await params).id);
-  if (!story) notFound();
+  const story = catalog.readableById((await params).id);
+  if (story?.kind !== "classic") notFound();
   permanentRedirect("/read/" + story.id);
 }

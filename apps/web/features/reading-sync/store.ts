@@ -1,13 +1,24 @@
 import { createRequest, TransportFailure } from "./transport";
-import { anchorFromDto, prefsFromDto, desiredBookmarks } from "./selectors";
+import { anchorFromDto, desiredBookmarks } from "./selectors";
 import type { ReaderPrefs, ReadingAnchor } from "@firstscene/story-schema";
-import type {
-  Me,
-  Progress,
-  Bookmark,
-  FeedbackWrite,
-} from "./transport.generated";
+import type { Me, Progress, FeedbackWrite } from "./transport.generated";
 import { isTransport } from "./validate";
+import {
+  feedbackFailure,
+  progressDelay,
+  retryDelay,
+  syncFailure,
+  writeDisposition,
+  type FeedbackSendResult,
+} from "./retry-policy";
+import {
+  assessSnapshot,
+  pendingReset,
+  movedAfterCompletion,
+  receivedPreferences,
+  reconcileAcknowledgement,
+  revisionForWrite,
+} from "./reconciliation";
 import {
   SYNC_KEY,
   RESET_KEY,
@@ -34,6 +45,7 @@ import type { StoragePort } from "../../lib/reading-cache";
 export type SyncSnapshot = {
   paused: boolean;
   canRetry: boolean;
+  canResumeDeletion: boolean;
   initialProgress: readonly Progress[] | null;
   hydrated: boolean;
   ready: boolean;
@@ -56,6 +68,7 @@ export type SyncSnapshot = {
 export const syncServerSnapshot: SyncSnapshot = {
   paused: false,
   canRetry: false,
+  canResumeDeletion: false,
   initialProgress: null,
   hydrated: false,
   ready: false,
@@ -65,9 +78,7 @@ export const syncServerSnapshot: SyncSnapshot = {
   notice: null,
   storageError: false,
 };
-export type FeedbackSendResult =
-  | { status: "accepted" }
-  | { status: "retryable" | "rejected"; message: string; retryAt?: number };
+export type { FeedbackSendResult } from "./retry-policy";
 export type SyncPorts = {
   allowCreation?: () => boolean;
   storage: () => StoragePort;
@@ -82,6 +93,10 @@ export type SyncPorts = {
   changed: () => void;
 };
 export { prefsFromDto, anchorFromDto, desiredBookmarks } from "./selectors";
+
+function transportFailure(error: unknown) {
+  return error instanceof TransportFailure ? error : null;
+}
 
 export function createSyncStore(port: SyncPorts) {
   const request = createRequest((...args) => port.fetch(...args));
@@ -112,6 +127,7 @@ export function createSyncStore(port: SyncPorts) {
   >();
   let resetPhase: ResetPhase = "none";
   let erasing: Promise<boolean> | null = null;
+  let deletionConfirmedFor: string | null = null;
   let resuming: Promise<boolean> | null = null;
   const listeners = new Set<() => void>();
   function publish(patch: Partial<SyncSnapshot> = {}) {
@@ -123,6 +139,10 @@ export function createSyncStore(port: SyncPorts) {
       ...patch,
     };
     state.canRetry = !blocked && state.status === "error";
+    state.canResumeDeletion =
+      state.status === "delete-error" &&
+      data.epoch !== null &&
+      deletionConfirmedFor !== data.reset;
     state.paused = stopped;
     for (const listener of listeners) listener();
   }
@@ -182,14 +202,14 @@ export function createSyncStore(port: SyncPorts) {
     }
     recoverPreference();
     publish({ status: port.online() ? "local" : "offline" });
-    if (["deleting", "failed"].includes(reset.phase)) {
+    if (pendingReset(reset.phase)) {
       stopped = true;
       blocked = true;
       publish({
         status: "delete-error",
         hydrated: true,
         notice:
-          "이전 삭제 요청의 완료를 확인하지 못했어요. 기록은 유지하고 자동 저장을 멈췄어요. 삭제를 다시 시도해 주세요.",
+          "이전 삭제 요청의 완료를 확인하지 못했어요. 자동 저장을 멈췄어요. 삭제를 다시 시도해 주세요.",
       });
     } else if (reset.phase === "deleted") {
       stopped = true;
@@ -299,7 +319,7 @@ export function createSyncStore(port: SyncPorts) {
         notice:
           "다른 탭에서 독서 기록을 삭제했어요. 새로 읽으면 새 기록이 시작돼요.",
       });
-    } else if (["deleting", "failed"].includes(record.phase)) {
+    } else if (pendingReset(record.phase)) {
       try {
         const shared = decodeDurable(
           port.storage().getItem(SYNC_KEY),
@@ -325,7 +345,7 @@ export function createSyncStore(port: SyncPorts) {
           : {
               status: "delete-error",
               notice:
-                "독서 기록을 모두 삭제하지 못했어요. 이 기기의 임시 기록과 요청을 유지하고 저장을 멈췄어요. 설정에서 삭제를 다시 시도해 주세요.",
+                "독서 기록을 모두 삭제하지 못했어요. 완료를 확인할 때까지 자동 저장을 멈췄어요. 설정에서 삭제를 다시 시도해 주세요.",
             },
       );
     } else
@@ -337,8 +357,8 @@ export function createSyncStore(port: SyncPorts) {
     return true;
   }
   async function adopt(me: Me) {
-    const changed = JSON.stringify(data.me) !== JSON.stringify(me);
-    if (data.epoch && data.epoch !== me.session.epoch) {
+    const adoption = assessSnapshot(data.epoch, data.me, me);
+    if (!adoption) {
       blocked = true;
       publish({
         status: "expired",
@@ -357,18 +377,13 @@ export function createSyncStore(port: SyncPorts) {
     cacheWrite((cache) => {
       cache.sessionEpoch = data.epoch;
       cache.expiresAt = data.expiresAt;
-      if (!data.queue.some((i) => i.key === "preferences"))
-        cache.preferences = prefsFromDto(me.preferences);
-      else {
-        const pending = data.queue.find((i) => i.key === "preferences")!;
-        if (isTransport("PreferencesWrite", pending.body))
-          cache.preferences = prefsFromDto(pending.body);
-      }
+      const preferences = receivedPreferences(me, data.queue);
+      if (preferences) cache.preferences = preferences;
       for (const progress of me.progress)
         if (!cache.anchors[progress.storyId])
           cache.anchors[progress.storyId] = anchorFromDto(progress);
     });
-    if (changed) port.changed();
+    if (adoption.changed) port.changed();
     return true;
   }
   async function hydrate(create: boolean, initial = false) {
@@ -437,37 +452,14 @@ export function createSyncStore(port: SyncPorts) {
     );
   }
   function failure(error: unknown) {
-    if (error instanceof TransportFailure && error.status === 401) {
+    const reason = transportFailure(error);
+    const terminal = syncFailure(reason);
+    if (terminal) {
       blocked = true;
-      publish({
-        status: "expired",
-        notice:
-          "세션이 만료되어 동기화를 멈췄어요. 임시 요청은 새 세션에 자동 적용하지 않아요.",
-      });
+      publish(terminal);
       return;
     }
-    if (
-      error instanceof TransportFailure &&
-      error.status < 500 &&
-      error.status !== 429
-    ) {
-      blocked = true;
-      publish({
-        status: "error",
-        notice:
-          error.code === "REVISION_CONFLICT"
-            ? "다른 탭과 저장이 겹쳤어요. 임시 기록을 유지하고 자동 재시도를 멈췄어요."
-            : error.code === "CONTENT_CHANGED"
-              ? "이야기가 갱신됐어요. 임시 기록을 유지하고 동기화를 멈췄어요."
-              : "기록을 서버에 저장하지 못했어요. 임시 기록은 유지돼요.",
-      });
-      return;
-    }
-    const delay = Math.max(
-      [1, 2, 4, 8, 16, 30][Math.min(retries++, 5)]! * 1000 +
-        port.random() * 250,
-      error instanceof TransportFailure ? error.retryAfter * 1000 : 0,
-    );
+    const delay = retryDelay(reason, retries++, port.random());
     retryAt = port.now() + delay;
     publish({
       status: port.online() ? "error" : "offline",
@@ -479,53 +471,14 @@ export function createSyncStore(port: SyncPorts) {
   }
   async function ack(item: Pending, value: unknown) {
     const version = generation;
-    const me = data.me!;
-    if (item.key === "preferences") {
-      if (!isTransport("Preferences", value))
-        throw new Error("INVALID_PREFERENCES_RESPONSE");
-      data.me = {
-        ...me,
-        preferences:
-          value.revision >= me.preferences.revision ? value : me.preferences,
-      };
-    } else if (item.key.startsWith("progress:")) {
-      if (
-        !isTransport("Progress", value) ||
-        value.storyId !== item.key.slice(9)
-      )
-        throw new Error("INVALID_PROGRESS_RESPONSE");
-      data.me = {
-        ...me,
-        progress: [
-          ...me.progress.filter((p) => p.storyId !== value.storyId),
-          me.progress.find(
-            (p) => p.storyId === value.storyId && p.revision > value.revision,
-          ) ?? value,
-        ],
-      };
-    } else {
-      const [, storyId, targetId] = item.key.split(":");
-      if (
-        item.method === "PUT" &&
-        (!isTransport("Bookmark", value) ||
-          value.storyId !== storyId ||
-          value.targetId !== targetId)
-      )
-        throw new Error("INVALID_BOOKMARK_RESPONSE");
-      data.me = {
-        ...me,
-        bookmarks: [
-          ...me.bookmarks.filter(
-            (b) => b.storyId !== storyId || b.targetId !== targetId,
-          ),
-          ...(item.method === "PUT" ? [value as Bookmark] : []),
-        ],
-      };
-    }
-    // A delayed acknowledgement may update the known revision, never remove a newer intent.
-    data.queue = data.queue.filter(
-      (i) => i.key !== item.key || i.body.operationId !== item.body.operationId,
+    const confirmation = reconcileAcknowledgement(
+      data.me!,
+      data.queue,
+      item,
+      value,
     );
+    data.me = confirmation.me;
+    data.queue = confirmation.queue;
     retries = 0;
     retryAt = 0;
     await persist(item);
@@ -541,12 +494,7 @@ export function createSyncStore(port: SyncPorts) {
         cache?.anchors[storyId] ?? latestAnchors.get(storyId)?.anchor;
       const owner =
         cache?.anchorOwners[storyId] ?? latestAnchors.get(storyId)?.ownerId;
-      if (
-        latest &&
-        latest.contentHash === item.body.contentHash &&
-        (latest.beatId !== item.body.beatId ||
-          Math.abs(latest.fraction - item.body.fraction) >= 0.005)
-      )
+      if (movedAfterCompletion(latest, item.body))
         queueAnchor(latest, false, owner);
     }
     port.changed();
@@ -560,8 +508,7 @@ export function createSyncStore(port: SyncPorts) {
       item.key.startsWith("progress:") &&
       "expectedRevision" in body
     )
-      body.expectedRevision =
-        me.progress.find((p) => p.storyId === item.key.slice(9))?.revision ?? 0;
+      body.expectedRevision = revisionForWrite(me, item.key);
     // Freeze the exact payload for uncertain-outcome retries. New CAS payloads use a new id.
     item.body = body;
     item.sent = true;
@@ -600,19 +547,17 @@ export function createSyncStore(port: SyncPorts) {
       }
     } catch (error) {
       if (version !== generation || resetChanged()) return;
-      if (
-        error instanceof TransportFailure &&
-        error.code === "REVISION_CONFLICT" &&
-        data.queue.find((p) => p.key === item.key)?.body.operationId !==
-          item.body.operationId
-      ) {
+      const current = data.queue.find((pending) => pending.key === item.key);
+      const disposition = writeDisposition(
+        transportFailure(error),
+        current?.body.operationId === item.body.operationId,
+        item.conflicts,
+      );
+      if (disposition === "refresh") {
         await hydrate(false);
         return;
       }
-      if (
-        error instanceof TransportFailure &&
-        error.code === "BOOKMARK_LIMIT"
-      ) {
+      if (disposition === "bookmark-limit") {
         data.queue = data.queue.filter(
           (i) => i.body.operationId !== item.body.operationId,
         );
@@ -625,13 +570,7 @@ export function createSyncStore(port: SyncPorts) {
         });
         return;
       }
-      if (
-        error instanceof TransportFailure &&
-        error.code === "REVISION_CONFLICT" &&
-        item.conflicts === 0 &&
-        data.queue.find((i) => i.key === item.key)?.body.operationId ===
-          item.body.operationId
-      ) {
+      if (disposition === "rebase") {
         if (!(await hydrate(false))) return;
         if (
           !port.foreground() &&
@@ -655,12 +594,7 @@ export function createSyncStore(port: SyncPorts) {
             operationId: port.uuid(),
             ...("expectedRevision" in body
               ? {
-                  expectedRevision:
-                    item.key === "preferences"
-                      ? data.me!.preferences.revision
-                      : (data.me!.progress.find(
-                          (p) => p.storyId === item.key.slice(9),
-                        )?.revision ?? 0),
+                  expectedRevision: revisionForWrite(data.me!, item.key),
                 }
               : {}),
           },
@@ -788,9 +722,7 @@ export function createSyncStore(port: SyncPorts) {
       schedule(0);
     else if (progress) {
       progressFirstAt ||= port.now();
-      schedule(
-        Math.min(750, Math.max(0, 5000 - (port.now() - progressFirstAt))),
-      );
+      schedule(progressDelay(progressFirstAt, port.now()));
     } else schedule(0);
   }
   function sameCacheEpoch() {
@@ -938,56 +870,91 @@ export function createSyncStore(port: SyncPorts) {
   }
   async function eraseOwned() {
     initialize();
+    if (resetChanged() || state.status === "deleted") return false;
     stopped = true;
     blocked = true;
     generation++;
     clearTimeout(timer);
     publish({ status: "deleting", notice: null });
+    const finishingLocally = deletionConfirmedFor === data.reset;
     const marker: ResetRecord = {
       schemaVersion: 1,
-      id: port.uuid(),
+      id: finishingLocally ? data.reset : port.uuid(),
       phase: "deleting",
     };
-    if (!(await persist(undefined, marker))) writeReset(marker);
-    port.changed();
-    // Shared lock waits for an outstanding session Set-Cookie before deletion expires it.
-    try {
-      await port.lock(async () => {
-        await request("/api/v1/me", "DELETE", {});
-      });
-      try {
-        port.storage().removeItem(LOCAL_CACHE_KEY);
-        port.storage().removeItem(SYNC_KEY);
-        port.storage().removeItem(PREFERENCES_INTENT_KEY);
-        port.storage().removeItem(PREFERENCES_BINDING_KEY);
-      } catch {
+    if (!finishingLocally && !(await persist(undefined, marker))) {
+      if (currentReset() === marker.id)
         writeReset({ ...marker, phase: "failed" });
-        publish({
-          storageError: true,
-          status: "delete-error",
-          notice:
-            "서버 기록은 삭제했어요. 이 기기의 임시 기록은 지우지 못했어요. 브라우저의 사이트 데이터를 직접 지우거나 삭제를 다시 시도해 주세요.",
-        });
-        port.changed();
-        return false;
-      }
-      writeReset({ ...marker, phase: "deleted" });
-      data = {
-        schemaVersion: 1,
-        reset: currentReset(),
-        epoch: null,
-        expiresAt: new Date(port.now() + 30 * 86400000).toISOString(),
-        me: null,
-        queue: [],
-        settled: {},
-      };
+      else if (resetChanged()) return false;
       publish({
-        status: "deleted",
-        notice: "이 브라우저의 독서 기록을 삭제했어요.",
+        status: "delete-error",
+        notice:
+          "이 기기에서 삭제 준비를 완료하지 못했어요. 저장 공간을 확인한 뒤 삭제를 다시 시도해 주세요.",
       });
       port.changed();
-      return true;
+      return false;
+    }
+    port.changed();
+    // The fence pauses peers before the network lock drains outstanding Set-Cookie.
+    try {
+      return await port.lock(async () => {
+        if (currentReset() !== marker.id) {
+          resetChanged();
+          return false;
+        }
+        if (!finishingLocally) await request("/api/v1/me", "DELETE", {});
+        if (currentReset() !== marker.id) {
+          resetChanged();
+          return false;
+        }
+        deletionConfirmedFor = marker.id;
+        data = {
+          ...data,
+          epoch: null,
+          me: null,
+          queue: [],
+          settled: {},
+        };
+        latestAnchors.clear();
+        let cleanupNotice: string | null = null;
+        try {
+          const storage = port.storage();
+          storage.removeItem(LOCAL_CACHE_KEY);
+          storage.removeItem(SYNC_KEY);
+          storage.removeItem(PREFERENCES_INTENT_KEY);
+          storage.removeItem(PREFERENCES_BINDING_KEY);
+        } catch {
+          cleanupNotice =
+            "서버 기록은 삭제했어요. 이 기기의 임시 기록은 지우지 못했어요. 브라우저의 사이트 데이터를 직접 지우거나 삭제를 다시 시도해 주세요.";
+        }
+        if (!cleanupNotice && !writeReset({ ...marker, phase: "deleted" }))
+          cleanupNotice =
+            "서버 기록은 삭제했어요. 이 기기에 삭제 완료를 기록하지 못했어요. 삭제를 다시 시도해 주세요.";
+        if (cleanupNotice) {
+          writeReset({ ...marker, phase: "failed" });
+          publish({
+            storageError: true,
+            status: "delete-error",
+            initialProgress: null,
+            notice: cleanupNotice,
+          });
+          port.changed();
+          return false;
+        }
+        deletionConfirmedFor = null;
+        publish({
+          status: "deleted",
+          initialProgress: null,
+          notice: "이 브라우저의 독서 기록을 삭제했어요.",
+        });
+        port.changed();
+        return true;
+      });
     } catch {
+      if (currentReset() !== marker.id) {
+        resetChanged();
+        return false;
+      }
       writeReset({ ...marker, phase: "failed" });
       publish({
         status: "delete-error",
@@ -1007,7 +974,7 @@ export function createSyncStore(port: SyncPorts) {
   }
   async function resumeOwned() {
     initialize();
-    if (state.status !== "delete-error" || erasing) return false;
+    if (!state.canResumeDeletion || erasing) return false;
     const version = ++generation;
     clearTimeout(timer);
     publish({
@@ -1143,31 +1110,10 @@ export function createSyncStore(port: SyncPorts) {
             return rejected(
               "기록이 바뀌어 이전 전송 결과를 표시하지 않았어요.",
             );
-          if (error instanceof TransportFailure) {
-            if (error.status === 429) {
-              const until = port.now() + Math.max(1, error.retryAfter) * 1000;
-              feedbackRetryAt.set(input.storyId, until);
-              return {
-                status: "retryable",
-                message:
-                  error.code === "FEEDBACK_LIMIT"
-                    ? "이 작품의 오늘 평가는 5회까지예요. 한국 시간 자정 이후 다시 보내 주세요."
-                    : "요청이 많아요. 잠시 기다린 뒤 다시 보내 주세요.",
-                retryAt: until,
-              };
-            }
-            if (error.status < 500)
-              return rejected(
-                error.status === 401
-                  ? "세션이 만료됐어요. 이전 평가를 새 세션으로 보내지 않았어요."
-                  : "평가를 수락하지 못했어요. 현재 기록을 확인해 주세요.",
-              );
-          }
-          return {
-            status: "retryable",
-            message:
-              "전송 결과를 확인하지 못했어요. 같은 평가를 다시 보내면 중복 저장하지 않아요.",
-          };
+          const result = feedbackFailure(transportFailure(error), port.now());
+          if (result.status === "retryable" && result.retryAt !== undefined)
+            feedbackRetryAt.set(input.storyId, result.retryAt);
+          return result;
         }
       })
       .finally(() => {
@@ -1259,12 +1205,13 @@ export function createSyncStore(port: SyncPorts) {
     resumeAfterFailedDeletion,
     sendFeedback,
     beginNew: () => {
-      if (state.status !== "deleted") return;
+      if (state.status !== "deleted" || resetChanged()) return;
+      if (!writeReset({ schemaVersion: 1, id: port.uuid(), phase: "active" }))
+        return;
       stopped = false;
       blocked = false;
       retryAt = 0;
       generation++;
-      writeReset({ schemaVersion: 1, id: port.uuid(), phase: "active" });
       data = {
         schemaVersion: 1,
         reset: currentReset(),

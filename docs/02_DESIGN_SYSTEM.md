@@ -33,7 +33,15 @@
 
 Button은 native button, LinkButton은 `asChild` 또는 표준 anchor를 사용한다. `next/link`를 ui에 넣지 않고 앱에서 합성한다. Dialog/Sheet는 검증된 Radix primitive를 우선하고 제목·설명·focus trap·Escape·닫은 후 focus 반환을 구현한다. shadcn 소스를 사용할 경우 복사한 코드도 우리 소유 코드로 검토하고 라이선스를 보존한다. 무작정 기본 테마를 그대로 복제하지 않는다.
 
-StoryCard의 입력은 제품 데이터 객체 전체가 아니라 `id,title,summary,cover,href,tags,progress?` view model이다. DB/쿠키/fetch를 모른다. `ResponsiveAsset`은 검증된 local variant 목록과 alt를 받고 원격 arbitrary URL을 받지 않는다. export는 `@firstscene/ui/button` 등 leaf import와 stylesheet를 제공한다.
+| 공개 경로 | 사용하는 계약 |
+|---|---|
+| `@firstscene/ui/cards` | `StoryCardProps`에는 카드 메타데이터와 선택적 `progress`, `action`, `linkComponent`, `renderCover`가 있다. 링크 어댑터는 `href`, `className`, `children`을 전달받는다. 버튼 액션은 링크와 별도로 그려진다. |
+| `@firstscene/ui/images` | `AssetProps`의 필수 `variants`와 `alt`는 검증된 로컬 이미지와 대체 텍스트를 지정한다. `sizes`와 `className`으로 각 화면의 이미지 크기와 표현을 조합한다. |
+| `@firstscene/ui/overlays` | `DialogProps`의 `returnFocusTo`, `onCloseAutoFocus`로 닫기 뒤 복귀 위치를 연결한다. Sheet는 Dialog의 계약과 선택적 `side`를 사용한다. |
+| `@firstscene/ui/reader-controls` | `ReadingToolbar`는 `title`과 `onSettings`를 받는다. `backHref`, 설정·목차 버튼 ref, 장면 표시와 저장 상태를 조합할 수 있다. |
+| `@firstscene/ui/primitives`, `@firstscene/ui/fields` | 공용 표시와 버튼, 폼 입력을 제공한다. |
+
+앱이 라우팅과 표지 전환을 합성하고 패키지는 표준 링크와 UI 계약을 제공한다. 기존 root, 컴포넌트별 subpath 및 CSS 진입점도 계속 지원한다. UI Lab과 외부 React/Vite tarball 소비로 공개 진입점을 검증한다.
 
 ## 5. 컴포넌트 공통 상태
 default/hover/focus-visible/active/disabled/loading/error를 Storybook에 작성한다. 로딩 상태도 width를 유지하고 버튼이 중복 실행되지 않게 한다. “비활성”으로 오류를 숨기지 않는다. 포커스 outline 2px + offset 3px, 주요 터치 타겟 최소 44×44 CSS px. 접근성 요구의 세부 기준과 프로젝트의 더 엄격한 설계 목표를 구분한다.

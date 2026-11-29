@@ -126,5 +126,15 @@ test.describe("discover works without JavaScript", () => {
     await expect(page.locator(".discovery-classic-card")).toHaveCount(20);
     await expect(page.locator(".discovery-preview-card")).toHaveCount(0);
     await expect(page.getByRole("status")).toContainText("22편의 이야기");
+    const query = new URLSearchParams();
+    query.append("q", "동백꽃".normalize("NFD"));
+    query.append("q", "수심 없는 역");
+    query.append("status", "ready");
+    query.append("status", "coming");
+    query.set("genre", "city");
+    await page.goto("/discover?" + query.toString());
+    await expect(page.getByRole("searchbox")).toHaveValue("동백꽃");
+    await expect(page.locator(".discovery-classic-card")).toHaveCount(1);
+    await expect(page.locator(".discovery-preview-card")).toHaveCount(0);
   });
 });

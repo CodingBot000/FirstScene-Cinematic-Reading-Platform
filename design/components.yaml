@@ -2,6 +2,7 @@ schemaVersion: 1
 package: '@firstscene/ui'
 components:
 - name: Button
+  importFrom: '@firstscene/ui/primitives'
   props: 'variant: primary|secondary|ghost|destructive; size:md|lg; loading:boolean;
     disabled:boolean; type'
   a11y: native button; loading blocks double activation; accessible label retained
@@ -14,6 +15,7 @@ components:
   - error
   storybookRequired: true
 - name: IconButton
+  importFrom: '@firstscene/ui/primitives'
   props: label:string; icon:ReactNode; pressed?:boolean
   a11y: 44px target; aria-label required; visible tooltip on focus
   states:
@@ -25,6 +27,7 @@ components:
   - error
   storybookRequired: true
 - name: Typography
+  importFrom: '@firstscene/ui/primitives'
   props: as:p|h1|h2|h3|span; variant:display|title|reading|ui|caption
   a11y: semantic element independent from visual variant; no arbitrary HTML
   states:
@@ -36,7 +39,11 @@ components:
   - error
   storybookRequired: true
 - name: StoryCard
-  props: id,title,summary,cover,href,tags,progress?
+  importFrom: '@firstscene/ui/cards'
+  props: >-
+    id, title, summary, cover, href, tags, progress?, action?,
+    linkComponent?: ComponentType<{href: string, className?: string, children: ReactNode}>,
+    renderCover?: (cover: ReactNode) => ReactNode
   a11y: no nested buttons in anchor; alt and heading hierarchy
   states:
   - default
@@ -47,6 +54,7 @@ components:
   - error
   storybookRequired: true
 - name: Tag
+  importFrom: '@firstscene/ui/primitives'
   props: children; tone:neutral|accent
   a11y: not interactive unless explicit button variant
   states:
@@ -58,7 +66,10 @@ components:
   - error
   storybookRequired: true
 - name: Dialog
-  props: open,onOpenChange,title,description,children
+  importFrom: '@firstscene/ui/overlays'
+  props: >-
+    open, onOpenChange, title, children, description?, trigger?, contentClassName?,
+    onCloseAutoFocus?, returnFocusTo?
   a11y: focus trap, Escape close, restore trigger focus
   states:
   - default
@@ -69,7 +80,8 @@ components:
   - error
   storybookRequired: true
 - name: Sheet
-  props: open,onOpenChange,title,children; side:bottom|right
+  importFrom: '@firstscene/ui/overlays'
+  props: 'DialogProps; side?: bottom|right'
   a11y: same dialog semantics; no drag-only dismiss
   states:
   - default
@@ -80,6 +92,7 @@ components:
   - error
   storybookRequired: true
 - name: Tabs
+  importFrom: '@firstscene/ui/overlays'
   props: value,onValueChange,items
   a11y: keyboard arrows/Home/End and roving focus
   states:
@@ -91,6 +104,7 @@ components:
   - error
   storybookRequired: true
 - name: ToggleGroup
+  importFrom: '@firstscene/ui/fields'
   props: value,onValueChange,options,label
   a11y: radio semantics for exclusive selection
   states:
@@ -102,6 +116,7 @@ components:
   - error
   storybookRequired: true
 - name: Slider
+  importFrom: '@firstscene/ui/fields'
   props: value,onChange,min,max,step,label,valueText
   a11y: keyboard increments; do not use for discrete font size if buttons clearer
   states:
@@ -113,6 +128,7 @@ components:
   - error
   storybookRequired: true
 - name: Progress
+  importFrom: '@firstscene/ui/primitives'
   props: value,max,label
   a11y: semantic progressbar, avoid constant live announcement
   states:
@@ -124,6 +140,7 @@ components:
   - error
   storybookRequired: true
 - name: Toast
+  importFrom: '@firstscene/ui/primitives'
   props: message,tone:info|error|success,onDismiss
   a11y: polite only for meaningful actions; no reading interruption
   states:
@@ -135,6 +152,7 @@ components:
   - error
   storybookRequired: true
 - name: EmptyState
+  importFrom: '@firstscene/ui/primitives'
   props: title,description,action?
   a11y: no fabricated data; usable recovery CTA
   states:
@@ -146,6 +164,7 @@ components:
   - error
   storybookRequired: true
 - name: ErrorState
+  importFrom: '@firstscene/ui/primitives'
   props: title,message,onRetry?
   a11y: safe message, no stack or secrets
   states:
@@ -157,7 +176,8 @@ components:
   - error
   storybookRequired: true
 - name: ResponsiveAsset
-  props: variants,alt,decorative,priority,aspectRatio,focalPoint?
+  importFrom: '@firstscene/ui/images'
+  props: variants, alt, decorative?, priority?, aspectRatio?, focalPoint?, sizes?, className?
   a11y: local allowlisted paths; picture AVIF/WebP; width/height stable
   states:
   - default
@@ -168,7 +188,10 @@ components:
   - error
   storybookRequired: true
 - name: ReadingToolbar
-  props: title,sceneIndex,sceneCount,saveStatus,onBack,onSettings,onToc
+  importFrom: '@firstscene/ui/reader-controls'
+  props: >-
+    title, onSettings, sceneIndex?, sceneCount?, saveStatus?, onBack?, backHref?,
+    onToc?, settingsButtonRef?, tocButtonRef?
   a11y: presentational; no Next/router/cookie dependency
   states:
   - default

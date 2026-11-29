@@ -53,6 +53,9 @@ Docker 이미지는 `pnpm container:build`로 만들고, 준비된 임시 CI DB�
 
 2026-11-28에 공개 `main` `45f1878`의 Vercel 운영 배포를 확인했습니다. 같은 커밋의 CI 19개와 Docker smoke 13건이 통과했고, 공개 도메인의 읽기 전용 경로 6곳이 HTTP 200을 반환했습니다. [main CI](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46074995204) · [운영 배포](https://vercel.com/miracle3days-projects/firstscene/BKopQQcjCk7KPSShWyvU7mf5pWFW)
 
+
+후속 공개 기준 `7525576`의 Actions와 Vercel 연결 상태도 확인했습니다. 아키텍처 리팩토링은 이 커밋에서 작업 브랜치로 진행하며 별도 운영 배포 승인과 검증이 필요합니다. [기준 CI](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46173135189) · [리팩토링 PR](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35)
+
 `pnpm deploy:preflight`는 승인된 프로젝트의 요금, DB 호환성, TLS, 연결 풀, 최소 권한 및 비밀값 보관 증거를 검증해 영수증을 발행합니다. `pnpm deploy:smoke`는 배포 커밋과 영수증을 대조한 뒤 승인된 임시 세션의 저장과 격리를 확인합니다. 운영 롤백과 백업 복원은 해당 작업의 승인을 받습니다. [입력 형식과 명령](../15_COMMAND_CATALOG.md#cmd-deploy-preflight--remote-capability)
 
 PR에서는 추적 파일의 비밀값, 클라이언트 번들, 인증 우회 여부와 API 부정 사례를 검사합니다. 비공개 입력으로 확인해야 하는 별도 검사는 일치하는 증거가 없으면 `DEFERRED_TO_RELEASE`로 기록합니다. 엄격 검사에는 로컬 비공개 입력 또는 정확한 소스에 대한 유효한 검증 증거가 필요합니다.

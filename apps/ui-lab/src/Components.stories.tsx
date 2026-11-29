@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import {
   Button,
   IconButton,
@@ -119,6 +119,10 @@ export const TypeScale: Story = {
     </div>
   ),
 };
+function ExampleLink(props: ComponentProps<"a">) {
+  return <a {...props} data-lab-link="" />;
+}
+
 export const StoryCardStates: Story = {
   render: () => (
     <div className="lab">
@@ -126,10 +130,20 @@ export const StoryCardStates: Story = {
         id="sample"
         title="읽기 예제"
         summary="이 이야기는 UI Lab의 독립 소비 예제입니다. 실제 작품 원고를 import하지 않습니다."
-        cover={{ variants: [], alt: "에셋 미연결 상태" }}
+        cover={{
+          variants: [],
+          alt: "에셋 미연결 상태",
+          sizes: "(max-width: 640px) 100vw, 18rem",
+        }}
         href="#sample"
         tags={["잔잔함", "예제"]}
         progress={0.4}
+        linkComponent={ExampleLink}
+        renderCover={(cover) => (
+          <span data-lab-cover="" style={{ display: "contents" }}>
+            {cover}
+          </span>
+        )}
       />
     </div>
   ),

@@ -1,0 +1,16 @@
+{
+  "planId": "FS-RF-001",
+  "baselineCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
+  "branch": "codex/firstscene-architecture-refactor",
+  "lastVerifiedCodeCommit": "bcab84db50e111ffedc4ae341727271d1f2c03ce",
+  "lastCompletedTask": "RF-99",
+  "currentTask": null,
+  "currentSubstep": "검증 종료",
+  "remainingTasks": [],
+  "nextAction": "RF 범위가 끝났습니다. 검토용 초안 PR #35가 열려 있으며 병합과 운영 배포에는 별도 승인이 필요합니다.",
+  "lastCommand": "node execution/refactoring/audit.mjs",
+  "lastResult": "REFACTORING_LEDGER_VERIFIED",
+  "pendingValidation": [],
+  "blockers": [],
+  "updatedAt": "2026-11-29T17:24:40+09:00"
+}

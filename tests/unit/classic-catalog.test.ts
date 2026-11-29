@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import {
   classicSummaries,
@@ -6,8 +6,11 @@ import {
   classicById,
 } from "../../apps/web/lib/classic-catalog";
 
+import { loadClassicManuscript } from "../../apps/web/lib/classic-content";
+vi.mock("server-only", () => ({}));
+
 describe("public-domain classic catalog", () => {
-  it("has exactly 20 source-attributed complete manuscripts", () => {
+  it("has exactly 20 source-attributed complete manuscripts", async () => {
     expect(classicCount).toBe(20);
     expect(new Set(classicSummaries.map((story) => story.id)).size).toBe(20);
     for (const story of classicSummaries) {
@@ -22,6 +25,7 @@ describe("public-domain classic catalog", () => {
       expect(manuscript.title).toBe(story.title);
       expect(manuscript.author).toBe(story.author);
       expect(manuscript.sourceRevision).toBe(story.sourceRevision);
+      expect(await loadClassicManuscript(story.id)).toEqual(manuscript);
       expect(classicById(story.id)?.id).toBe(story.id);
     }
   });

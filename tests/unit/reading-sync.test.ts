@@ -56,6 +56,7 @@ function harness(
   handler?: (path: string, init: RequestInit) => Promise<Response>,
   memory = new Map<string, string>(),
   stateLock?: SyncPorts["stateLock"],
+  allowCreation?: NonNullable<SyncPorts["allowCreation"]>,
 ) {
   let online = true,
     foreground = true;
@@ -112,6 +113,7 @@ function harness(
     random: () => 0,
     lock: async (action) => action(),
     stateLock,
+    ...(allowCreation ? { allowCreation } : {}),
     changed: () => {},
   });
   return {
@@ -338,6 +340,39 @@ it("P05 existing epoch401 never creates a new cookie or applies its queued inten
   await next.store.flush();
   expect(posts).toBe(0);
   expect(next.store.getSnapshot().queue).toHaveLength(1);
+});
+it("keeps the operation frozen when an unavailable response carries a conflict code", async () => {
+  vi.useFakeTimers();
+  const me = makeMe();
+  const writes: string[] = [];
+  const h = harness(async (_path, init) => {
+    if (init.method === "GET") return response(me);
+    writes.push(String(init.body));
+    if (writes.length === 1) return error("REVISION_CONFLICT", 503);
+    return response({ ...me.preferences, fontSize: 24, revision: 1 });
+  });
+  h.store.savePreferences({ ...defaultPreferences, fontSize: 24 });
+  await h.store.flush();
+  expect(writes).toHaveLength(1);
+  expect(h.store.getSnapshot().queue).toHaveLength(1);
+  await vi.advanceTimersByTimeAsync(1000);
+  await h.store.flush();
+  expect(writes).toEqual([writes[0], writes[0]]);
+  expect(h.store.getSnapshot().status).toBe("saved");
+});
+it("retains local intent without issuing a new session when Web Locks are unavailable", async () => {
+  const h = harness(
+    async () => error("SESSION_REQUIRED", 401),
+    undefined,
+    undefined,
+    () => false,
+  );
+  h.store.savePreferences({ ...defaultPreferences, fontSize: 24 });
+  await h.store.flush();
+  expect(h.calls.map(({ path }) => path)).toEqual(["/api/v1/me"]);
+  expect(h.store.getSnapshot()).toMatchObject({ status: "error", canRetry: false });
+  expect(h.store.getSnapshot().queue).toHaveLength(1);
+  expect(h.memory.has(SYNC_KEY)).toBe(true);
 });
 it("P05 new-session creation is single-flight; deletion waits for late cookie issuance before DELETE", async () => {
   const me = makeMe();
@@ -610,6 +645,81 @@ it("P05 HTTP200 is not a deletion acknowledgement and cannot clear local records
   expect(h.store.getSnapshot().status).toBe("delete-error");
   expect(h.memory.get(LOCAL_CACHE_KEY)).toBeDefined();
   expect(decodeReset(h.memory.get(RESET_KEY)!).phase).toBe("failed");
+});
+it("keeps the deletion fence and retries local cleanup when only the final marker write fails", async () => {
+  const me = makeMe();
+  const handler = async (_path: string, init: RequestInit) =>
+    init.method === "DELETE"
+      ? new Response(null, { status: 204 })
+      : response(me);
+  const h = harness(handler);
+  h.store.start();
+  await vi.waitFor(() => expect(h.store.getSnapshot().status).toBe("saved"));
+  const peer = harness(handler, h.memory);
+  peer.store.getSnapshot();
+  const write = h.memory.set.bind(h.memory);
+  const denied = vi.spyOn(h.memory, "set").mockImplementation((key, value) => {
+    if (key === RESET_KEY && decodeReset(value).phase === "deleted")
+      throw new DOMException("denied", "QuotaExceededError");
+    return write(key, value);
+  });
+
+  expect(await h.store.erase()).toBe(false);
+  expect(h.store.getSnapshot()).toMatchObject({
+    status: "delete-error",
+    paused: true,
+    storageError: true,
+    me: null,
+    queue: [],
+  });
+  expect(h.store.getSnapshot().notice).toContain("서버 기록은 삭제했어요");
+  expect(h.memory.has(SYNC_KEY)).toBe(false);
+  expect(decodeReset(h.memory.get(RESET_KEY)!).phase).toBe("failed");
+  const reload = harness(handler, h.memory);
+  peer.store.external();
+  for (const tab of [peer, reload]) {
+    tab.store.start();
+    expect(tab.store.getSnapshot()).toMatchObject({
+      status: "delete-error",
+      paused: true,
+    });
+    expect(tab.store.canWriteLocal()).toBe(false);
+    await tab.store.flush(true);
+    expect(tab.calls).toHaveLength(0);
+  }
+  const requests = h.calls.length;
+  expect(await h.store.resumeAfterFailedDeletion()).toBe(false);
+  expect(await reload.store.resumeAfterFailedDeletion()).toBe(false);
+  denied.mockRestore();
+  expect(await h.store.erase()).toBe(true);
+  expect(h.calls).toHaveLength(requests);
+  peer.store.external();
+  reload.store.external();
+  expect(peer.store.getSnapshot().status).toBe("deleted");
+  expect(reload.store.getSnapshot().status).toBe("deleted");
+});
+it("retains pending records when a deletion fence cannot be shared", async () => {
+  const h = harness(async (_path, init) =>
+    init.method === "DELETE"
+      ? new Response(null, { status: 204 })
+      : response(makeMe()),
+  );
+  h.memory.set(LOCAL_CACHE_KEY, JSON.stringify({ retained: true }));
+  const write = h.memory.set.bind(h.memory);
+  const denied = vi.spyOn(h.memory, "set").mockImplementation((key, value) => {
+    if (key === RESET_KEY) throw new DOMException("denied", "SecurityError");
+    return write(key, value);
+  });
+  expect(await h.store.erase()).toBe(false);
+  expect(h.store.getSnapshot()).toMatchObject({
+    status: "delete-error",
+    paused: true,
+    storageError: true,
+  });
+  expect(h.calls).toHaveLength(0);
+  expect(h.memory.has(LOCAL_CACHE_KEY)).toBe(true);
+  denied.mockRestore();
+  expect(await h.store.erase()).toBe(true);
 });
 it("P05 local erasure denial after acknowledged204 is reported separately and never marked fully deleted", async () => {
   const memory = new Map<string, string>([[LOCAL_CACHE_KEY, "retained"]]);

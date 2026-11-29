@@ -46,7 +46,6 @@ export function readingView(
     storageError,
     bookmarks: desiredBookmarks(snapshot),
     epoch: me?.session.epoch ?? null,
-    hasPendingWrites: queue.length > 0,
     confirmedAnchor: (storyId: string) => confirmed.get(storyId),
     initialAnchor: (storyId: string) => initial.get(storyId),
     pendingCompletion: (storyId: string) => pendingCompletion.has(storyId),

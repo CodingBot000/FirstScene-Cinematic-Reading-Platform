@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 1,
+  "planId": "FS-RF-001",
+  "acceptance": {
+    "RF00-A": {
+      "taskId": "RF-00",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF00-EV-001"
+      ]
+    },
+    "RF00-B": {
+      "taskId": "RF-00",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF00-EV-001"
+      ]
+    },
+    "RF00-C": {
+      "taskId": "RF-00",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF00-EV-004"
+      ]
+    },
+    "RF00-D": {
+      "taskId": "RF-00",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF00-EV-002",
+        "RF00-EV-006",
+        "RF00-EV-007"
+      ]
+    },
+    "RF00-E": {
+      "taskId": "RF-00",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF00-EV-003",
+        "RF00-EV-004",
+        "RF00-EV-006"
+      ]
+    },
+    "RF01-A": {
+      "taskId": "RF-01",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF01-EV-002",
+        "RF01-EV-003"
+      ]
+    },
+    "RF01-B": {
+      "taskId": "RF-01",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF01-EV-002",
+        "RF01-EV-003"
+      ]
+    },
+    "RF01-C": {
+      "taskId": "RF-01",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF01-EV-002"
+      ]
+    },
+    "RF01-D": {
+      "taskId": "RF-01",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF01-EV-002",
+        "RF01-EV-003"
+      ]
+    },
+    "RF01-E": {
+      "taskId": "RF-01",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF01-EV-002",
+        "RF01-EV-003"
+      ]
+    },
+    "RF02-A": {
+      "taskId": "RF-02",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF02-EV-001",
+        "RF02-EV-002"
+      ]
+    },
+    "RF02-B": {
+      "taskId": "RF-02",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF02-EV-003"
+      ]
+    },
+    "RF02-C": {
+      "taskId": "RF-02",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF02-EV-003",
+        "RF02-EV-004"
+      ]
+    },
+    "RF02-D": {
+      "taskId": "RF-02",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF02-EV-001",
+        "RF02-EV-003",
+        "RF02-EV-004"
+      ]
+    },
+    "RF02-E": {
+      "taskId": "RF-02",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF02-EV-001",
+        "RF02-EV-002"
+      ]
+    },
+    "RF07-A": {
+      "taskId": "RF-07",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF07-EV-002"
+      ]
+    },
+    "RF07-B": {
+      "taskId": "RF-07",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF07-EV-002"
+      ]
+    },
+    "RF07-C": {
+      "taskId": "RF-07",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF07-EV-003"
+      ]
+    },
+    "RF07-D": {
+      "taskId": "RF-07",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF07-EV-003"
+      ]
+    },
+    "RF03-A": {
+      "taskId": "RF-03",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF03-EV-002",
+        "RF03-EV-004"
+      ]
+    },
+    "RF03-B": {
+      "taskId": "RF-03",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF03-EV-002",
+        "RF03-EV-004",
+        "RF03-EV-005"
+      ]
+    },
+    "RF03-C": {
+      "taskId": "RF-03",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF03-EV-004",
+        "RF03-EV-005",
+        "RF03-EV-006"
+      ]
+    },
+    "RF03-D": {
+      "taskId": "RF-03",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF03-EV-004",
+        "RF03-EV-005"
+      ]
+    },
+    "RF03-E": {
+      "taskId": "RF-03",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF03-EV-005"
+      ]
+    },
+    "RF03-F": {
+      "taskId": "RF-03",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF03-EV-004"
+      ]
+    },
+    "RF06-A": {
+      "taskId": "RF-06",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF06-EV-001"
+      ]
+    },
+    "RF06-B": {
+      "taskId": "RF-06",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF06-EV-002"
+      ]
+    },
+    "RF06-C": {
+      "taskId": "RF-06",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF06-EV-002"
+      ]
+    },
+    "RF06-D": {
+      "taskId": "RF-06",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF06-EV-001"
+      ]
+    },
+    "RF05-A": {
+      "taskId": "RF-05",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF05-EV-002"
+      ]
+    },
+    "RF05-B": {
+      "taskId": "RF-05",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF05-EV-002",
+        "RF05-EV-003"
+      ]
+    },
+    "RF05-C": {
+      "taskId": "RF-05",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF05-EV-002"
+      ]
+    },
+    "RF05-D": {
+      "taskId": "RF-05",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF05-EV-002"
+      ]
+    },
+    "RF05-E": {
+      "taskId": "RF-05",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF05-EV-001",
+        "RF05-EV-002",
+        "RF05-EV-003",
+        "RF05-EV-004"
+      ]
+    },
+    "RF04-A": {
+      "taskId": "RF-04",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF04-EV-001",
+        "RF04-EV-002"
+      ]
+    },
+    "RF04-B": {
+      "taskId": "RF-04",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF04-EV-002"
+      ]
+    },
+    "RF04-C": {
+      "taskId": "RF-04",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF04-EV-002"
+      ]
+    },
+    "RF04-D": {
+      "taskId": "RF-04",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF04-EV-002",
+        "RF04-EV-003"
+      ]
+    },
+    "RF08-A": {
+      "taskId": "RF-08",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF08-EV-001",
+        "RF08-EV-002"
+      ]
+    },
+    "RF08-B": {
+      "taskId": "RF-08",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF08-EV-002",
+        "RF08-EV-003"
+      ]
+    },
+    "RF08-C": {
+      "taskId": "RF-08",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF08-EV-003"
+      ]
+    },
+    "RF08-D": {
+      "taskId": "RF-08",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF08-EV-003"
+      ]
+    },
+    "RF09-A": {
+      "taskId": "RF-09",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF09-EV-002"
+      ]
+    },
+    "RF09-B": {
+      "taskId": "RF-09",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF09-EV-002"
+      ]
+    },
+    "RF09-C": {
+      "taskId": "RF-09",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF09-EV-003"
+      ]
+    },
+    "RF99-A": {
+      "taskId": "RF-99",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF99-EV-001"
+      ]
+    },
+    "RF99-B": {
+      "taskId": "RF-99",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF99-EV-001",
+        "RF99-EV-002",
+        "RF99-EV-005"
+      ]
+    },
+    "RF99-C": {
+      "taskId": "RF-99",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF99-EV-002"
+      ]
+    },
+    "RF99-D": {
+      "taskId": "RF-99",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF99-EV-003",
+        "RF99-EV-004"
+      ]
+    },
+    "RF99-E": {
+      "taskId": "RF-99",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF99-EV-006"
+      ]
+    },
+    "RF99-F": {
+      "taskId": "RF-99",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF99-EV-007",
+        "RF99-EV-009"
+      ]
+    }
+  },
+  "groups": {
+    "V01": {
+      "name": "경계와 생성 계약",
+      "taskIds": [
+        "RF-00",
+        "RF-02",
+        "RF-03",
+        "RF-06",
+        "RF-09"
+      ],
+      "status": "PASS",
+      "evidenceIds": [
+        "RF00-EV-002",
+        "RF02-EV-001",
+        "RF03-EV-004",
+        "RF06-EV-001",
+        "RF09-EV-002",
+        "RF99-EV-002"
+      ]
+    },
+    "V02": {
+      "name": "콘텐츠·원문·라우트",
+      "taskIds": [
+        "RF-02",
+        "RF-07"
+      ],
+      "status": "PASS",
+      "evidenceIds": [
+        "RF02-EV-002",
+        "RF02-EV-003",
+        "RF02-EV-004",
+        "RF07-EV-003"
+      ]
+    },
+    "V03": {
+      "name": "검색과 URL",
+      "taskIds": [
+        "RF-02",
+        "RF-07"
+      ],
+      "status": "PASS",
+      "evidenceIds": [
+        "RF07-EV-002",
+        "RF07-EV-003"
+      ]
+    },
+    "V04": {
+      "name": "정합성·ACK·outbox",
+      "taskIds": [
+        "RF-01",
+        "RF-03",
+        "RF-06"
+      ],
+      "status": "PASS",
+      "evidenceIds": [
+        "RF01-EV-002",
+        "RF03-EV-004",
+        "RF03-EV-005",
+        "RF06-EV-002"
+      ]
+    },
+    "V05": {
+      "name": "삭제·세대·복구",
+      "taskIds": [
+        "RF-01",
+        "RF-03",
+        "RF-06"
+      ],
+      "status": "PASS",
+      "evidenceIds": [
+        "RF01-EV-002",
+        "RF01-EV-003",
+        "RF03-EV-005",
+        "RF03-EV-006",
+        "RF06-EV-002"
+      ]
+    },
+    "V06": {
+      "name": "실제 DB와 API",
+      "taskIds": [
+        "RF-01",
+        "RF-02",
+        "RF-03"
+      ],
+      "status": "PASS",
+      "evidenceIds": [
+        "RF02-EV-003",
+        "RF03-EV-005",
+        "RF99-EV-002"
+      ]
+    },
+    "V07": {
+      "name": "리더·서재·설정",
+      "taskIds": [
+        "RF-02",
+        "RF-03",
+        "RF-06",
+        "RF-05"
+      ],
+      "status": "PASS",
+      "evidenceIds": [
+        "RF05-EV-002",
+        "RF05-EV-003",
+        "RF06-EV-002",
+        "RF99-EV-002"
+      ]
+    },
+    "V08": {
+      "name": "효과 정책과 수명주기",
+      "taskIds": [
+        "RF-06",
+        "RF-05",
+        "RF-04"
+      ],
+      "status": "PASS",
+      "evidenceIds": [
+        "RF04-EV-001",
+        "RF04-EV-002",
+        "RF05-EV-002",
+        "RF06-EV-002"
+      ]
+    },
+    "V09": {
+      "name": "접근성·시각·패키지",
+      "taskIds": [
+        "RF-05",
+        "RF-04",
+        "RF-08"
+      ],
+      "status": "PASS",
+      "evidenceIds": [
+        "RF08-EV-003",
+        "RF99-EV-003",
+        "RF99-EV-004"
+      ]
+    },
+    "V10": {
+      "name": "성능·지연 로딩",
+      "taskIds": [
+        "RF-02",
+        "RF-03",
+        "RF-06",
+        "RF-05",
+        "RF-04"
+      ],
+      "status": "PASS",
+      "evidenceIds": [
+        "RF02-EV-004",
+        "RF04-EV-003",
+        "RF05-EV-004",
+        "RF99-EV-002"
+      ]
+    },
+    "V11": {
+      "name": "경계 위반 검출과 원복",
+      "taskIds": [
+        "RF-09"
+      ],
+      "status": "PASS",
+      "evidenceIds": [
+        "RF09-EV-002",
+        "RF99-EV-001"
+      ]
+    },
+    "V12": {
+      "name": "전체 CI와 컨테이너",
+      "taskIds": [
+        "RF-99"
+      ],
+      "status": "PASS",
+      "evidenceIds": [
+        "RF99-EV-002",
+        "RF99-EV-006"
+      ]
+    }
+  }
+}

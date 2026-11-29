@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "checkedDate": "2026-11-29",
+  "pullRequest": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35",
+  "testedTree": "8c82ce2edfc22ac2d8577ae8922ea757d5527f70",
+  "local": {
+    "commit": "0c3e2c4f8069a8d2d96dd471f0afdb2823997298",
+    "status": "CI_CHECKS_PASSED",
+    "suites": [
+      {
+        "id": "lint",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "type",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "boundaries",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "content",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "unit",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": 185,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      {
+        "id": "database",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": 24,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      {
+        "id": "production-build",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "api",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": 25,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      {
+        "id": "storybook",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "chromium",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": 96,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      {
+        "id": "webkit",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": 90,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      {
+        "id": "accessibility",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": 2,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      {
+        "id": "assets",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "security-negatives",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "external-packages",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "startup",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "performance",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "visual",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "ledger",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      }
+    ],
+    "runtime": {
+      "chromium": "159.0.8154.6",
+      "webkit": "27.2",
+      "playwright": "1.65.1",
+      "node": "v24.5.0",
+      "pnpm": "10.14.0",
+      "imageId": "sha256:06a34b23b2d1871486a2999e34f83b109fdd8187ef1519fe1118410f076bcba0"
+    },
+    "database": {
+      "isolatedPostgres": true,
+      "version": "17.12",
+      "testsPassed": 24
+    },
+    "performance": {
+      "navigationRuns": 9,
+      "browserChecksPassed": 4,
+      "budgetPassed": true,
+      "diagnostics": []
+    },
+    "privateSourceReview": "DEFERRED_TO_RELEASE",
+    "containerSmoke": 13
+  },
+  "github": {
+    "commit": "e63724bcbe6d8e23ef3ff3242b5a7b2b035644f4",
+    "status": "CI_CHECKS_PASSED",
+    "suites": [
+      {
+        "id": "lint",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "type",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "boundaries",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "content",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "unit",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": 185,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      {
+        "id": "database",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": 24,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      {
+        "id": "production-build",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "api",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": 25,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      {
+        "id": "storybook",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "chromium",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": 96,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      {
+        "id": "webkit",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": 90,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      {
+        "id": "accessibility",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": 2,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      {
+        "id": "assets",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "security-negatives",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "external-packages",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "startup",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "performance",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "visual",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      },
+      {
+        "id": "ledger",
+        "exitCode": 0,
+        "executed": true,
+        "reportVerified": true,
+        "passedTests": null,
+        "failedTests": null,
+        "skippedTests": null
+      }
+    ],
+    "runtime": {
+      "chromium": "159.0.8154.6",
+      "webkit": "27.2",
+      "playwright": "1.65.1",
+      "node": "v24.22.3",
+      "pnpm": "10.14.0",
+      "imageId": "sha256:6cfb8e86284abbf973bd1b84309f0002a7e7f1e6d6118180c4540bfc7bf4910f"
+    },
+    "database": {
+      "isolatedPostgres": true,
+      "version": "17.12",
+      "testsPassed": 24
+    },
+    "performance": {
+      "navigationRuns": 9,
+      "browserChecksPassed": 4,
+      "budgetPassed": true,
+      "diagnostics": []
+    },
+    "privateSourceReview": "DEFERRED_TO_RELEASE",
+    "containerSmoke": 13,
+    "head": "0c3e2c4f8069a8d2d96dd471f0afdb2823997298",
+    "runUrl": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46240963263"
+  },
+  "visual": {
+    "status": "VISUAL_CHECKS_PASSED",
+    "groups": 16,
+    "frames": 104,
+    "reusedHistorical": 43,
+    "reviewedNow": 61,
+    "changedFromBaseline": 7,
+    "reviewSha256": "34cca7af6db96f3c2f53e46b6b71a0e0088ab160fd9dcb4bc82be5e7daece6a1",
+    "minimumRubric": 11,
+    "humanReviews": 0,
+    "nativeZoom": "NOT_RUN_ON_RF_CANDIDATE",
+    "deviceValidation": "NOT_RUN"
+  },
+  "release": {
+    "status": "MERGE_PENDING",
+    "mainCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
+    "productionDeployment": "NOT_RUN",
+    "previewCheck": "SUCCESS"
+  }
+}

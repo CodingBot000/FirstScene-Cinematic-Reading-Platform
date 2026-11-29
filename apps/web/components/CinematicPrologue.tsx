@@ -9,6 +9,11 @@ import {
   cinematicScenes,
   type CinematicSceneDefinition,
 } from "../lib/cinematic-scenes";
+import {
+  allowsLandingMotion,
+  landingMotionViewport,
+  reducedMotionMedia,
+} from "../lib/motion-policy";
 
 type SceneArtworkProps = {
   scene: CinematicSceneDefinition;
@@ -131,10 +136,10 @@ export function CinematicPrologue({
     const root = rootRef.current;
     if (!root) return;
 
-    const desktop = window.matchMedia(
-      "(min-width: 1024px) and (min-height: 700px) and (pointer: fine)",
-    );
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktop = window.matchMedia(landingMotionViewport);
+    const reduced = window.matchMedia(reducedMotionMedia);
+    const eligible = () =>
+      allowsLandingMotion(desktop.matches, reduced.matches);
     let disposed = false;
     let generation = 0;
     let cleanup = () => {};
@@ -145,17 +150,11 @@ export function CinematicPrologue({
       cleanup = () => {};
       root.dataset.scrollMode = "static";
       root.dataset.scene = "0";
-      if (!desktop.matches || reduced.matches) return;
+      if (!eligible()) return;
 
       void import("../lib/cinematic-scroll")
         .then(({ mountCinematicScroll }) => {
-          if (
-            disposed ||
-            current !== generation ||
-            !desktop.matches ||
-            reduced.matches
-          )
-            return;
+          if (disposed || current !== generation || !eligible()) return;
           cleanup = mountCinematicScroll(root);
         })
         .catch(() => {

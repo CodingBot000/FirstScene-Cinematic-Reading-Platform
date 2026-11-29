@@ -61,5 +61,38 @@
       "apps/web/features/reading-sync/use-reading-records.ts",
       "apps/web/features/reading-sync/reading-view.ts"
     ]
-  }
+  },
+  "webPure": {
+    "modules": [
+      "apps/web/lib/catalog-model.ts",
+      "apps/web/lib/discovery-model.ts",
+      "apps/web/lib/preview-catalog.ts",
+      "apps/web/lib/motion-policy.ts",
+      "apps/web/features/reading-sync/reconciliation.ts",
+      "apps/web/features/reading-sync/retry-policy.ts",
+      "apps/web/features/reading-sync/selectors.ts",
+      "apps/web/features/reading-sync/validate.ts"
+    ],
+    "typeEndpoints": [
+      "@firstscene/story-schema",
+      "apps/web/lib/classic-catalog.ts",
+      "apps/web/features/reading-sync/outbox.ts",
+      "apps/web/features/reading-sync/transport.ts"
+    ],
+    "data": [
+      "apps/web/lib/preview-stories.json",
+      "apps/web/features/reading-sync/transport.generated.ts"
+    ],
+    "forbiddenGlobals": [
+      "window", "document", "navigator", "globalThis", "localStorage",
+      "sessionStorage", "indexedDB", "fetch", "XMLHttpRequest", "WebSocket",
+      "requestAnimationFrame", "cancelAnimationFrame", "setTimeout",
+      "clearTimeout", "setInterval", "clearInterval", "Date.now", "Math.random"
+    ]
+  },
+  "serverOnlyDataPaths": [
+    "content/classics/works",
+    "content/generated/assets.json",
+    "content/generated/classic-cover-assets.json"
+  ]
 }

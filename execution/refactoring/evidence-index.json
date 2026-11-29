@@ -1,0 +1,2252 @@
+{
+  "schemaVersion": 1,
+  "environment": {
+    "node": "24.5.0",
+    "pnpm": "10.14.0",
+    "playwright": "1.65.1",
+    "postgresql": "17.12",
+    "browser": "macOS Chromium / pinned Linux WebKit",
+    "data": "owned disposable PostgreSQL only"
+  },
+  "evidence": [
+    {
+      "evidenceId": "RF00-EV-001",
+      "taskId": "RF-00",
+      "acceptanceIds": [
+        "RF00-A",
+        "RF00-B"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-13"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
+      "sourceTreeFingerprint": "fb5533d62b03473fe58be1807d92cfbf7408d3a2",
+      "command": "git fetch origin; git rev-parse origin/main HEAD; gh api repos/.../branches/main; gh pr list",
+      "testNames": [],
+      "startedAt": "2026-11-29T16:30:27+09:00",
+      "finishedAt": "2026-11-29T16:31:56+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "기준 계획의 SHA, origin/main과 깨끗한 통합 브랜치 시작점이 일치. 열린 PR 6개, 동일 작업 브랜치 없음, main 보호 규칙 비활성. main 연결 Vercel success.",
+      "artifactPathOrUrl": null,
+      "artifactSha256": null,
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF00-EV-002",
+      "taskId": "RF-00",
+      "acceptanceIds": [
+        "RF00-D",
+        "RF00-E"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
+      "sourceTreeFingerprint": "fb5533d62b03473fe58be1807d92cfbf7408d3a2",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "generated contracts",
+        "boundaries",
+        "lint",
+        "typecheck",
+        "Vitest 21 files / 170 cases"
+      ],
+      "startedAt": "2026-11-29T07:30:27Z",
+      "finishedAt": "2026-11-29T07:30:44Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "정적 검사 4개 및 단위 170건 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf00-static.log",
+      "artifactSha256": "95335a1df35c318f1e4ee7b53ea8480e2a03b77cb3f11049338aa9bccaadad8c",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF00-EV-003",
+      "taskId": "RF-00",
+      "acceptanceIds": [
+        "RF00-D",
+        "RF00-E"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-13"
+      ],
+      "kind": "CI_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
+      "sourceTreeFingerprint": "fb5533d62b03473fe58be1807d92cfbf7408d3a2",
+      "command": "gh run view 46173135189",
+      "testNames": [],
+      "startedAt": "2026-11-29T16:30:27+09:00",
+      "finishedAt": "2026-11-29T16:31:56+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "공개 기준 SHA의 GitHub CI check job success. 로컬에 별도 격리 전체 기준 실행을 시작해 다른 호스트의 비교와 구분한다.",
+      "artifactPathOrUrl": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46173135189",
+      "artifactSha256": null,
+      "ciRunUrl": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46173135189",
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF00-EV-004",
+      "taskId": "RF-00",
+      "acceptanceIds": [
+        "RF00-C",
+        "RF00-E"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-13"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
+      "sourceTreeFingerprint": "fb5533d62b03473fe58be1807d92cfbf7408d3a2",
+      "command": "git diff --stat a75e1c2..HEAD; git diff a75e1c2..HEAD -- docs/public/architecture.md contracts/package-boundaries.json",
+      "testNames": [],
+      "startedAt": "2026-11-29T16:30:27+09:00",
+      "finishedAt": "2026-11-29T16:31:56+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "현행 import 방향, 변경 전 RF 가설과 route/fixture/suite 매핑 기록. 공개 계획·브랜치 원장 초기화.",
+      "artifactPathOrUrl": "docs/refactoring/ARCHITECTURE_BEFORE_AFTER.md",
+      "artifactSha256": null,
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF01-EV-001",
+      "taskId": "RF-01",
+      "acceptanceIds": [
+        "RF01-C"
+      ],
+      "invariants": [
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "FAIL",
+      "sourceCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
+      "sourceTreeFingerprint": "fb5533d62b03473fe58be1807d92cfbf7408d3a2",
+      "command": "pnpm test:unit tests/unit/reading-sync.test.ts -t final marker write|fence cannot be shared",
+      "testNames": [
+        "final marker write",
+        "fence cannot be shared"
+      ],
+      "startedAt": "2026-11-29T07:32:20Z",
+      "finishedAt": "2026-11-29T07:32:20Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 1,
+      "expected": null,
+      "observed": "기준 코드에서 두 조건 모두 true를 반환해 회귀 기대값 false와 불일치.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf01-red.log",
+      "artifactSha256": "736af352524608da3937718e6fb8c105f1e4a61c063bfa81884538814466f639",
+      "ciRunUrl": null,
+      "limitations": [
+        "기준 소스에 신규 회귀 테스트만 적용."
+      ]
+    },
+    {
+      "evidenceId": "RF01-EV-002",
+      "taskId": "RF-01",
+      "acceptanceIds": [
+        "RF01-A",
+        "RF01-B",
+        "RF01-C",
+        "RF01-D",
+        "RF01-E"
+      ],
+      "invariants": [
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "044ca0c8d5839185647ab219c4dd6438f1be0b8f",
+      "sourceTreeFingerprint": "8f486a664405bba48d4ee912430b0b3b97861805",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "Vitest 172 cases",
+        "generated contracts",
+        "boundaries",
+        "lint",
+        "typecheck"
+      ],
+      "startedAt": "2026-11-29T07:34:19Z",
+      "finishedAt": "2026-11-29T07:34:32Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "정상·200·503·저장 실패·최종 마커·재시도·새로고침·동일 epoch 검사 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf01-static.log",
+      "artifactSha256": "0ea47937bec1e3f138cd5bc88b847b0633f21a491928b5386af4273edc9daa5c",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF01-EV-003",
+      "taskId": "RF-01",
+      "acceptanceIds": [
+        "RF01-A",
+        "RF01-B",
+        "RF01-D",
+        "RF01-E"
+      ],
+      "invariants": [
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "044ca0c8d5839185647ab219c4dd6438f1be0b8f",
+      "sourceTreeFingerprint": "8f486a664405bba48d4ee912430b0b3b97861805",
+      "command": "sh -c pnpm build && node tools/prepare-linux-webkit.mjs && pnpm db:ci:up && node tools/database/ci-run.mjs pnpm db:prepare-test && node tools/database/ci-run.mjs pnpm db:ci:verify && node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/deletion.spec.ts tests/e2e/sync.spec.ts && node tools/database/ci-run.mjs pnpm test:e2e:webkit -- tests/e2e/deletion.spec.ts tests/e2e/sync.spec.ts",
+      "testNames": [
+        "deletion.spec.ts",
+        "sync.spec.ts",
+        "SY-01 real receipt replay"
+      ],
+      "startedAt": "2026-11-29T07:33:38Z",
+      "finishedAt": "2026-11-29T07:34:53Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "실제 격리 PostgreSQL로 Chromium 15/15 및 Linux WebKit 15/15 통과. 지연 쿠키, stale tab pagehide, 503 복구 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf01-browser.log",
+      "artifactSha256": "bc6adedca9a1096dc162a553148191a1935aa0cf23aa03635f250977dc864eb0",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF01-EV-004",
+      "taskId": "RF-01",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "044ca0c8d5839185647ab219c4dd6438f1be0b8f",
+      "sourceTreeFingerprint": "8f486a664405bba48d4ee912430b0b3b97861805",
+      "command": null,
+      "testNames": [],
+      "startedAt": "2026-11-29T16:31:56+09:00",
+      "finishedAt": "2026-11-29T16:36:08+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": null,
+      "expected": null,
+      "observed": "1440px 화면을 열어 비활성 설정, 복구 버튼과 삭제 안내가 읽히는지 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf01-peer-failure.png",
+      "artifactSha256": "c826c0dc3e04905a3a995304fa7f16ac6a5d8aca86beb68dfeeb992d87efa9f7",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF02-EV-001",
+      "taskId": "RF-02",
+      "acceptanceIds": [
+        "RF02-A",
+        "RF02-D",
+        "RF02-E"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "9406fb2d7ab7b8a66bcf56ba137db4043f8be438",
+      "sourceTreeFingerprint": "10c757c2704738cc198f368c0c0b70bcee4d9bd3",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "Vitest 175 cases",
+        "boundaries",
+        "generated contracts",
+        "lint",
+        "typecheck"
+      ],
+      "startedAt": "2026-11-29T07:38:43Z",
+      "finishedAt": "2026-11-29T07:38:57Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "메타데이터 공통 타입과 server-only 검사 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf02-static.log",
+      "artifactSha256": "c0c12081c766dcc555d7e8ecf5f157f129bfd2d3c8d99bc7f45bb71c22f40ecd",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF02-EV-002",
+      "taskId": "RF-02",
+      "acceptanceIds": [
+        "RF02-A",
+        "RF02-E"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "9406fb2d7ab7b8a66bcf56ba137db4043f8be438",
+      "sourceTreeFingerprint": "10c757c2704738cc198f368c0c0b70bcee4d9bd3",
+      "command": "pnpm test:unit tests/unit/catalog-model.test.ts tests/unit/discovery-model.test.ts tests/unit/classic-catalog.test.ts",
+      "testNames": [
+        "catalog-model.test.ts",
+        "discovery-model.test.ts",
+        "classic-catalog.test.ts"
+      ],
+      "startedAt": "2026-11-29T07:39:41Z",
+      "finishedAt": "2026-11-29T07:39:41Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "실제 56개 ID·22개 params, 고전 원고 20개 lazy loader 정합, 합성 중복·불일치·0/1/여러 편 10건.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf02-catalog-units.log",
+      "artifactSha256": "1210724c5594f7ae8f72010c9a2c2c39243982ea11a3d770bb03b54c8a0fda65",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF02-EV-003",
+      "taskId": "RF-02",
+      "acceptanceIds": [
+        "RF02-B",
+        "RF02-C",
+        "RF02-D"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "9406fb2d7ab7b8a66bcf56ba137db4043f8be438",
+      "sourceTreeFingerprint": "10c757c2704738cc198f368c0c0b70bcee4d9bd3",
+      "command": "sh -c pnpm build && node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/public.spec.ts tests/e2e/public-domain-classics.spec.ts tests/e2e/discovery-catalog.spec.ts tests/e2e/story-motion.spec.ts && node tools/database/ci-run.mjs pnpm test:api -- tests/api/maintenance.spec.ts tests/api/state.spec.ts",
+      "testNames": [
+        "public.spec.ts",
+        "public-domain-classics.spec.ts",
+        "discovery-catalog.spec.ts",
+        "story-motion.spec.ts",
+        "maintenance.spec.ts",
+        "state.spec.ts"
+      ],
+      "startedAt": "2026-11-29T07:39:08Z",
+      "finishedAt": "2026-11-29T07:39:38Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "Chromium 21/21, 실제 PostgreSQL API 13/13. SSR/JS-off/DB 중단에서도 공개 본문 유지, 예정·미등록·고전 alias 조건 404, 기존 표지·CTA·기록 권한.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf02-browser.log",
+      "artifactSha256": "73cc00cf14bd8672aa51fd70831f910f1e901acfc8aba85cbda9bb3e4aa6f4ac",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF02-EV-004",
+      "taskId": "RF-02",
+      "acceptanceIds": [
+        "RF02-C",
+        "RF02-D"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "9406fb2d7ab7b8a66bcf56ba137db4043f8be438",
+      "sourceTreeFingerprint": "10c757c2704738cc198f368c0c0b70bcee4d9bd3",
+      "command": "node tools/database/ci-run.mjs node artifacts/private/refactoring/catalog-browser.mjs",
+      "testNames": [
+        "production /discover HTML/RSC/client script and classic detail"
+      ],
+      "startedAt": "2026-11-29T07:41:20Z",
+      "finishedAt": "2026-11-29T07:41:27Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "HTML 99,138 B, RSC 36,227 B, 초기 same-origin JS 11개에서 본문 인용 및 고전 원장 원시 필드 미검출. 모바일 390px 탐색·1440px 고전 상세 실제 화면을 열어 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf02-client.log",
+      "artifactSha256": "d8f0638324bbba6e81f97062dcec17c07ecbc92a85c1c6339d25a312442d0116",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF02-EV-005",
+      "taskId": "RF-02",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "9406fb2d7ab7b8a66bcf56ba137db4043f8be438",
+      "sourceTreeFingerprint": "10c757c2704738cc198f368c0c0b70bcee4d9bd3",
+      "command": null,
+      "testNames": [],
+      "startedAt": "2026-11-29T16:35:49+09:00",
+      "finishedAt": "2026-11-29T16:42:00+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": null,
+      "expected": null,
+      "observed": "검색 입력, 공개 상태별 실제 수량과 선택 표시 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf02-discover-390.png",
+      "artifactSha256": "7a49a0f41dd40085a4ba10b6c5dd6a775683888663f7db192c7753729beb4dd0",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF02-EV-006",
+      "taskId": "RF-02",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "9406fb2d7ab7b8a66bcf56ba137db4043f8be438",
+      "sourceTreeFingerprint": "10c757c2704738cc198f368c0c0b70bcee4d9bd3",
+      "command": null,
+      "testNames": [],
+      "startedAt": "2026-11-29T16:35:49+09:00",
+      "finishedAt": "2026-11-29T16:42:00+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": null,
+      "expected": null,
+      "observed": "표지 이동 완료 뒤 제목·저자·소개·읽기 CTA 가독성 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf02-classic-1440.png",
+      "artifactSha256": "5fb7b6a0128bbe1c64bffbce17b50bd1b2547a1e2ee690fd49c653db523510d3",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF00-EV-005",
+      "taskId": "RF-00",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-01",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "FAIL",
+      "sourceCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
+      "sourceTreeFingerprint": "fb5533d62b03473fe58be1807d92cfbf7408d3a2",
+      "command": "CI=true FIRSTSCENE_CI_DISPOSABLE=1 FIRSTSCENE_LINUX_WEBKIT=1 pnpm db:ci:up; node tools/database/ci-run.mjs pnpm db:prepare-test; node tools/database/ci-run.mjs pnpm db:ci:verify; node tools/database/ci-run.mjs pnpm check:ci",
+      "testNames": [
+        "full 19-group baseline"
+      ],
+      "startedAt": "2026-11-29T07:28:31Z",
+      "finishedAt": "2026-11-29T07:36:45Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 1,
+      "expected": null,
+      "observed": "17개 PASS, 브라우저 Docker 공용 태그가 다른 로컬 검증 준비에서 재지정되어 성능·시각 실행의 이미지 ID 대조 실패.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/baseline.log",
+      "artifactSha256": "12f84888739b225d33a799f14717e0f77fff9c6759ed0989c8813c856fc5b632",
+      "ciRunUrl": null,
+      "limitations": [
+        "고정 Docker QA 태그의 이미지 ID가 동시 준비 중 바뀌었다. 영향을 받은 두 검사만 동일 소스에서 다시 실행했다. RF00-EV-006 참조."
+      ]
+    },
+    {
+      "evidenceId": "RF00-EV-006",
+      "taskId": "RF-00",
+      "acceptanceIds": [
+        "RF00-D",
+        "RF00-E"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
+      "sourceTreeFingerprint": "fb5533d62b03473fe58be1807d92cfbf7408d3a2",
+      "command": "CI=true FIRSTSCENE_CI_DISPOSABLE=1 FIRSTSCENE_LINUX_WEBKIT=1 node tools/database/ci-run.mjs pnpm test:perf; node tools/database/ci-run.mjs pnpm test:visual -- --collect",
+      "testNames": [
+        "test:perf",
+        "test:visual -- --collect"
+      ],
+      "startedAt": "2026-11-29T07:38:55Z",
+      "finishedAt": "2026-11-29T07:43:42Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "동일 기준 커밋에서 Docker 이미지 ID와 lock/Dockerfile 해시 재대조 후 성능 gate PASS, 시각 16그룹·104장 수집.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/baseline-repair.log",
+      "artifactSha256": "6215291fe20b845ebe3a53fa7554ce9d33c4218b882d420d437f87f7ae4ef3d5",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF00-EV-007",
+      "taskId": "RF-00",
+      "acceptanceIds": [
+        "RF00-D"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-13"
+      ],
+      "kind": "CI_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
+      "sourceTreeFingerprint": "fb5533d62b03473fe58be1807d92cfbf7408d3a2",
+      "command": "gh run download 46173135189 -n firstscene-ci-summary",
+      "testNames": [],
+      "startedAt": "2026-11-29T16:30:27+09:00",
+      "finishedAt": "2026-11-29T16:44:24+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "동일 공개 기준 SHA의 Actions 19개와 Docker smoke 13건 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/ci-baseline/ci-public-summary.json",
+      "artifactSha256": "65b3d512b6bfa2d343588d444e174173f03ae45411ed009611b55c0c9182377b",
+      "ciRunUrl": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46173135189",
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF07-EV-001",
+      "taskId": "RF-07",
+      "acceptanceIds": [
+        "RF07-A",
+        "RF07-D"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-09",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "FAIL",
+      "sourceCommit": "9406fb2d7ab7b8a66bcf56ba137db4043f8be438",
+      "sourceTreeFingerprint": "10c757c2704738cc198f368c0c0b70bcee4d9bd3",
+      "command": "node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/discovery-catalog.spec.ts --grep server-rendered catalog respects ready status",
+      "testNames": [
+        "no JS repeated query"
+      ],
+      "startedAt": "2026-11-29T07:42:14Z",
+      "finishedAt": "2026-11-29T07:42:21Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 1,
+      "expected": null,
+      "observed": "서버가 두 q 값을 모두 무시해 예상 동백꽃과 달리 빈 값을 렌더링.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf07-red.log",
+      "artifactSha256": "831624838f3cf0eb494ed0fd5c8cbb93039fc1bc1ca9137b1f678de047ab1d61",
+      "ciRunUrl": null,
+      "limitations": [
+        "수정 전 product code에 새 브라우저 assertion 적용."
+      ]
+    },
+    {
+      "evidenceId": "RF07-EV-002",
+      "taskId": "RF-07",
+      "acceptanceIds": [
+        "RF07-A",
+        "RF07-B"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-09",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "efc041c86fb5f3ae586dcf7bb9318caed088f59b",
+      "sourceTreeFingerprint": "4d238ea7a429cb2c3673f8a41eee5293f3fa5480",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "Vitest 176 cases",
+        "discovery canonical first value, round trip, NFC"
+      ],
+      "startedAt": "2026-11-29T07:42:48Z",
+      "finishedAt": "2026-11-29T07:43:01Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "누락·invalid·중복 키와 80 UTF-16 단위 제한, SSR/브라우저 parity와 parse/serialize 안정성 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf07-static.log",
+      "artifactSha256": "98a05815a0207c75d21ef6c366eef1cb9b487b5489fdb13309dad121359e57fb",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF07-EV-003",
+      "taskId": "RF-07",
+      "acceptanceIds": [
+        "RF07-C",
+        "RF07-D"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-09",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "efc041c86fb5f3ae586dcf7bb9318caed088f59b",
+      "sourceTreeFingerprint": "4d238ea7a429cb2c3673f8a41eee5293f3fa5480",
+      "command": "sh -c pnpm build && node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/discovery-catalog.spec.ts && node tools/database/ci-run.mjs pnpm test:e2e:webkit -- tests/e2e/discovery-catalog.spec.ts",
+      "testNames": [
+        "discovery-catalog.spec.ts"
+      ],
+      "startedAt": "2026-11-29T07:43:17Z",
+      "finishedAt": "2026-11-29T07:43:44Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "Chromium 5/5 및 Linux WebKit 5/5. 빠른 사전 입력, history, 장르·상태, 키보드 및 no-JS 중복 값 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf07-browser.log",
+      "artifactSha256": "335267014c60316747f1507d9f085cf9f19d0ecbb93b9d543a425e3545d2d6a5",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF03-EV-001",
+      "taskId": "RF-03",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "69dc67893fea3e68badb87032002aed5fcffaf70",
+      "sourceTreeFingerprint": "252a5b68fb4dfeb047fc301ca6609e715988cf38",
+      "command": "pnpm test:unit tests/unit/reading-sync.test.ts tests/unit/reading-selectors.test.ts tests/unit/local-preferences.test.ts",
+      "testNames": [
+        "reading-sync, local-preferences, selectors"
+      ],
+      "startedAt": "2026-11-29T07:43:49Z",
+      "finishedAt": "2026-11-29T07:43:49Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "변경 전 44건 PASS.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf03-before.log",
+      "artifactSha256": "8cbbcd198f2f87744a03bc3f94a1b3f85305d048dbb9de1ef0436ca2d127fb15",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF03-EV-002",
+      "taskId": "RF-03",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "54e94deb7673de7a980872247190b5e2bd582a8d",
+      "sourceTreeFingerprint": "f02c0fc17bc114db3d5dc2208ed042d39f2f4c3c",
+      "command": "pnpm test:unit tests/unit/reading-sync.test.ts tests/unit/sync-reconciliation.test.ts tests/unit/local-preferences.test.ts tests/unit/reading-selectors.test.ts",
+      "testNames": [
+        "sync-reconciliation and store cases"
+      ],
+      "startedAt": "2026-11-29T07:45:28Z",
+      "finishedAt": "2026-11-29T07:45:29Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "46건 PASS. 낮은 revision, ACK scope, operation ID 보존 직접 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf03-ack.log",
+      "artifactSha256": "0236462f08220bea67c84d432f8a1996550d9adf6af4e7f0252cff7e82fb6aeb",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF03-EV-003",
+      "taskId": "RF-03",
+      "acceptanceIds": [
+        "RF03-B"
+      ],
+      "invariants": [
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "FAIL",
+      "sourceCommit": "54e94deb7673de7a980872247190b5e2bd582a8d",
+      "sourceTreeFingerprint": "f02c0fc17bc114db3d5dc2208ed042d39f2f4c3c",
+      "command": "pnpm test:unit tests/unit/reading-sync.test.ts -t unavailable response carries a conflict code",
+      "testNames": [
+        "unavailable response carries a conflict code"
+      ],
+      "startedAt": "2026-11-29T07:45:58Z",
+      "finishedAt": "2026-11-29T07:45:59Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 1,
+      "expected": null,
+      "observed": "기준은 503의 코드만 보고 즉시 다른 operationId를 발급해 1회 기대와 달리 두 번 전송.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf03-conflict-red.log",
+      "artifactSha256": "110048dcf9c60af0eb1231557c102415468a414cf819f7cb338d609987b59243",
+      "ciRunUrl": null,
+      "limitations": [
+        "정책 변경 전 product code와 신규 회귀 assertion."
+      ]
+    },
+    {
+      "evidenceId": "RF03-EV-004",
+      "taskId": "RF-03",
+      "acceptanceIds": [
+        "RF03-A",
+        "RF03-B",
+        "RF03-C",
+        "RF03-F"
+      ],
+      "invariants": [
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "d68f45b8254f19a2f3214a85471e24f1581f347c",
+      "sourceTreeFingerprint": "241e16f53894450e16e5a9ee19dbe99b7facc3e9",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "Vitest 179 cases",
+        "generated contracts",
+        "boundaries",
+        "lint",
+        "typecheck"
+      ],
+      "startedAt": "2026-11-29T07:47:32Z",
+      "finishedAt": "2026-11-29T07:47:44Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "ACK, 확정 409와 불명 503, outbox·포맷·삭제·피드백 회귀가 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf03-static.log",
+      "artifactSha256": "1160dc8591af9b8ee8c02b8b591b7f99d49fb6bc8e16aa8bf704fe8764517734",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF03-EV-005",
+      "taskId": "RF-03",
+      "acceptanceIds": [
+        "RF03-B",
+        "RF03-C",
+        "RF03-D",
+        "RF03-E"
+      ],
+      "invariants": [
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "d68f45b8254f19a2f3214a85471e24f1581f347c",
+      "sourceTreeFingerprint": "241e16f53894450e16e5a9ee19dbe99b7facc3e9",
+      "command": "sh -c pnpm build && node tools/database/ci-run.mjs pnpm test:db && node tools/database/ci-run.mjs pnpm test:api && node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/sync.spec.ts tests/e2e/deletion.spec.ts tests/e2e/reading-recovery.chromium.spec.ts tests/e2e/feedback.spec.ts && node tools/database/ci-run.mjs pnpm test:e2e:webkit -- tests/e2e/sync.spec.ts tests/e2e/deletion.spec.ts tests/e2e/feedback.spec.ts",
+      "testNames": [
+        "Vitest DB 24",
+        "API 25",
+        "Chromium 21",
+        "Linux WebKit 18",
+        "SY-01, SY-08, deletion, feedback"
+      ],
+      "startedAt": "2026-11-29T07:47:50Z",
+      "finishedAt": "2026-11-29T07:48:51Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "실제 격리 DB 24/24, API 25/25, Chromium 21/21, WebKit 18/18. 두 엔진에서 의도적 응답 유실 후 동일 본문 및 1회 mutation/receipt, 두 탭·삭제·일시 오류 확인. Chromium에서 뒤로, bfcache, 프로필 강제 종료 후 durable 복구 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf03-integration.log",
+      "artifactSha256": "f13e3e98d0b61e18e780f3019a442668d6fd7c19495db240d736d76d820765c9",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF03-EV-006",
+      "taskId": "RF-03",
+      "acceptanceIds": [
+        "RF03-C"
+      ],
+      "invariants": [
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "90317b513b0533ac4206340d83694132f615b29a",
+      "sourceTreeFingerprint": "710259927a71c08b7ca0bff823fabb5df9ac9d6d",
+      "command": "pnpm test:unit tests/unit/reading-sync.test.ts",
+      "testNames": [
+        "reading-sync.test.ts"
+      ],
+      "startedAt": "2026-11-29T07:49:25Z",
+      "finishedAt": "2026-11-29T07:49:26Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "35건 통과. Web Locks 없을 때 신규 쿠키 발급 없이 의도를 보존하고, 기존 네트워크→저장 순서·늦은 Set-Cookie 회귀도 포함.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf03-locks.log",
+      "artifactSha256": "f7d9587cbf45bb67229586ecf428140ac920fa09bd5da60be1cf42d1cce441da",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF06-EV-001",
+      "taskId": "RF-06",
+      "acceptanceIds": [
+        "RF06-A",
+        "RF06-D"
+      ],
+      "invariants": [
+        "INV-03",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-09",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "11213e9fd1467eeb915065fc3696d9a8844711a1",
+      "sourceTreeFingerprint": "32607f2cc5ffe68d97ddd34a41fd3581269c1adb",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "Vitest 180 cases",
+        "boundaries",
+        "generated contracts",
+        "typecheck",
+        "lint"
+      ],
+      "startedAt": "2026-11-29T07:51:14Z",
+      "finishedAt": "2026-11-29T07:51:27Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "범위가 제한된 조회와 같은 mutation owner. 고전 읽기 링크는 단일 로컬 boolean을 구독하고 그 밖의 read model은 구조적으로만 좁힘.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf06-static.log",
+      "artifactSha256": "3fef331f7aa073422e7162e63d2a93f43349e1d70f43b640503ceb55c2be0650",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF06-EV-002",
+      "taskId": "RF-06",
+      "acceptanceIds": [
+        "RF06-B",
+        "RF06-C"
+      ],
+      "invariants": [
+        "INV-03",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-09",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "11213e9fd1467eeb915065fc3696d9a8844711a1",
+      "sourceTreeFingerprint": "32607f2cc5ffe68d97ddd34a41fd3581269c1adb",
+      "command": "sh -c node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/public-domain-classics.spec.ts tests/e2e/library.spec.ts tests/e2e/completion.spec.ts tests/e2e/sync.spec.ts && node tools/database/ci-run.mjs pnpm test:e2e:webkit -- tests/e2e/public-domain-classics.spec.ts tests/e2e/deletion.spec.ts",
+      "testNames": [
+        "public-domain-classics.spec.ts",
+        "library.spec.ts",
+        "completion.spec.ts",
+        "sync.spec.ts",
+        "deletion.spec.ts"
+      ],
+      "startedAt": "2026-11-29T07:52:38Z",
+      "finishedAt": "2026-11-29T07:53:10Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "Chromium 25/25, Linux WebKit 9/9. 새 탭의 이전 서버 설정을 GET으로 복원하고 탐색 이동에서 channel 해제, 재진입에서 한 개 활성, 24px 유지. 저장·북마크·완독·삭제와 지연 ACK 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf06-verified.log",
+      "artifactSha256": "39a87ee02cc8477d7a1df51fe1111f5dd3fad68d77ccffbd78b265102359093a",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF05-EV-001",
+      "taskId": "RF-05",
+      "acceptanceIds": [
+        "RF05-E"
+      ],
+      "invariants": [
+        "INV-02",
+        "INV-03",
+        "INV-05",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "417158688fc00dab02da3f297e1ce30593a694a1",
+      "sourceTreeFingerprint": "c0f5fc3ef032525db7a78b368031cf6a30c1980b",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "Vitest 180 cases",
+        "boundaries",
+        "typecheck",
+        "lint"
+      ],
+      "startedAt": "2026-11-29T07:54:15Z",
+      "finishedAt": "2026-11-29T07:54:28Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "리더 패키지 공개 API 및 SSR 준비 상태 계약 그대로.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf05-static.log",
+      "artifactSha256": "d14df6429073ed66c836ec6bd97bdac32969d33d253fe7912c594437f06831dc",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF05-EV-002",
+      "taskId": "RF-05",
+      "acceptanceIds": [
+        "RF05-A",
+        "RF05-B",
+        "RF05-C",
+        "RF05-D",
+        "RF05-E"
+      ],
+      "invariants": [
+        "INV-02",
+        "INV-03",
+        "INV-05",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "417158688fc00dab02da3f297e1ce30593a694a1",
+      "sourceTreeFingerprint": "c0f5fc3ef032525db7a78b368031cf6a30c1980b",
+      "command": "sh -c pnpm build && node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/preferences.spec.ts tests/e2e/renderer.spec.ts tests/e2e/completion.spec.ts tests/e2e/story-motion.spec.ts && node tools/database/ci-run.mjs pnpm test:e2e:webkit -- tests/e2e/preferences.spec.ts tests/e2e/public.spec.ts tests/e2e/public-domain-classics.spec.ts",
+      "testNames": [
+        "preferences.spec.ts",
+        "renderer.spec.ts",
+        "completion.spec.ts",
+        "story-motion.spec.ts",
+        "public.spec.ts",
+        "public-domain-classics.spec.ts"
+      ],
+      "startedAt": "2026-11-29T07:54:59Z",
+      "finishedAt": "2026-11-29T07:55:39Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "Chromium 22/22, Linux WebKit 17/17. 명시 URL, 입력 우선, font/설정/TOC, 오류 대체와 무 JS, 완독·재독, 장면 슬라이드 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf05-browser.log",
+      "artifactSha256": "2e8233b755101710164cf9ea3b6e59b7e51b23f06b28ea3b573dec83942170fd",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF05-EV-003",
+      "taskId": "RF-05",
+      "acceptanceIds": [
+        "RF05-B",
+        "RF05-E"
+      ],
+      "invariants": [
+        "INV-02",
+        "INV-03",
+        "INV-05",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "417158688fc00dab02da3f297e1ce30593a694a1",
+      "sourceTreeFingerprint": "c0f5fc3ef032525db7a78b368031cf6a30c1980b",
+      "command": "node tools/database/ci-run.mjs node artifacts/private/refactoring/reader-browser.mjs",
+      "testNames": [
+        "production 390x844 → 844x390",
+        "24px, dialog escape, TOC focus"
+      ],
+      "startedAt": "2026-11-29T07:56:09Z",
+      "finishedAt": "2026-11-29T07:56:15Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "실제 화면을 열어 24px, 옆으로 돌린 뷰포트 및 모바일 복귀, 설정·TOC 키보드 포커스와 정상 콘솔 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf05-rendered.log",
+      "artifactSha256": "53b6a71e64e492150e885399d438042a6884e9f0c301d680a08f9b374127e6ec",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF05-EV-004",
+      "taskId": "RF-05",
+      "acceptanceIds": [
+        "RF05-E"
+      ],
+      "invariants": [
+        "INV-02",
+        "INV-03",
+        "INV-05",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "417158688fc00dab02da3f297e1ce30593a694a1",
+      "sourceTreeFingerprint": "c0f5fc3ef032525db7a78b368031cf6a30c1980b",
+      "command": "node tools/database/ci-run.mjs node tools/performance/collect-browser.mjs",
+      "testNames": [
+        "tools/performance/collect-browser.mjs"
+      ],
+      "startedAt": "2026-11-29T07:56:40Z",
+      "finishedAt": "2026-11-29T07:57:08Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "Chromium/고정 Linux WebKit에서 읽기 성능·복구 수명·GSAP 요청 계약 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf05-browser-perf.log",
+      "artifactSha256": "b4f62d0eaa3b1b08e7082b6653088dc5b65e29bff23bfe469f7e5ae3d3bac98d",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF05-EV-005",
+      "taskId": "RF-05",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-02",
+        "INV-03",
+        "INV-05",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "417158688fc00dab02da3f297e1ce30593a694a1",
+      "sourceTreeFingerprint": "c0f5fc3ef032525db7a78b368031cf6a30c1980b",
+      "command": null,
+      "testNames": [],
+      "startedAt": "2026-11-29T16:53:41+09:00",
+      "finishedAt": "2026-11-29T16:57:39+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": null,
+      "expected": null,
+      "observed": "390px에서 설정 대화상자 폰트·포커스·버튼과 한 줄씩 읽히는 본문 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf05-reader-settings-390.png",
+      "artifactSha256": "3493196fdfb9787f0544bdec7df654b75a4314fa1f225d77d02489bd23c9d8ab",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF04-EV-001",
+      "taskId": "RF-04",
+      "acceptanceIds": [
+        "RF04-A"
+      ],
+      "invariants": [
+        "INV-02",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "06fdf22515390ba8904380c0eac6220aaad692d5",
+      "sourceTreeFingerprint": "1ef9a2358b80784c2f1f9a30569509f226aecfc0",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "Vitest 182 cases",
+        "motion-policy.test.ts"
+      ],
+      "startedAt": "2026-11-29T07:58:15Z",
+      "finishedAt": "2026-11-29T07:58:28Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "앱 모드/효과 및 OS 조합, 홈 뷰포트와 Flip 진입 사용자 범위.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf04-static.log",
+      "artifactSha256": "2a49d83b913afa4167788c566e1fb62e08fab0d07b47a8a8b2a7154ea95424de",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF04-EV-002",
+      "taskId": "RF-04",
+      "acceptanceIds": [
+        "RF04-A",
+        "RF04-B",
+        "RF04-C",
+        "RF04-D"
+      ],
+      "invariants": [
+        "INV-02",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "06fdf22515390ba8904380c0eac6220aaad692d5",
+      "sourceTreeFingerprint": "1ef9a2358b80784c2f1f9a30569509f226aecfc0",
+      "command": "sh -c pnpm build && node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/creative-showcase.spec.ts tests/e2e/portal-lifecycle.chromium.spec.ts tests/e2e/story-motion.spec.ts tests/e2e/completion.spec.ts && node tools/database/ci-run.mjs pnpm test:e2e:webkit -- tests/e2e/creative-showcase.spec.ts tests/e2e/story-motion.spec.ts tests/e2e/renderer.spec.ts",
+      "testNames": [
+        "creative-showcase",
+        "portal-lifecycle.chromium",
+        "story-motion",
+        "completion",
+        "renderer"
+      ],
+      "startedAt": "2026-11-29T07:58:43Z",
+      "finishedAt": "2026-11-29T07:59:30Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "Chromium 17/17과 고정 Linux WebKit 20/20. 정상/감소 전환, no-JS 키보드, WebGL 미지원, hidden/offscreen 0, 20회 해제, 지연 import, context loss·CSS 대체.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf04-browser.log",
+      "artifactSha256": "295954a668303fc64af8a8d31eaa34f5b5c3917efac00379b9d2b886a8240ce2",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF04-EV-003",
+      "taskId": "RF-04",
+      "acceptanceIds": [
+        "RF04-D"
+      ],
+      "invariants": [
+        "INV-02",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "06fdf22515390ba8904380c0eac6220aaad692d5",
+      "sourceTreeFingerprint": "1ef9a2358b80784c2f1f9a30569509f226aecfc0",
+      "command": "sh -c node tools/database/ci-run.mjs node artifacts/private/refactoring/motion-browser.mjs && node tools/database/ci-run.mjs node tools/performance/collect-browser.mjs",
+      "testNames": [
+        "tools/performance/collect-browser.mjs",
+        "production motion-reduced home"
+      ],
+      "startedAt": "2026-11-29T08:00:12Z",
+      "finishedAt": "2026-11-29T08:00:46Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "감소 모드 1440px 홈 정적 화면 및 에러 0, 두 엔진의 기존 브라우저 성능·자원·수명 기준 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf04-perf-rendered.log",
+      "artifactSha256": "1d175f316012cbb553f7fbabc88f1721e20aec7b73117f61e902cd6ee6b9cc0e",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF04-EV-004",
+      "taskId": "RF-04",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-02",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "06fdf22515390ba8904380c0eac6220aaad692d5",
+      "sourceTreeFingerprint": "1ef9a2358b80784c2f1f9a30569509f226aecfc0",
+      "command": null,
+      "testNames": [],
+      "startedAt": "2026-11-29T16:57:39+09:00",
+      "finishedAt": "2026-11-29T17:01:11+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": null,
+      "expected": null,
+      "observed": "정적 화면에서 제목, 첫 장면 CTA와 커버를 열어 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf04-home-reduced-1440.png",
+      "artifactSha256": "4ea1dcac4c99b9c9b9ebc142baaf852a3f9eed399918fbf51ed47c4bf05dfd7e",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF08-EV-001",
+      "taskId": "RF-08",
+      "acceptanceIds": [
+        "RF08-A"
+      ],
+      "invariants": [
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-13"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "84d6b431c79e70db6e8779c7b3ddf39fc790f3f9",
+      "sourceTreeFingerprint": "c644bbbf95e25a7af95a567e67441409f0952dda",
+      "command": "Parse design/components.yaml and match each importFrom against packages/ui/package.json exports",
+      "testNames": [],
+      "startedAt": "2026-11-29T17:01:11+09:00",
+      "finishedAt": "2026-11-29T17:03:07+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "16개 컴포넌트 경로가 실제 export에 존재. 카드, 이미지, Dialog/Sheet 및 툴바 호출 형태를 실제 props에 대조.",
+      "artifactPathOrUrl": null,
+      "artifactSha256": null,
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF08-EV-002",
+      "taskId": "RF-08",
+      "acceptanceIds": [
+        "RF08-A",
+        "RF08-B"
+      ],
+      "invariants": [
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "84d6b431c79e70db6e8779c7b3ddf39fc790f3f9",
+      "sourceTreeFingerprint": "c644bbbf95e25a7af95a567e67441409f0952dda",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "Vitest 182 cases",
+        "typecheck",
+        "boundaries",
+        "lint"
+      ],
+      "startedAt": "2026-11-29T08:01:49Z",
+      "finishedAt": "2026-11-29T08:02:02Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "UI Lab 및 워크스페이스 타입 검사와 기존 UI 단위 회귀 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf08-static.log",
+      "artifactSha256": "9bb241c6ba8413b41324b64292d36a3dd8e1fa961c49ffa8c7b8b6128aec0514",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF08-EV-003",
+      "taskId": "RF-08",
+      "acceptanceIds": [
+        "RF08-B",
+        "RF08-C",
+        "RF08-D"
+      ],
+      "invariants": [
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "84d6b431c79e70db6e8779c7b3ddf39fc790f3f9",
+      "sourceTreeFingerprint": "c644bbbf95e25a7af95a567e67441409f0952dda",
+      "command": "sh -c pnpm storybook:build && node artifacts/private/refactoring/lab-browser.mjs && node tools/database/ci-run.mjs pnpm pack:smoke && node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/design-system.spec.ts tests/e2e/a11y.spec.ts",
+      "testNames": [
+        "storybook:build",
+        "UI Lab 390/1440",
+        "pack:smoke",
+        "design-system and a11y Playwright"
+      ],
+      "startedAt": "2026-11-29T08:02:18Z",
+      "finishedAt": "2026-11-29T08:02:38Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "Storybook 실물 렌더·focus 확인. 외부 Vite tarball 5개와 과거 subpath 동일 컴포넌트 확인. Chromium 3/3과 AA 태그 검사 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf08-consumers.log",
+      "artifactSha256": "17770dcae921b6373c6f6b3bbe79e0483796b7e60b53acde2239808f89585096",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF08-EV-004",
+      "taskId": "RF-08",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-13"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "84d6b431c79e70db6e8779c7b3ddf39fc790f3f9",
+      "sourceTreeFingerprint": "c644bbbf95e25a7af95a567e67441409f0952dda",
+      "command": null,
+      "testNames": [],
+      "startedAt": "2026-11-29T17:01:11+09:00",
+      "finishedAt": "2026-11-29T17:03:07+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": null,
+      "expected": null,
+      "observed": "390px에서 카드의 표지 포커스, 링크, 요약과 태그가 겹치지 않음.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf08-lab-card-390.png",
+      "artifactSha256": "c1a6cc20e32cf532a7660738c13bd38f170c680b140b60a8b91dd03afa6f949c",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF08-EV-005",
+      "taskId": "RF-08",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-13"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "84d6b431c79e70db6e8779c7b3ddf39fc790f3f9",
+      "sourceTreeFingerprint": "c644bbbf95e25a7af95a567e67441409f0952dda",
+      "command": null,
+      "testNames": [],
+      "startedAt": "2026-11-29T17:01:11+09:00",
+      "finishedAt": "2026-11-29T17:03:07+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": null,
+      "expected": null,
+      "observed": "1440px에서 표지 대체와 링크 포커스를 열어 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf08-lab-card-1440.png",
+      "artifactSha256": "8dd8ef5ec4f2d844fc5aa6ad2a2fb3165e2ffd01846162d5186a01b3c844b4a5",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF09-EV-001",
+      "taskId": "RF-09",
+      "acceptanceIds": [
+        "RF09-B"
+      ],
+      "invariants": [
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "FAIL",
+      "sourceCommit": "e48e6b6cdf8f2201702b937c7109d807f675670b",
+      "sourceTreeFingerprint": "98bd0e52e635e3fe687b67edd01a3c3599bf5758",
+      "command": "pnpm test:unit tests/unit/package-boundaries.test.ts",
+      "testNames": [
+        "pure web policy and raw manuscript client import"
+      ],
+      "startedAt": "2026-11-29T08:03:32Z",
+      "finishedAt": "2026-11-29T08:03:32Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 1,
+      "expected": null,
+      "observed": "기존 검사기로 두 신규 위반이 조용히 허용되어 검출을 기대한 두 fixture 실패.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf09-red.log",
+      "artifactSha256": "f27d20a5be24fd5ee55238ac5c5b4dde416fab20041e1bcb2a560114dbc05a6d",
+      "ciRunUrl": null,
+      "limitations": [
+        "신규 fixture 기대값만 기준 코드에 적용."
+      ]
+    },
+    {
+      "evidenceId": "RF09-EV-002",
+      "taskId": "RF-09",
+      "acceptanceIds": [
+        "RF09-A",
+        "RF09-B"
+      ],
+      "invariants": [
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "44b094a68b9caa2a3cc37e9fe554f68089e40142",
+      "sourceTreeFingerprint": "4158043201a7f359c71d40ecbab7cf4abf896e12",
+      "command": "sh -c pnpm test:unit tests/unit/package-boundaries.test.ts --reporter=verbose && pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "seven positive and negative TS graph fixtures",
+        "185 unit cases",
+        "boundaries and generated contracts"
+      ],
+      "startedAt": "2026-11-29T08:04:09Z",
+      "finishedAt": "2026-11-29T08:04:22Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "새 순수/원문 보호와 기존 server-only·cycle·sync 규칙 검출. 정상 소스 원복 PASS.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf09-static.log",
+      "artifactSha256": "ab05c2d8470bc4e5265bf3bd8fedf8f02261cffad6100e90e9690edf0db3665c",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF09-EV-003",
+      "taskId": "RF-09",
+      "acceptanceIds": [
+        "RF09-C"
+      ],
+      "invariants": [
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "0c3e2c4f8069a8d2d96dd471f0afdb2823997298",
+      "sourceTreeFingerprint": "8c82ce2edfc22ac2d8577ae8922ea757d5527f70",
+      "command": "CI=true FIRSTSCENE_CI_DISPOSABLE=1 FIRSTSCENE_LINUX_WEBKIT=1 node tools/database/ci-run.mjs pnpm check:ci",
+      "testNames": [
+        "check:boundaries",
+        "check:generated-contracts",
+        "full CI 19 groups",
+        "external package smoke"
+      ],
+      "startedAt": "2026-11-29T08:05:43.966Z",
+      "finishedAt": "2026-11-29T08:14:09.577Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "경계·생성 계약, 타입, production 빌드, 5개 패키지 및 전체 19개 그룹 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf09-ci-local.json",
+      "artifactSha256": "e7d33ddd5ed24eb7cb03f8d56c0ed339860d0dc8b255af0323cebcabdf879ff8",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF99-EV-001",
+      "taskId": "RF-99",
+      "acceptanceIds": [
+        "RF99-A",
+        "RF99-B"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "493e49a21ed5f45f594e9a3dc71e0163294026af",
+      "sourceTreeFingerprint": "1abed40ffb6a264b0648b232bfdc4d9badf119ac",
+      "command": "node execution/refactoring/audit.mjs --in-progress",
+      "testNames": [
+        "read-only scope and missing/duplicate RF, changed files"
+      ],
+      "startedAt": "2026-11-29T08:17:43Z",
+      "finishedAt": "2026-11-29T08:17:43Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "11개 ID, 수락 51개, V01~V12와 67개 변경 경로의 대응을 확인. 누락 대조에서 RF03-C 삭제는 검사 실패하고 원복 후 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf99-open-audit.log",
+      "artifactSha256": "3afcf6ed59d277c3082d14b16cf622fc8c800be5deba852ccabe25cf5656a4a8",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF99-EV-002",
+      "taskId": "RF-99",
+      "acceptanceIds": [
+        "RF99-B",
+        "RF99-C"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "0c3e2c4f8069a8d2d96dd471f0afdb2823997298",
+      "sourceTreeFingerprint": "8c82ce2edfc22ac2d8577ae8922ea757d5527f70",
+      "command": "Owned PostgreSQL DB with db:ci:up, db:prepare-test and db:ci:verify; pnpm check:generated-contracts; node tools/database/ci-run.mjs pnpm check:ci; docker build --progress=plain --tag firstscene:architecture-rf-0c3e2c4 .; node tools/database/ci-run.mjs pnpm container:smoke; node tools/ci-public-summary.mjs; db:ci:down",
+      "testNames": [
+        "19 CI suites",
+        "Docker smoke 13",
+        "PostgreSQL/Chromium/WebKit",
+        "source ownership cleanup"
+      ],
+      "startedAt": "2026-11-29T08:05:31Z",
+      "finishedAt": "2026-11-29T08:14:35Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "로컬 CI 19/19, PostgreSQL 24, API 25, Chromium 96, Linux WebKit 90, Docker smoke 13/13. source fingerprint eb3fb4e170d51468fd35f6ed015da8b4e1b0db8367c890f189f2e0a7e5c7a3b0. 검증 DB는 소유 확인 후 제거.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/full.log",
+      "artifactSha256": "2c5e3cec9ffd590c835e5a1180761cf1669d17038a6405e299e57c5d85218223",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF99-EV-003",
+      "taskId": "RF-99",
+      "acceptanceIds": [
+        "RF99-D"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "0c3e2c4f8069a8d2d96dd471f0afdb2823997298",
+      "sourceTreeFingerprint": "8c82ce2edfc22ac2d8577ae8922ea757d5527f70",
+      "command": "pnpm test:visual -- --verify-review",
+      "testNames": [
+        "test:visual -- --verify-review"
+      ],
+      "startedAt": "2026-11-29T08:16:58Z",
+      "finishedAt": "2026-11-29T08:16:58Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "현재 tree의 시각 16그룹·104장 검수 통과. 기존 해시 일치 43, 이번에 연 61, 기준과 다른 7장 확대 비교. 최소 11/12.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf99-visual-verify.log",
+      "artifactSha256": "fab1970b21dba36a6534513d19f57fc0315a8f6a75c43437949f6f5982f3b34b",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF99-EV-004",
+      "taskId": "RF-99",
+      "acceptanceIds": [
+        "RF99-D"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "0c3e2c4f8069a8d2d96dd471f0afdb2823997298",
+      "sourceTreeFingerprint": "8c82ce2edfc22ac2d8577ae8922ea757d5527f70",
+      "command": null,
+      "testNames": [],
+      "startedAt": "2026-11-29T17:14:42+09:00",
+      "finishedAt": "2026-11-29T17:17:44+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": null,
+      "expected": null,
+      "observed": "검토 인덱스의 104개 개별 SHA와 출처, rubric 점수 및 검토 관찰. 사람 검토 0, 실기기와 native zoom 미실행.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf99-visual-review-index.json",
+      "artifactSha256": "34cca7af6db96f3c2f53e46b6b71a0e0088ab160fd9dcb4bc82be5e7daece6a1",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF99-EV-005",
+      "taskId": "RF-99",
+      "acceptanceIds": [
+        "RF99-B"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "493e49a21ed5f45f594e9a3dc71e0163294026af",
+      "sourceTreeFingerprint": "1abed40ffb6a264b0648b232bfdc4d9badf119ac",
+      "command": "pnpm docs:export",
+      "testNames": [
+        "docs:export allowlist"
+      ],
+      "startedAt": "2026-11-29T08:08:57Z",
+      "finishedAt": "2026-11-29T08:08:57Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "공개용 문서 6개만 로컬로 내보내기 확인. 비공개 입력, 인증 및 별도 게시 없음.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf99-export.log",
+      "artifactSha256": "561578e4e05590b16ca8bcd50310d3dc244042cb4e4de024576eb63733840f4e",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF99-EV-006",
+      "taskId": "RF-99",
+      "acceptanceIds": [
+        "RF99-E"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "CI_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "e63724bcbe6d8e23ef3ff3242b5a7b2b035644f4",
+      "sourceTreeFingerprint": "8c82ce2edfc22ac2d8577ae8922ea757d5527f70",
+      "command": "gh run view 46240963263; gh run download 46240963263 -n firstscene-ci-summary; git fetch origin refs/pull/35/merge",
+      "testNames": [
+        "GitHub Actions complete 19 group workflow",
+        "Docker smoke 13",
+        "candidate tree parity"
+      ],
+      "startedAt": "2026-11-29T08:05:38Z",
+      "finishedAt": "2026-11-29T08:21:03Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "초안 PR head 0c3e2c4의 GitHub synthetic e63724b는 같은 tree. 이어진 독립 Actions와 Docker가 모두 통과. Vercel 미리보기 성공.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/ci-candidate/ci-public-summary.json",
+      "artifactSha256": "50f3b11e28b5a030604716708d729879c297e3e3f86e7a1b6a3a2e5837d93393",
+      "ciRunUrl": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46240963263",
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF99-EV-007",
+      "taskId": "RF-99",
+      "acceptanceIds": [
+        "RF99-F"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "066d8bb28414bceea735e6c27c3cd54f1bed7771",
+      "sourceTreeFingerprint": "8b9f6b4f5c7c7424bea07d2f56dbd62ba13d14fc",
+      "command": "node execution/refactoring/audit.mjs",
+      "testNames": [],
+      "startedAt": "2026-11-29T17:14:42+09:00",
+      "finishedAt": "2026-11-29T17:23:06+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "{\"status\":\"REFACTORING_LEDGER_VERIFIED\",\"tasks\":11,\"accepted\":51,\"criteria\":51,\"groups\":12,\"evidence\":52,\"changedFiles\":67}",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf99-final-audit.log",
+      "artifactSha256": "35dba2a37284f579a577844dbd108ce6f7fb90511684bede09b9c8e1ec9e22e0",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF99-EV-008",
+      "taskId": "RF-99",
+      "acceptanceIds": [
+        "RF99-F"
+      ],
+      "invariants": [
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "FAIL",
+      "sourceCommit": "31f2bda18db49bf75a5351c54155d7d57c224c58",
+      "sourceTreeFingerprint": "1e0de9d122519e56c9b2166f576e6087b4604384",
+      "command": "git clone --no-local --single-branch; node execution/refactoring/audit.mjs",
+      "testNames": [
+        "fresh branch audit without historical synthetic merge object"
+      ],
+      "startedAt": null,
+      "finishedAt": "2026-11-29T17:24:40+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "gitClone": "single branch without unreachable synthetic merge object"
+      },
+      "exitCode": 1,
+      "expected": "Portable, read-only proof verification",
+      "observed": "새 브랜치 checkout에 이전 합성 merge 객체가 없어 증거 읽기가 실패.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf99-fresh-pre.log",
+      "artifactSha256": "c86c9553eb8738e08d8476130c525b915e859332a11e02102796e624279a14c9",
+      "ciRunUrl": null,
+      "limitations": [
+        "기존 합성 객체를 이미 가진 환경의 첫 감사는 통과했다. 이 증거는 일반 새 clone에서만 재현된다."
+      ]
+    },
+    {
+      "evidenceId": "RF99-EV-009",
+      "taskId": "RF-99",
+      "acceptanceIds": [
+        "RF99-F"
+      ],
+      "invariants": [
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "bcab84db50e111ffedc4ae341727271d1f2c03ce",
+      "sourceTreeFingerprint": "ea3d809fe28cd3691e04e919c4270fd5c17af208",
+      "command": "git clone --no-local --single-branch; node execution/refactoring/audit.mjs",
+      "testNames": [
+        "fresh branch audit without historical synthetic merge object"
+      ],
+      "startedAt": null,
+      "finishedAt": "2026-11-29T17:24:40+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "gitClone": "single branch without unreachable synthetic merge object"
+      },
+      "exitCode": 0,
+      "expected": "Portable, read-only proof verification",
+      "observed": "합성 객체가 없는 체크아웃에서도 확인한 PR receipt와 검증한 로컬 head tree를 일치시킨 뒤 감사를 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf99-fresh-clone.log",
+      "artifactSha256": "5262510a3249653dc007cd595ee3de3d0722c46c27867c11c0ba12de75c5d76b",
+      "ciRunUrl": null,
+      "limitations": []
+    }
+  ]
+}

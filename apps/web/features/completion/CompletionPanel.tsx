@@ -10,7 +10,27 @@ import type {
 import { Button } from "@firstscene/ui/primitives";
 import { StoryBrowseCard } from "../../components/StoryCoverTransition";
 import type { StoryCardProps } from "@firstscene/ui/cards";
-import type { Story } from "@firstscene/story-schema";
+import type { ReadingAnchor, Story } from "@firstscene/story-schema";
+import { storyBeats } from "@firstscene/reader-core";
+import {
+  allowsReadingMotion,
+  reducedMotionMedia,
+} from "../../lib/motion-policy";
+
+function completionAnchor(story: Story): ReadingAnchor | null {
+  const last = storyBeats(story).at(-1);
+  if (!last) return null;
+  return {
+    storyId: story.id,
+    contentVersion: story.version,
+    contentHash: story.contentHash,
+    sceneId: last.scene.id,
+    beatId: last.beat.id,
+    fraction: 1,
+    furthestOrdinal: last.ordinal,
+    completed: true,
+  };
+}
 export function CompletionPanel({
   story,
   nextStory,
@@ -20,10 +40,22 @@ export function CompletionPanel({
   onFeedback,
 }: {
   story: Story;
-  nextStory: StoryCardProps;
-  local: ReaderSnapshot;
-  remote: ReadingView;
-  onComplete: () => boolean;
+  nextStory: StoryCardProps | undefined;
+  local: Pick<
+    ReaderSnapshot,
+    "preferences" | "anchors" | "ready" | "storageError"
+  >;
+  remote: Pick<
+    ReadingView,
+    | "confirmedAnchor"
+    | "pendingCompletion"
+    | "epoch"
+    | "hydrated"
+    | "paused"
+    | "status"
+    | "storageError"
+  >;
+  onComplete: (anchor: ReadingAnchor) => boolean;
   onFeedback: (
     input: FeedbackWrite,
     epoch: string,
@@ -47,10 +79,7 @@ export function CompletionPanel({
         ? "완독 표시는 이 화면에 유지돼요. 서버 저장 결과를 확인해 주세요."
         : "이 기기에 완독 표시를 임시 저장했어요. 서버 확인 전까지 임시 기록으로 남아요."
       : "마지막 문장까지 함께해 주셔서 고마워요. 완독 표시는 버튼으로 직접 남겨요.";
-  const animateStamp =
-    stampRequested &&
-    local.preferences.mode === "cinematic" &&
-    !local.preferences.reduceMotion;
+  const animateStamp = stampRequested && allowsReadingMotion(local.preferences);
   const label = confirmed
     ? "✓ 완독 기록 저장됨"
     : temporary
@@ -74,11 +103,14 @@ export function CompletionPanel({
           aria-busy={pending && remote.status === "saving"}
           variant={confirmed ? "secondary" : "primary"}
           onClick={() => {
-            if (!confirmed && !temporary && !unavailable && onComplete()) {
+            if (confirmed || temporary || unavailable) return;
+            const anchor = completionAnchor(story);
+            if (anchor && onComplete(anchor)) {
               if (
-                local.preferences.mode === "cinematic" &&
-                !local.preferences.reduceMotion &&
-                !matchMedia("(prefers-reduced-motion: reduce)").matches
+                allowsReadingMotion(
+                  local.preferences,
+                  matchMedia(reducedMotionMedia).matches,
+                )
               )
                 setStampRequested(true);
             }
@@ -106,10 +138,12 @@ export function CompletionPanel({
         remote={remote}
         onSubmit={onFeedback}
       />
-      <div className="reader-next-story">
-        <h2>다음 이야기</h2>
-        <StoryBrowseCard {...nextStory} />
-      </div>
+      {nextStory ? (
+        <div className="reader-next-story">
+          <h2>다음 이야기</h2>
+          <StoryBrowseCard {...nextStory} />
+        </div>
+      ) : null}
     </section>
   );
 }

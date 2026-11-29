@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { catalogFlipMedia } from "../lib/motion-policy";
 
 type FlipPlugin = (typeof import("gsap/Flip"))["Flip"];
 type FlipState = ReturnType<FlipPlugin["getState"]>;
@@ -32,9 +33,7 @@ export function useCatalogFlip(signature: string) {
   }, []);
 
   useEffect(() => {
-    const query = window.matchMedia(
-      "(min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
-    );
+    const query = window.matchMedia(catalogFlipMedia);
     let generation = 0;
     let disposed = false;
     const configure = () => {

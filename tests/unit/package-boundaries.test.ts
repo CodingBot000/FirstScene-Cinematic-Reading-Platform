@@ -4,7 +4,11 @@ import { dirname, join } from "node:path";
 import { expect, it } from "vitest";
 import { checkBoundaries } from "../../tools/check-boundaries.mjs";
 
-function fixture(files: Record<string, string>, enforceReadingRecords = false) {
+function fixture(
+  files: Record<string, string>,
+  enforceReadingRecords = false,
+  ruleOverrides: Record<string, unknown> = {},
+) {
   const root = mkdtempSync(join(tmpdir(), "firstscene-boundaries-"));
   const packages = {
     "packages/ui": {
@@ -44,6 +48,7 @@ function fixture(files: Record<string, string>, enforceReadingRecords = false) {
             },
           }
         : {}),
+      ...ruleOverrides,
     }) as string[];
   } finally {
     rmSync(root, { recursive: true, force: true });
@@ -127,4 +132,86 @@ it("keeps queue internals private and allows a reading view across features", ()
       expect.stringContaining("Reading cache must stay independent"),
     ]),
   );
+});
+
+const pureRule = {
+  webPure: {
+    modules: ["apps/web/model.ts", "apps/web/pure.ts"],
+    typeEndpoints: ["apps/web/adapter.ts"],
+    data: ["apps/web/data.json"],
+    forbiddenGlobals: ["fetch", "setTimeout", "window", "Date.now"],
+  },
+};
+const pureSources = {
+  "apps/web/tsconfig.json": JSON.stringify({
+    compilerOptions: {
+      moduleResolution: "bundler",
+      resolveJsonModule: true,
+      paths: { "~/*": ["./*"] },
+    },
+  }),
+  "apps/web/data.json": '{"kind":"preview"}',
+  "apps/web/pure.ts": "export const kind = 'preview';",
+  "apps/web/adapter.ts":
+    "export type Entry = string; export const current = 'server';",
+};
+
+it("allows a pure module to use type-only aliases, projections and selected JSON fixtures", () => {
+  expect(
+    fixture(
+      {
+        ...pureSources,
+        "apps/web/model.ts":
+          'import type { Entry } from "~/adapter"; export { kind } from "./pure"; import data from "./data.json"; export const entry: Entry = data.kind;',
+        "apps/web/view.ts": '"use client"; import { entry } from "./model";',
+      },
+      false,
+      pureRule,
+    ),
+  ).toEqual([]);
+});
+
+it("blocks framework types, runtime aliases and ambient effects in a pure module", () => {
+  expect(
+    fixture(
+      {
+        ...pureSources,
+        "apps/web/model.ts":
+          'import type { Widget } from "@firstscene/ui/preview"; export { current } from "~/adapter"; export const load = () => fetch("/api/v1/me");',
+        "apps/web/pure.ts": "export const time = () => Date.now();",
+      },
+      false,
+      pureRule,
+    ),
+  ).toEqual(
+    expect.arrayContaining([
+      expect.stringContaining(
+        "Pure web module dependency @firstscene/ui/preview",
+      ),
+      expect.stringContaining("Pure web module dependency ~/adapter"),
+      expect.stringContaining("Pure web module ambient effect fetch"),
+      expect.stringContaining("Pure web module ambient effect Date.now"),
+    ]),
+  );
+});
+
+it("blocks a transitive client dynamic import of raw manuscript data", () => {
+  expect(
+    fixture(
+      {
+        ...pureSources,
+        "apps/web/client.ts": '"use client"; import "./barrel";',
+        "apps/web/barrel.ts": 'export { open } from "./loader";',
+        "apps/web/loader.ts":
+          'export const open = () => import("../../content/classics/works/sample.json");',
+        "content/classics/works/sample.json": '{"text":"fixture"}',
+      },
+      false,
+      { serverOnlyDataPaths: ["content/classics/works"] },
+    ),
+  ).toEqual([
+    expect.stringContaining(
+      "client.ts -> apps/web/barrel.ts -> apps/web/loader.ts -> ../../content/classics/works/sample.json",
+    ),
+  ]);
 });
