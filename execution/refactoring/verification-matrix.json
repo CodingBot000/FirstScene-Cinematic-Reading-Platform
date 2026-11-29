@@ -226,28 +226,42 @@
     },
     "RF05-A": {
       "taskId": "RF-05",
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF05-EV-002"
+      ]
     },
     "RF05-B": {
       "taskId": "RF-05",
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF05-EV-002",
+        "RF05-EV-003"
+      ]
     },
     "RF05-C": {
       "taskId": "RF-05",
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF05-EV-002"
+      ]
     },
     "RF05-D": {
       "taskId": "RF-05",
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF05-EV-002"
+      ]
     },
     "RF05-E": {
       "taskId": "RF-05",
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF05-EV-001",
+        "RF05-EV-002",
+        "RF05-EV-003",
+        "RF05-EV-004"
+      ]
     },
     "RF04-A": {
       "taskId": "RF-04",

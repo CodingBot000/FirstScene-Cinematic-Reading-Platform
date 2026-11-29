@@ -1165,6 +1165,221 @@
       "artifactSha256": "39a87ee02cc8477d7a1df51fe1111f5dd3fad68d77ccffbd78b265102359093a",
       "ciRunUrl": null,
       "limitations": []
+    },
+    {
+      "evidenceId": "RF05-EV-001",
+      "taskId": "RF-05",
+      "acceptanceIds": [
+        "RF05-E"
+      ],
+      "invariants": [
+        "INV-02",
+        "INV-03",
+        "INV-05",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "417158688fc00dab02da3f297e1ce30593a694a1",
+      "sourceTreeFingerprint": "c0f5fc3ef032525db7a78b368031cf6a30c1980b",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "Vitest 180 cases",
+        "boundaries",
+        "typecheck",
+        "lint"
+      ],
+      "startedAt": "2026-11-29T07:54:15Z",
+      "finishedAt": "2026-11-29T07:54:28Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "리더 패키지 공개 API 및 SSR 준비 상태 계약 그대로.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf05-static.log",
+      "artifactSha256": "d14df6429073ed66c836ec6bd97bdac32969d33d253fe7912c594437f06831dc",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF05-EV-002",
+      "taskId": "RF-05",
+      "acceptanceIds": [
+        "RF05-A",
+        "RF05-B",
+        "RF05-C",
+        "RF05-D",
+        "RF05-E"
+      ],
+      "invariants": [
+        "INV-02",
+        "INV-03",
+        "INV-05",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "417158688fc00dab02da3f297e1ce30593a694a1",
+      "sourceTreeFingerprint": "c0f5fc3ef032525db7a78b368031cf6a30c1980b",
+      "command": "sh -c pnpm build && node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/preferences.spec.ts tests/e2e/renderer.spec.ts tests/e2e/completion.spec.ts tests/e2e/story-motion.spec.ts && node tools/database/ci-run.mjs pnpm test:e2e:webkit -- tests/e2e/preferences.spec.ts tests/e2e/public.spec.ts tests/e2e/public-domain-classics.spec.ts",
+      "testNames": [
+        "preferences.spec.ts",
+        "renderer.spec.ts",
+        "completion.spec.ts",
+        "story-motion.spec.ts",
+        "public.spec.ts",
+        "public-domain-classics.spec.ts"
+      ],
+      "startedAt": "2026-11-29T07:54:59Z",
+      "finishedAt": "2026-11-29T07:55:39Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "Chromium 22/22, Linux WebKit 17/17. 명시 URL, 입력 우선, font/설정/TOC, 오류 대체와 무 JS, 완독·재독, 장면 슬라이드 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf05-browser.log",
+      "artifactSha256": "2e8233b755101710164cf9ea3b6e59b7e51b23f06b28ea3b573dec83942170fd",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF05-EV-003",
+      "taskId": "RF-05",
+      "acceptanceIds": [
+        "RF05-B",
+        "RF05-E"
+      ],
+      "invariants": [
+        "INV-02",
+        "INV-03",
+        "INV-05",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "417158688fc00dab02da3f297e1ce30593a694a1",
+      "sourceTreeFingerprint": "c0f5fc3ef032525db7a78b368031cf6a30c1980b",
+      "command": "node tools/database/ci-run.mjs node artifacts/private/refactoring/reader-browser.mjs",
+      "testNames": [
+        "production 390x844 → 844x390",
+        "24px, dialog escape, TOC focus"
+      ],
+      "startedAt": "2026-11-29T07:56:09Z",
+      "finishedAt": "2026-11-29T07:56:15Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "실제 화면을 열어 24px, 옆으로 돌린 뷰포트 및 모바일 복귀, 설정·TOC 키보드 포커스와 정상 콘솔 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf05-rendered.log",
+      "artifactSha256": "53b6a71e64e492150e885399d438042a6884e9f0c301d680a08f9b374127e6ec",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF05-EV-004",
+      "taskId": "RF-05",
+      "acceptanceIds": [
+        "RF05-E"
+      ],
+      "invariants": [
+        "INV-02",
+        "INV-03",
+        "INV-05",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "417158688fc00dab02da3f297e1ce30593a694a1",
+      "sourceTreeFingerprint": "c0f5fc3ef032525db7a78b368031cf6a30c1980b",
+      "command": "node tools/database/ci-run.mjs node tools/performance/collect-browser.mjs",
+      "testNames": [
+        "tools/performance/collect-browser.mjs"
+      ],
+      "startedAt": "2026-11-29T07:56:40Z",
+      "finishedAt": "2026-11-29T07:57:08Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "Chromium/고정 Linux WebKit에서 읽기 성능·복구 수명·GSAP 요청 계약 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf05-browser-perf.log",
+      "artifactSha256": "b4f62d0eaa3b1b08e7082b6653088dc5b65e29bff23bfe469f7e5ae3d3bac98d",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF05-EV-005",
+      "taskId": "RF-05",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-02",
+        "INV-03",
+        "INV-05",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "417158688fc00dab02da3f297e1ce30593a694a1",
+      "sourceTreeFingerprint": "c0f5fc3ef032525db7a78b368031cf6a30c1980b",
+      "command": null,
+      "testNames": [],
+      "startedAt": "2026-11-29T16:53:41+09:00",
+      "finishedAt": "2026-11-29T16:57:39+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": null,
+      "expected": null,
+      "observed": "390px에서 설정 대화상자 폰트·포커스·버튼과 한 줄씩 읽히는 본문 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf05-reader-settings-390.png",
+      "artifactSha256": "3493196fdfb9787f0544bdec7df654b75a4314fa1f225d77d02489bd23c9d8ab",
+      "ciRunUrl": null,
+      "limitations": []
     }
   ]
 }

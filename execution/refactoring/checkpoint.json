@@ -2,21 +2,20 @@
   "planId": "FS-RF-001",
   "baselineCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
   "branch": "codex/firstscene-architecture-refactor",
-  "lastVerifiedCodeCommit": "11213e9fd1467eeb915065fc3696d9a8844711a1",
-  "lastCompletedTask": "RF-06",
-  "currentTask": "RF-05",
+  "lastVerifiedCodeCommit": "417158688fc00dab02da3f297e1ce30593a694a1",
+  "lastCompletedTask": "RF-05",
+  "currentTask": "RF-04",
   "currentSubstep": null,
   "remainingTasks": [
-    "RF-05",
     "RF-04",
     "RF-08",
     "RF-09",
     "RF-99"
   ],
-  "nextAction": "viewport·앵커 복원과 dialog focus의 변경 전 동작을 검증하고 필요한 책임만 추출",
-  "lastCommand": "sh -c node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/public-domain-classics.spec.ts tests/e2e/library.spec.ts tests/e2e/completion.spec.ts tests/e2e/sync.spec.ts && node tools/database/ci-run.mjs pnpm test:e2e:webkit -- tests/e2e/public-domain-classics.spec.ts tests/e2e/deletion.spec.ts",
+  "nextAction": "각 효과의 OS·사용자 설정·장치 gate와 실행/해제 책임 비교",
+  "lastCommand": "node tools/database/ci-run.mjs node tools/performance/collect-browser.mjs",
   "lastResult": "PASS",
   "pendingValidation": [],
   "blockers": [],
-  "updatedAt": "2026-11-29T16:53:41+09:00"
+  "updatedAt": "2026-11-29T16:57:39+09:00"
 }

@@ -118,3 +118,18 @@
 - **변경 경로** `apps/web/app/read/[storyId]/_components/ClassicReader.tsx`, `apps/web/app/read/[storyId]/_components/ReaderController.tsx`, `apps/web/app/settings/_components/SettingsPanel.tsx`, `apps/web/app/stories/[storyId]/_components/ClassicOpenAction.tsx`, `apps/web/app/stories/[storyId]/_components/StoryActions.tsx`, `apps/web/features/completion/CompletionPanel.tsx`, `apps/web/features/completion/FeedbackForm.tsx`, `apps/web/features/library/Library.tsx`, `apps/web/features/reading-sync/reading-view.ts`, `apps/web/features/reading-sync/use-reading-records.ts`, `apps/web/features/reading-sync/use-reading-sync.ts`, `tests/e2e/public-domain-classics.spec.ts`.
 - **증거** RF06-EV-001, RF06-EV-002 · INV-03, INV-05, INV-06, INV-07, INV-08, INV-09, INV-11.
 - **다음 작업** RF-05. viewport·앵커 복원과 dialog focus의 변경 전 동작을 검증하고 필요한 책임만 추출
+
+## RF-05 — ReaderController 책임 분리 / 2026-11-29T16:53:41+09:00
+
+- 상태는 IN_PROGRESS입니다. 기준은 `a236561669d9`입니다.
+- 수락 기준은 RF05-A, RF05-B, RF05-C, RF05-D, RF05-E입니다. viewport·앵커 복원과 dialog focus의 변경 전 동작을 검증하고 필요한 책임만 추출부터 진행합니다.
+
+## RF-05 — ReaderController 책임 분리 / 2026-11-29T16:57:39+09:00
+
+- 상태는 DONE입니다. 시작 기준 `a236561669d9`, 코드 `417158688fc0`입니다.
+- **책임 구현** 위치 조정 hook, 고전/오리지널 공통 설정 대화상자, 명시 완독 앵커를 분리했습니다. settings→layout focus, contentHash+ready 재마운트, 공통 SSR 본문과 fallback을 유지합니다.
+- **실패와 재검증** 첫 모바일 캡처가 paint 전에 찍혔습니다. 글꼴과 화면 프레임이 안정된 뒤 다시 열어 확인했습니다. 테스트 UI 임계값은 변경하지 않았습니다.
+- **수행 범위** 기존 설정과 본문 렌더 동작을 Codex가 두 엔진 및 모바일 시각 확인으로 검증했습니다.
+- **변경 경로** `apps/web/app/read/[storyId]/_components/ClassicReader.tsx`, `apps/web/app/read/[storyId]/_components/ReaderController.tsx`, `apps/web/app/read/[storyId]/_components/ReaderSettingsDialog.tsx`, `apps/web/app/read/[storyId]/_components/use-reading-position.ts`, `apps/web/features/completion/CompletionPanel.tsx`.
+- **증거** RF05-EV-001, RF05-EV-002, RF05-EV-003, RF05-EV-004, RF05-EV-005 · INV-02, INV-03, INV-05, INV-08, INV-09, INV-10, INV-11.
+- **다음 작업** RF-04. 각 효과의 OS·사용자 설정·장치 gate와 실행/해제 책임 비교

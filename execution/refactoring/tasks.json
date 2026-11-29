@@ -398,7 +398,7 @@
       "title": "ReaderController 책임 분리",
       "priority": "P2",
       "severity": "MEDIUM",
-      "status": "PENDING",
+      "status": "DONE",
       "dependsOn": [
         "RF-03",
         "RF-06"
@@ -419,16 +419,42 @@
         "INV-10",
         "INV-11"
       ],
-      "sourceEvidence": [],
-      "decisions": [],
-      "changedFiles": [],
-      "testEvidenceIds": [],
-      "codeCommits": [],
+      "sourceEvidence": [
+        "apps/web/app/read/[storyId]/_components/ReaderController.tsx",
+        "apps/web/app/read/[storyId]/_components/use-reading-position.ts",
+        "tests/e2e/preferences.spec.ts",
+        "tests/e2e/completion.spec.ts",
+        "tests/performance"
+      ],
+      "decisions": [
+        "docs/refactoring/DECISIONS.md"
+      ],
+      "changedFiles": [
+        "apps/web/app/read/[storyId]/_components/ClassicReader.tsx",
+        "apps/web/app/read/[storyId]/_components/ReaderController.tsx",
+        "apps/web/app/read/[storyId]/_components/ReaderSettingsDialog.tsx",
+        "apps/web/app/read/[storyId]/_components/use-reading-position.ts",
+        "apps/web/features/completion/CompletionPanel.tsx"
+      ],
+      "testEvidenceIds": [
+        "RF05-EV-001",
+        "RF05-EV-002",
+        "RF05-EV-003",
+        "RF05-EV-004",
+        "RF05-EV-005"
+      ],
+      "codeCommits": [
+        "417158688fc00dab02da3f297e1ce30593a694a1"
+      ],
       "prUrls": [],
       "blockers": [],
-      "startedAt": null,
-      "finishedAt": null,
-      "nextAction": "viewport·앵커 복원과 dialog focus의 변경 전 동작을 검증하고 필요한 책임만 추출"
+      "startedAt": "2026-11-29T16:53:41+09:00",
+      "finishedAt": "2026-11-29T16:57:39+09:00",
+      "nextAction": "viewport·앵커 복원과 dialog focus의 변경 전 동작을 검증하고 필요한 책임만 추출",
+      "startCommit": "a236561669d94c1717450b3a8c0bb5c3f6dbd39c",
+      "branch": "codex/firstscene-architecture-refactor",
+      "worker": "Codex",
+      "summary": "복원·설정 역할 분리와 기존 Reader/완독 동등성"
     },
     {
       "id": "RF-04",
