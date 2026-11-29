@@ -32,3 +32,12 @@
 | 예정작 34편 | 콘셉트와 장르 컬렉션을 `preview`로 분류 | 기존 콘셉트 표지와 안내 | 안내 대화상자, 직접 소개·본문 접근은 404 |
 
 `catalog.ts`의 서버 조합 → `catalog-model.ts`의 타입 및 ID 검사 → 공개 경로가 같은 resolver로 이어진다. 검색은 메타데이터를 받고, `story-card-props.ts`는 메타데이터와 화면용 표지를 UI props로 조합한다. 오리지널과 고전은 같은 정적 params를 사용한다. 고전 본문과 출처는 리더 쪽 서버 로더가 참조하며 탐색에 포함하지 않는다. 기존 서버 기록 허용 범위는 오리지널 ID로 유지된다. 경로·CTA 확인은 `public.spec.ts`, `public-domain-classics.spec.ts`, `discovery-catalog.spec.ts`에 있다.
+
+## 읽기 저장 변경 권한
+
+`createSyncStore`가 네트워크와 저장의 순서, 타이머, mutation queue, `epoch`와 `generation`을 관리한다. PostgreSQL은 확정 행과 원자적 영수증을, 로컬 캐시는 낙관적인 현재 앵커·설정을 소유한다. [정확한 필드와 상태 전이](../../contracts/reading-sync-state.md#store-owned-transitions)
+
+- ACK → `reconciliation.ts`에서 범위·revision·operation ID 판단 → store가 현재 큐와 병합 및 저장 → 세대 확인 후 상태 전달. 북마크 영수증 뒤에는 최신 GET을 수행한다.
+- 확정 409는 같은 요청의 리비전을 재조회하고 최대 한 번 다시 조립한다. 다른 응답이나 전송 유실은 기존 operation ID와 본문을 사용한다. 대기 계산과 응답 분류는 `retry-policy.ts`에 있다. 타이머·offline·수락 상태는 store가 관리한다.
+- 삭제 → 저장 잠금에서 공유 마커와 큐 준비 → 네트워크 잠금에서 204 및 로컬 정리. 쓰기가 두 잠금을 모두 필요로 하면 네트워크 → 저장 순서다. 세대가 바뀐 뒤에는 이전 ACK·쿠키·pagehide 작업이 새 세션의 기록을 소유할 수 없다.
+- 피드백은 동일 세대의 명시 요청과 단일 flight를 유지한다. 전송과 제한 시각은 store 소유다. 요청 결과를 모르면 화면에서 동일한 요청으로 다시 시도한다.

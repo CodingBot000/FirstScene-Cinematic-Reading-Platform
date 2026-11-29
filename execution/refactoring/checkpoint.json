@@ -2,12 +2,11 @@
   "planId": "FS-RF-001",
   "baselineCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
   "branch": "codex/firstscene-architecture-refactor",
-  "lastVerifiedCodeCommit": "efc041c86fb5f3ae586dcf7bb9318caed088f59b",
-  "lastCompletedTask": "RF-07",
-  "currentTask": "RF-03",
-  "currentSubstep": "격리 PostgreSQL, 실제 API, Chromium/WebKit 검증",
+  "lastVerifiedCodeCommit": "90317b513b0533ac4206340d83694132f615b29a",
+  "lastCompletedTask": "RF-03",
+  "currentTask": "RF-06",
+  "currentSubstep": null,
   "remainingTasks": [
-    "RF-03",
     "RF-06",
     "RF-05",
     "RF-04",
@@ -15,12 +14,10 @@
     "RF-09",
     "RF-99"
   ],
-  "nextAction": "rf03-integration 실행 결과에서 ACK·DB receipt·세대·피드백과 브라우저 재실행 확인",
-  "lastCommand": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+  "nextAction": "화면별 구독·명령 inventory 후 단일 store의 권한과 수명주기를 보존하며 facade 정리",
+  "lastCommand": "pnpm test:unit tests/unit/reading-sync.test.ts",
   "lastResult": "PASS",
-  "pendingValidation": [
-    "owned PostgreSQL and real browser sync integration"
-  ],
+  "pendingValidation": [],
   "blockers": [],
-  "updatedAt": "2026-11-29T16:48:26+09:00"
+  "updatedAt": "2026-11-29T16:49:55+09:00"
 }

@@ -266,7 +266,7 @@
       "title": "Reading Sync 내부 책임 분리",
       "priority": "P1",
       "severity": "MEDIUM_HIGH",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "RF-01"
       ],
@@ -291,29 +291,44 @@
         "INV-13"
       ],
       "sourceEvidence": [
-        "contracts/reading-sync-state.md",
-        "apps/web/features/reading-sync/store.ts"
+        "apps/web/features/reading-sync/store.ts",
+        "apps/web/features/reading-sync/reconciliation.ts",
+        "apps/web/features/reading-sync/retry-policy.ts",
+        "contracts/reading-sync-state.md"
       ],
-      "decisions": [],
-      "changedFiles": [],
+      "decisions": [
+        "docs/refactoring/DECISIONS.md"
+      ],
+      "changedFiles": [
+        "apps/web/features/reading-sync/reconciliation.ts",
+        "apps/web/features/reading-sync/retry-policy.ts",
+        "apps/web/features/reading-sync/store.ts",
+        "contracts/reading-sync-state.md",
+        "tests/unit/reading-sync.test.ts",
+        "tests/unit/sync-reconciliation.test.ts"
+      ],
       "testEvidenceIds": [
         "RF03-EV-001",
         "RF03-EV-002",
         "RF03-EV-003",
-        "RF03-EV-004"
+        "RF03-EV-004",
+        "RF03-EV-005",
+        "RF03-EV-006"
       ],
       "codeCommits": [
         "54e94deb7673de7a980872247190b5e2bd582a8d",
-        "d68f45b8254f19a2f3214a85471e24f1581f347c"
+        "d68f45b8254f19a2f3214a85471e24f1581f347c",
+        "90317b513b0533ac4206340d83694132f615b29a"
       ],
       "prUrls": [],
       "blockers": [],
       "startedAt": "2026-11-29T16:44:24+09:00",
-      "finishedAt": null,
+      "finishedAt": "2026-11-29T16:49:55+09:00",
       "nextAction": "store의 ACK·CAS·snapshot·retry 경로와 lock/fence 소유권을 표로 고정",
       "startCommit": "69dc67893fea3e68badb87032002aed5fcffaf70",
       "branch": "codex/firstscene-architecture-refactor",
-      "worker": "Codex"
+      "worker": "Codex",
+      "summary": "ACK·스냅샷·backoff·feedback 판단과 effect 순서 분리"
     },
     {
       "id": "RF-06",

@@ -93,3 +93,13 @@
 - **복구** 첫 lint에서 기존 prefsFromDto import가 남아 제거한 뒤 전체 정적 검사와 단위 179건이 통과했습니다.
 - **증거** RF03-EV-001, RF03-EV-002, RF03-EV-003, RF03-EV-004 · INV-03, INV-04, INV-05, INV-06, INV-07, INV-08, INV-10, INV-11, INV-12, INV-13.
 - **다음 작업** RF-03. rf03-integration 실행 결과에서 ACK·DB receipt·세대·피드백과 브라우저 재실행 확인
+
+## RF-03 — Reading Sync 내부 책임 분리 / 2026-11-29T16:49:55+09:00
+
+- 상태는 DONE입니다. 시작 기준 `69dc67893fea`, 코드 `90317b513b05`입니다.
+- **동기화 책임** ACK, epoch 채택, completion 이후 anchor 비교와 retry/feedback 정책은 입력으로 결과를 반환합니다. store가 publish·lock·저장·실행 순서를 계속 소유합니다.
+- **데이터 계약** 저장 키·v1 본문·상한·30일 유효기간·OpenAPI 생성물과 단일 store를 유지합니다. 기존 persisted/legacy fixture와 409, 지연 ACK, 마커 복구를 실행했습니다.
+- **한계와 수행 범위** 격리 브라우저 프로필 강제 종료와 bfcache는 실기기 장애와 별도입니다. Codex가 구현 및 검증했습니다.
+- **변경 경로** `apps/web/features/reading-sync/reconciliation.ts`, `apps/web/features/reading-sync/retry-policy.ts`, `apps/web/features/reading-sync/store.ts`, `contracts/reading-sync-state.md`, `tests/unit/reading-sync.test.ts`, `tests/unit/sync-reconciliation.test.ts`.
+- **증거** RF03-EV-001, RF03-EV-002, RF03-EV-003, RF03-EV-004, RF03-EV-005, RF03-EV-006 · INV-03, INV-04, INV-05, INV-06, INV-07, INV-08, INV-10, INV-11, INV-12, INV-13.
+- **다음 작업** RF-06. 화면별 구독·명령 inventory 후 단일 store의 권한과 수명주기를 보존하며 facade 정리
