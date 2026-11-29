@@ -5,14 +5,17 @@
   "lastVerifiedCodeCommit": "44b094a68b9caa2a3cc37e9fe554f68089e40142",
   "lastCompletedTask": "RF-09",
   "currentTask": "RF-99",
-  "currentSubstep": null,
+  "currentSubstep": "PR CI의 계측과 최종 보고서",
   "remainingTasks": [
     "RF-99"
   ],
-  "nextAction": "최종 코드에서 전체 CI·컨테이너·시각 검수, 원장 감사, PR CI 및 최종 보고",
-  "lastCommand": "CI=true FIRSTSCENE_CI_DISPOSABLE=1 FIRSTSCENE_LINUX_WEBKIT=1 node tools/database/ci-run.mjs pnpm check:ci",
+  "nextAction": "gh run view 46240963263에서 검증 완료를 확인하고 allowlisted 요약과 실제 tree를 대조한 뒤 보고서와 종료 감사를 커밋",
+  "lastCommand": "pnpm docs:export",
   "lastResult": "PASS",
-  "pendingValidation": [],
+  "pendingValidation": [
+    "PR #35 Actions exact synthetic merge CI and full Docker smoke output",
+    "final report + closed ledger audit + push and verify final record-only head"
+  ],
   "blockers": [],
-  "updatedAt": "2026-11-29T17:14:42+09:00"
+  "updatedAt": "2026-11-29T17:17:44+09:00"
 }

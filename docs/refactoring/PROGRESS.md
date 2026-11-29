@@ -14,8 +14,8 @@
 | RF-04 | 효과별 Motion Policy | DONE | P2 | 4/4 | `06fdf22`, [PR](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35) | 기존 표면별 OS·앱·기기 조건을 재사용 |
 | RF-08 | 디자인 시스템 계약 갱신 | DONE | P3 | 4/4 | `84d6b43`, [PR](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35) | 카드 합성·반응형 이미지·포커스 계약과 기존 export 확인 |
 | RF-09 | 기능 경계 자동 검증 | DONE | P3 | 3/3 | `44b094a`, [PR](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35) | 실제 TS 경계로 순수 판단과 비공개 원문 경로 보호 |
-| RF-99 | 최종 통합 검증 및 누락 감사 | PENDING | P0 | 0/6 | [PR](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35) | 최종 코드에서 전체 CI·컨테이너·시각 검수, 원장 감사, PR CI 및 최종 보고 |
+| RF-99 | 최종 통합 검증 및 누락 감사 | IN_PROGRESS | P0 | 4/6 | `493e49a`, [PR](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35) | 최종 코드에서 전체 CI·컨테이너·시각 검수, 원장 감사, PR CI 및 최종 보고 |
 
-다음 작업은 **RF-99**입니다. 최종 코드에서 전체 CI·컨테이너·시각 검수, 원장 감사, PR CI 및 최종 보고
+다음 작업은 **RF-99**입니다. gh run view 46240963263에서 검증 완료를 확인하고 allowlisted 요약과 실제 tree를 대조한 뒤 보고서와 종료 감사를 커밋
 
 [작업 기록](WORK_LOG.md) · [설계 결정](DECISIONS.md) · [구조 비교](ARCHITECTURE_BEFORE_AFTER.md) · [상태 원장](../../execution/refactoring/tasks.json) · [검증 매트릭스](../../execution/refactoring/verification-matrix.json) · [증거 색인](../../execution/refactoring/evidence-index.json)

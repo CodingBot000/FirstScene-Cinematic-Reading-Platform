@@ -189,3 +189,17 @@
 - **변경 경로** `apps/web/features/reading-sync/retry-policy.ts`, `apps/web/features/reading-sync/store.ts`, `contracts/package-boundaries.json`, `tests/unit/package-boundaries.test.ts`, `tools/check-boundaries.mjs`.
 - **증거** RF09-EV-001, RF09-EV-002, RF09-EV-003 · INV-11, INV-12, INV-13.
 - **다음 작업** RF-99. 최종 코드에서 전체 CI·컨테이너·시각 검수, 원장 감사, PR CI 및 최종 보고
+
+## RF-99 — 최종 통합 검증 및 누락 감사 / 2026-11-29T17:14:42+09:00
+
+- 상태는 IN_PROGRESS입니다. 기준은 `4c388c651aa9`입니다.
+- 수락 기준은 RF99-A, RF99-B, RF99-C, RF99-D, RF99-E, RF99-F입니다. 최종 코드에서 전체 CI·컨테이너·시각 검수, 원장 감사, PR CI 및 최종 보고부터 진행합니다.
+
+## RF-99 — 최종 통합 검증 및 누락 감사 / 2026-11-29T17:17:44+09:00
+
+- 상태는 IN_PROGRESS입니다. 시작 기준 `4c388c651aa9`, 코드 `493e49a21ed5`입니다.
+- **통합 검증** 로컬 도구로 전체 19개와 컨테이너 13건이 통과했습니다. 시각 104장 중 동일 해시인 43장 기존 관찰 연결, 61장 열람 및 기준과 달라진 7장 확대 비교를 했습니다. 현재 fingerprint 검증에서도 통과했습니다.
+- **검토 범위** 합성 DB와 QA 브라우저만 사용했습니다. GitHub 초안의 검사와 최종 소스 증거 연결을 계속합니다.
+- **변경 경로** `docs/public/architecture.md`, `docs/public/case-study.md`, `docs/public/runbook.md`, `PROGRESS.md`, `RELEASE_REPORT.md`, `execution/refactoring/audit.mjs`.
+- **증거** RF99-EV-001, RF99-EV-002, RF99-EV-003, RF99-EV-004, RF99-EV-005 · INV-01, INV-02, INV-03, INV-04, INV-05, INV-06, INV-07, INV-08, INV-09, INV-10, INV-11, INV-12, INV-13.
+- **다음 작업** RF-99. gh run view 46240963263에서 검증 완료를 확인하고 allowlisted 요약과 실제 tree를 대조한 뒤 보고서와 종료 감사를 커밋
