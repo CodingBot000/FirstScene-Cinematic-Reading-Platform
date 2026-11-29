@@ -797,6 +797,90 @@
       "artifactSha256": "335267014c60316747f1507d9f085cf9f19d0ecbb93b9d543a425e3545d2d6a5",
       "ciRunUrl": null,
       "limitations": []
+    },
+    {
+      "evidenceId": "RF03-EV-001",
+      "taskId": "RF-03",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "69dc67893fea3e68badb87032002aed5fcffaf70",
+      "sourceTreeFingerprint": "252a5b68fb4dfeb047fc301ca6609e715988cf38",
+      "command": "pnpm test:unit tests/unit/reading-sync.test.ts tests/unit/reading-selectors.test.ts tests/unit/local-preferences.test.ts",
+      "testNames": [
+        "reading-sync, local-preferences, selectors"
+      ],
+      "startedAt": "2026-11-29T07:43:49Z",
+      "finishedAt": "2026-11-29T07:43:49Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "변경 전 44건 PASS.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf03-before.log",
+      "artifactSha256": "8cbbcd198f2f87744a03bc3f94a1b3f85305d048dbb9de1ef0436ca2d127fb15",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF03-EV-002",
+      "taskId": "RF-03",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "54e94deb7673de7a980872247190b5e2bd582a8d",
+      "sourceTreeFingerprint": "f02c0fc17bc114db3d5dc2208ed042d39f2f4c3c",
+      "command": "pnpm test:unit tests/unit/reading-sync.test.ts tests/unit/sync-reconciliation.test.ts tests/unit/local-preferences.test.ts tests/unit/reading-selectors.test.ts",
+      "testNames": [
+        "sync-reconciliation and store cases"
+      ],
+      "startedAt": "2026-11-29T07:45:28Z",
+      "finishedAt": "2026-11-29T07:45:29Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "46건 PASS. 낮은 revision, ACK scope, operation ID 보존 직접 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf03-ack.log",
+      "artifactSha256": "0236462f08220bea67c84d432f8a1996550d9adf6af4e7f0252cff7e82fb6aeb",
+      "ciRunUrl": null,
+      "limitations": []
     }
   ]
 }

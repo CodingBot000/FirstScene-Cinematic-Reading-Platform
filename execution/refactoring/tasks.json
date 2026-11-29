@@ -266,7 +266,7 @@
       "title": "Reading Sync 내부 책임 분리",
       "priority": "P1",
       "severity": "MEDIUM_HIGH",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "RF-01"
       ],
@@ -290,16 +290,27 @@
         "INV-12",
         "INV-13"
       ],
-      "sourceEvidence": [],
+      "sourceEvidence": [
+        "contracts/reading-sync-state.md",
+        "apps/web/features/reading-sync/store.ts"
+      ],
       "decisions": [],
       "changedFiles": [],
-      "testEvidenceIds": [],
-      "codeCommits": [],
+      "testEvidenceIds": [
+        "RF03-EV-001",
+        "RF03-EV-002"
+      ],
+      "codeCommits": [
+        "54e94deb7673de7a980872247190b5e2bd582a8d"
+      ],
       "prUrls": [],
       "blockers": [],
-      "startedAt": null,
+      "startedAt": "2026-11-29T16:44:24+09:00",
       "finishedAt": null,
-      "nextAction": "store의 ACK·CAS·snapshot·retry 경로와 lock/fence 소유권을 표로 고정"
+      "nextAction": "store의 ACK·CAS·snapshot·retry 경로와 lock/fence 소유권을 표로 고정",
+      "startCommit": "69dc67893fea3e68badb87032002aed5fcffaf70",
+      "branch": "codex/firstscene-architecture-refactor",
+      "worker": "Codex"
     },
     {
       "id": "RF-06",

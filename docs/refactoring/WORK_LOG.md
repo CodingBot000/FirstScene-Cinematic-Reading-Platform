@@ -73,3 +73,15 @@
 - **변경 경로** `apps/web/app/discover/_components/Discovery.tsx`, `apps/web/app/discover/page.tsx`, `apps/web/lib/discovery-model.ts`, `tests/e2e/discovery-catalog.spec.ts`, `tests/unit/discovery-model.test.ts`.
 - **증거** RF07-EV-001, RF07-EV-002, RF07-EV-003 · INV-01, INV-02, INV-09, INV-11.
 - **다음 작업** RF-03. store의 ACK·CAS·snapshot·retry 경로와 lock/fence 소유권을 표로 고정
+
+## RF-03 — Reading Sync 내부 책임 분리 / 2026-11-29T16:44:24+09:00
+
+- 상태는 IN_PROGRESS입니다. 기준은 `69dc67893fea`입니다.
+- 수락 기준은 RF03-A, RF03-B, RF03-C, RF03-D, RF03-E, RF03-F입니다. store의 ACK·CAS·snapshot·retry 경로와 lock/fence 소유권을 표로 고정부터 진행합니다.
+
+## RF-03 — Reading Sync 내부 책임 분리 / 2026-11-29T16:45:48+09:00
+
+- 상태는 IN_PROGRESS입니다. 시작 기준 `69dc67893fea`, 코드 `54e94deb7673`입니다.
+- **부분 체크포인트** ACK 검증, revision 비교와 최신 의도 분리에서 46개 표적 단위 검사를 확인했습니다. snapshot 채택의 epoch 비교와 완료 뒤 재독 비교는 순수 함수로 이동했습니다. await, 큐, 저장, notify는 store에 유지합니다.
+- **증거** RF03-EV-001, RF03-EV-002 · INV-03, INV-04, INV-05, INV-06, INV-07, INV-08, INV-10, INV-11, INV-12, INV-13.
+- **다음 작업** RF-03. 5xx와 409를 구별하는 새 회귀를 실행한 뒤 순수 retry 정책을 추출
