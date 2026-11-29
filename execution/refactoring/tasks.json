@@ -600,7 +600,7 @@
       "title": "기능 경계 자동 검증",
       "priority": "P3",
       "severity": "LOW",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "RF-02",
         "RF-03",
@@ -636,7 +636,8 @@
       ],
       "testEvidenceIds": [
         "RF09-EV-001",
-        "RF09-EV-002"
+        "RF09-EV-002",
+        "RF09-EV-003"
       ],
       "codeCommits": [
         "44b094a68b9caa2a3cc37e9fe554f68089e40142"
@@ -646,11 +647,12 @@
       ],
       "blockers": [],
       "startedAt": "2026-11-29T17:03:07+09:00",
-      "finishedAt": null,
+      "finishedAt": "2026-11-29T17:14:42+09:00",
       "nextAction": "실제 import/pure 정책을 검사기에서 고정하고 실패·원복 fixture 확인",
       "startCommit": "e48e6b6cdf8f2201702b937c7109d807f675670b",
       "branch": "codex/firstscene-architecture-refactor",
-      "worker": "Codex"
+      "worker": "Codex",
+      "summary": "실제 TS 경계로 순수 판단과 비공개 원문 경로 보호"
     },
     {
       "id": "RF-99",

@@ -2,20 +2,17 @@
   "planId": "FS-RF-001",
   "baselineCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
   "branch": "codex/firstscene-architecture-refactor",
-  "lastVerifiedCodeCommit": "84d6b431c79e70db6e8779c7b3ddf39fc790f3f9",
-  "lastCompletedTask": "RF-08",
-  "currentTask": "RF-09",
-  "currentSubstep": "exact tree integration and PR checks",
+  "lastVerifiedCodeCommit": "44b094a68b9caa2a3cc37e9fe554f68089e40142",
+  "lastCompletedTask": "RF-09",
+  "currentTask": "RF-99",
+  "currentSubstep": null,
   "remainingTasks": [
-    "RF-09",
     "RF-99"
   ],
-  "nextAction": "현재 후보가 main과 맞는지 확인하고 격리 checkout full CI와 draft PR CI를 실행",
-  "lastCommand": "sh -c pnpm test:unit tests/unit/package-boundaries.test.ts --reporter=verbose && pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+  "nextAction": "최종 코드에서 전체 CI·컨테이너·시각 검수, 원장 감사, PR CI 및 최종 보고",
+  "lastCommand": "CI=true FIRSTSCENE_CI_DISPOSABLE=1 FIRSTSCENE_LINUX_WEBKIT=1 node tools/database/ci-run.mjs pnpm check:ci",
   "lastResult": "PASS",
-  "pendingValidation": [
-    "전체 CI, 외부 소비, production build와 컨테이너 smoke"
-  ],
+  "pendingValidation": [],
   "blockers": [],
-  "updatedAt": "2026-11-29T17:05:02+09:00"
+  "updatedAt": "2026-11-29T17:14:42+09:00"
 }

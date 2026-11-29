@@ -179,3 +179,13 @@
 
 - 검증용 초안 [PR #35](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35)를 공개 기준 `7525576`에 열었습니다. 운영에 병합하거나 배포하지 않았습니다.
 - 읽기 전용 감사에서 기준선 성능·시각 초기 실패의 환경 설명과 RF-09 중간 변경 경로 연결이 빠진 것을 확인해 원장에 보완했습니다. 이 감사는 기존 수락 결과나 변경 기준을 완화하지 않습니다.
+
+## RF-09 — 기능 경계 자동 검증 / 2026-11-29T17:14:42+09:00
+
+- 상태는 DONE입니다. 시작 기준 `e48e6b6cdf8f`, 코드 `44b094a68b9c`입니다.
+- **경계 동작** 의도한 위반 두 가지가 기존 검사에서 통과해 수정 전 fixture가 실패했습니다. 신규 순수성, 원문 직접 import 경로와 대표 기존 server-only·sync private 조건을 각각 검출하도록 변경했습니다.
+- **계약** TypeScript module resolution을 계속 사용합니다. CSS·실제 renderer·네트워크 순서와 생성 계약을 그대로 둡니다. store가 전송 오류에서 검증된 필드만 추출합니다.
+- **통합 확인** 정상 소스 및 생성 계약·production build·외부 소비와 로컬 전체 19개 검사가 통과했습니다. 코드와 동일한 트리의 컨테이너와 원격 상태는 RF-99에 연결합니다.
+- **변경 경로** `apps/web/features/reading-sync/retry-policy.ts`, `apps/web/features/reading-sync/store.ts`, `contracts/package-boundaries.json`, `tests/unit/package-boundaries.test.ts`, `tools/check-boundaries.mjs`.
+- **증거** RF09-EV-001, RF09-EV-002, RF09-EV-003 · INV-11, INV-12, INV-13.
+- **다음 작업** RF-99. 최종 코드에서 전체 CI·컨테이너·시각 검수, 원장 감사, PR CI 및 최종 보고

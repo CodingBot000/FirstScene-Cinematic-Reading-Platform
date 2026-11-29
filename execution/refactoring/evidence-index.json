@@ -1811,6 +1811,46 @@
       "artifactSha256": "ab05c2d8470bc4e5265bf3bd8fedf8f02261cffad6100e90e9690edf0db3665c",
       "ciRunUrl": null,
       "limitations": []
+    },
+    {
+      "evidenceId": "RF09-EV-003",
+      "taskId": "RF-09",
+      "acceptanceIds": [
+        "RF09-C"
+      ],
+      "invariants": [
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "0c3e2c4f8069a8d2d96dd471f0afdb2823997298",
+      "sourceTreeFingerprint": "8c82ce2edfc22ac2d8577ae8922ea757d5527f70",
+      "command": "CI=true FIRSTSCENE_CI_DISPOSABLE=1 FIRSTSCENE_LINUX_WEBKIT=1 node tools/database/ci-run.mjs pnpm check:ci",
+      "testNames": [
+        "check:boundaries",
+        "check:generated-contracts",
+        "full CI 19 groups",
+        "external package smoke"
+      ],
+      "startedAt": "2026-11-29T08:05:43.966Z",
+      "finishedAt": "2026-11-29T08:14:09.577Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "경계·생성 계약, 타입, production 빌드, 5개 패키지 및 전체 19개 그룹 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf09-ci-local.json",
+      "artifactSha256": "e7d33ddd5ed24eb7cb03f8d56c0ed339860d0dc8b255af0323cebcabdf879ff8",
+      "ciRunUrl": null,
+      "limitations": []
     }
   ]
 }

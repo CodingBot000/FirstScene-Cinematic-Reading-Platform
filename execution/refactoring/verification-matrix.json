@@ -339,8 +339,10 @@
     },
     "RF09-C": {
       "taskId": "RF-09",
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF09-EV-003"
+      ]
     },
     "RF99-A": {
       "taskId": "RF-99",
@@ -482,8 +484,10 @@
       "taskIds": [
         "RF-09"
       ],
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF09-EV-002"
+      ]
     },
     "V12": {
       "name": "전체 CI와 컨테이너",
