@@ -604,7 +604,9 @@
       "artifactPathOrUrl": "artifacts/private/refactoring/baseline.log",
       "artifactSha256": "12f84888739b225d33a799f14717e0f77fff9c6759ed0989c8813c856fc5b632",
       "ciRunUrl": null,
-      "limitations": []
+      "limitations": [
+        "고정 Docker QA 태그의 이미지 ID가 동시 준비 중 바뀌었다. 영향을 받은 두 검사만 동일 소스에서 다시 실행했다. RF00-EV-006 참조."
+      ]
     },
     {
       "evidenceId": "RF00-EV-006",

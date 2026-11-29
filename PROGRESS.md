@@ -42,3 +42,7 @@
 | P09-T01 외부 배포 환경·권한·비용 확인 | BLOCKED_EXTERNAL |
 | P09-T02 대상 DB·앱 실제 배포 | PENDING |
 | P09-T03 공개 smoke·rollback·최종 인계 | PENDING |
+
+## 아키텍처 리팩토링
+
+공개 기준 `7525576`에서 시작한 아키텍처 변경의 진행과 검증은 RF 원장에서 관리합니다. 기존 출시 판정은 기존 원장을 따릅니다. [RF 진행](docs/refactoring/PROGRESS.md) · [검증용 PR](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35)

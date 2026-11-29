@@ -1,5 +1,10 @@
 # FirstScene — QA 및 릴리스 증거
 
+
+## 아키텍처 리팩토링의 기준
+
+공개 main `7525576`에서 기준 Actions 19개와 Docker smoke 13건을 확인했습니다. 이 커밋의 GitHub 상태에는 연결된 Vercel 빌드 성공이 있습니다. 이번 아키텍처 변경은 별도 작업 브랜치와 초안 PR에서 검증합니다. 제품의 과거 검증 및 출시 판정과 별도로 기록합니다. [기준 CI](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46173135189) · [리팩토링 검증](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35)
+
 ## PR #23 배포와 자동 검증 기록
 
 2026-11-27에 표지·읽기 시작 전환과 오리지널 장면 슬라이드·완독 도장을 추가했습니다. PR #23의 자동 검사는 19개 그룹과 Docker smoke 13건을 통과했습니다. 같은 파일 트리를 가진 squash 병합 커밋 `e75db43`의 push 검사에서는 WebKit 82건 중 3건이 실패했고 Docker 빌드·smoke가 생략됐습니다. [PR CI](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/45994621453) · [main CI](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/45996711779)

@@ -59,7 +59,9 @@
       "codeCommits": [
         "7525576f64b4501fe73a4c8edcc9863417381538"
       ],
-      "prUrls": [],
+      "prUrls": [
+        "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35"
+      ],
       "blockers": [],
       "startedAt": "2026-11-29T16:30:27+09:00",
       "finishedAt": "2026-11-29T16:31:56+09:00",
@@ -119,7 +121,9 @@
       "codeCommits": [
         "044ca0c8d5839185647ab219c4dd6438f1be0b8f"
       ],
-      "prUrls": [],
+      "prUrls": [
+        "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35"
+      ],
       "blockers": [],
       "startedAt": "2026-11-29T16:31:56+09:00",
       "finishedAt": "2026-11-29T16:36:08+09:00",
@@ -197,7 +201,9 @@
       "codeCommits": [
         "9406fb2d7ab7b8a66bcf56ba137db4043f8be438"
       ],
-      "prUrls": [],
+      "prUrls": [
+        "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35"
+      ],
       "blockers": [],
       "startedAt": "2026-11-29T16:35:49+09:00",
       "finishedAt": "2026-11-29T16:42:00+09:00",
@@ -251,7 +257,9 @@
       "codeCommits": [
         "efc041c86fb5f3ae586dcf7bb9318caed088f59b"
       ],
-      "prUrls": [],
+      "prUrls": [
+        "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35"
+      ],
       "blockers": [],
       "startedAt": "2026-11-29T16:42:00+09:00",
       "finishedAt": "2026-11-29T16:44:24+09:00",
@@ -320,7 +328,9 @@
         "d68f45b8254f19a2f3214a85471e24f1581f347c",
         "90317b513b0533ac4206340d83694132f615b29a"
       ],
-      "prUrls": [],
+      "prUrls": [
+        "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35"
+      ],
       "blockers": [],
       "startedAt": "2026-11-29T16:44:24+09:00",
       "finishedAt": "2026-11-29T16:49:55+09:00",
@@ -383,7 +393,9 @@
       "codeCommits": [
         "11213e9fd1467eeb915065fc3696d9a8844711a1"
       ],
-      "prUrls": [],
+      "prUrls": [
+        "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35"
+      ],
       "blockers": [],
       "startedAt": "2026-11-29T16:49:55+09:00",
       "finishedAt": "2026-11-29T16:53:41+09:00",
@@ -446,7 +458,9 @@
       "codeCommits": [
         "417158688fc00dab02da3f297e1ce30593a694a1"
       ],
-      "prUrls": [],
+      "prUrls": [
+        "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35"
+      ],
       "blockers": [],
       "startedAt": "2026-11-29T16:53:41+09:00",
       "finishedAt": "2026-11-29T16:57:39+09:00",
@@ -509,7 +523,9 @@
       "codeCommits": [
         "06fdf22515390ba8904380c0eac6220aaad692d5"
       ],
-      "prUrls": [],
+      "prUrls": [
+        "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35"
+      ],
       "blockers": [],
       "startedAt": "2026-11-29T16:57:39+09:00",
       "finishedAt": "2026-11-29T17:01:11+09:00",
@@ -567,7 +583,9 @@
       "codeCommits": [
         "84d6b431c79e70db6e8779c7b3ddf39fc790f3f9"
       ],
-      "prUrls": [],
+      "prUrls": [
+        "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35"
+      ],
       "blockers": [],
       "startedAt": "2026-11-29T17:01:11+09:00",
       "finishedAt": "2026-11-29T17:03:07+09:00",
@@ -609,7 +627,13 @@
       "decisions": [
         "docs/refactoring/DECISIONS.md"
       ],
-      "changedFiles": [],
+      "changedFiles": [
+        "apps/web/features/reading-sync/retry-policy.ts",
+        "apps/web/features/reading-sync/store.ts",
+        "contracts/package-boundaries.json",
+        "tests/unit/package-boundaries.test.ts",
+        "tools/check-boundaries.mjs"
+      ],
       "testEvidenceIds": [
         "RF09-EV-001",
         "RF09-EV-002"
@@ -617,7 +641,9 @@
       "codeCommits": [
         "44b094a68b9caa2a3cc37e9fe554f68089e40142"
       ],
-      "prUrls": [],
+      "prUrls": [
+        "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35"
+      ],
       "blockers": [],
       "startedAt": "2026-11-29T17:03:07+09:00",
       "finishedAt": null,
@@ -669,10 +695,19 @@
       ],
       "sourceEvidence": [],
       "decisions": [],
-      "changedFiles": [],
+      "changedFiles": [
+        "docs/public/architecture.md",
+        "docs/public/case-study.md",
+        "docs/public/runbook.md",
+        "PROGRESS.md",
+        "RELEASE_REPORT.md",
+        "execution/refactoring/audit.mjs"
+      ],
       "testEvidenceIds": [],
       "codeCommits": [],
-      "prUrls": [],
+      "prUrls": [
+        "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35"
+      ],
       "blockers": [],
       "startedAt": null,
       "finishedAt": null,

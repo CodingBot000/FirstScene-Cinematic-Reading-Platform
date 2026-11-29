@@ -174,3 +174,8 @@
 - **부분 체크포인트** 순수 policy와 원문 data module의 보호를 추가했습니다. 수정 전 두 negative control이 기대한 실패를 놓쳤고, 새 검사와 원복 확인이 통과했습니다.
 - **증거** RF09-EV-001, RF09-EV-002 · INV-11, INV-12, INV-13.
 - **다음 작업** RF-09. 현재 후보가 main과 맞는지 확인하고 격리 checkout full CI와 draft PR CI를 실행
+
+## RF-99 준비 / 통합 브랜치 확인
+
+- 검증용 초안 [PR #35](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35)를 공개 기준 `7525576`에 열었습니다. 운영에 병합하거나 배포하지 않았습니다.
+- 읽기 전용 감사에서 기준선 성능·시각 초기 실패의 환경 설명과 RF-09 중간 변경 경로 연결이 빠진 것을 확인해 원장에 보완했습니다. 이 감사는 기존 수락 결과나 변경 기준을 완화하지 않습니다.
