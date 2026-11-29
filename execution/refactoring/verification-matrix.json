@@ -325,13 +325,17 @@
     },
     "RF09-A": {
       "taskId": "RF-09",
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF09-EV-002"
+      ]
     },
     "RF09-B": {
       "taskId": "RF-09",
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF09-EV-002"
+      ]
     },
     "RF09-C": {
       "taskId": "RF-09",

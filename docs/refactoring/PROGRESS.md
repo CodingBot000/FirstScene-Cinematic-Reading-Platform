@@ -13,9 +13,9 @@
 | RF-05 | ReaderController 책임 분리 | DONE | P2 | 5/5 | `4171586` | 복원·설정 역할 분리와 기존 Reader/완독 동등성 |
 | RF-04 | 효과별 Motion Policy | DONE | P2 | 4/4 | `06fdf22` | 기존 표면별 OS·앱·기기 조건을 재사용 |
 | RF-08 | 디자인 시스템 계약 갱신 | DONE | P3 | 4/4 | `84d6b43` | 카드 합성·반응형 이미지·포커스 계약과 기존 export 확인 |
-| RF-09 | 기능 경계 자동 검증 | PENDING | P3 | 0/3 | — | 실제 import/pure 정책을 검사기에서 고정하고 실패·원복 fixture 확인 |
+| RF-09 | 기능 경계 자동 검증 | IN_PROGRESS | P3 | 2/3 | `44b094a` | 실제 import/pure 정책을 검사기에서 고정하고 실패·원복 fixture 확인 |
 | RF-99 | 최종 통합 검증 및 누락 감사 | PENDING | P0 | 0/6 | — | 최종 코드에서 전체 CI·컨테이너·시각 검수, 원장 감사, PR CI 및 최종 보고 |
 
-다음 작업은 **RF-09**입니다. 실제 import/pure 정책을 검사기에서 고정하고 실패·원복 fixture 확인
+다음 작업은 **RF-09**입니다. 현재 후보가 main과 맞는지 확인하고 격리 checkout full CI와 draft PR CI를 실행
 
 [작업 기록](WORK_LOG.md) · [설계 결정](DECISIONS.md) · [구조 비교](ARCHITECTURE_BEFORE_AFTER.md) · [상태 원장](../../execution/refactoring/tasks.json) · [검증 매트릭스](../../execution/refactoring/verification-matrix.json) · [증거 색인](../../execution/refactoring/evidence-index.json)

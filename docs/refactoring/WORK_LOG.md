@@ -162,3 +162,15 @@
 - **변경 경로** `apps/ui-lab/src/Components.stories.tsx`, `design/components.yaml`, `docs/02_DESIGN_SYSTEM.md`, `tools/consumer-template/main.tsx`.
 - **증거** RF08-EV-001, RF08-EV-002, RF08-EV-003, RF08-EV-004, RF08-EV-005 · INV-09, INV-10, INV-11, INV-13.
 - **다음 작업** RF-09. 실제 import/pure 정책을 검사기에서 고정하고 실패·원복 fixture 확인
+
+## RF-09 — 기능 경계 자동 검증 / 2026-11-29T17:03:07+09:00
+
+- 상태는 IN_PROGRESS입니다. 기준은 `e48e6b6cdf8f`입니다.
+- 수락 기준은 RF09-A, RF09-B, RF09-C입니다. 실제 import/pure 정책을 검사기에서 고정하고 실패·원복 fixture 확인부터 진행합니다.
+
+## RF-09 — 기능 경계 자동 검증 / 2026-11-29T17:05:02+09:00
+
+- 상태는 IN_PROGRESS입니다. 시작 기준 `e48e6b6cdf8f`, 코드 `44b094a68b9c`입니다.
+- **부분 체크포인트** 순수 policy와 원문 data module의 보호를 추가했습니다. 수정 전 두 negative control이 기대한 실패를 놓쳤고, 새 검사와 원복 확인이 통과했습니다.
+- **증거** RF09-EV-001, RF09-EV-002 · INV-11, INV-12, INV-13.
+- **다음 작업** RF-09. 현재 후보가 main과 맞는지 확인하고 격리 checkout full CI와 draft PR CI를 실행

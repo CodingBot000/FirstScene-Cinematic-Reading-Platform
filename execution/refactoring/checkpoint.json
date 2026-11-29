@@ -5,15 +5,17 @@
   "lastVerifiedCodeCommit": "84d6b431c79e70db6e8779c7b3ddf39fc790f3f9",
   "lastCompletedTask": "RF-08",
   "currentTask": "RF-09",
-  "currentSubstep": null,
+  "currentSubstep": "exact tree integration and PR checks",
   "remainingTasks": [
     "RF-09",
     "RF-99"
   ],
-  "nextAction": "실제 import/pure 정책을 검사기에서 고정하고 실패·원복 fixture 확인",
-  "lastCommand": "sh -c pnpm storybook:build && node artifacts/private/refactoring/lab-browser.mjs && node tools/database/ci-run.mjs pnpm pack:smoke && node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/design-system.spec.ts tests/e2e/a11y.spec.ts",
+  "nextAction": "현재 후보가 main과 맞는지 확인하고 격리 checkout full CI와 draft PR CI를 실행",
+  "lastCommand": "sh -c pnpm test:unit tests/unit/package-boundaries.test.ts --reporter=verbose && pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
   "lastResult": "PASS",
-  "pendingValidation": [],
+  "pendingValidation": [
+    "전체 CI, 외부 소비, production build와 컨테이너 smoke"
+  ],
   "blockers": [],
-  "updatedAt": "2026-11-29T17:03:07+09:00"
+  "updatedAt": "2026-11-29T17:05:02+09:00"
 }

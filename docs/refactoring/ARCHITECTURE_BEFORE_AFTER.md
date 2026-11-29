@@ -72,3 +72,9 @@
 | 홈 장면 연출 및 포털 | OS 감소 시 미실행. 앱 읽기 설정과 독립 | 1024×700 이상 정밀 포인터. 실제 WebGL2 지원과 포털의 보이는 상태는 어댑터가 검사 | GSAP/WebGL 지연 로딩. 각 renderer의 세대, 해제, GPU/context 관리. 화면 밖/숨김에서 포털 RAF 0, 정적 SSR 커버 대체 |
 
 `motion-policy.ts`는 앱에서 중복된 기준과 미디어 질의를 소유한다. 렌더러는 기존 브라우저 효과를 독립적으로 실행·취소한다. 패키지 Reader의 표면별 설명은 [패키지 아키텍처](../public/architecture.md)에 연결한다. 제어 변경과 화면 상태는 `story-motion`, `creative-showcase`, `portal-lifecycle.chromium`, `renderer` 및 `completion` 브라우저 검사로 다룬다.
+
+## 자동 경계 검사
+
+`contracts/package-boundaries.json`이 순수 카탈로그·탐색·모션·동기화 판단 파일과 허용 입력을 선언한다. 같은 TypeScript resolver가 실제 모듈, alias, subpath, re-export 및 dynamic import를 해석한다. 순수 정책은 지정된 도메인 타입, 같은 순수 모듈, 메타데이터와 생성 검증 계약에 의존한다. 직접 fetch·브라우저 storage·DOM·타이머 및 내부 시간·난수 호출은 검사에서 실패한다. retry 정책은 전송 오류의 불변 필드만 받으며 HTTP 어댑터 인스턴스를 읽지 않는다. 기존 feature cycle과 reading-sync 내부 접근 검사는 계속 적용된다. 고전 원문과 에셋 매니페스트의 JSON 직접 참조도 클라이언트 경로에서 차단된다.
+
+임시 fixture에서 허용되는 type-only alias와 메타데이터를 통과시켰다. UI 타입, 허용되지 않은 런타임 re-export, fetch 및 Date.now, 클라이언트의 간접 원문 dynamic import와 기존 서버·sync 내부 접근은 각 위반 메시지로 실패한다. [검사 코드](../../tools/check-boundaries.mjs) · [회귀 사례](../../tests/unit/package-boundaries.test.ts)

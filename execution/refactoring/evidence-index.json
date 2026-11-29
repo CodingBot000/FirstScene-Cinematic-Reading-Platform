@@ -1730,6 +1730,85 @@
       "artifactSha256": "8dd8ef5ec4f2d844fc5aa6ad2a2fb3165e2ffd01846162d5186a01b3c844b4a5",
       "ciRunUrl": null,
       "limitations": []
+    },
+    {
+      "evidenceId": "RF09-EV-001",
+      "taskId": "RF-09",
+      "acceptanceIds": [
+        "RF09-B"
+      ],
+      "invariants": [
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "FAIL",
+      "sourceCommit": "e48e6b6cdf8f2201702b937c7109d807f675670b",
+      "sourceTreeFingerprint": "98bd0e52e635e3fe687b67edd01a3c3599bf5758",
+      "command": "pnpm test:unit tests/unit/package-boundaries.test.ts",
+      "testNames": [
+        "pure web policy and raw manuscript client import"
+      ],
+      "startedAt": "2026-11-29T08:03:32Z",
+      "finishedAt": "2026-11-29T08:03:32Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 1,
+      "expected": null,
+      "observed": "기존 검사기로 두 신규 위반이 조용히 허용되어 검출을 기대한 두 fixture 실패.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf09-red.log",
+      "artifactSha256": "f27d20a5be24fd5ee55238ac5c5b4dde416fab20041e1bcb2a560114dbc05a6d",
+      "ciRunUrl": null,
+      "limitations": [
+        "신규 fixture 기대값만 기준 코드에 적용."
+      ]
+    },
+    {
+      "evidenceId": "RF09-EV-002",
+      "taskId": "RF-09",
+      "acceptanceIds": [
+        "RF09-A",
+        "RF09-B"
+      ],
+      "invariants": [
+        "INV-11",
+        "INV-12",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "44b094a68b9caa2a3cc37e9fe554f68089e40142",
+      "sourceTreeFingerprint": "4158043201a7f359c71d40ecbab7cf4abf896e12",
+      "command": "sh -c pnpm test:unit tests/unit/package-boundaries.test.ts --reporter=verbose && pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "seven positive and negative TS graph fixtures",
+        "185 unit cases",
+        "boundaries and generated contracts"
+      ],
+      "startedAt": "2026-11-29T08:04:09Z",
+      "finishedAt": "2026-11-29T08:04:22Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "새 순수/원문 보호와 기존 server-only·cycle·sync 규칙 검출. 정상 소스 원복 PASS.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf09-static.log",
+      "artifactSha256": "ab05c2d8470bc4e5265bf3bd8fedf8f02261cffad6100e90e9690edf0db3665c",
+      "ciRunUrl": null,
+      "limitations": []
     }
   ]
 }
