@@ -131,7 +131,7 @@
       "title": "콘텐츠 카탈로그 도메인 경계",
       "priority": "P1",
       "severity": "MEDIUM_HIGH",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "RF-00"
       ],
@@ -150,19 +150,59 @@
         "INV-11",
         "INV-12"
       ],
-      "sourceEvidence": [],
-      "decisions": [],
-      "changedFiles": [],
-      "testEvidenceIds": [],
-      "codeCommits": [],
+      "sourceEvidence": [
+        "apps/web/lib/catalog-model.ts",
+        "apps/web/lib/catalog.ts",
+        "apps/web/lib/discovery-model.ts",
+        "apps/web/lib/classic-content.ts",
+        "contracts/api.openapi.yaml"
+      ],
+      "decisions": [
+        "docs/refactoring/ARCHITECTURE_BEFORE_AFTER.md"
+      ],
+      "changedFiles": [
+        "apps/web/app/classics/[id]/page.tsx",
+        "apps/web/app/discover/_components/Discovery.tsx",
+        "apps/web/app/discover/page.tsx",
+        "apps/web/app/page.tsx",
+        "apps/web/app/read/[storyId]/_components/ReaderController.tsx",
+        "apps/web/app/read/[storyId]/page.tsx",
+        "apps/web/app/stories/[storyId]/page.tsx",
+        "apps/web/components/ClassicCard.tsx",
+        "apps/web/components/PreviewCollection.tsx",
+        "apps/web/components/preview/PreviewNotice.tsx",
+        "apps/web/components/story-card-props.ts",
+        "apps/web/features/completion/CompletionPanel.tsx",
+        "apps/web/lib/catalog-model.ts",
+        "apps/web/lib/catalog.ts",
+        "apps/web/lib/discovery-model.ts",
+        "apps/web/lib/preview-catalog.ts",
+        "tests/api/state.spec.ts",
+        "tests/e2e/public.spec.ts",
+        "tests/unit/catalog-model.test.ts",
+        "tests/unit/classic-catalog.test.ts",
+        "tests/unit/discovery-model.test.ts"
+      ],
+      "testEvidenceIds": [
+        "RF02-EV-001",
+        "RF02-EV-002",
+        "RF02-EV-003",
+        "RF02-EV-004",
+        "RF02-EV-005",
+        "RF02-EV-006"
+      ],
+      "codeCommits": [
+        "9406fb2d7ab7b8a66bcf56ba137db4043f8be438"
+      ],
       "prUrls": [],
       "blockers": [],
       "startedAt": "2026-11-29T16:35:49+09:00",
-      "finishedAt": null,
+      "finishedAt": "2026-11-29T16:42:00+09:00",
       "nextAction": "원본 3종의 ID·기능과 라우팅 판별을 대조하고 메타데이터와 카드 표현을 분리",
       "startCommit": "8d33eeeee7df05ae00999988853df79c526051fc",
       "branch": "codex/firstscene-architecture-refactor",
-      "worker": "Codex"
+      "worker": "Codex",
+      "summary": "공통 작품 판별·정적 params와 검색 입력 분리"
     },
     {
       "id": "RF-07",

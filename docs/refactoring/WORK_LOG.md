@@ -39,3 +39,14 @@
 - **변경 경로** `apps/web/app/settings/_components/SettingsPanel.tsx`, `apps/web/features/reading-sync/reading-view.ts`, `apps/web/features/reading-sync/store.ts`, `contracts/reading-sync-state.md`, `docs/adr/0003-deletion-generations.md`, `tests/unit/reading-sync.test.ts`.
 - **증거** RF01-EV-001, RF01-EV-002, RF01-EV-003, RF01-EV-004 · INV-03, INV-04, INV-05, INV-06, INV-07.
 - **다음 작업** RF-02. 원본 3종의 ID·기능과 라우팅 판별을 대조하고 메타데이터와 카드 표현을 분리
+
+## RF-02 — 콘텐츠 카탈로그 도메인 경계 / 2026-11-29T16:42:00+09:00
+
+- 상태는 DONE입니다. 시작 기준 `8d33eeeee7df`, 코드 `9406fb2d7ab7`입니다.
+- **문제와 변경** 리더와 소개에서 판별 순서가 다르고 검색이 UI 카드 props를 받았습니다. 기존 원본 3종에서 메타데이터를 투영하고 모든 읽기 경로에 공통 ID 판별을 적용했습니다.
+- **대안** 원고 타입을 합치거나 새 workspace package를 만들지 않고 앱에 메타데이터 정책만 추가했습니다. 앱 어댑터가 기존 카드 props를 조합합니다.
+- **실패와 재검증** 타깃 프로젝트는 exactOptionalPropertyTypes를 사용해 추천 전달의 undefined를 명시했습니다. 진단용 Playwright 스크립트는 워크스페이스 직접 의존성인 @playwright/test를 써서 실행했습니다.
+- **수행 범위** 기준 데이터와 링크/모션 그대로 Codex가 구현·검증했습니다. 성능 우위는 평가하지 않았습니다.
+- **변경 경로** `apps/web/app/classics/[id]/page.tsx`, `apps/web/app/discover/_components/Discovery.tsx`, `apps/web/app/discover/page.tsx`, `apps/web/app/page.tsx`, `apps/web/app/read/[storyId]/_components/ReaderController.tsx`, `apps/web/app/read/[storyId]/page.tsx`, `apps/web/app/stories/[storyId]/page.tsx`, `apps/web/components/ClassicCard.tsx`, `apps/web/components/PreviewCollection.tsx`, `apps/web/components/preview/PreviewNotice.tsx`, `apps/web/components/story-card-props.ts`, `apps/web/features/completion/CompletionPanel.tsx`, `apps/web/lib/catalog-model.ts`, `apps/web/lib/catalog.ts`, `apps/web/lib/discovery-model.ts`, `apps/web/lib/preview-catalog.ts`, `tests/api/state.spec.ts`, `tests/e2e/public.spec.ts`, `tests/unit/catalog-model.test.ts`, `tests/unit/classic-catalog.test.ts`, `tests/unit/discovery-model.test.ts`.
+- **증거** RF02-EV-001, RF02-EV-002, RF02-EV-003, RF02-EV-004, RF02-EV-005, RF02-EV-006 · INV-01, INV-02, INV-09, INV-10, INV-11, INV-12.
+- **다음 작업** RF-07. 중복 query의 SSR/브라우저 차이를 재현하고 공통 정규화에 연결

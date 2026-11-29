@@ -22,3 +22,13 @@
 - 삭제와 저장 정합성은 `reading-sync.test.ts`, `sync.spec.ts`, `deletion.spec.ts`, `reading-recovery.chromium.spec.ts`, `tests/api`와 격리 DB에 연결한다.
 - 홈·탐색·상세·본문·서재·설정의 production 렌더는 기존 시각 캡처와 비교한다. 모션·성능·접근성은 현행 기준과 검증 도구를 사용한다.
 - 경계·계약·패키지 독립성은 `check:boundaries`, `check:generated-contracts`, `storybook:build`, `pack:smoke`로 확인한다. GitHub는 전체 CI와 컨테이너 검사를 별도로 실행한다.
+
+## 카탈로그와 라우팅
+
+| 유형 | 메타데이터 원본과 카탈로그 입력 | 원문·표지 | 제공 기능 |
+|---|---|---|---|
+| 오리지널 2편 | 검증된 Story에서 ID·제목·요약·장르·태그·표지 ID를 투영 | 컴파일 원고와 기존 반응형 매니페스트 | 소개 및 읽기, 전환·본문 연출, 기록·북마크·완독 |
+| 고전 20편 | 고전 원장에서 ID·제목·요약·저자만 투영 | 서버 전용 지연 로더, 출처 원장과 고전 표지 매니페스트 | 소개 및 일반 읽기, 설정 공유·읽기 시작 전환, 기존 주소 308 |
+| 예정작 34편 | 콘셉트와 장르 컬렉션을 `preview`로 분류 | 기존 콘셉트 표지와 안내 | 안내 대화상자, 직접 소개·본문 접근은 404 |
+
+`catalog.ts`의 서버 조합 → `catalog-model.ts`의 타입 및 ID 검사 → 공개 경로가 같은 resolver로 이어진다. 검색은 메타데이터를 받고, `story-card-props.ts`는 메타데이터와 화면용 표지를 UI props로 조합한다. 오리지널과 고전은 같은 정적 params를 사용한다. 고전 본문과 출처는 리더 쪽 서버 로더가 참조하며 탐색에 포함하지 않는다. 기존 서버 기록 허용 범위는 오리지널 ID로 유지된다. 경로·CTA 확인은 `public.spec.ts`, `public-domain-classics.spec.ts`, `discovery-catalog.spec.ts`에 있다.

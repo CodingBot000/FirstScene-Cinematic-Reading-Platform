@@ -2,12 +2,11 @@
   "planId": "FS-RF-001",
   "baselineCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
   "branch": "codex/firstscene-architecture-refactor",
-  "lastVerifiedCodeCommit": "044ca0c8d5839185647ab219c4dd6438f1be0b8f",
-  "lastCompletedTask": "RF-01",
-  "currentTask": "RF-02",
+  "lastVerifiedCodeCommit": "9406fb2d7ab7b8a66bcf56ba137db4043f8be438",
+  "lastCompletedTask": "RF-02",
+  "currentTask": "RF-07",
   "currentSubstep": null,
   "remainingTasks": [
-    "RF-02",
     "RF-07",
     "RF-03",
     "RF-06",
@@ -17,10 +16,10 @@
     "RF-09",
     "RF-99"
   ],
-  "nextAction": "원본 3종의 ID·기능과 라우팅 판별을 대조하고 메타데이터와 카드 표현을 분리",
-  "lastCommand": "sh -c pnpm build && node tools/prepare-linux-webkit.mjs && pnpm db:ci:up && node tools/database/ci-run.mjs pnpm db:prepare-test && node tools/database/ci-run.mjs pnpm db:ci:verify && node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/deletion.spec.ts tests/e2e/sync.spec.ts && node tools/database/ci-run.mjs pnpm test:e2e:webkit -- tests/e2e/deletion.spec.ts tests/e2e/sync.spec.ts",
+  "nextAction": "중복 query의 SSR/브라우저 차이를 재현하고 공통 정규화에 연결",
+  "lastCommand": "node tools/database/ci-run.mjs node artifacts/private/refactoring/catalog-browser.mjs",
   "lastResult": "PASS",
   "pendingValidation": [],
   "blockers": [],
-  "updatedAt": "2026-11-29T16:36:08+09:00"
+  "updatedAt": "2026-11-29T16:42:00+09:00"
 }

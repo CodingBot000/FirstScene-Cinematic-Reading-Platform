@@ -322,6 +322,255 @@
       "artifactSha256": "c826c0dc3e04905a3a995304fa7f16ac6a5d8aca86beb68dfeeb992d87efa9f7",
       "ciRunUrl": null,
       "limitations": []
+    },
+    {
+      "evidenceId": "RF02-EV-001",
+      "taskId": "RF-02",
+      "acceptanceIds": [
+        "RF02-A",
+        "RF02-D",
+        "RF02-E"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "9406fb2d7ab7b8a66bcf56ba137db4043f8be438",
+      "sourceTreeFingerprint": "10c757c2704738cc198f368c0c0b70bcee4d9bd3",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "Vitest 175 cases",
+        "boundaries",
+        "generated contracts",
+        "lint",
+        "typecheck"
+      ],
+      "startedAt": "2026-11-29T07:38:43Z",
+      "finishedAt": "2026-11-29T07:38:57Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "메타데이터 공통 타입과 server-only 검사 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf02-static.log",
+      "artifactSha256": "c0c12081c766dcc555d7e8ecf5f157f129bfd2d3c8d99bc7f45bb71c22f40ecd",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF02-EV-002",
+      "taskId": "RF-02",
+      "acceptanceIds": [
+        "RF02-A",
+        "RF02-E"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "9406fb2d7ab7b8a66bcf56ba137db4043f8be438",
+      "sourceTreeFingerprint": "10c757c2704738cc198f368c0c0b70bcee4d9bd3",
+      "command": "pnpm test:unit tests/unit/catalog-model.test.ts tests/unit/discovery-model.test.ts tests/unit/classic-catalog.test.ts",
+      "testNames": [
+        "catalog-model.test.ts",
+        "discovery-model.test.ts",
+        "classic-catalog.test.ts"
+      ],
+      "startedAt": "2026-11-29T07:39:41Z",
+      "finishedAt": "2026-11-29T07:39:41Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "실제 56개 ID·22개 params, 고전 원고 20개 lazy loader 정합, 합성 중복·불일치·0/1/여러 편 10건.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf02-catalog-units.log",
+      "artifactSha256": "1210724c5594f7ae8f72010c9a2c2c39243982ea11a3d770bb03b54c8a0fda65",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF02-EV-003",
+      "taskId": "RF-02",
+      "acceptanceIds": [
+        "RF02-B",
+        "RF02-C",
+        "RF02-D"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "9406fb2d7ab7b8a66bcf56ba137db4043f8be438",
+      "sourceTreeFingerprint": "10c757c2704738cc198f368c0c0b70bcee4d9bd3",
+      "command": "sh -c pnpm build && node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/public.spec.ts tests/e2e/public-domain-classics.spec.ts tests/e2e/discovery-catalog.spec.ts tests/e2e/story-motion.spec.ts && node tools/database/ci-run.mjs pnpm test:api -- tests/api/maintenance.spec.ts tests/api/state.spec.ts",
+      "testNames": [
+        "public.spec.ts",
+        "public-domain-classics.spec.ts",
+        "discovery-catalog.spec.ts",
+        "story-motion.spec.ts",
+        "maintenance.spec.ts",
+        "state.spec.ts"
+      ],
+      "startedAt": "2026-11-29T07:39:08Z",
+      "finishedAt": "2026-11-29T07:39:38Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "Chromium 21/21, 실제 PostgreSQL API 13/13. SSR/JS-off/DB 중단에서도 공개 본문 유지, 예정·미등록·고전 alias 조건 404, 기존 표지·CTA·기록 권한.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf02-browser.log",
+      "artifactSha256": "73cc00cf14bd8672aa51fd70831f910f1e901acfc8aba85cbda9bb3e4aa6f4ac",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF02-EV-004",
+      "taskId": "RF-02",
+      "acceptanceIds": [
+        "RF02-C",
+        "RF02-D"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "9406fb2d7ab7b8a66bcf56ba137db4043f8be438",
+      "sourceTreeFingerprint": "10c757c2704738cc198f368c0c0b70bcee4d9bd3",
+      "command": "node tools/database/ci-run.mjs node artifacts/private/refactoring/catalog-browser.mjs",
+      "testNames": [
+        "production /discover HTML/RSC/client script and classic detail"
+      ],
+      "startedAt": "2026-11-29T07:41:20Z",
+      "finishedAt": "2026-11-29T07:41:27Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "HTML 99,138 B, RSC 36,227 B, 초기 same-origin JS 11개에서 본문 인용 및 고전 원장 원시 필드 미검출. 모바일 390px 탐색·1440px 고전 상세 실제 화면을 열어 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf02-client.log",
+      "artifactSha256": "d8f0638324bbba6e81f97062dcec17c07ecbc92a85c1c6339d25a312442d0116",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF02-EV-005",
+      "taskId": "RF-02",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "9406fb2d7ab7b8a66bcf56ba137db4043f8be438",
+      "sourceTreeFingerprint": "10c757c2704738cc198f368c0c0b70bcee4d9bd3",
+      "command": null,
+      "testNames": [],
+      "startedAt": "2026-11-29T16:35:49+09:00",
+      "finishedAt": "2026-11-29T16:42:00+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": null,
+      "expected": null,
+      "observed": "검색 입력, 공개 상태별 실제 수량과 선택 표시 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf02-discover-390.png",
+      "artifactSha256": "7a49a0f41dd40085a4ba10b6c5dd6a775683888663f7db192c7753729beb4dd0",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF02-EV-006",
+      "taskId": "RF-02",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-12"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "9406fb2d7ab7b8a66bcf56ba137db4043f8be438",
+      "sourceTreeFingerprint": "10c757c2704738cc198f368c0c0b70bcee4d9bd3",
+      "command": null,
+      "testNames": [],
+      "startedAt": "2026-11-29T16:35:49+09:00",
+      "finishedAt": "2026-11-29T16:42:00+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": null,
+      "expected": null,
+      "observed": "표지 이동 완료 뒤 제목·저자·소개·읽기 CTA 가독성 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf02-classic-1440.png",
+      "artifactSha256": "5fb7b6a0128bbe1c64bffbce17b50bd1b2547a1e2ee690fd49c653db523510d3",
+      "ciRunUrl": null,
+      "limitations": []
     }
   ]
 }
