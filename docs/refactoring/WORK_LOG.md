@@ -133,3 +133,18 @@
 - **변경 경로** `apps/web/app/read/[storyId]/_components/ClassicReader.tsx`, `apps/web/app/read/[storyId]/_components/ReaderController.tsx`, `apps/web/app/read/[storyId]/_components/ReaderSettingsDialog.tsx`, `apps/web/app/read/[storyId]/_components/use-reading-position.ts`, `apps/web/features/completion/CompletionPanel.tsx`.
 - **증거** RF05-EV-001, RF05-EV-002, RF05-EV-003, RF05-EV-004, RF05-EV-005 · INV-02, INV-03, INV-05, INV-08, INV-09, INV-10, INV-11.
 - **다음 작업** RF-04. 각 효과의 OS·사용자 설정·장치 gate와 실행/해제 책임 비교
+
+## RF-04 — 효과별 Motion Policy / 2026-11-29T16:57:39+09:00
+
+- 상태는 IN_PROGRESS입니다. 기준은 `ba653522451f`입니다.
+- 수락 기준은 RF04-A, RF04-B, RF04-C, RF04-D입니다. 각 효과의 OS·사용자 설정·장치 gate와 실행/해제 책임 비교부터 진행합니다.
+
+## RF-04 — 효과별 Motion Policy / 2026-11-29T17:01:11+09:00
+
+- 상태는 DONE입니다. 시작 기준 `ba653522451f`, 코드 `06fdf2251539`입니다.
+- **경계** 모션 정책은 값과 미디어 질의를 반환합니다. CSS와 각 렌더러의 실행·취소·정리는 그대로입니다. 앱 설정을 홈/탐색에 적용하는 변경은 범위에 포함하지 않았습니다.
+- **실행 결과** OS 감소, 애니메이션 지원 여부와 기존 전환을 두 엔진에서 검증했습니다. Chromium에서 포털 생성·해제 반복과 화면 밖 RAF를 확인했습니다.
+- **수행 범위** Codex가 코드 및 시각·브라우저 검증을 수행했습니다. 실제 GPU·사용자 측정과 별개입니다.
+- **변경 경로** `apps/web/components/CinematicPrologue.tsx`, `apps/web/components/CoverPortalLayer.tsx`, `apps/web/components/useCatalogFlip.ts`, `apps/web/features/completion/CompletionPanel.tsx`, `apps/web/features/reading-sync/use-reading-records.ts`, `apps/web/lib/motion-policy.ts`, `tests/unit/motion-policy.test.ts`.
+- **증거** RF04-EV-001, RF04-EV-002, RF04-EV-003, RF04-EV-004 · INV-02, INV-08, INV-09, INV-10, INV-11.
+- **다음 작업** RF-08. 실제 공개 export·props, UI Lab과 외부 tarball 소비 계약 대조

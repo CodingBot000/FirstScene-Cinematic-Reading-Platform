@@ -2,20 +2,19 @@
   "planId": "FS-RF-001",
   "baselineCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
   "branch": "codex/firstscene-architecture-refactor",
-  "lastVerifiedCodeCommit": "417158688fc00dab02da3f297e1ce30593a694a1",
-  "lastCompletedTask": "RF-05",
-  "currentTask": "RF-04",
+  "lastVerifiedCodeCommit": "06fdf22515390ba8904380c0eac6220aaad692d5",
+  "lastCompletedTask": "RF-04",
+  "currentTask": "RF-08",
   "currentSubstep": null,
   "remainingTasks": [
-    "RF-04",
     "RF-08",
     "RF-09",
     "RF-99"
   ],
-  "nextAction": "각 효과의 OS·사용자 설정·장치 gate와 실행/해제 책임 비교",
-  "lastCommand": "node tools/database/ci-run.mjs node tools/performance/collect-browser.mjs",
+  "nextAction": "실제 공개 export·props, UI Lab과 외부 tarball 소비 계약 대조",
+  "lastCommand": "sh -c node tools/database/ci-run.mjs node artifacts/private/refactoring/motion-browser.mjs && node tools/database/ci-run.mjs node tools/performance/collect-browser.mjs",
   "lastResult": "PASS",
   "pendingValidation": [],
   "blockers": [],
-  "updatedAt": "2026-11-29T16:57:39+09:00"
+  "updatedAt": "2026-11-29T17:01:11+09:00"
 }

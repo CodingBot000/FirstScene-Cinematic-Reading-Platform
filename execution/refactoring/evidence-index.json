@@ -1380,6 +1380,167 @@
       "artifactSha256": "3493196fdfb9787f0544bdec7df654b75a4314fa1f225d77d02489bd23c9d8ab",
       "ciRunUrl": null,
       "limitations": []
+    },
+    {
+      "evidenceId": "RF04-EV-001",
+      "taskId": "RF-04",
+      "acceptanceIds": [
+        "RF04-A"
+      ],
+      "invariants": [
+        "INV-02",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "06fdf22515390ba8904380c0eac6220aaad692d5",
+      "sourceTreeFingerprint": "1ef9a2358b80784c2f1f9a30569509f226aecfc0",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "Vitest 182 cases",
+        "motion-policy.test.ts"
+      ],
+      "startedAt": "2026-11-29T07:58:15Z",
+      "finishedAt": "2026-11-29T07:58:28Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "앱 모드/효과 및 OS 조합, 홈 뷰포트와 Flip 진입 사용자 범위.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf04-static.log",
+      "artifactSha256": "2a49d83b913afa4167788c566e1fb62e08fab0d07b47a8a8b2a7154ea95424de",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF04-EV-002",
+      "taskId": "RF-04",
+      "acceptanceIds": [
+        "RF04-A",
+        "RF04-B",
+        "RF04-C",
+        "RF04-D"
+      ],
+      "invariants": [
+        "INV-02",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "06fdf22515390ba8904380c0eac6220aaad692d5",
+      "sourceTreeFingerprint": "1ef9a2358b80784c2f1f9a30569509f226aecfc0",
+      "command": "sh -c pnpm build && node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/creative-showcase.spec.ts tests/e2e/portal-lifecycle.chromium.spec.ts tests/e2e/story-motion.spec.ts tests/e2e/completion.spec.ts && node tools/database/ci-run.mjs pnpm test:e2e:webkit -- tests/e2e/creative-showcase.spec.ts tests/e2e/story-motion.spec.ts tests/e2e/renderer.spec.ts",
+      "testNames": [
+        "creative-showcase",
+        "portal-lifecycle.chromium",
+        "story-motion",
+        "completion",
+        "renderer"
+      ],
+      "startedAt": "2026-11-29T07:58:43Z",
+      "finishedAt": "2026-11-29T07:59:30Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "Chromium 17/17과 고정 Linux WebKit 20/20. 정상/감소 전환, no-JS 키보드, WebGL 미지원, hidden/offscreen 0, 20회 해제, 지연 import, context loss·CSS 대체.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf04-browser.log",
+      "artifactSha256": "295954a668303fc64af8a8d31eaa34f5b5c3917efac00379b9d2b886a8240ce2",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF04-EV-003",
+      "taskId": "RF-04",
+      "acceptanceIds": [
+        "RF04-D"
+      ],
+      "invariants": [
+        "INV-02",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "06fdf22515390ba8904380c0eac6220aaad692d5",
+      "sourceTreeFingerprint": "1ef9a2358b80784c2f1f9a30569509f226aecfc0",
+      "command": "sh -c node tools/database/ci-run.mjs node artifacts/private/refactoring/motion-browser.mjs && node tools/database/ci-run.mjs node tools/performance/collect-browser.mjs",
+      "testNames": [
+        "tools/performance/collect-browser.mjs",
+        "production motion-reduced home"
+      ],
+      "startedAt": "2026-11-29T08:00:12Z",
+      "finishedAt": "2026-11-29T08:00:46Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "감소 모드 1440px 홈 정적 화면 및 에러 0, 두 엔진의 기존 브라우저 성능·자원·수명 기준 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf04-perf-rendered.log",
+      "artifactSha256": "1d175f316012cbb553f7fbabc88f1721e20aec7b73117f61e902cd6ee6b9cc0e",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF04-EV-004",
+      "taskId": "RF-04",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-02",
+        "INV-08",
+        "INV-09",
+        "INV-10",
+        "INV-11"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "06fdf22515390ba8904380c0eac6220aaad692d5",
+      "sourceTreeFingerprint": "1ef9a2358b80784c2f1f9a30569509f226aecfc0",
+      "command": null,
+      "testNames": [],
+      "startedAt": "2026-11-29T16:57:39+09:00",
+      "finishedAt": "2026-11-29T17:01:11+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": null,
+      "expected": null,
+      "observed": "정적 화면에서 제목, 첫 장면 CTA와 커버를 열어 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf04-home-reduced-1440.png",
+      "artifactSha256": "4ea1dcac4c99b9c9b9ebc142baaf852a3f9eed399918fbf51ed47c4bf05dfd7e",
+      "ciRunUrl": null,
+      "limitations": []
     }
   ]
 }

@@ -461,7 +461,7 @@
       "title": "효과별 Motion Policy",
       "priority": "P2",
       "severity": "MEDIUM",
-      "status": "PENDING",
+      "status": "DONE",
       "dependsOn": [
         "RF-02",
         "RF-06",
@@ -480,16 +480,44 @@
         "INV-10",
         "INV-11"
       ],
-      "sourceEvidence": [],
-      "decisions": [],
-      "changedFiles": [],
-      "testEvidenceIds": [],
-      "codeCommits": [],
+      "sourceEvidence": [
+        "apps/web/lib/motion-policy.ts",
+        "apps/web/components/useCatalogFlip.ts",
+        "apps/web/components/CinematicPrologue.tsx",
+        "apps/web/components/CoverPortalLayer.tsx",
+        "packages/reader-react/src/use-reader-motion.ts",
+        "apps/web/app/story-cover-motion.css"
+      ],
+      "decisions": [
+        "docs/refactoring/DECISIONS.md"
+      ],
+      "changedFiles": [
+        "apps/web/components/CinematicPrologue.tsx",
+        "apps/web/components/CoverPortalLayer.tsx",
+        "apps/web/components/useCatalogFlip.ts",
+        "apps/web/features/completion/CompletionPanel.tsx",
+        "apps/web/features/reading-sync/use-reading-records.ts",
+        "apps/web/lib/motion-policy.ts",
+        "tests/unit/motion-policy.test.ts"
+      ],
+      "testEvidenceIds": [
+        "RF04-EV-001",
+        "RF04-EV-002",
+        "RF04-EV-003",
+        "RF04-EV-004"
+      ],
+      "codeCommits": [
+        "06fdf22515390ba8904380c0eac6220aaad692d5"
+      ],
       "prUrls": [],
       "blockers": [],
-      "startedAt": null,
-      "finishedAt": null,
-      "nextAction": "각 효과의 OS·사용자 설정·장치 gate와 실행/해제 책임 비교"
+      "startedAt": "2026-11-29T16:57:39+09:00",
+      "finishedAt": "2026-11-29T17:01:11+09:00",
+      "nextAction": "각 효과의 OS·사용자 설정·장치 gate와 실행/해제 책임 비교",
+      "startCommit": "ba653522451f08fb1be96299846e608ae77e7c39",
+      "branch": "codex/firstscene-architecture-refactor",
+      "worker": "Codex",
+      "summary": "기존 표면별 OS·앱·기기 조건을 재사용"
     },
     {
       "id": "RF-08",
