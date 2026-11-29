@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "environment": {
+    "node": "24.5.0",
+    "pnpm": "10.14.0",
+    "playwright": "1.65.1",
+    "postgresql": "17.12",
+    "browser": "macOS Chromium / pinned Linux WebKit",
+    "data": "owned disposable PostgreSQL only"
+  },
+  "evidence": [
+    {
+      "evidenceId": "RF00-EV-001",
+      "taskId": "RF-00",
+      "acceptanceIds": [
+        "RF00-A",
+        "RF00-B"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-13"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
+      "sourceTreeFingerprint": "fb5533d62b03473fe58be1807d92cfbf7408d3a2",
+      "command": "git fetch origin; git rev-parse origin/main HEAD; gh api repos/.../branches/main; gh pr list",
+      "testNames": [],
+      "startedAt": "2026-11-29T16:30:27+09:00",
+      "finishedAt": "2026-11-29T16:31:56+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "기준 계획의 SHA, origin/main과 깨끗한 통합 브랜치 시작점이 일치. 열린 PR 6개, 동일 작업 브랜치 없음, main 보호 규칙 비활성. main 연결 Vercel success.",
+      "artifactPathOrUrl": null,
+      "artifactSha256": null,
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF00-EV-002",
+      "taskId": "RF-00",
+      "acceptanceIds": [
+        "RF00-D",
+        "RF00-E"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
+      "sourceTreeFingerprint": "fb5533d62b03473fe58be1807d92cfbf7408d3a2",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "generated contracts",
+        "boundaries",
+        "lint",
+        "typecheck",
+        "Vitest 21 files / 170 cases"
+      ],
+      "startedAt": "2026-11-29T07:30:27Z",
+      "finishedAt": "2026-11-29T07:30:44Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "정적 검사 4개 및 단위 170건 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf00-static.log",
+      "artifactSha256": "95335a1df35c318f1e4ee7b53ea8480e2a03b77cb3f11049338aa9bccaadad8c",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF00-EV-003",
+      "taskId": "RF-00",
+      "acceptanceIds": [
+        "RF00-D",
+        "RF00-E"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-13"
+      ],
+      "kind": "CI_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
+      "sourceTreeFingerprint": "fb5533d62b03473fe58be1807d92cfbf7408d3a2",
+      "command": "gh run view 46173135189",
+      "testNames": [],
+      "startedAt": "2026-11-29T16:30:27+09:00",
+      "finishedAt": "2026-11-29T16:31:56+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "공개 기준 SHA의 GitHub CI check job success. 로컬에 별도 격리 전체 기준 실행을 시작해 다른 호스트의 비교와 구분한다.",
+      "artifactPathOrUrl": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46173135189",
+      "artifactSha256": null,
+      "ciRunUrl": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46173135189",
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF00-EV-004",
+      "taskId": "RF-00",
+      "acceptanceIds": [
+        "RF00-C",
+        "RF00-E"
+      ],
+      "invariants": [
+        "INV-01",
+        "INV-13"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
+      "sourceTreeFingerprint": "fb5533d62b03473fe58be1807d92cfbf7408d3a2",
+      "command": "git diff --stat a75e1c2..HEAD; git diff a75e1c2..HEAD -- docs/public/architecture.md contracts/package-boundaries.json",
+      "testNames": [],
+      "startedAt": "2026-11-29T16:30:27+09:00",
+      "finishedAt": "2026-11-29T16:31:56+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "현행 import 방향, 변경 전 RF 가설과 route/fixture/suite 매핑 기록. 공개 계획·브랜치 원장 초기화.",
+      "artifactPathOrUrl": "docs/refactoring/ARCHITECTURE_BEFORE_AFTER.md",
+      "artifactSha256": null,
+      "ciRunUrl": null,
+      "limitations": []
+    }
+  ]
+}

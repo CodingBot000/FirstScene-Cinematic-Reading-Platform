@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "planId": "FS-RF-001",
+  "acceptance": {
+    "RF00-A": {
+      "taskId": "RF-00",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF00-EV-001"
+      ]
+    },
+    "RF00-B": {
+      "taskId": "RF-00",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF00-EV-001"
+      ]
+    },
+    "RF00-C": {
+      "taskId": "RF-00",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF00-EV-004"
+      ]
+    },
+    "RF00-D": {
+      "taskId": "RF-00",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF00-EV-002"
+      ]
+    },
+    "RF00-E": {
+      "taskId": "RF-00",
+      "status": "PASS",
+      "evidenceIds": [
+        "RF00-EV-003"
+      ]
+    },
+    "RF01-A": {
+      "taskId": "RF-01",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF01-B": {
+      "taskId": "RF-01",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF01-C": {
+      "taskId": "RF-01",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF01-D": {
+      "taskId": "RF-01",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF01-E": {
+      "taskId": "RF-01",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF02-A": {
+      "taskId": "RF-02",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF02-B": {
+      "taskId": "RF-02",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF02-C": {
+      "taskId": "RF-02",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF02-D": {
+      "taskId": "RF-02",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF02-E": {
+      "taskId": "RF-02",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF07-A": {
+      "taskId": "RF-07",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF07-B": {
+      "taskId": "RF-07",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF07-C": {
+      "taskId": "RF-07",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF07-D": {
+      "taskId": "RF-07",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF03-A": {
+      "taskId": "RF-03",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF03-B": {
+      "taskId": "RF-03",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF03-C": {
+      "taskId": "RF-03",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF03-D": {
+      "taskId": "RF-03",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF03-E": {
+      "taskId": "RF-03",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF03-F": {
+      "taskId": "RF-03",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF06-A": {
+      "taskId": "RF-06",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF06-B": {
+      "taskId": "RF-06",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF06-C": {
+      "taskId": "RF-06",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF06-D": {
+      "taskId": "RF-06",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF05-A": {
+      "taskId": "RF-05",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF05-B": {
+      "taskId": "RF-05",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF05-C": {
+      "taskId": "RF-05",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF05-D": {
+      "taskId": "RF-05",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF05-E": {
+      "taskId": "RF-05",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF04-A": {
+      "taskId": "RF-04",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF04-B": {
+      "taskId": "RF-04",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF04-C": {
+      "taskId": "RF-04",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF04-D": {
+      "taskId": "RF-04",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF08-A": {
+      "taskId": "RF-08",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF08-B": {
+      "taskId": "RF-08",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF08-C": {
+      "taskId": "RF-08",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF08-D": {
+      "taskId": "RF-08",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF09-A": {
+      "taskId": "RF-09",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF09-B": {
+      "taskId": "RF-09",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF09-C": {
+      "taskId": "RF-09",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF99-A": {
+      "taskId": "RF-99",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF99-B": {
+      "taskId": "RF-99",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF99-C": {
+      "taskId": "RF-99",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF99-D": {
+      "taskId": "RF-99",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF99-E": {
+      "taskId": "RF-99",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "RF99-F": {
+      "taskId": "RF-99",
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    }
+  },
+  "groups": {
+    "V01": {
+      "name": "경계와 생성 계약",
+      "taskIds": [
+        "RF-00",
+        "RF-02",
+        "RF-03",
+        "RF-06",
+        "RF-09"
+      ],
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "V02": {
+      "name": "콘텐츠·원문·라우트",
+      "taskIds": [
+        "RF-02",
+        "RF-07"
+      ],
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "V03": {
+      "name": "검색과 URL",
+      "taskIds": [
+        "RF-02",
+        "RF-07"
+      ],
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "V04": {
+      "name": "정합성·ACK·outbox",
+      "taskIds": [
+        "RF-01",
+        "RF-03",
+        "RF-06"
+      ],
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "V05": {
+      "name": "삭제·세대·복구",
+      "taskIds": [
+        "RF-01",
+        "RF-03",
+        "RF-06"
+      ],
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "V06": {
+      "name": "실제 DB와 API",
+      "taskIds": [
+        "RF-01",
+        "RF-02",
+        "RF-03"
+      ],
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "V07": {
+      "name": "리더·서재·설정",
+      "taskIds": [
+        "RF-02",
+        "RF-03",
+        "RF-06",
+        "RF-05"
+      ],
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "V08": {
+      "name": "효과 정책과 수명주기",
+      "taskIds": [
+        "RF-06",
+        "RF-05",
+        "RF-04"
+      ],
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "V09": {
+      "name": "접근성·시각·패키지",
+      "taskIds": [
+        "RF-05",
+        "RF-04",
+        "RF-08"
+      ],
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "V10": {
+      "name": "성능·지연 로딩",
+      "taskIds": [
+        "RF-02",
+        "RF-03",
+        "RF-06",
+        "RF-05",
+        "RF-04"
+      ],
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "V11": {
+      "name": "경계 위반 검출과 원복",
+      "taskIds": [
+        "RF-09"
+      ],
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    },
+    "V12": {
+      "name": "전체 CI와 컨테이너",
+      "taskIds": [
+        "RF-99"
+      ],
+      "status": "NOT_RUN",
+      "evidenceIds": []
+    }
+  }
+}
