@@ -7,7 +7,12 @@ import "@firstscene/ui/css";
 import { Typography } from "@firstscene/ui";
 import { Button } from "@firstscene/ui/button";
 import { Button as PrimitiveButton } from "@firstscene/ui/primitives";
-import { isAssetVariant } from "@firstscene/ui/images";
+import { StoryCard } from "@firstscene/ui/cards";
+import { StoryCard as LegacyStoryCard } from "@firstscene/ui/story-card";
+import { ResponsiveAsset, isAssetVariant } from "@firstscene/ui/images";
+import { ResponsiveAsset as LegacyResponsiveAsset } from "@firstscene/ui/responsive-asset";
+import { ReadingToolbar } from "@firstscene/ui/reader-controls";
+import { ReadingToolbar as LegacyToolbar } from "@firstscene/ui/reading-toolbar";
 import { assertStory } from "@firstscene/story-schema";
 import type { ReaderPrefs } from "@firstscene/story-schema";
 import { storyBeats } from "@firstscene/reader-core";
@@ -23,6 +28,9 @@ const assets = rawAssets as AssetMap;
 const count = storyBeats(story).length;
 if (
   PrimitiveButton !== Button ||
+  StoryCard !== LegacyStoryCard ||
+  ResponsiveAsset !== LegacyResponsiveAsset ||
+  ReadingToolbar !== LegacyToolbar ||
   !Object.values(assets).some((asset) => asset.variants.some(isAssetVariant))
 )
   throw new Error("UI_EXPORT_MISMATCH");
