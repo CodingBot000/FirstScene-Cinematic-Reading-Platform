@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 
@@ -124,11 +124,31 @@ for (const proof of evidence) {
       ?.testEvidenceIds.includes(proof.evidenceId),
     "Unattached evidence " + proof.evidenceId,
   );
-  assert.equal(
-    git("rev-parse", proof.sourceCommit + "^{tree}"),
-    proof.sourceTreeFingerprint,
-    "Evidence tree mismatch " + proof.evidenceId,
+  assert.match(proof.sourceCommit, /^[a-f0-9]{40}$/);
+  const tree = spawnSync(
+    "git",
+    ["rev-parse", "--verify", "--quiet", proof.sourceCommit + "^{tree}"],
+    { encoding: "utf8" },
   );
+  if (tree.status === 0) {
+    assert.equal(
+      tree.stdout.trim(),
+      proof.sourceTreeFingerprint,
+      "Evidence tree mismatch " + proof.evidenceId,
+    );
+  } else {
+    // A branch clone need not have the previous CI-generated merge object.
+    const { github, testedTree } = read("integration-verification");
+    assert.equal(
+      proof.kind,
+      "CI_VERIFIED",
+      "Unavailable evidence commit " + proof.evidenceId,
+    );
+    assert.equal(proof.sourceCommit, github.commit);
+    assert.equal(proof.ciRunUrl, github.runUrl);
+    assert.equal(proof.sourceTreeFingerprint, testedTree);
+    assert.equal(git("rev-parse", github.head + "^{tree}"), testedTree);
+  }
   if (proof.status === "FAIL")
     assert(
       proof.exitCode > 0 && proof.limitations.length,
