@@ -56,6 +56,7 @@ function harness(
   handler?: (path: string, init: RequestInit) => Promise<Response>,
   memory = new Map<string, string>(),
   stateLock?: SyncPorts["stateLock"],
+  allowCreation?: NonNullable<SyncPorts["allowCreation"]>,
 ) {
   let online = true,
     foreground = true;
@@ -112,6 +113,7 @@ function harness(
     random: () => 0,
     lock: async (action) => action(),
     stateLock,
+    ...(allowCreation ? { allowCreation } : {}),
     changed: () => {},
   });
   return {
@@ -357,6 +359,20 @@ it("keeps the operation frozen when an unavailable response carries a conflict c
   await h.store.flush();
   expect(writes).toEqual([writes[0], writes[0]]);
   expect(h.store.getSnapshot().status).toBe("saved");
+});
+it("retains local intent without issuing a new session when Web Locks are unavailable", async () => {
+  const h = harness(
+    async () => error("SESSION_REQUIRED", 401),
+    undefined,
+    undefined,
+    () => false,
+  );
+  h.store.savePreferences({ ...defaultPreferences, fontSize: 24 });
+  await h.store.flush();
+  expect(h.calls.map(({ path }) => path)).toEqual(["/api/v1/me"]);
+  expect(h.store.getSnapshot()).toMatchObject({ status: "error", canRetry: false });
+  expect(h.store.getSnapshot().queue).toHaveLength(1);
+  expect(h.memory.has(SYNC_KEY)).toBe(true);
 });
 it("P05 new-session creation is single-flight; deletion waits for late cookie issuance before DELETE", async () => {
   const me = makeMe();
