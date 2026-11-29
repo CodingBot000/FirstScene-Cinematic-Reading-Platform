@@ -6,6 +6,7 @@ import type {
   ReadingAnchor,
   Story,
 } from "@firstscene/story-schema";
+import { allowsReadingMotion } from "../../lib/motion-policy";
 import { initialAnchors, readingView } from "./reading-view";
 import { createReaderStore } from "./local-store";
 import { desiredBookmarks } from "./selectors";
@@ -58,10 +59,6 @@ export function useReadingMotionPreference() {
   // Keep authenticated cache hydration without subscribing the link to remote writes.
   useReadingSyncLifecycle();
   return animate;
-}
-
-function allowsReadingMotion({ mode, reduceMotion }: ReaderPrefs) {
-  return mode === "cinematic" && !reduceMotion;
 }
 
 function usePreferenceControls() {

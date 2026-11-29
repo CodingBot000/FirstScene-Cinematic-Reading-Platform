@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import {
+  allowsLandingMotion,
+  landingMotionViewport,
+  reducedMotionMedia,
+} from "../lib/motion-policy";
 
 /**
  * Portfolio graphics layer. No state, dependencies or DOM ownership leaks
@@ -12,10 +17,10 @@ export function CoverPortalLayer() {
     const canvas = canvasRef.current;
     const root = canvas?.closest<HTMLElement>(".cinematic-prologue");
     if (!canvas || !root) return;
-    const capable = window.matchMedia(
-      "(min-width: 1024px) and (min-height: 700px) and (pointer: fine)",
-    );
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const capable = window.matchMedia(landingMotionViewport);
+    const reduced = window.matchMedia(reducedMotionMedia);
+    const eligible = () =>
+      allowsLandingMotion(capable.matches, reduced.matches);
     let generation = 0;
     let disposed = false;
     let release = () => {};
@@ -24,16 +29,10 @@ export function CoverPortalLayer() {
       release();
       release = () => {};
       canvas.dataset.renderer = "inactive";
-      if (!capable.matches || reduced.matches) return;
+      if (!eligible()) return;
       void import("../lib/graphics/cover-portal")
         .then(({ mountCoverPortal }) => {
-          if (
-            disposed ||
-            current !== generation ||
-            !capable.matches ||
-            reduced.matches
-          )
-            return;
+          if (disposed || current !== generation || !eligible()) return;
           try {
             release = mountCoverPortal(canvas, root);
           } catch {

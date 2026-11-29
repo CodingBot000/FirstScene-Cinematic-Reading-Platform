@@ -12,6 +12,10 @@ import { StoryBrowseCard } from "../../components/StoryCoverTransition";
 import type { StoryCardProps } from "@firstscene/ui/cards";
 import type { ReadingAnchor, Story } from "@firstscene/story-schema";
 import { storyBeats } from "@firstscene/reader-core";
+import {
+  allowsReadingMotion,
+  reducedMotionMedia,
+} from "../../lib/motion-policy";
 
 function completionAnchor(story: Story): ReadingAnchor | null {
   const last = storyBeats(story).at(-1);
@@ -75,10 +79,7 @@ export function CompletionPanel({
         ? "완독 표시는 이 화면에 유지돼요. 서버 저장 결과를 확인해 주세요."
         : "이 기기에 완독 표시를 임시 저장했어요. 서버 확인 전까지 임시 기록으로 남아요."
       : "마지막 문장까지 함께해 주셔서 고마워요. 완독 표시는 버튼으로 직접 남겨요.";
-  const animateStamp =
-    stampRequested &&
-    local.preferences.mode === "cinematic" &&
-    !local.preferences.reduceMotion;
+  const animateStamp = stampRequested && allowsReadingMotion(local.preferences);
   const label = confirmed
     ? "✓ 완독 기록 저장됨"
     : temporary
@@ -106,9 +107,10 @@ export function CompletionPanel({
             const anchor = completionAnchor(story);
             if (anchor && onComplete(anchor)) {
               if (
-                local.preferences.mode === "cinematic" &&
-                !local.preferences.reduceMotion &&
-                !matchMedia("(prefers-reduced-motion: reduce)").matches
+                allowsReadingMotion(
+                  local.preferences,
+                  matchMedia(reducedMotionMedia).matches,
+                )
               )
                 setStampRequested(true);
             }
