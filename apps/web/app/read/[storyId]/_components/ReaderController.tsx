@@ -1,26 +1,18 @@
 "use client";
 import { useReaderRecords } from "../../../../features/reading-sync/use-reading-records";
-import { PreferenceControls } from "../../../../features/reader-preferences/PreferenceControls";
-import {
-  Component,
-  memo,
-  useCallback,
-  useLayoutEffect,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { Component, memo, useCallback, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ReadingDocument, StoryReader } from "@firstscene/reader-react";
 import type { AssetMap } from "@firstscene/reader-react";
 import { Button, ErrorState } from "@firstscene/ui/primitives";
 import { Dialog } from "@firstscene/ui/overlays";
 import { ReadingToolbar } from "@firstscene/ui/reader-controls";
-import type { Story, ReadingAnchor } from "@firstscene/story-schema";
+import type { Story } from "@firstscene/story-schema";
 import type { StoryCardProps } from "@firstscene/ui/cards";
 import { CompletionPanel } from "../../../../features/completion/CompletionPanel";
 import { ReaderFrame } from "./ReaderFrame";
+import { ReaderSettingsDialog } from "./ReaderSettingsDialog";
+import { useReadingPosition } from "./use-reading-position";
 import type { AssetProps } from "@firstscene/ui/images";
 import { StoryCoverTransition } from "../../../../components/StoryCoverTransition";
 import { saveStatus } from "../../../../features/reading-sync/reading-view";
@@ -74,76 +66,26 @@ export function ReaderController({
     () => (bookmarkIds ? bookmarkIds.split(" ") : []),
     [bookmarkIds],
   );
-  const [dialog, setDialog] = useState<"settings" | "toc" | null>(null),
-    [sceneIndex, setSceneIndex] = useState(0);
-  const [layoutAnchor, setLayoutAnchor] = useState<ReadingAnchor | null>(null);
-  const [layoutRevision, setLayoutRevision] = useState(0);
-  const [interacted, setInteracted] = useState(false);
-  const [remoteRestored, setRemoteRestored] = useState(false);
-  const settingsTarget = useRef<ReadingAnchor | null>(null);
+  const [dialog, setDialog] = useState<"settings" | "toc" | null>(null);
   const tocDestination = useRef<string | null>(null);
-  const latest = useRef<ReadingAnchor | null>(null);
-  const settingsButton = useRef<HTMLButtonElement>(null),
-    tocButton = useRef<HTMLButtonElement>(null);
-  const remoteInitial = syncSnapshot.initialAnchor(story.id);
-  useEffect(() => {
-    if (
-      syncSnapshot.hydrated &&
-      !writesPaused &&
-      latest.current &&
-      (!remoteInitial || interacted)
-    )
-      store.saveAnchor(latest.current);
-  }, [syncSnapshot.hydrated, remoteInitial, interacted, store, writesPaused]);
-  useLayoutEffect(() => {
-    const previous = history.scrollRestoration;
-    history.scrollRestoration = "manual";
-    const manual = () => setInteracted(true);
-    const key = (event: KeyboardEvent) => {
-      if (
-        [
-          "ArrowDown",
-          "ArrowUp",
-          "PageDown",
-          "PageUp",
-          "Home",
-          "End",
-          " ",
-        ].includes(event.key)
-      )
-        manual();
-    };
-    window.addEventListener("wheel", manual, { passive: true });
-    window.addEventListener("touchmove", manual, { passive: true });
-    window.addEventListener("keydown", key);
-    return () => {
-      history.scrollRestoration = previous;
-      window.removeEventListener("wheel", manual);
-      window.removeEventListener("touchmove", manual);
-      window.removeEventListener("keydown", key);
-    };
-  }, []);
-  const anchorChanged = useCallback(
-    (anchor: ReadingAnchor) => {
-      latest.current = anchor;
-      if (snapshot.ready && syncSnapshot.hydrated && !writesPaused)
-        store.saveAnchor(anchor);
-      const index = story.scenes.findIndex((s) => s.id === anchor.sceneId);
-      setSceneIndex((old) => (old === index ? old : index));
-    },
-    [story, store, snapshot.ready, syncSnapshot.hydrated, writesPaused],
-  );
+  const settingsButton = useRef<HTMLButtonElement>(null);
+  const tocButton = useRef<HTMLButtonElement>(null);
+  const settingsOpen = dialog === "settings";
+  const position = useReadingPosition({
+    scenes: story.scenes,
+    ready: snapshot.ready,
+    hydrated: syncSnapshot.hydrated,
+    writesPaused,
+    remoteInitial: syncSnapshot.initialAnchor(story.id),
+    saveAnchor: store.saveAnchor,
+    settingsOpen,
+  });
   const renderOpeningArtwork = useCallback(
     (artwork: ReactNode) => (
       <StoryCoverTransition storyId={story.id}>{artwork}</StoryCoverTransition>
     ),
     [story.id],
   );
-  const settingsOpen = dialog === "settings";
-  const onLayoutRestored = useCallback(() => {
-    setRemoteRestored(true);
-    if (!settingsOpen) setLayoutAnchor(null);
-  }, [settingsOpen]);
   const onBookmark = useCallback(
     (beatId: string) =>
       sync.setBookmark(
@@ -160,7 +102,7 @@ export function ReaderController({
         settingsButtonRef={settingsButton}
         tocButtonRef={tocButton}
         title={story.title}
-        sceneIndex={sceneIndex + 1}
+        sceneIndex={position.sceneIndex + 1}
         sceneCount={story.scenes.length}
         saveStatus={
           snapshot.storageError
@@ -171,8 +113,7 @@ export function ReaderController({
           location.href = "/stories/" + story.id;
         }}
         onSettings={() => {
-          settingsTarget.current = latest.current;
-          setLayoutAnchor(latest.current);
+          position.rememberSettingsPosition();
           setDialog("settings");
         }}
         onToc={() => {
@@ -213,22 +154,10 @@ export function ReaderController({
             renderOpeningArtwork={renderOpeningArtwork}
             preferences={prefs}
             initialAnchor={snapshot.initialAnchor}
-            layoutAnchor={
-              layoutAnchor ??
-              (snapshot.ready &&
-              !remoteRestored &&
-              !interacted &&
-              !location.hash
-                ? remoteInitial
-                  ? remoteInitial
-                  : null
-                : null)
-            }
-            layoutRevision={
-              layoutRevision + (syncSnapshot.hydrated && remoteInitial ? 1 : 0)
-            }
-            onLayoutRestored={onLayoutRestored}
-            onAnchorChange={anchorChanged}
+            layoutAnchor={position.layoutAnchor}
+            layoutRevision={position.layoutRevision}
+            onLayoutRestored={position.onLayoutRestored}
+            onAnchorChange={position.onAnchorChange}
             bookmarkedBeatIds={bookmarked}
             bookmarkDisabled={!snapshot.ready || writesPaused}
             onBookmark={onBookmark}
@@ -240,46 +169,21 @@ export function ReaderController({
           local={snapshot}
           remote={syncSnapshot}
           onFeedback={sync.sendFeedback}
-          onComplete={() => {
-            const scene = story.scenes.at(-1)!,
-              beat = scene.beats.at(-1)!;
-            return store.completeAnchor({
-              storyId: story.id,
-              contentVersion: story.version,
-              contentHash: story.contentHash,
-              sceneId: scene.id,
-              beatId: beat.id,
-              fraction: 1,
-              furthestOrdinal:
-                story.scenes.reduce((sum, s) => sum + s.beats.length, 0) - 1,
-              completed: true,
-            });
-          }}
+          onComplete={store.completeAnchor}
         />
       </main>
-      <Dialog
+      <ReaderSettingsDialog
         returnFocusTo={settingsButton}
-        open={dialog === "settings"}
+        open={settingsOpen}
         onOpenChange={(open) => {
           setDialog(open ? "settings" : null);
-          if (!open) setLayoutAnchor(null);
+          if (!open) position.clearSettingsPosition();
         }}
-        title="읽기 설정"
-        description="설정은 바로 반영되고 이 기기에 임시 저장돼요."
-        onCloseAutoFocus={() => {
-          if (settingsTarget.current) {
-            setLayoutAnchor(settingsTarget.current);
-            setLayoutRevision((value) => value + 1);
-          }
-        }}
+        onCloseAutoFocus={position.restoreSettingsPosition}
+        preferences={prefs}
+        onChange={store.savePreferences}
+        writesPaused={writesPaused}
       >
-        <fieldset className="fs-fieldset" disabled={writesPaused}>
-          <legend className="fs-sr-only">읽기 환경</legend>
-          <PreferenceControls
-            preferences={prefs}
-            onChange={store.savePreferences}
-          />
-        </fieldset>
         {writesPaused && syncSnapshot.notice ? (
           <>
             <p className="reading-note" role="status">
@@ -295,7 +199,7 @@ export function ReaderController({
             {snapshot.notice}
           </p>
         ) : null}
-      </Dialog>
+      </ReaderSettingsDialog>
       <Dialog
         returnFocusTo={tocButton}
         open={dialog === "toc"}

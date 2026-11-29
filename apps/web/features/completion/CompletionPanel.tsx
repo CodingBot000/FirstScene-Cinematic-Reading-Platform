@@ -10,7 +10,23 @@ import type {
 import { Button } from "@firstscene/ui/primitives";
 import { StoryBrowseCard } from "../../components/StoryCoverTransition";
 import type { StoryCardProps } from "@firstscene/ui/cards";
-import type { Story } from "@firstscene/story-schema";
+import type { ReadingAnchor, Story } from "@firstscene/story-schema";
+import { storyBeats } from "@firstscene/reader-core";
+
+function completionAnchor(story: Story): ReadingAnchor | null {
+  const last = storyBeats(story).at(-1);
+  if (!last) return null;
+  return {
+    storyId: story.id,
+    contentVersion: story.version,
+    contentHash: story.contentHash,
+    sceneId: last.scene.id,
+    beatId: last.beat.id,
+    fraction: 1,
+    furthestOrdinal: last.ordinal,
+    completed: true,
+  };
+}
 export function CompletionPanel({
   story,
   nextStory,
@@ -35,7 +51,7 @@ export function CompletionPanel({
     | "status"
     | "storageError"
   >;
-  onComplete: () => boolean;
+  onComplete: (anchor: ReadingAnchor) => boolean;
   onFeedback: (
     input: FeedbackWrite,
     epoch: string,
@@ -86,7 +102,9 @@ export function CompletionPanel({
           aria-busy={pending && remote.status === "saving"}
           variant={confirmed ? "secondary" : "primary"}
           onClick={() => {
-            if (!confirmed && !temporary && !unavailable && onComplete()) {
+            if (confirmed || temporary || unavailable) return;
+            const anchor = completionAnchor(story);
+            if (anchor && onComplete(anchor)) {
               if (
                 local.preferences.mode === "cinematic" &&
                 !local.preferences.reduceMotion &&
