@@ -2,19 +2,18 @@
   "planId": "FS-RF-001",
   "baselineCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
   "branch": "codex/firstscene-architecture-refactor",
-  "lastVerifiedCodeCommit": "06fdf22515390ba8904380c0eac6220aaad692d5",
-  "lastCompletedTask": "RF-04",
-  "currentTask": "RF-08",
+  "lastVerifiedCodeCommit": "84d6b431c79e70db6e8779c7b3ddf39fc790f3f9",
+  "lastCompletedTask": "RF-08",
+  "currentTask": "RF-09",
   "currentSubstep": null,
   "remainingTasks": [
-    "RF-08",
     "RF-09",
     "RF-99"
   ],
-  "nextAction": "실제 공개 export·props, UI Lab과 외부 tarball 소비 계약 대조",
-  "lastCommand": "sh -c node tools/database/ci-run.mjs node artifacts/private/refactoring/motion-browser.mjs && node tools/database/ci-run.mjs node tools/performance/collect-browser.mjs",
+  "nextAction": "실제 import/pure 정책을 검사기에서 고정하고 실패·원복 fixture 확인",
+  "lastCommand": "sh -c pnpm storybook:build && node artifacts/private/refactoring/lab-browser.mjs && node tools/database/ci-run.mjs pnpm pack:smoke && node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/design-system.spec.ts tests/e2e/a11y.spec.ts",
   "lastResult": "PASS",
   "pendingValidation": [],
   "blockers": [],
-  "updatedAt": "2026-11-29T17:01:11+09:00"
+  "updatedAt": "2026-11-29T17:03:07+09:00"
 }

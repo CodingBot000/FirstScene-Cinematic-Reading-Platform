@@ -148,3 +148,17 @@
 - **변경 경로** `apps/web/components/CinematicPrologue.tsx`, `apps/web/components/CoverPortalLayer.tsx`, `apps/web/components/useCatalogFlip.ts`, `apps/web/features/completion/CompletionPanel.tsx`, `apps/web/features/reading-sync/use-reading-records.ts`, `apps/web/lib/motion-policy.ts`, `tests/unit/motion-policy.test.ts`.
 - **증거** RF04-EV-001, RF04-EV-002, RF04-EV-003, RF04-EV-004 · INV-02, INV-08, INV-09, INV-10, INV-11.
 - **다음 작업** RF-08. 실제 공개 export·props, UI Lab과 외부 tarball 소비 계약 대조
+
+## RF-08 — 디자인 시스템 계약 갱신 / 2026-11-29T17:01:11+09:00
+
+- 상태는 IN_PROGRESS입니다. 기준은 `eba922d368d1`입니다.
+- 수락 기준은 RF08-A, RF08-B, RF08-C, RF08-D입니다. 실제 공개 export·props, UI Lab과 외부 tarball 소비 계약 대조부터 진행합니다.
+
+## RF-08 — 디자인 시스템 계약 갱신 / 2026-11-29T17:03:07+09:00
+
+- 상태는 DONE입니다. 시작 기준 `eba922d368d1`, 코드 `84d6b431c79e`입니다.
+- **계약 정리** 16개 UI Lab 사용 컴포넌트를 공개 진입점에 연결했습니다. StoryCard의 linkComponent/renderCover/action, ResponsiveAsset sizes/className, Dialog/Sheet 및 툴바의 실제 옵션을 기록했습니다.
+- **검증 범위** 변경한 래퍼는 UI Lab 예제입니다. 공유 패키지와 제품 표면의 exports·렌더는 유지했으며 기존 경로를 외부 설치로 확인했습니다.
+- **변경 경로** `apps/ui-lab/src/Components.stories.tsx`, `design/components.yaml`, `docs/02_DESIGN_SYSTEM.md`, `tools/consumer-template/main.tsx`.
+- **증거** RF08-EV-001, RF08-EV-002, RF08-EV-003, RF08-EV-004, RF08-EV-005 · INV-09, INV-10, INV-11, INV-13.
+- **다음 작업** RF-09. 실제 import/pure 정책을 검사기에서 고정하고 실패·원복 fixture 확인

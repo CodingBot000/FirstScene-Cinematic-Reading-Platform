@@ -524,7 +524,7 @@
       "title": "디자인 시스템 계약 갱신",
       "priority": "P3",
       "severity": "LOW",
-      "status": "PENDING",
+      "status": "DONE",
       "dependsOn": [
         "RF-02",
         "RF-04",
@@ -542,16 +542,40 @@
         "INV-11",
         "INV-13"
       ],
-      "sourceEvidence": [],
-      "decisions": [],
-      "changedFiles": [],
-      "testEvidenceIds": [],
-      "codeCommits": [],
+      "sourceEvidence": [
+        "design/components.yaml",
+        "packages/ui/package.json",
+        "apps/ui-lab/src/Components.stories.tsx",
+        "tools/consumer-template/main.tsx"
+      ],
+      "decisions": [
+        "docs/refactoring/DECISIONS.md"
+      ],
+      "changedFiles": [
+        "apps/ui-lab/src/Components.stories.tsx",
+        "design/components.yaml",
+        "docs/02_DESIGN_SYSTEM.md",
+        "tools/consumer-template/main.tsx"
+      ],
+      "testEvidenceIds": [
+        "RF08-EV-001",
+        "RF08-EV-002",
+        "RF08-EV-003",
+        "RF08-EV-004",
+        "RF08-EV-005"
+      ],
+      "codeCommits": [
+        "84d6b431c79e70db6e8779c7b3ddf39fc790f3f9"
+      ],
       "prUrls": [],
       "blockers": [],
-      "startedAt": null,
-      "finishedAt": null,
-      "nextAction": "실제 공개 export·props, UI Lab과 외부 tarball 소비 계약 대조"
+      "startedAt": "2026-11-29T17:01:11+09:00",
+      "finishedAt": "2026-11-29T17:03:07+09:00",
+      "nextAction": "실제 공개 export·props, UI Lab과 외부 tarball 소비 계약 대조",
+      "startCommit": "eba922d368d1fc45bf178e6164d2ec0c1d86f502",
+      "branch": "codex/firstscene-architecture-refactor",
+      "worker": "Codex",
+      "summary": "카드 합성·반응형 이미지·포커스 계약과 기존 export 확인"
     },
     {
       "id": "RF-09",

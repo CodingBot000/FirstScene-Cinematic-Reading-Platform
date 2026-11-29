@@ -1541,6 +1541,195 @@
       "artifactSha256": "4ea1dcac4c99b9c9b9ebc142baaf852a3f9eed399918fbf51ed47c4bf05dfd7e",
       "ciRunUrl": null,
       "limitations": []
+    },
+    {
+      "evidenceId": "RF08-EV-001",
+      "taskId": "RF-08",
+      "acceptanceIds": [
+        "RF08-A"
+      ],
+      "invariants": [
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-13"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "84d6b431c79e70db6e8779c7b3ddf39fc790f3f9",
+      "sourceTreeFingerprint": "c644bbbf95e25a7af95a567e67441409f0952dda",
+      "command": "Parse design/components.yaml and match each importFrom against packages/ui/package.json exports",
+      "testNames": [],
+      "startedAt": "2026-11-29T17:01:11+09:00",
+      "finishedAt": "2026-11-29T17:03:07+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "16개 컴포넌트 경로가 실제 export에 존재. 카드, 이미지, Dialog/Sheet 및 툴바 호출 형태를 실제 props에 대조.",
+      "artifactPathOrUrl": null,
+      "artifactSha256": null,
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF08-EV-002",
+      "taskId": "RF-08",
+      "acceptanceIds": [
+        "RF08-A",
+        "RF08-B"
+      ],
+      "invariants": [
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "84d6b431c79e70db6e8779c7b3ddf39fc790f3f9",
+      "sourceTreeFingerprint": "c644bbbf95e25a7af95a567e67441409f0952dda",
+      "command": "sh -c pnpm check:generated-contracts && pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm test:unit",
+      "testNames": [
+        "Vitest 182 cases",
+        "typecheck",
+        "boundaries",
+        "lint"
+      ],
+      "startedAt": "2026-11-29T08:01:49Z",
+      "finishedAt": "2026-11-29T08:02:02Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "UI Lab 및 워크스페이스 타입 검사와 기존 UI 단위 회귀 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf08-static.log",
+      "artifactSha256": "9bb241c6ba8413b41324b64292d36a3dd8e1fa961c49ffa8c7b8b6128aec0514",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF08-EV-003",
+      "taskId": "RF-08",
+      "acceptanceIds": [
+        "RF08-B",
+        "RF08-C",
+        "RF08-D"
+      ],
+      "invariants": [
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "84d6b431c79e70db6e8779c7b3ddf39fc790f3f9",
+      "sourceTreeFingerprint": "c644bbbf95e25a7af95a567e67441409f0952dda",
+      "command": "sh -c pnpm storybook:build && node artifacts/private/refactoring/lab-browser.mjs && node tools/database/ci-run.mjs pnpm pack:smoke && node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/design-system.spec.ts tests/e2e/a11y.spec.ts",
+      "testNames": [
+        "storybook:build",
+        "UI Lab 390/1440",
+        "pack:smoke",
+        "design-system and a11y Playwright"
+      ],
+      "startedAt": "2026-11-29T08:02:18Z",
+      "finishedAt": "2026-11-29T08:02:38Z",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": 0,
+      "expected": null,
+      "observed": "Storybook 실물 렌더·focus 확인. 외부 Vite tarball 5개와 과거 subpath 동일 컴포넌트 확인. Chromium 3/3과 AA 태그 검사 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf08-consumers.log",
+      "artifactSha256": "17770dcae921b6373c6f6b3bbe79e0483796b7e60b53acde2239808f89585096",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF08-EV-004",
+      "taskId": "RF-08",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-13"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "84d6b431c79e70db6e8779c7b3ddf39fc790f3f9",
+      "sourceTreeFingerprint": "c644bbbf95e25a7af95a567e67441409f0952dda",
+      "command": null,
+      "testNames": [],
+      "startedAt": "2026-11-29T17:01:11+09:00",
+      "finishedAt": "2026-11-29T17:03:07+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": null,
+      "expected": null,
+      "observed": "390px에서 카드의 표지 포커스, 링크, 요약과 태그가 겹치지 않음.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf08-lab-card-390.png",
+      "artifactSha256": "c1a6cc20e32cf532a7660738c13bd38f170c680b140b60a8b91dd03afa6f949c",
+      "ciRunUrl": null,
+      "limitations": []
+    },
+    {
+      "evidenceId": "RF08-EV-005",
+      "taskId": "RF-08",
+      "acceptanceIds": [],
+      "invariants": [
+        "INV-09",
+        "INV-10",
+        "INV-11",
+        "INV-13"
+      ],
+      "kind": "SOURCE_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "84d6b431c79e70db6e8779c7b3ddf39fc790f3f9",
+      "sourceTreeFingerprint": "c644bbbf95e25a7af95a567e67441409f0952dda",
+      "command": null,
+      "testNames": [],
+      "startedAt": "2026-11-29T17:01:11+09:00",
+      "finishedAt": "2026-11-29T17:03:07+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "pnpm": "10.14.0",
+        "playwright": "1.65.1",
+        "postgresql": "17.12",
+        "browser": "macOS Chromium / pinned Linux WebKit",
+        "data": "owned disposable PostgreSQL only"
+      },
+      "exitCode": null,
+      "expected": null,
+      "observed": "1440px에서 표지 대체와 링크 포커스를 열어 확인.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf08-lab-card-1440.png",
+      "artifactSha256": "8dd8ef5ec4f2d844fc5aa6ad2a2fb3165e2ffd01846162d5186a01b3c844b4a5",
+      "ciRunUrl": null,
+      "limitations": []
     }
   ]
 }
