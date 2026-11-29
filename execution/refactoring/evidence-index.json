@@ -2183,6 +2183,70 @@
       "artifactSha256": "35dba2a37284f579a577844dbd108ce6f7fb90511684bede09b9c8e1ec9e22e0",
       "ciRunUrl": null,
       "limitations": []
+    },
+    {
+      "evidenceId": "RF99-EV-008",
+      "taskId": "RF-99",
+      "acceptanceIds": [
+        "RF99-F"
+      ],
+      "invariants": [
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "FAIL",
+      "sourceCommit": "31f2bda18db49bf75a5351c54155d7d57c224c58",
+      "sourceTreeFingerprint": "1e0de9d122519e56c9b2166f576e6087b4604384",
+      "command": "git clone --no-local --single-branch; node execution/refactoring/audit.mjs",
+      "testNames": [
+        "fresh branch audit without historical synthetic merge object"
+      ],
+      "startedAt": null,
+      "finishedAt": "2026-11-29T17:24:40+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "gitClone": "single branch without unreachable synthetic merge object"
+      },
+      "exitCode": 1,
+      "expected": "Portable, read-only proof verification",
+      "observed": "새 브랜치 checkout에 이전 합성 merge 객체가 없어 증거 읽기가 실패.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf99-fresh-pre.log",
+      "artifactSha256": "c86c9553eb8738e08d8476130c525b915e859332a11e02102796e624279a14c9",
+      "ciRunUrl": null,
+      "limitations": [
+        "기존 합성 객체를 이미 가진 환경의 첫 감사는 통과했다. 이 증거는 일반 새 clone에서만 재현된다."
+      ]
+    },
+    {
+      "evidenceId": "RF99-EV-009",
+      "taskId": "RF-99",
+      "acceptanceIds": [
+        "RF99-F"
+      ],
+      "invariants": [
+        "INV-13"
+      ],
+      "kind": "LAB_VERIFIED",
+      "status": "PASS",
+      "sourceCommit": "bcab84db50e111ffedc4ae341727271d1f2c03ce",
+      "sourceTreeFingerprint": "ea3d809fe28cd3691e04e919c4270fd5c17af208",
+      "command": "git clone --no-local --single-branch; node execution/refactoring/audit.mjs",
+      "testNames": [
+        "fresh branch audit without historical synthetic merge object"
+      ],
+      "startedAt": null,
+      "finishedAt": "2026-11-29T17:24:40+09:00",
+      "environment": {
+        "node": "24.5.0",
+        "gitClone": "single branch without unreachable synthetic merge object"
+      },
+      "exitCode": 0,
+      "expected": "Portable, read-only proof verification",
+      "observed": "합성 객체가 없는 체크아웃에서도 확인한 PR receipt와 검증한 로컬 head tree를 일치시킨 뒤 감사를 통과.",
+      "artifactPathOrUrl": "artifacts/private/refactoring/rf99-fresh-clone.log",
+      "artifactSha256": "5262510a3249653dc007cd595ee3de3d0722c46c27867c11c0ba12de75c5d76b",
+      "ciRunUrl": null,
+      "limitations": []
     }
   ]
 }

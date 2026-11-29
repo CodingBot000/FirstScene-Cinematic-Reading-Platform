@@ -2,7 +2,7 @@
   "planId": "FS-RF-001",
   "baselineCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
   "branch": "codex/firstscene-architecture-refactor",
-  "lastVerifiedCodeCommit": "066d8bb28414bceea735e6c27c3cd54f1bed7771",
+  "lastVerifiedCodeCommit": "bcab84db50e111ffedc4ae341727271d1f2c03ce",
   "lastCompletedTask": "RF-99",
   "currentTask": null,
   "currentSubstep": "검증 종료",
@@ -12,5 +12,5 @@
   "lastResult": "REFACTORING_LEDGER_VERIFIED",
   "pendingValidation": [],
   "blockers": [],
-  "updatedAt": "2026-11-29T17:23:06+09:00"
+  "updatedAt": "2026-11-29T17:24:40+09:00"
 }

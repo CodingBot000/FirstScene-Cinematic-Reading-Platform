@@ -215,3 +215,7 @@
 - **변경 경로** `PROGRESS.md`, `RELEASE_REPORT.md`, `docs/public/architecture.md`, `docs/public/case-study.md`, `docs/public/runbook.md`, `execution/refactoring/audit.mjs`, `execution/refactoring/integration-verification.json`, `docs/refactoring/FINAL_REPORT.md`.
 - **증거** RF99-EV-001, RF99-EV-002, RF99-EV-003, RF99-EV-004, RF99-EV-005, RF99-EV-006, RF99-EV-007 · INV-01, INV-02, INV-03, INV-04, INV-05, INV-06, INV-07, INV-08, INV-09, INV-10, INV-11, INV-12, INV-13.
 - **다음 작업** 종료. RF 범위가 끝났습니다. 검토용 초안 PR #35가 열려 있으며 병합과 운영 배포에는 별도 승인이 필요합니다.
+
+## RF-99 — 새 체크아웃 재현 / 2026-11-29T17:24:40+09:00
+
+- 일반 브랜치 clone에는 이전 합성 병합 객체가 포함되지 않아 첫 감사가 종료 코드 1로 실패했습니다. 실제 후보의 head/tree와 Actions 영수증을 대조할 수 있도록 수정했습니다. 새 checkout에서 다시 감사해 11개 RF, 수락 기준 51개 및 그룹 12개가 통과했습니다. 제품 소스와 검증 계약은 그대로입니다. RF99-EV-008 · RF99-EV-009

@@ -722,19 +722,22 @@
         "RF99-EV-004",
         "RF99-EV-005",
         "RF99-EV-006",
-        "RF99-EV-007"
+        "RF99-EV-007",
+        "RF99-EV-008",
+        "RF99-EV-009"
       ],
       "codeCommits": [
         "0c3e2c4f8069a8d2d96dd471f0afdb2823997298",
         "493e49a21ed5f45f594e9a3dc71e0163294026af",
-        "066d8bb28414bceea735e6c27c3cd54f1bed7771"
+        "066d8bb28414bceea735e6c27c3cd54f1bed7771",
+        "bcab84db50e111ffedc4ae341727271d1f2c03ce"
       ],
       "prUrls": [
         "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35"
       ],
       "blockers": [],
       "startedAt": "2026-11-29T17:14:42+09:00",
-      "finishedAt": "2026-11-29T17:23:06+09:00",
+      "finishedAt": "2026-11-29T17:24:40+09:00",
       "nextAction": "최종 코드에서 전체 CI·컨테이너·시각 검수, 원장 감사, PR CI 및 최종 보고",
       "startCommit": "4c388c651aa978e4ce496d02c6816c5a77af9833",
       "branch": "codex/firstscene-architecture-refactor",

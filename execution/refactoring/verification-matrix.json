@@ -386,7 +386,8 @@
       "taskId": "RF-99",
       "status": "PASS",
       "evidenceIds": [
-        "RF99-EV-007"
+        "RF99-EV-007",
+        "RF99-EV-009"
       ]
     }
   },

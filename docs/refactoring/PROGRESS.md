@@ -14,7 +14,7 @@
 | RF-04 | 효과별 Motion Policy | DONE | P2 | 4/4 | `06fdf22`, [PR](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35) | 기존 표면별 OS·앱·기기 조건을 재사용 |
 | RF-08 | 디자인 시스템 계약 갱신 | DONE | P3 | 4/4 | `84d6b43`, [PR](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35) | 카드 합성·반응형 이미지·포커스 계약과 기존 export 확인 |
 | RF-09 | 기능 경계 자동 검증 | DONE | P3 | 3/3 | `44b094a`, [PR](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35) | 실제 TS 경계로 순수 판단과 비공개 원문 경로 보호 |
-| RF-99 | 최종 통합 검증 및 누락 감사 | DONE | P0 | 6/6 | `0c3e2c4`, `493e49a`, `066d8bb`, [PR](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35) | 같은 소스에서 전체·시각·Docker·원격 및 누락 감사 통과 |
+| RF-99 | 최종 통합 검증 및 누락 감사 | DONE | P0 | 6/6 | `0c3e2c4`, `493e49a`, `066d8bb`, `bcab84d`, [PR](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35) | 같은 소스에서 전체·시각·Docker·원격 및 누락 감사 통과 |
 
 다음 작업은 **종료**입니다. RF 범위가 끝났습니다. 검토용 초안 PR #35가 열려 있으며 병합과 운영 배포에는 별도 승인이 필요합니다.
 
