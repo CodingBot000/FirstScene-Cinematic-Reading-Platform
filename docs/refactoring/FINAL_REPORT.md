@@ -14,7 +14,7 @@
 | RF-09 | 기능 경계 자동 검증 | LOW | P3 | DONE | 3/3 | 실제 TS 경계로 순수 판단과 비공개 원문 경로 보호 | [44b094a](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/commit/44b094a68b9caa2a3cc37e9fe554f68089e40142) · [#35](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35) | `RF09-EV-002`, `RF09-EV-003` | — |
 | RF-99 | 최종 통합 검증 및 누락 감사 | REQUIRED | P0 | DONE | 6/6 | 같은 소스에서 전체·시각·Docker·원격 및 누락 감사 통과 | [0c3e2c4](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/commit/0c3e2c4f8069a8d2d96dd471f0afdb2823997298) · [493e49a](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/commit/493e49a21ed5f45f594e9a3dc71e0163294026af) · [066d8bb](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/commit/066d8bb28414bceea735e6c27c3cd54f1bed7771) · [bcab84d](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/commit/bcab84db50e111ffedc4ae341727271d1f2c03ce) · [#35](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35) | `RF99-EV-001`, `RF99-EV-002`, `RF99-EV-005`, `RF99-EV-003`, `RF99-EV-004`, `RF99-EV-006`, `RF99-EV-007`, `RF99-EV-009` | — |
 
-**REFACTORING_VERIFIED** · **MERGE_PENDING** · 2026-11-29 KST
+**REFACTORING_VERIFIED** · `main` 병합 및 운영 스모크 통과 · 2026-11-29 KST
 
 전체 11개 중 구현과 검증 완료 11개, 변경 불필요 검증 0개, 차단 0개, 실패 0개, 미완료 0개입니다. [상태 원장](../../execution/refactoring/tasks.json) · [수락 기준과 그룹](../../execution/refactoring/verification-matrix.json) · [증거 색인](../../execution/refactoring/evidence-index.json)
 
@@ -56,9 +56,27 @@
 
 ## GitHub와 출시 상태
 
-- 검토용 초안 PR #35가 열려 있습니다. `main`은 `7525576f64b4501fe73a4c8edcc9863417381538`이며 이 리팩토링의 병합과 운영 배포 상태는 미실행입니다. Vercel 검사는 PR 미리보기 상태입니다. [PR #35](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35)
-- 이번 완료 판정은 리팩토링의 코드·회귀·누락 감사 범위입니다. 공개 품질 검사의 비공개 출처 확인은 `DEFERRED_TO_RELEASE` 상태로 관찰했고, 새 관리형 감사·운영 데이터·백업·복귀 검증은 범위에 포함하지 않았습니다. 기존 제품 출시 판정은 별도입니다. [출시 보고서](../../RELEASE_REPORT.md)
-- 사용자가 실행계획을 승인했습니다. Codex가 소스 조사, 수정, 테스트, 시각 검수와 기록을 수행했습니다. 사람의 평가나 독립 코드 리뷰가 있었다고 집계하지 않았습니다.
+- PR #35를 리뷰 가능 상태로 전환한 뒤 CI와 Vercel 검사가 성공한 head `f313e7f00f19e9a95bd0d9500b688112d1e6b3dd`를 2026-11-29 19:08:59 KST에 `main`에 병합했습니다. 병합 커밋 `a22abc316641bee796590e0a95a5071715cce831`의 트리는 검증된 PR head와 일치합니다. [PR #35](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35) · [병합 커밋](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/commit/a22abc316641bee796590e0a95a5071715cce831)
+- 병합 커밋의 `main` push CI에서 19/19개 검사 그룹과 Docker smoke 13/13건을 통과했습니다. 단위 185건, PostgreSQL 24건, API 25건, Chromium 96건, Linux WebKit 90건입니다. 실패와 생략은 0건입니다. [병합 커밋 Actions](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46250868640)
+- Vercel의 `firstscene` 운영 배포 `dpl_8n59UNUxVJ1DQ24627nk3bk8SAmC`가 2026-11-29 19:10:00 KST에 `READY`가 됐습니다. 스모크 전에 운영 도메인에서 병합 SHA를 확인했고, 스모크 직후 2026-11-29 19:13:59 KST에도 같은 배포가 연결되어 있었습니다. [Vercel 배포](https://vercel.com/miracle3days-projects/firstscene/8n59UNUxVJ1DQ24627nk3bk8SAmC) · [운영 URL](https://firstscene-one.vercel.app)
+
+### 운영 URL 스모크
+
+HTTPS GET 32/32건이 통과했습니다. 아래 HTTP 상태와 실제 화면에서 확인한 결과를 함께 기록했습니다.
+
+| 범위 | 결과 |
+|---|---|
+| 홈·탐색 | `/`와 `/discover?status=ready` HTTP 200 및 탐색의 읽기 가능 작품 22편 표시 |
+| 소개·본문 | 오리지널 2편과 고전 「동백꽃」의 소개 및 본문 모두 HTTP 200. 오리지널 각 36개 읽기 단위가 SSR로 표시되고 고전 출처 링크 확인 |
+| 서재·설정 | `/library`, `/settings` HTTP 200 |
+| 상태 확인 | `/health/live` HTTP 200, `/health/ready` HTTP 200 및 각 JSON 상태 `ok` |
+| 경로와 접근 제어 | 기존 고전 주소 HTTP 308 → `/read/classic-camellias`, 예정작 직접 읽기 HTTP 404, 쿠키 없는 `/api/v1/me` HTTP 401 및 세션 미발급 |
+| 공개 이미지 | 오리지널 에셋 16종과 고전 표지 샘플의 AVIF 17건 HTTP 200, 크기와 SHA-256이 매니페스트와 일치 |
+| 모바일 브라우저 | Chromium 390×844·JavaScript 비활성에서 5/5건 통과. 탐색에서 고전 소개 및 본문으로 이동, 출처 링크, 오리지널 제목과 서재 안내 확인 |
+
+스모크는 읽기 전용으로 수행했습니다. 운영 세션 발급·저장·삭제와 롤백은 미실행입니다. 병합 CI 요약과 스모크 원본의 SHA-256을 검증 원장에 기록했습니다. [운영 검증 원장](../../execution/refactoring/integration-verification.json)
+
+- 제품 출시 판정은 기존 [출시 보고서](../../RELEASE_REPORT.md)를 따릅니다. 사용자 승인 범위에 따라 Codex가 병합, 운영 배포 확인, 스모크와 증거 갱신을 수행했습니다.
 
 ## 재현
 
