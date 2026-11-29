@@ -1,7 +1,7 @@
 "use client";
 import { Button } from "@firstscene/ui/primitives";
 import { StoryOpenLink } from "../../../../components/StoryCoverTransition";
-import { useReadingRecords } from "../../../../features/reading-sync/use-reading-records";
+import { useStoryRecords } from "../../../../features/reading-sync/use-reading-records";
 import { saveStatus } from "../../../../features/reading-sync/reading-view";
 export function StoryActions({
   storyId,
@@ -12,15 +12,8 @@ export function StoryActions({
   version: number;
   firstBeatId: string;
 }) {
-  const { snapshot: local, syncSnapshot: remote, sync } = useReadingRecords();
-  const saved = remote.bookmarks.some(
-    (b) => b.storyId === storyId && b.targetId === "__story__",
-  );
-  const hasProgress = Boolean(
-    local.anchors[storyId] || remote.confirmedAnchor(storyId),
-  );
-  const animateOpening =
-    local.preferences.mode === "cinematic" && !local.preferences.reduceMotion;
+  const records = useStoryRecords(storyId);
+  const { saved, hasProgress, animateOpening } = records;
   return (
     <>
       <div className="story-actions">
@@ -34,10 +27,10 @@ export function StoryActions({
         </StoryOpenLink>
         <Button
           variant="secondary"
-          disabled={!local.ready || remote.paused}
+          disabled={!records.ready || records.paused}
           aria-pressed={saved}
           onClick={() =>
-            sync.setBookmark(storyId, version, "__story__", !saved)
+            records.setBookmark(storyId, version, "__story__", !saved)
           }
         >
           {saved ? "★ 작품 저장됨" : "☆ 작품 저장"}
@@ -53,9 +46,9 @@ export function StoryActions({
         ) : null}
       </div>
       <p className="reading-note" role="status">
-        {remote.notice ??
-          (remote.hasPendingWrites
-            ? saveStatus(remote.status)
+        {records.notice ??
+          (records.hasPendingWrites
+            ? saveStatus(records.status)
             : "저장한 작품은 이 브라우저의 내 서재에서 확인할 수 있어요.")}
       </p>
     </>

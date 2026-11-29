@@ -1,12 +1,12 @@
 "use client";
 import { PreferenceControls } from "../../../features/reader-preferences/PreferenceControls";
-import { useReadingRecords } from "../../../features/reading-sync/use-reading-records";
+import { useRecordSettings } from "../../../features/reading-sync/use-reading-records";
 import { saveStatus } from "../../../features/reading-sync/reading-view";
 import { useState, useRef } from "react";
 import { Button } from "@firstscene/ui/primitives";
 import { Dialog } from "@firstscene/ui/overlays";
 export function SettingsPanel() {
-  const { store, snapshot, sync, syncSnapshot } = useReadingRecords();
+  const records = useRecordSettings();
   const [deleting, setDeleting] = useState(false);
   const status = useRef<HTMLParagraphElement>(null);
   const deleteButton = useRef<HTMLButtonElement>(null);
@@ -14,33 +14,31 @@ export function SettingsPanel() {
     <>
       <fieldset
         className="settings-fieldset"
-        disabled={!snapshot.ready || syncSnapshot.paused}
+        disabled={!records.ready || records.paused}
       >
         <legend className="fs-sr-only">읽기 환경</legend>
         <PreferenceControls
-          preferences={snapshot.preferences}
-          onChange={store.savePreferences}
+          preferences={records.preferences}
+          onChange={records.savePreferences}
         />
       </fieldset>
       <p className="reading-note" role="status" ref={status} tabIndex={-1}>
-        {snapshot.notice ??
-          syncSnapshot.notice ??
-          saveStatus(syncSnapshot.status)}
+        {records.notice ?? saveStatus(records.status)}
       </p>
-      {syncSnapshot.canRetry ? (
-        <Button variant="secondary" onClick={sync.retry}>
+      {records.canRetry ? (
+        <Button variant="secondary" onClick={records.retry}>
           저장 상태 다시 확인
         </Button>
       ) : null}
-      {syncSnapshot.canResumeDeletion && !deleting ? (
+      {records.canResumeDeletion && !deleting ? (
         <Button
           variant="secondary"
-          onClick={() => void sync.resumeAfterFailedDeletion()}
+          onClick={() => void records.resumeAfterFailedDeletion()}
         >
           기존 기록 계속 사용
         </Button>
       ) : null}
-      {syncSnapshot.status === "deleted" ? (
+      {records.status === "deleted" ? (
         <a href="/discover" className="fs-text-link">
           새 이야기 만나기 →
         </a>
@@ -59,10 +57,7 @@ export function SettingsPanel() {
       <Button
         ref={deleteButton}
         onClick={() => setDeleting(true)}
-        disabled={
-          syncSnapshot.status === "deleting" ||
-          syncSnapshot.status === "deleted"
-        }
+        disabled={records.status === "deleting" || records.status === "deleted"}
       >
         독서 기록 모두 삭제
       </Button>
@@ -73,36 +68,36 @@ export function SettingsPanel() {
         title="독서 기록을 모두 삭제할까요?"
         description="서버 기록과 이 기기의 임시 기록을 함께 지워요. 진행 중인 저장도 멈춰요."
         onCloseAutoFocus={(event) => {
-          if (syncSnapshot.status === "deleted") {
+          if (records.status === "deleted") {
             event.preventDefault();
             status.current?.focus({ preventScroll: true });
           }
         }}
       >
         <Button
-          disabled={syncSnapshot.status === "deleting"}
+          disabled={records.status === "deleting"}
           onClick={async () => {
             if (
-              !syncSnapshot.canResumeDeletion ||
-              (await sync.resumeAfterFailedDeletion())
+              !records.canResumeDeletion ||
+              (await records.resumeAfterFailedDeletion())
             )
               setDeleting(false);
           }}
         >
-          {syncSnapshot.canResumeDeletion ? "기존 기록 계속 사용" : "취소"}
+          {records.canResumeDeletion ? "기존 기록 계속 사용" : "취소"}
         </Button>
         <Button
-          disabled={syncSnapshot.status === "deleting"}
+          disabled={records.status === "deleting"}
           onClick={async () => {
-            if (await sync.erase()) {
+            if (await records.erase()) {
               setDeleting(false);
             }
           }}
         >
           모든 기록 삭제
         </Button>
-        {syncSnapshot.notice && syncSnapshot.status !== "deleted" ? (
-          <p role="status">{syncSnapshot.notice}</p>
+        {records.deletionNotice && records.status !== "deleted" ? (
+          <p role="status">{records.deletionNotice}</p>
         ) : null}
       </Dialog>
     </>

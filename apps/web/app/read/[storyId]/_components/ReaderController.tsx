@@ -1,5 +1,5 @@
 "use client";
-import { useReadingRecords } from "../../../../features/reading-sync/use-reading-records";
+import { useReaderRecords } from "../../../../features/reading-sync/use-reading-records";
 import { PreferenceControls } from "../../../../features/reader-preferences/PreferenceControls";
 import {
   Component,
@@ -60,7 +60,7 @@ export function ReaderController({
   nextStory: StoryCardProps | undefined;
   openingCover: AssetProps;
 }) {
-  const { store, snapshot, sync, syncSnapshot } = useReadingRecords(story);
+  const { store, snapshot, sync, syncSnapshot } = useReaderRecords(story);
   const prefs = snapshot.preferences;
   const writesPaused = syncSnapshot.paused;
   // The reader uses membership only. Keep identities stable across sync ACKs

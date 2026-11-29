@@ -21,8 +21,20 @@ export function CompletionPanel({
 }: {
   story: Story;
   nextStory: StoryCardProps | undefined;
-  local: ReaderSnapshot;
-  remote: ReadingView;
+  local: Pick<
+    ReaderSnapshot,
+    "preferences" | "anchors" | "ready" | "storageError"
+  >;
+  remote: Pick<
+    ReadingView,
+    | "confirmedAnchor"
+    | "pendingCompletion"
+    | "epoch"
+    | "hydrated"
+    | "paused"
+    | "status"
+    | "storageError"
+  >;
   onComplete: () => boolean;
   onFeedback: (
     input: FeedbackWrite,
