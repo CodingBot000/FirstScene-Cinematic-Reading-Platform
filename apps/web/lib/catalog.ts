@@ -1,9 +1,12 @@
+import "server-only";
 import postOffice from "../../../content/generated/stories/post-office.json";
 import tideStation from "../../../content/generated/stories/tide-station.json";
 import manifest from "../../../content/generated/assets.json";
 import type { Story } from "@firstscene/story-schema";
 import type { AssetProps } from "@firstscene/ui/images";
-import type { StoryCardProps } from "@firstscene/ui/cards";
+import { classicSummaries } from "./classic-catalog";
+import { previewListings } from "./preview-catalog";
+import { indexCatalog } from "./catalog-model";
 export const stories = [postOffice, tideStation] as Story[];
 export function storyById(id: string) {
   return stories.find((story) => story.id === id);
@@ -34,13 +37,27 @@ export function asset(id: string): AssetProps {
       : {}),
   };
 }
-export function storyCard(story: Story): StoryCardProps {
-  return {
-    id: story.id,
-    title: story.title,
-    summary: story.summary,
-    cover: asset(story.coverAssetId),
-    href: "/stories/" + story.id,
-    tags: story.tags,
-  };
+
+export const catalog = indexCatalog([
+  ...stories.map(({ id, title, summary, genre, tags, coverAssetId }) => ({
+    kind: "original" as const,
+    id,
+    title,
+    summary,
+    genre,
+    tags,
+    coverAssetId,
+  })),
+  ...classicSummaries.map(({ id, title, author, summary }) => ({
+    kind: "classic" as const,
+    id,
+    title,
+    author,
+    summary,
+  })),
+  ...previewListings,
+]);
+
+export function readableStaticParams() {
+  return catalog.readable.map(({ id }) => ({ storyId: id }));
 }

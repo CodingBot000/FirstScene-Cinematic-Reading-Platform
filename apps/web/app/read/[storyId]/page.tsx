@@ -1,12 +1,18 @@
 import { notFound } from "next/navigation";
-import { stories, storyById, asset, storyCard } from "../../../lib/catalog";
-import { classicById, classicSummaries } from "../../../lib/classic-catalog";
+import {
+  catalog,
+  storyById,
+  asset,
+  readableStaticParams,
+} from "../../../lib/catalog";
+import { storyCard } from "../../../components/story-card-props";
+import { classicById } from "../../../lib/classic-catalog";
 import { loadClassicManuscript } from "../../../lib/classic-content";
 import { ClassicDocument } from "./_components/ClassicDocument";
 import { ClassicReader } from "./_components/ClassicReader";
 import { ReaderController } from "./_components/ReaderController";
 export function generateStaticParams() {
-  return [...stories, ...classicSummaries].map(({ id }) => ({ storyId: id }));
+  return readableStaticParams();
 }
 export async function generateMetadata({
   params,
@@ -14,12 +20,13 @@ export async function generateMetadata({
   params: Promise<{ storyId: string }>;
 }) {
   const { storyId } = await params;
-  const classic = classicById(storyId);
+  const entry = catalog.readableById(storyId);
   return {
-    title: classic
-      ? `${classic.title} — ${classic.author}`
-      : (storyById(storyId)?.title ?? "이야기를 찾을 수 없어요"),
-    description: classic?.summary,
+    title:
+      entry?.kind === "classic"
+        ? `${entry.title} — ${entry.author}`
+        : (entry?.title ?? "이야기를 찾을 수 없어요"),
+    description: entry?.kind === "classic" ? entry.summary : undefined,
   };
 }
 export default async function Read({
@@ -28,17 +35,19 @@ export default async function Read({
   params: Promise<{ storyId: string }>;
 }) {
   const { storyId } = await params;
-  const classic = classicById(storyId);
-  if (classic) {
-    const manuscript = await loadClassicManuscript(classic.id);
-    if (!manuscript) notFound();
+  const entry = catalog.readableById(storyId);
+  if (!entry) notFound();
+  if (entry.kind === "classic") {
+    const classic = classicById(entry.id);
+    const manuscript = await loadClassicManuscript(entry.id);
+    if (!classic || !manuscript) notFound();
     return (
       <ClassicReader storyId={classic.id} title={classic.title}>
         <ClassicDocument story={classic} text={manuscript.text} />
       </ClassicReader>
     );
   }
-  const story = storyById(storyId);
+  const story = storyById(entry.id);
   if (!story) notFound();
   const assets = Object.fromEntries(
     story.scenes
@@ -48,12 +57,13 @@ export default async function Read({
       ])
       .map((id) => [id, asset(id)]),
   );
+  const next = catalog.nextOriginal(story.id);
   return (
     <ReaderController
       story={story}
       assets={assets}
       openingCover={asset(story.coverAssetId)}
-      nextStory={storyCard(stories.find((s) => s.id !== story.id)!)}
+      nextStory={next ? storyCard(next, asset(next.coverAssetId)) : undefined}
     />
   );
 }

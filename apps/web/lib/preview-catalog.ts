@@ -40,3 +40,20 @@ export const previewCount = previewShelves.reduce(
   (total, shelf) => total + shelf.stories.length,
   0,
 );
+
+export type PreviewListing = PreviewStory & {
+  kind: "preview";
+  shelfId: string;
+  shelfTitle: string;
+  genreLabel: string;
+};
+
+export const previewListings = previewShelves.flatMap((shelf) =>
+  shelf.stories.map((story): PreviewListing => ({
+    ...story,
+    kind: "preview",
+    shelfId: shelf.id,
+    shelfTitle: shelf.title,
+    genreLabel: shelf.genre,
+  })),
+);

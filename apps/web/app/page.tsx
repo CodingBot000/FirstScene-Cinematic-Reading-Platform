@@ -7,18 +7,23 @@ import {
   PreviewCollection,
   PreviewTeaser,
 } from "../components/PreviewCollection";
-import { stories, storyCard, asset } from "../lib/catalog";
-import { classicSummaries, classicCount } from "../lib/classic-catalog";
+import { catalog, asset } from "../lib/catalog";
+import { storyCard } from "../components/story-card-props";
 import { classicCover } from "../lib/classic-cover";
 import { ClassicCard } from "../components/ClassicCard";
 export default function Home() {
+  const { originals, classics } = catalog;
+  const readableCounts = {
+    originals: originals.length,
+    classics: classics.length,
+  };
   return (
     <SiteShell>
       <CinematicPrologue
         postCover={asset("mail-cover")}
         tideCover={asset("tide-cover")}
       />
-      <PreviewTeaser />
+      <PreviewTeaser readableCounts={readableCounts} />
       <section className="home-collection" id="read-now">
         <div className="section-heading">
           <h2>지금 읽을 수 있는 두 편</h2>
@@ -27,14 +32,19 @@ export default function Home() {
           </Link>
         </div>
         <div className="story-grid">
-          {stories.map((story) => (
-            <StoryBrowseCard key={story.id} {...storyCard(story)} />
+          {originals.map((story) => (
+            <StoryBrowseCard
+              key={story.id}
+              {...storyCard(story, asset(story.coverAssetId))}
+            />
           ))}
         </div>
       </section>
       <section className="classic-home" aria-labelledby="classic-home-heading">
         <div className="section-heading">
-          <h2 id="classic-home-heading">한국 근대문학 고전 {classicCount}편</h2>
+          <h2 id="classic-home-heading">
+            한국 근대문학 고전 {classics.length}편
+          </h2>
           <Link href="/discover?status=ready" className="fs-text-link">
             지금 읽을 수 있는 모든 작품 →
           </Link>
@@ -44,7 +54,7 @@ export default function Home() {
           시네마틱 작품과 구분됩니다.
         </p>
         <div className="classic-home-grid">
-          {classicSummaries.slice(0, 4).map((story, index) => (
+          {classics.slice(0, 4).map((story, index) => (
             <ClassicCard
               key={story.id}
               story={story}
@@ -55,7 +65,7 @@ export default function Home() {
         </div>
       </section>
       <EditorialInterlude />
-      <PreviewCollection />
+      <PreviewCollection readableCounts={readableCounts} />
       <section className="reading-intro">
         <h2>연출은 선택할 수 있어요.</h2>
         <div className="intro-columns">
@@ -73,8 +83,9 @@ export default function Home() {
           </div>
         </div>
         <p className="disclosure">
-          시네마틱 오리지널 2편은 AI를 활용해 제작·검토했습니다. 고전 20편은
-          저작권 보호기간이 만료된 원작을 별도로 수록했습니다.
+          시네마틱 오리지널 {originals.length}편은 AI를 활용해
+          제작·검토했습니다. 고전 {classics.length}편은 저작권 보호기간이 만료된
+          원작을 별도로 수록했습니다.
         </p>
       </section>
     </SiteShell>

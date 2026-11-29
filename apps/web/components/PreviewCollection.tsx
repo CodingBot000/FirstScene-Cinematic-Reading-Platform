@@ -3,13 +3,12 @@
 import { useRef, useState } from "react";
 import { PreviewCover } from "./preview/PreviewCover";
 import { usePreviewShelfNavigation } from "./usePreviewShelfNavigation";
-import { PreviewNotice } from "./preview/PreviewNotice";
+import { PreviewNotice, type ReadableCounts } from "./preview/PreviewNotice";
 import {
   previewCount,
   previewShelves,
   type PreviewStory,
 } from "../lib/preview-catalog";
-import { classicCount } from "../lib/classic-catalog";
 
 /**
  * A presentation catalog only. Clicking these items never creates a reader
@@ -19,7 +18,11 @@ import { classicCount } from "../lib/classic-catalog";
  * A compact cover wall directly below the hero. Its ten teaser covers are
  * clickable, but explicitly remain unpublished concepts.
  */
-export function PreviewTeaser() {
+export function PreviewTeaser({
+  readableCounts,
+}: {
+  readableCounts: ReadableCounts;
+}) {
   const [selected, setSelected] = useState<PreviewStory | null>(null);
   const selections = previewShelves.flatMap((shelf) =>
     shelf.stories.slice(0, 2),
@@ -29,8 +32,9 @@ export function PreviewTeaser() {
       <div className="preview-teaser-heading">
         <span>FIRSTSCENE ARCHIVE</span>
         <p>
-          읽을 수 있는 이야기 {2 + classicCount}편 + 공개 예정 작품{" "}
-          {previewCount}편
+          읽을 수 있는 이야기{" "}
+          {readableCounts.originals + readableCounts.classics}편 + 공개 예정
+          작품 {previewCount}편
         </p>
         <a href="#coming-soon" className="fs-text-link">
           전체 컬렉션 보기 <span aria-hidden="true">↗</span>
@@ -53,6 +57,7 @@ export function PreviewTeaser() {
         ))}
       </div>
       <PreviewNotice
+        readableCounts={readableCounts}
         story={selected}
         onDismiss={() => setSelected(null)}
         href="#read-now"
@@ -62,7 +67,11 @@ export function PreviewTeaser() {
   );
 }
 
-export function PreviewCollection() {
+export function PreviewCollection({
+  readableCounts,
+}: {
+  readableCounts: ReadableCounts;
+}) {
   const [selected, setSelected] = useState<PreviewStory | null>(null);
   const rootRef = useRef<HTMLElement>(null);
   const activeShelf = usePreviewShelfNavigation(rootRef);
@@ -171,6 +180,7 @@ export function PreviewCollection() {
       </div>
 
       <PreviewNotice
+        readableCounts={readableCounts}
         story={selected}
         onDismiss={() => setSelected(null)}
         href="/discover?status=ready"

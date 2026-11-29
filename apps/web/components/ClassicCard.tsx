@@ -1,7 +1,7 @@
 import { ResponsiveAsset } from "@firstscene/ui/images";
 import { StoryCoverTransition, StoryDetailLink } from "./StoryCoverTransition";
 import type { ClassicCover } from "../lib/classic-cover";
-import type { ClassicSummary } from "../lib/classic-catalog";
+import type { ClassicEntry } from "../lib/catalog-model";
 
 // These widths follow the two-column mobile grids and the 1200px site shell.
 const mobileSizes =
@@ -16,7 +16,7 @@ export function ClassicCard({
   index = 0,
   discovery = false,
 }: {
-  story: ClassicSummary;
+  story: ClassicEntry;
   cover: ClassicCover | undefined;
   index?: number;
   discovery?: boolean;

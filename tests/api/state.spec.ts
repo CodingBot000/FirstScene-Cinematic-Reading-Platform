@@ -232,14 +232,20 @@ test("P04 content/anchor/version/input guards rejectbeforestoreddata changes", a
       })
     ).status(),
   ).toBe(400);
-  expect(
-    (
-      await request.put("/api/v1/progress/not-a-story", {
-        headers: headers(),
-        data: progress(),
-      })
-    ).status(),
-  ).toBe(404);
+  for (const id of [
+    "not-a-story",
+    "classic-camellias",
+    "midnight-restoration",
+  ]) {
+    expect(
+      (
+        await request.put("/api/v1/progress/" + id, {
+          headers: headers(),
+          data: progress(),
+        })
+      ).status(),
+    ).toBe(404);
+  }
   expect(
     (
       await request.put("/api/v1/preferences", {

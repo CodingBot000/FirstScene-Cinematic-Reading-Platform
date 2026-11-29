@@ -1,38 +1,21 @@
 import { describe, expect, it } from "vitest";
-import type { StoryCardProps } from "@firstscene/ui";
+import { vi } from "vitest";
+import { catalog } from "../../apps/web/lib/catalog";
+
+vi.mock("server-only", () => ({}));
 import {
   canonicalFilters,
   filterDiscovery,
   parseDiscoverySearch,
-  previewListings,
   selectAvailability,
   selectGenre,
   serializeDiscoverySearch,
 } from "../../apps/web/lib/discovery-model";
 
-const ready: StoryCardProps[] = [
-  {
-    id: "post-office",
-    title: "빛을 접어 보내는 우체국",
-    summary: "고요한 편지",
-    href: "/stories/post-office",
-    cover: { variants: [], alt: "" },
-    tags: ["잔잔함"],
-  },
-  {
-    id: "tide-station",
-    title: "수심 없는 역",
-    summary: "도시의 미스터리",
-    href: "/stories/tide-station",
-    cover: { variants: [], alt: "" },
-    tags: ["미스터리"],
-  },
-];
-
 describe("discovery model and state boundaries", () => {
   it("keeps 2 original, 20 public-domain classics and 34 unpublished concepts distinct", () => {
-    expect(previewListings).toHaveLength(34);
-    const result = filterDiscovery(ready, canonicalFilters({}));
+    expect(catalog.previews).toHaveLength(34);
+    const result = filterDiscovery(catalog, canonicalFilters({}));
     expect(result.ready).toHaveLength(2);
     expect(result.classics).toHaveLength(20);
     expect(result.coming).toHaveLength(34);
@@ -40,13 +23,13 @@ describe("discovery model and state boundaries", () => {
   });
   it("returns classics for readable status, but not for unpublished concepts", () => {
     const readyOnly = filterDiscovery(
-      ready,
+      catalog,
       canonicalFilters({ status: "ready", q: "김유정" }),
     );
     expect(readyOnly.classics.length).toBeGreaterThan(0);
     expect(readyOnly.coming).toHaveLength(0);
     const comingOnly = filterDiscovery(
-      ready,
+      catalog,
       canonicalFilters({ status: "coming" }),
     );
     expect(comingOnly.classics).toHaveLength(0);
@@ -70,20 +53,20 @@ describe("discovery model and state boundaries", () => {
     let filters = canonicalFilters({ status: "ready" });
     filters = selectGenre(filters, "city");
     expect(filters).toMatchObject({ status: "coming", genre: "city" });
-    expect(filterDiscovery(ready, filters).coming).toHaveLength(7);
+    expect(filterDiscovery(catalog, filters).coming).toHaveLength(7);
     filters = selectAvailability(filters, "ready");
     expect(filters.genre).toBe("all");
-    expect(filterDiscovery(ready, filters).ready).toHaveLength(2);
+    expect(filterDiscovery(catalog, filters).ready).toHaveLength(2);
   });
   it("filters Korean text and mood with no availability misrepresentation", () => {
     const mystery = filterDiscovery(
-      ready,
+      catalog,
       canonicalFilters({ q: "수심", mood: "mystery", status: "ready" }),
     );
     expect(mystery.ready.map((story) => story.id)).toEqual(["tide-station"]);
     expect(mystery.coming).toEqual([]);
     const none = filterDiscovery(
-      ready,
+      catalog,
       canonicalFilters({ q: "찾을수없는제목" }),
     );
     expect(none.count).toBe(0);

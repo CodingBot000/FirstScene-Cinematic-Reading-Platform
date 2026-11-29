@@ -1,6 +1,5 @@
-import type { StoryCardProps } from "@firstscene/ui";
-import { previewShelves, type PreviewStory } from "./preview-catalog";
-import { classicSummaries } from "./classic-catalog";
+import type { ClassicEntry, OriginalEntry } from "./catalog-model";
+import { previewShelves, type PreviewListing } from "./preview-catalog";
 
 export type Availability = "all" | "ready" | "coming";
 export type DiscoveryMood = "all" | "calm" | "mystery";
@@ -10,22 +9,6 @@ export type DiscoveryFilters = {
   status: Availability;
   genre: string;
 };
-export type PreviewListing = PreviewStory & {
-  shelfId: string;
-  shelfTitle: string;
-  genreLabel: string;
-};
-
-export const previewListings: readonly PreviewListing[] =
-  previewShelves.flatMap((shelf) =>
-    shelf.stories.map((story) => ({
-      ...story,
-      shelfId: shelf.id,
-      shelfTitle: shelf.title,
-      genreLabel: shelf.genre,
-    })),
-  );
-
 const moodShelves: Record<Exclude<DiscoveryMood, "all">, readonly string[]> = {
   calm: ["heart", "fantasy"],
   mystery: ["city", "after-dark"],
@@ -99,7 +82,11 @@ export function selectGenre(
 }
 
 export function filterDiscovery(
-  stories: readonly StoryCardProps[],
+  catalog: {
+    originals: readonly OriginalEntry[];
+    classics: readonly ClassicEntry[];
+    previews: readonly PreviewListing[];
+  },
   filters: DiscoveryFilters,
 ) {
   const { q, mood, genre, status } = canonicalFilters(filters);
@@ -107,7 +94,7 @@ export function filterDiscovery(
   const ready =
     status === "coming"
       ? []
-      : stories.filter(
+      : catalog.originals.filter(
           (card) =>
             normalize(
               [card.title, card.summary, ...card.tags].join(" "),
@@ -119,7 +106,7 @@ export function filterDiscovery(
   const classics =
     status === "coming"
       ? []
-      : classicSummaries.filter(
+      : catalog.classics.filter(
           (story) =>
             genre === "all" &&
             mood === "all" &&
@@ -130,7 +117,7 @@ export function filterDiscovery(
   const coming =
     status === "ready"
       ? []
-      : previewListings.filter(
+      : catalog.previews.filter(
           (story) =>
             normalize(
               [

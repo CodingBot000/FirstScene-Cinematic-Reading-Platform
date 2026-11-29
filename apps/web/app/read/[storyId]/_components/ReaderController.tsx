@@ -57,7 +57,7 @@ export function ReaderController({
 }: {
   story: Story;
   assets: AssetMap;
-  nextStory: StoryCardProps;
+  nextStory: StoryCardProps | undefined;
   openingCover: AssetProps;
 }) {
   const { store, snapshot, sync, syncSnapshot } = useReadingRecords(story);

@@ -20,7 +20,7 @@ export function CompletionPanel({
   onFeedback,
 }: {
   story: Story;
-  nextStory: StoryCardProps;
+  nextStory: StoryCardProps | undefined;
   local: ReaderSnapshot;
   remote: ReadingView;
   onComplete: () => boolean;
@@ -106,10 +106,12 @@ export function CompletionPanel({
         remote={remote}
         onSubmit={onFeedback}
       />
-      <div className="reader-next-story">
-        <h2>다음 이야기</h2>
-        <StoryBrowseCard {...nextStory} />
-      </div>
+      {nextStory ? (
+        <div className="reader-next-story">
+          <h2>다음 이야기</h2>
+          <StoryBrowseCard {...nextStory} />
+        </div>
+      ) : null}
     </section>
   );
 }

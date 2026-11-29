@@ -3,12 +3,15 @@
 import { useCallback, useState } from "react";
 import { EmptyState } from "@firstscene/ui/primitives";
 import { StoryBrowseCard } from "../../../components/StoryCoverTransition";
-import { classicCount } from "../../../lib/classic-catalog";
+import type { ClassicEntry, OriginalEntry } from "../../../lib/catalog-model";
+import { storyCard } from "../../../components/story-card-props";
 import { ClassicCard } from "../../../components/ClassicCard";
-import type { StoryCardProps } from "@firstscene/ui/cards";
+import type { AssetProps } from "@firstscene/ui/images";
 import type { ClassicCover } from "../../../lib/classic-cover";
 import {
   previewCount,
+  previewListings,
+  type PreviewListing,
   previewShelves,
   type PreviewStory,
 } from "../../../lib/preview-catalog";
@@ -18,7 +21,6 @@ import { useDiscoveryQuery } from "../../../components/useDiscoveryQuery";
 import { useCatalogFlip } from "../../../components/useCatalogFlip";
 import {
   filterDiscovery,
-  type PreviewListing,
   type Availability,
   type DiscoveryMood,
 } from "../../../lib/discovery-model";
@@ -60,14 +62,18 @@ function PreviewCard({
 }
 
 export function Discovery({
-  cards,
+  originals,
+  classics,
+  originalCovers,
   classicCovers,
   initialQuery,
   initialMood,
   initialStatus = "all",
   initialGenre = "all",
 }: {
-  cards: StoryCardProps[];
+  originals: readonly OriginalEntry[];
+  classics: readonly ClassicEntry[];
+  originalCovers: Record<string, AssetProps>;
   classicCovers: Record<string, ClassicCover | undefined>;
   initialQuery: string;
   initialMood: string;
@@ -94,7 +100,11 @@ export function Discovery({
     classics: visibleClassics,
     coming: visibleComing,
     count,
-  } = filterDiscovery(cards, query.filters);
+  } = filterDiscovery(
+    { originals, classics, previews: previewListings },
+    query.filters,
+  );
+  const readableCount = originals.length + classics.length;
   const [selected, setSelected] = useState<PreviewStory | null>(null);
   const { container: catalogRef, transition: transitionCatalog } =
     useCatalogFlip(
@@ -134,8 +144,8 @@ export function Discovery({
           <legend>공개 상태</legend>
           {(
             [
-              ["all", `전체 ${cards.length + classicCount + previewCount}`],
-              ["ready", `지금 읽기 ${cards.length + classicCount}`],
+              ["all", `전체 ${readableCount + previewCount}`],
+              ["ready", `지금 읽기 ${readableCount}`],
               ["coming", `공개 예정 ${previewCount}`],
             ] as const
           ).map(([value, label]) => (
@@ -230,13 +240,15 @@ export function Discovery({
           ref={catalogRef}
           key={`${status}:${mood}:${genre}`}
         >
-          {visibleReady.map((card) => (
+          {visibleReady.map((story) => (
             <div
-              key={card.id}
+              key={story.id}
               className="discovery-finished-card"
-              data-flip-id={`ready-${card.id}`}
+              data-flip-id={`ready-${story.id}`}
             >
-              <StoryBrowseCard {...card} />
+              <StoryBrowseCard
+                {...storyCard(story, originalCovers[story.id]!)}
+              />
             </div>
           ))}
           {visibleClassics.map((story, index) => (
@@ -280,6 +292,10 @@ export function Discovery({
       )}
 
       <PreviewNotice
+        readableCounts={{
+          originals: originals.length,
+          classics: classics.length,
+        }}
         story={selected}
         onDismiss={() => setSelected(null)}
         href="/discover?status=ready"

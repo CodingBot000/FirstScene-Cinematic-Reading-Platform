@@ -103,6 +103,15 @@ test("P03 responsive public surfaces fit320px and missing stories return404", as
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "찾을 수 없어요",
   );
+  for (const path of [
+    "/read/nonexistent",
+    "/stories/midnight-restoration",
+    "/read/midnight-restoration",
+    "/classics/midnight-restoration",
+    "/classics/post-office",
+  ]) {
+    expect((await page.goto(path))?.status(), path).toBe(404);
+  }
 });
 test("P03 capture initial desktop and mobile screenshots", async ({ page }) => {
   for (const viewport of [
