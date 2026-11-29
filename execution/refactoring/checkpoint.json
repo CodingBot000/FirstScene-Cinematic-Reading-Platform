@@ -5,7 +5,7 @@
   "lastVerifiedCodeCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
   "lastCompletedTask": "RF-00",
   "currentTask": "RF-01",
-  "currentSubstep": null,
+  "currentSubstep": "소스 조사와 변경 전 검사",
   "remainingTasks": [
     "RF-01",
     "RF-02",

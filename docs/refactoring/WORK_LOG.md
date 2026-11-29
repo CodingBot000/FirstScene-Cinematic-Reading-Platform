@@ -17,3 +17,8 @@
 - **변경 경로** `docs/refactoring/ARCHITECTURE_BEFORE_AFTER.md`, `docs/refactoring/DECISIONS.md`, `docs/refactoring/PROGRESS.md`, `docs/refactoring/WORK_LOG.md`, `execution/refactoring/tasks.json`, `execution/refactoring/verification-matrix.json`, `execution/refactoring/evidence-index.json`, `execution/refactoring/checkpoint.json`.
 - **증거** RF00-EV-001, RF00-EV-002, RF00-EV-003, RF00-EV-004 · INV-01, INV-13.
 - **다음 작업** RF-01. 최종 deleted 마커만 실패하는 포트 회귀를 먼저 실행하고 PR #17과 비교
+
+## RF-01 — 삭제와 세대 전환 안전성 / 2026-11-29T16:31:56+09:00
+
+- 상태는 IN_PROGRESS입니다. 기준은 `e1b87c24bc34`입니다.
+- 수락 기준은 RF01-A, RF01-B, RF01-C, RF01-D, RF01-E입니다. 최종 deleted 마커만 실패하는 포트 회귀를 먼저 실행하고 PR #17과 비교부터 진행합니다.
