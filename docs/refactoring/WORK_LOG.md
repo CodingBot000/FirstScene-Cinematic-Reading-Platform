@@ -50,3 +50,26 @@
 - **변경 경로** `apps/web/app/classics/[id]/page.tsx`, `apps/web/app/discover/_components/Discovery.tsx`, `apps/web/app/discover/page.tsx`, `apps/web/app/page.tsx`, `apps/web/app/read/[storyId]/_components/ReaderController.tsx`, `apps/web/app/read/[storyId]/page.tsx`, `apps/web/app/stories/[storyId]/page.tsx`, `apps/web/components/ClassicCard.tsx`, `apps/web/components/PreviewCollection.tsx`, `apps/web/components/preview/PreviewNotice.tsx`, `apps/web/components/story-card-props.ts`, `apps/web/features/completion/CompletionPanel.tsx`, `apps/web/lib/catalog-model.ts`, `apps/web/lib/catalog.ts`, `apps/web/lib/discovery-model.ts`, `apps/web/lib/preview-catalog.ts`, `tests/api/state.spec.ts`, `tests/e2e/public.spec.ts`, `tests/unit/catalog-model.test.ts`, `tests/unit/classic-catalog.test.ts`, `tests/unit/discovery-model.test.ts`.
 - **증거** RF02-EV-001, RF02-EV-002, RF02-EV-003, RF02-EV-004, RF02-EV-005, RF02-EV-006 · INV-01, INV-02, INV-09, INV-10, INV-11, INV-12.
 - **다음 작업** RF-07. 중복 query의 SSR/브라우저 차이를 재현하고 공통 정규화에 연결
+
+## RF-07 — 탐색 query 정책의 단일 원본 / 2026-11-29T16:42:00+09:00
+
+- 상태는 IN_PROGRESS입니다. 기준은 `67651b2f22df`입니다.
+- 수락 기준은 RF07-A, RF07-B, RF07-C, RF07-D입니다. 중복 query의 SSR/브라우저 차이를 재현하고 공통 정규화에 연결부터 진행합니다.
+
+## RF-00 — 기준선과 구조 재조사 / 2026-11-29T16:44:24+09:00
+
+- 상태는 DONE입니다. 시작 기준 `7525576f64b4`, 코드 `7525576f64b4`입니다.
+- **기준선 복구** 동시 Docker 준비에서 공용 태그가 바뀌어 실패한 두 그룹을 동일 기준 소스에서 고정 이미지 ID와 재검증했습니다. 17개 최초 PASS, 성능·시각 재실행 PASS입니다. 별도 GitHub 기준 실행은 19개와 컨테이너 13건을 통과했습니다.
+- **변경 경로** `docs/refactoring/ARCHITECTURE_BEFORE_AFTER.md`, `docs/refactoring/DECISIONS.md`, `docs/refactoring/PROGRESS.md`, `docs/refactoring/WORK_LOG.md`, `execution/refactoring/tasks.json`, `execution/refactoring/verification-matrix.json`, `execution/refactoring/evidence-index.json`, `execution/refactoring/checkpoint.json`.
+- **증거** RF00-EV-001, RF00-EV-002, RF00-EV-003, RF00-EV-004, RF00-EV-005, RF00-EV-006, RF00-EV-007 · INV-01, INV-13.
+- **다음 작업** RF-07. 중복 query의 SSR/브라우저 차이를 재현하고 공통 정규화에 연결
+
+## RF-07 — 탐색 query 정책의 단일 원본 / 2026-11-29T16:44:24+09:00
+
+- 상태는 DONE입니다. 시작 기준 `67651b2f22df`, 코드 `efc041c86fb5`입니다.
+- **재현과 결정** GET의 반복 값은 기존 서버에서 비워지고 브라우저에서는 첫 값이 적용됐습니다. URLSearchParams와 같은 첫 값 정책을 서버까지 공유하도록 했습니다.
+- **동작 보존** 기존 200ms 정규 URL 갱신, history, hydration 전 입력 복구와 브라우저 hook을 그대로 사용합니다.
+- **수행 범위** Codex가 변경 전 실패와 변경 후 두 엔진을 확인했습니다.
+- **변경 경로** `apps/web/app/discover/_components/Discovery.tsx`, `apps/web/app/discover/page.tsx`, `apps/web/lib/discovery-model.ts`, `tests/e2e/discovery-catalog.spec.ts`, `tests/unit/discovery-model.test.ts`.
+- **증거** RF07-EV-001, RF07-EV-002, RF07-EV-003 · INV-01, INV-02, INV-09, INV-11.
+- **다음 작업** RF-03. store의 ACK·CAS·snapshot·retry 경로와 lock/fence 소유권을 표로 고정

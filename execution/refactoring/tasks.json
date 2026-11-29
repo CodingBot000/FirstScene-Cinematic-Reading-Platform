@@ -35,7 +35,7 @@
         "execution/tasks.json"
       ],
       "decisions": [
-        "DECISIONS.md#rf-00"
+        "docs/refactoring/DECISIONS.md"
       ],
       "changedFiles": [
         "docs/refactoring/ARCHITECTURE_BEFORE_AFTER.md",
@@ -51,7 +51,10 @@
         "RF00-EV-001",
         "RF00-EV-002",
         "RF00-EV-003",
-        "RF00-EV-004"
+        "RF00-EV-004",
+        "RF00-EV-005",
+        "RF00-EV-006",
+        "RF00-EV-007"
       ],
       "codeCommits": [
         "7525576f64b4501fe73a4c8edcc9863417381538"
@@ -209,7 +212,7 @@
       "title": "탐색 query 정책의 단일 원본",
       "priority": "P2",
       "severity": "LOW",
-      "status": "PENDING",
+      "status": "DONE",
       "dependsOn": [
         "RF-02"
       ],
@@ -225,16 +228,38 @@
         "INV-09",
         "INV-11"
       ],
-      "sourceEvidence": [],
-      "decisions": [],
-      "changedFiles": [],
-      "testEvidenceIds": [],
-      "codeCommits": [],
+      "sourceEvidence": [
+        "apps/web/lib/discovery-model.ts",
+        "apps/web/components/useDiscoveryQuery.ts",
+        "tests/e2e/discovery-catalog.spec.ts"
+      ],
+      "decisions": [
+        "docs/refactoring/DECISIONS.md"
+      ],
+      "changedFiles": [
+        "apps/web/app/discover/_components/Discovery.tsx",
+        "apps/web/app/discover/page.tsx",
+        "apps/web/lib/discovery-model.ts",
+        "tests/e2e/discovery-catalog.spec.ts",
+        "tests/unit/discovery-model.test.ts"
+      ],
+      "testEvidenceIds": [
+        "RF07-EV-001",
+        "RF07-EV-002",
+        "RF07-EV-003"
+      ],
+      "codeCommits": [
+        "efc041c86fb5f3ae586dcf7bb9318caed088f59b"
+      ],
       "prUrls": [],
       "blockers": [],
-      "startedAt": null,
-      "finishedAt": null,
-      "nextAction": "중복 query의 SSR/브라우저 차이를 재현하고 공통 정규화에 연결"
+      "startedAt": "2026-11-29T16:42:00+09:00",
+      "finishedAt": "2026-11-29T16:44:24+09:00",
+      "nextAction": "중복 query의 SSR/브라우저 차이를 재현하고 공통 정규화에 연결",
+      "startCommit": "67651b2f22dfa27b59c39d51c58e454c3d7b3f8a",
+      "branch": "codex/firstscene-architecture-refactor",
+      "worker": "Codex",
+      "summary": "반복 키 첫 값·NFC·필터 규칙을 두 진입점에서 공유"
     },
     {
       "id": "RF-03",

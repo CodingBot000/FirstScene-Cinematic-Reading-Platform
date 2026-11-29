@@ -27,14 +27,18 @@
       "taskId": "RF-00",
       "status": "PASS",
       "evidenceIds": [
-        "RF00-EV-002"
+        "RF00-EV-002",
+        "RF00-EV-006",
+        "RF00-EV-007"
       ]
     },
     "RF00-E": {
       "taskId": "RF-00",
       "status": "PASS",
       "evidenceIds": [
-        "RF00-EV-003"
+        "RF00-EV-003",
+        "RF00-EV-004",
+        "RF00-EV-006"
       ]
     },
     "RF01-A": {
@@ -118,23 +122,31 @@
     },
     "RF07-A": {
       "taskId": "RF-07",
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF07-EV-002"
+      ]
     },
     "RF07-B": {
       "taskId": "RF-07",
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF07-EV-002"
+      ]
     },
     "RF07-C": {
       "taskId": "RF-07",
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF07-EV-003"
+      ]
     },
     "RF07-D": {
       "taskId": "RF-07",
-      "status": "NOT_RUN",
-      "evidenceIds": []
+      "status": "PASS",
+      "evidenceIds": [
+        "RF07-EV-003"
+      ]
     },
     "RF03-A": {
       "taskId": "RF-03",

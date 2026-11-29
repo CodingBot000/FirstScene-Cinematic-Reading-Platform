@@ -4,3 +4,4 @@
 - 기존 아키텍처 계약은 [패키지 의존성](../../contracts/package-boundaries.json), [동기화 상태](../../contracts/reading-sync-state.md), [세션](../adr/0001-browser-session-and-csp.md), [동기화](../adr/0002-reading-state-synchronization.md), [삭제 세대](../adr/0003-deletion-generations.md), [완독](../adr/0004-explicit-completion.md)을 따른다.
 - RF-01은 브라우저 공유 세대를 저장한 뒤에만 DELETE를 요청한다. 같은 탭에서 확인한 204는 현재 세대에 한해 정리 재시도에 사용한다. 새 탭은 저장된 마커만 확정하며, 기존 기록 계속 사용은 정확히 같은 세션이 인증될 때만 가능하다. 조정 레코드 포맷과 API는 기존 계약을 사용한다. [삭제 세대 ADR](../adr/0003-deletion-generations.md#rf-01-fail-closed-when-the-shared-marker-cannot-be-written)
 - RF-02는 기존 원본별 검증과 렌더러를 유지하고, 공통 조회에는 판별 가능한 메타데이터만 사용한다. 전역 ID 중복은 검증 실패다. 카드 UI를 통합하는 대신 타입별 표현을 유지한다. 추천에 쓰는 다른 오리지널이 없으면 다음 작품 영역을 그리지 않는다. [카탈로그 구조](ARCHITECTURE_BEFORE_AFTER.md#카탈로그와-라우팅)
+- RF-07은 GET 쿼리 키가 중복되면 브라우저의 URLSearchParams와 동일하게 첫 번째 값을 채택한다. 빈 첫 값도 그대로 정규화한다. 서버와 초기 렌더, history 전이는 같은 정규화 함수를 사용한다. URL 갱신 시점과 입력 복구는 브라우저 hook에 둔다.

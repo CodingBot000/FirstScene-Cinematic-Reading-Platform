@@ -2,12 +2,11 @@
   "planId": "FS-RF-001",
   "baselineCommit": "7525576f64b4501fe73a4c8edcc9863417381538",
   "branch": "codex/firstscene-architecture-refactor",
-  "lastVerifiedCodeCommit": "9406fb2d7ab7b8a66bcf56ba137db4043f8be438",
-  "lastCompletedTask": "RF-02",
-  "currentTask": "RF-07",
+  "lastVerifiedCodeCommit": "efc041c86fb5f3ae586dcf7bb9318caed088f59b",
+  "lastCompletedTask": "RF-07",
+  "currentTask": "RF-03",
   "currentSubstep": null,
   "remainingTasks": [
-    "RF-07",
     "RF-03",
     "RF-06",
     "RF-05",
@@ -16,10 +15,10 @@
     "RF-09",
     "RF-99"
   ],
-  "nextAction": "중복 query의 SSR/브라우저 차이를 재현하고 공통 정규화에 연결",
-  "lastCommand": "node tools/database/ci-run.mjs node artifacts/private/refactoring/catalog-browser.mjs",
+  "nextAction": "store의 ACK·CAS·snapshot·retry 경로와 lock/fence 소유권을 표로 고정",
+  "lastCommand": "sh -c pnpm build && node tools/database/ci-run.mjs pnpm test:e2e -- tests/e2e/discovery-catalog.spec.ts && node tools/database/ci-run.mjs pnpm test:e2e:webkit -- tests/e2e/discovery-catalog.spec.ts",
   "lastResult": "PASS",
   "pendingValidation": [],
   "blockers": [],
-  "updatedAt": "2026-11-29T16:42:00+09:00"
+  "updatedAt": "2026-11-29T16:44:24+09:00"
 }
