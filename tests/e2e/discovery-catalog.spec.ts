@@ -234,6 +234,10 @@ test("discovery fits its filters beside their titles and brings results into vie
     await expect(
       page.getByRole("searchbox", { name: searchName }),
     ).toBeVisible();
+    await expect(page.locator(".discovery-form .search-row")).toHaveCSS(
+      "column-gap",
+      viewport.width <= 640 ? "8px" : "12px",
+    );
     await expect(page.locator(".discovery-preview-card")).toHaveCount(34);
     await expect(
       page.locator(".discovery-finished-card").first(),
