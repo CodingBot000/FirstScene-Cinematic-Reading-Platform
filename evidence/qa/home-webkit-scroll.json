@@ -1,0 +1,57 @@
+{
+  "task": "P06-T01",
+  "startedAt": "2026-12-02T03:34:24+09:00",
+  "actorType": "agent",
+  "branch": "codex/fix-mobile-home-webkit-scroll",
+  "baselineCommit": "344d3c1f60cfa1ff5d28c699212baff675d277ed",
+  "code": "63b5ee681e5396d5857e86d8c87da52f91a270e8",
+  "recordedAt": "2026-12-02T03:41:07+09:00",
+  "reproduction": {
+    "productionUrl": "https://firstscene-one.vercel.app/",
+    "browser": "Linux WebKit 27.2",
+    "architecture": "arm64",
+    "width": 390,
+    "height": 844,
+    "fragment": "#preview-city",
+    "expectedShelfTopPx": 118,
+    "observedShelfTopPx": 126.1875,
+    "expectedScrollYPx": 4808.1875,
+    "observedScrollYPx": 4800,
+    "shelfDocumentTopBeforePx": 4926.1875,
+    "shelfDocumentTopAfterPx": 4926.1875,
+    "baselineE2EPasses": 3,
+    "baselineE2EFailures": 2,
+    "baselineE2EAnchorFailures": 1,
+    "baselineE2EFooterTimeouts": 1,
+    "explicitDestinationExperimentPasses": 7
+  },
+  "localVerification": {
+    "webkitMobileRepeatsPassed": 8,
+    "webkitHomeSuitePassed": 5,
+    "chromiumHomeSuitePassed": 5,
+    "desktopReducedMotionAndNoJavaScriptVerified": true,
+    "disposablePostgresRemoved": true,
+    "screenshotSha256": "6e9e63c492f3172014fd0ad35b0f3065b19f81a2855445e6a6c58b1f8355d6aa"
+  },
+  "fullCI": {
+    "url": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46717413112",
+    "status": "success",
+    "verifiedAt": "2026-12-02T03:54:26+09:00",
+    "commit": "63b5ee681e5396d5857e86d8c87da52f91a270e8",
+    "passedSuites": 19,
+    "browserTests": {
+      "chromium": 103,
+      "webkit": 97
+    },
+    "dockerSmokePassed": 13,
+    "summarySha256": "0b9e641992ea0cf6332e7bcad54522d0d1b3a12c9aa9d8f8940446a0f828e124"
+  },
+  "integration": {
+    "baseMain": "1d0c35b92dbcbe013d1ba4eb6f6404d4f5a659e9",
+    "supersedingPullRequest": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/45",
+    "supersedingPullRequestCI": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46718523652",
+    "currentHomeBehavior": "Five representative upcoming stories with legacy fragments on their headings.",
+    "oldChapterTabsRetired": true,
+    "applicationDiffAgainstBaseMain": false
+  }
+}
