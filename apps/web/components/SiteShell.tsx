@@ -7,14 +7,16 @@ export function SiteHeader() {
         본문 바로가기
       </a>
       <header className="site-header">
-        <Link href="/" className="wordmark">
-          FirstScene<span aria-hidden="true">.</span>
-        </Link>
-        <nav aria-label="주 메뉴">
-          <Link href="/discover">탐색</Link>
-          <Link href="/library">내 서재</Link>
-          <Link href="/settings">설정</Link>
-        </nav>
+        <div className="site-header-inner">
+          <Link href="/" className="wordmark">
+            FirstScene<span aria-hidden="true">.</span>
+          </Link>
+          <nav aria-label="주 메뉴">
+            <Link href="/discover">탐색</Link>
+            <Link href="/library">내 서재</Link>
+            <Link href="/settings">설정</Link>
+          </nav>
+        </div>
       </header>
     </>
   );

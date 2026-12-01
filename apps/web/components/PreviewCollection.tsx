@@ -140,14 +140,6 @@ export function PreviewCollection({
         </section>
       ))}
 
-      <div className="preview-outro">
-        <p className="preview-outro-kicker">THE NEXT SCENE IS YOURS</p>
-        <p>이야기는 아직 끝나지 않았습니다.</p>
-        <a href="#read-now" className="fs-text-link">
-          지금 읽을 수 있는 작품으로 돌아가기
-        </a>
-      </div>
-
       <PreviewNotice
         readableCounts={readableCounts}
         story={selected}

@@ -38,7 +38,12 @@ export function mountCinematicScroll(root: HTMLElement): () => void {
         scrollTrigger: {
           trigger: root,
           pin: true,
-          start: "top top",
+          start: () => {
+            const headerHeight = getComputedStyle(root)
+              .getPropertyValue("--site-header-height")
+              .trim();
+            return `top top+=${headerHeight || "0px"}`;
+          },
           end: () => "+=" + Math.round(window.innerHeight * 2.25),
           scrub: 0.55,
           anticipatePin: 1,

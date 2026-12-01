@@ -5,9 +5,13 @@ const publicPages = [
   "/",
   "/discover",
   "/stories/post-office",
+  "/stories/classic-camellias",
   "/read/post-office",
+  "/read/classic-camellias",
   "/library",
   "/settings",
+  "/about",
+  "/design-system",
 ] as const;
 
 for (const width of widths) {
@@ -21,6 +25,20 @@ for (const width of widths) {
       await page.goto(route);
       await expect(page.locator("main")).toHaveCount(1);
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+
+      const header = page.locator(".site-header");
+      if (route.startsWith("/read/")) {
+        await expect(header).toHaveCount(0);
+        await expect(page.locator(".fs-reading-toolbar")).toBeVisible();
+      } else {
+        await expect(header).toHaveCSS("position", "sticky");
+        await page.evaluate(() => window.scrollTo(0, 320));
+        await expect
+          .poll(() =>
+            header.evaluate((element) => element.getBoundingClientRect().top),
+          )
+          .toBe(0);
+      }
 
       const geometry = await page.evaluate(() => {
         const root = document.documentElement;
@@ -51,6 +69,10 @@ test("390px touch journey: discover → introduction → reader → toolbar dial
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
+  await page.evaluate(() => window.scrollTo(0, innerHeight));
+  await expect(
+    page.getByRole("navigation", { name: "주 메뉴" }),
+  ).toBeInViewport();
   await page.getByRole("link", { name: "탐색", exact: true }).click();
   await expect(page).toHaveURL(/\/discover$/);
 

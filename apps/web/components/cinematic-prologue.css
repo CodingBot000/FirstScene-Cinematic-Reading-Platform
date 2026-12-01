@@ -316,7 +316,7 @@
 }
 /* GSAP adds this class only when the wide-screen pin is actually mounted. */
 .cinematic-ready .cinematic-stage {
-  height: calc(100svh - 10px);
+  height: calc(100svh - var(--site-header-height) - 10px);
   min-height: 600px;
   max-height: 970px;
 }

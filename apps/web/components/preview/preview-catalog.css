@@ -7,7 +7,7 @@
 }
 .home-collection{padding-block:40px 64px}
 .home-editorial{position:relative;min-height:330px;padding:74px 24px 64px;margin:0 0 12px;border-top:1px solid #b8b3a9;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.home-editorial-overline,.preview-eyebrow,.preview-outro-kicker{font:600 11px/1.5 var(--fs-typography-ui-family);letter-spacing:.22em;color:var(--fs-action)}
+.home-editorial-overline,.preview-eyebrow{font:600 11px/1.5 var(--fs-typography-ui-family);letter-spacing:.22em;color:var(--fs-action)}
 .home-editorial-statement{font-family:var(--fs-typography-display-family);font-size:clamp(29px,4.7vw,58px);line-height:1.52;letter-spacing:-.045em;margin:24px 0 25px}
 .home-editorial-continue{font-size:13px;text-underline-offset:5px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:6px}
 .preview-collection{--preview-scroll-progress:0;position:relative;border-top:1px solid #b8b3a9;padding-top:72px}
@@ -16,7 +16,7 @@
 .preview-intro-line h2{font-size:clamp(38px,5.3vw,72px);line-height:1.25;letter-spacing:-.055em;margin:20px 0 12px}
 .preview-intro-line p{max-width:350px;font-size:15px;line-height:1.9;color:var(--fs-muted);margin-bottom:18px}
 .preview-availability{font-size:12px;color:var(--fs-muted);margin:5px 0}
-.preview-jump-nav{position:sticky;z-index:10;top:0;display:flex;align-items:center;gap:22px;padding:14px 0 19px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:var(--fs-background)}
+.preview-jump-nav{position:sticky;z-index:10;top:var(--site-header-height);display:flex;align-items:center;gap:22px;padding:14px 0 19px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:var(--fs-background)}
 .preview-jump-nav::-webkit-scrollbar{display:none}
 .preview-jump-label{font-size:10px;letter-spacing:.14em;color:var(--fs-muted);margin-right:auto}
 .preview-jump-nav a{font-size:12px;text-decoration:none;transition:color .2s;flex:none}
@@ -24,7 +24,8 @@
 .preview-track{position:absolute;bottom:0;left:0;right:0;height:2px;background:#c1bbb0}
 .preview-track-fill{display:block;height:100%;width:100%;background:var(--fs-action);transform:scaleX(var(--preview-scroll-progress));transform-origin:left;will-change:transform}
 .preview-shelf{display:grid;grid-template-columns:minmax(0,235px) minmax(0,1fr);gap:46px;padding:80px 0 64px;border-bottom:1px solid #b8b3a9;scroll-margin-top:62px;align-items:start}
-.preview-shelf-heading{position:sticky;top:92px;padding-top:8px}
+.preview-shelf:last-of-type{border-bottom:0}
+.preview-shelf-heading{position:sticky;top:calc(var(--site-header-height) + 92px);padding-top:8px}
 .preview-shelf-index{font-size:10px;letter-spacing:.2em;color:var(--fs-action);font-weight:600}
 .preview-shelf-genre{margin:32px 0 8px;color:var(--fs-muted);font-size:12px}
 .preview-shelf-heading h3{font-size:clamp(26px,2.7vw,38px);line-height:1.4;letter-spacing:-.05em;margin:0 0 20px}
@@ -57,9 +58,6 @@
 .preview-card-status{font-size:10px;line-height:1.4;white-space:nowrap;color:var(--fs-muted);padding-top:4px}
 .preview-card-summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:11px;color:var(--fs-muted);line-height:1.65;margin-top:8px;min-height:35px}
 .preview-dialog-summary{font-size:16px;font-weight:500;line-height:1.85;margin-top:18px}
-.preview-outro{text-align:center;padding:100px 10px 94px}
-.preview-outro>p:nth-child(2){font-family:var(--fs-typography-display-family);font-size:clamp(30px,3.5vw,48px);letter-spacing:-.04em;margin:18px 0 30px}
-.preview-outro .fs-text-link{display:inline-flex}
 @media (hover:hover) and (pointer:fine){
   .preview-card:hover .preview-cover{transform:translateY(-8px) scale(1.025);box-shadow:0 20px 28px rgba(16,25,33,.22)}
   .preview-card:hover .preview-cover-art{transform:rotate(2deg) scale(1.12);opacity:.82}
@@ -101,7 +99,6 @@
   .preview-card-name{font-size:13px}
   .preview-card-status{font-size:9px}
   .preview-card-summary{font-size:11px}
-  .preview-outro{padding:70px 0}
 }
 @media (max-width:359px){
   .preview-cover-title{font-size:14px}
