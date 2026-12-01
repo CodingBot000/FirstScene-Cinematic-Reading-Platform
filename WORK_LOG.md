@@ -584,3 +584,11 @@ Task/Defect ID:
 - 타임라인이 일부 공개를 거쳐 끝나면 스크롤 트리거를 정리합니다. 새로고침 중 브라우저가 복원한 위치에서 마지막 프레임이 표시될 수 있어 회귀 검사에서 실제 일부 공개까지 기다린 뒤 재생 완료를 확인했습니다.
 - 코드 커밋 `e16d77a2eb2cf532ccd20d019389df2d9b850895`의 빌드, lint, 경계 검사와 Chromium·Linux WebKit 관련 각 11건이 통과했습니다. 새 회귀는 엔진별로 3회 통과했습니다. Chrome 화면에서 역스크롤 후 전체 문장 표시와 움직임 줄이기 동작을 확인했습니다.
 - 로컬 검증 기록은 `artifacts/private/editorial-reveal/verification.json`에 있습니다. SHA-256은 `15dccc0cb2af32c2b7f274a4fced95b02838be37e29612d5798230e794ff3a04`입니다. 테스트용 PostgreSQL 환경은 정리했습니다.
+
+## 2026-12-01T18:21:47+09:00 — 홈 탐색과 페이지 문구 정리
+
+- Codex가 2026-12-01 18:05:01 KST에 `db11fad`를 기준으로 `codex/remove-home-skip-link`에서 시작했습니다. 홈의 연출 건너뛰기, 가로 미리보기, 읽기 모드 소개를 제거하고 안내 페이지 문구를 갱신했습니다.
+- 사이트의 텍스트 링크에서 화살표를 제거하고 장르 바로가기에서 브라우저의 부드러운 스크롤과 앵커 주소를 적용했습니다. 움직임 줄이기 설정에서는 브라우저의 기본 앵커 이동을 사용합니다.
+- 예정작 목록의 `THE NEXT SCENE IS YOURS`는 소스에서 마무리 카피와 홈의 `#read-now` 링크로 확인했습니다. 작업계획서와 설계 기록에는 이 블록을 대상으로 한 별도 요구사항이 기재돼 있지 않았습니다.
+- 코드 커밋 `36da78fa06443fe0f5361ff509e3f4c7083c518c`의 빌드, Storybook 빌드, lint, 경계 검사와 Chromium·Linux WebKit 관련 각 23건이 통과했습니다. Chrome에서 장르 탭의 실제 스크롤 위치, 안내 문구와 320px 리더를 확인했습니다.
+- 서버 패키지 빌드 뒤 소유한 임시 PostgreSQL 서비스를 다시 준비했으며, 검증 종료 후 정리했습니다. 로컬 증거는 `artifacts/private/home-skip-removal/verification.json`에 있고 SHA-256은 `c446acbaca06f76139c5de134225793c5676dc3e049bab3dd4cef2f720afb633`입니다.
