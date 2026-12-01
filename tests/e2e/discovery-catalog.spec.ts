@@ -71,6 +71,107 @@ test("genre and title filtering preserve query URL and remain keyboard operable"
   await expect(page.getByRole("status")).toContainText("56편의 이야기");
 });
 
+test("restoring all discovery results keeps moving cards below the filters", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+
+  for (const width of [1440, 960]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/discover");
+
+    for (const { group, option, value, first } of [
+      {
+        group: "공개 상태",
+        option: "공개 예정 34",
+        value: "status=coming",
+        first: "전체 56",
+      },
+      {
+        group: "분위기",
+        option: "잔잔함",
+        value: "mood=calm",
+        first: "모든 분위기",
+      },
+      {
+        group: "장르 컬렉션",
+        option: "미스터리 · 도시",
+        value: "genre=city",
+        first: "모든 장르",
+      },
+    ]) {
+      const filters = page.getByRole("group", { name: group, exact: true });
+      await filters.getByRole("radio", { name: option, exact: true }).check();
+      await expect(page).toHaveURL(new RegExp(`\\?${value}$`));
+
+      // The settled grid can be correct even if cards cover the controls mid-motion.
+      const frames = await page.evaluateHandle(() => {
+        const violation = new Promise<string | null>((resolve) => {
+          document.addEventListener(
+            "change",
+            () => {
+              const startedAt = performance.now();
+              function sample(now: number) {
+                const catalog = document.querySelector(".discovery-catalog");
+                if (!catalog) {
+                  resolve("catalog missing during filter transition");
+                  return;
+                }
+                const bounds = catalog.getBoundingClientRect();
+                const visibleCards: DOMRect[] = [];
+                for (const card of catalog.querySelectorAll("[data-flip-id]")) {
+                  const rect = card.getBoundingClientRect();
+                  const x = Math.round(rect.left - bounds.left);
+                  const y = Math.round(rect.top - bounds.top);
+                  if (x < -2 || y < -2 || rect.right > bounds.right + 2) {
+                    resolve(
+                      `${card.getAttribute("data-flip-id")} at (${x}, ${y})`,
+                    );
+                    return;
+                  }
+                  if (rect.bottom < 0 || rect.top > window.innerHeight)
+                    continue;
+                  if (
+                    visibleCards.some(
+                      (other) =>
+                        rect.left < other.right - 2 &&
+                        rect.right > other.left + 2 &&
+                        rect.top < other.bottom - 2 &&
+                        rect.bottom > other.top + 2,
+                    )
+                  ) {
+                    resolve(
+                      `${card.getAttribute("data-flip-id")} overlaps a card`,
+                    );
+                    return;
+                  }
+                  visibleCards.push(rect);
+                }
+                if (now - startedAt < 800) requestAnimationFrame(sample);
+                else resolve(null);
+              }
+              requestAnimationFrame(sample);
+            },
+            { capture: true, once: true },
+          );
+        });
+        return { violation };
+      });
+      try {
+        await filters.getByRole("radio", { name: first, exact: true }).check();
+        expect(
+          await frames.evaluate(({ violation }) => violation),
+          `${group} at ${width}px`,
+        ).toBeNull();
+        await expect(page.getByRole("status")).toHaveText("56편의 이야기");
+        await expect(page).toHaveURL(/\/discover$/);
+      } finally {
+        await frames.dispose();
+      }
+    }
+  }
+});
+
 test("discovery fits its filters beside their titles and brings results into view", async ({
   page,
 }) => {
