@@ -90,4 +90,4 @@
 
 ## 모바일 홈 WebKit 장르 이동
 
-`63b5ee6`에서 장르 이동의 스크롤 목표 위치를 보정했습니다. Linux WebKit 모바일 시나리오 8회와 두 브라우저의 홈 회귀 검증이 통과했습니다. 수정 브랜치의 전체 GitHub Actions는 실행 중입니다. [재현과 검증](evidence/qa/home-webkit-scroll.json)
+`63b5ee6`에서 장르 이동의 스크롤 목표 위치를 보정했습니다. Linux WebKit 모바일 시나리오 8회와 두 브라우저의 홈 회귀 검증이 통과했습니다. 수정 브랜치의 전체 GitHub Actions 19개 검사 그룹과 Docker 스모크 13건이 통과했습니다. [재현과 검증](evidence/qa/home-webkit-scroll.json)

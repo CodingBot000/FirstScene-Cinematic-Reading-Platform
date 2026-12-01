@@ -35,6 +35,15 @@
   },
   "fullCI": {
     "url": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46717413112",
-    "status": "in_progress"
+    "status": "success",
+    "verifiedAt": "2026-12-02T03:54:26+09:00",
+    "commit": "63b5ee681e5396d5857e86d8c87da52f91a270e8",
+    "passedSuites": 19,
+    "browserTests": {
+      "chromium": 103,
+      "webkit": 97
+    },
+    "dockerSmokePassed": 13,
+    "summarySha256": "0b9e641992ea0cf6332e7bcad54522d0d1b3a12c9aa9d8f8940446a0f828e124"
   }
 }

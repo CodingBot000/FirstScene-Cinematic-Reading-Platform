@@ -678,3 +678,5 @@ Task/Defect ID:
 - 03:34:24 KST에 공개 `344d3c1`에서 `codex/fix-mobile-home-webkit-scroll`을 분기했습니다. Linux WebKit 390×844에서 ‘도시의 다른 얼굴’을 선택하면 해시와 초점은 갱신됐으나 구역의 상단이 118px 대신 126.1875px에 멈췄습니다. 클릭 전후 구역의 문서 좌표는 4926.1875px였습니다. 동일한 위치 검사를 로컬 E2E에서도 재현했습니다.
 - 정확한 뷰포트 스크롤 목적지를 지정한 진단은 7회 모두 통과했습니다. 기능 커밋 `63b5ee6`은 기존 CSS 여백을 기반으로 목표 좌표를 계산하고 브라우저의 부드러운 스크롤을 사용합니다. 좌표 허용 오차를 유지했고 마지막 장르 도착 좌표도 확인합니다.
 - 수정 빌드에서 고정 Linux WebKit 모바일 시나리오 8회, 홈 E2E 5건과 Chromium 홈 E2E 5건이 통과했습니다. 고정 브라우저의 임시 마운트 디렉터리를 준비해 기존 로컬 CI 스크립트로 검증했고 임시 DB를 정리했습니다. 수정 브랜치의 전체 GitHub Actions는 실행 중입니다. [재현과 검증](evidence/qa/home-webkit-scroll.json)
+
+- 수정 브랜치의 동일 커밋에서 GitHub Actions가 성공했습니다. 검사 그룹 19개, Chromium 103건, Linux WebKit 97건, Docker 스모크 13건이 통과했습니다. [전체 CI 결과](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46717413112) · [요약과 해시](evidence/qa/home-webkit-scroll.json)
