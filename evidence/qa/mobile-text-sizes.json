@@ -1,0 +1,62 @@
+{
+  "task": "P06-T01",
+  "baseCommit": "68baec4",
+  "branch": "codex/mobile-text-sizes",
+  "actorType": "agent",
+  "startedAt": "2026-12-02T04:32:25+09:00",
+  "code": "5020b2ff6840c7a36b2fd78f463461f372997be1",
+  "verifiedAt": "2026-12-02T04:34:32+09:00",
+  "viewportSizesPx": [
+    320,
+    390,
+    640,
+    641,
+    1440
+  ],
+  "upTo640": {
+    "searchInput": 12,
+    "searchButton": 12,
+    "defaultReaderBody": 13
+  },
+  "over640": {
+    "searchInput": 15,
+    "searchButton": 15,
+    "defaultReaderBody": 20
+  },
+  "sharedButtonPaddingBlockInlinePx": {
+    "medium": [
+      10,
+      18
+    ],
+    "large": [
+      14,
+      24
+    ],
+    "icon": [
+      8,
+      8
+    ],
+    "mobileReaderToolbar": [
+      8,
+      10
+    ]
+  },
+  "checks": {
+    "productionBuild": true,
+    "storybookBuild": true,
+    "lint": true,
+    "packageBoundaries": true,
+    "unitTestsPassed": 187,
+    "chromiumE2EPassed": 38,
+    "pinnedLinuxWebkitE2EPassed": 38,
+    "responsiveDefaultsWithoutJavaScript": true,
+    "savedFixed20AndDefaultSelectionSurviveReload": true,
+    "minimum44pxSearchAndToolbarTargets": true,
+    "disposablePostgresRemoved": true
+  },
+  "artifactsSha256": {
+    "measurements.json": "279ba334f6177dd4e2f6565f667e96a12f5fc05bd2705f505a7f6f3e3edbb256",
+    "mobile-discover.png": "4356ba1dee0571576fb1fddd7013aa494a3f1b9d7f997afc0e26fc66f257b81c",
+    "mobile-reader.png": "85a80dd1ac9934c81b849a9489a07ff724afec30fe61ff96eda2bdbbd3c7d8be"
+  }
+}

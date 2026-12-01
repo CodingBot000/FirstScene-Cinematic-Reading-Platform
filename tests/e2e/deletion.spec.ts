@@ -97,7 +97,7 @@ test("P05 pending or failed deletion never claims erasure in another tab; retry 
     );
     expect((await page.request.get("/api/v1/me")).status()).toBe(401);
     await expect(
-      peer.getByRole("radio", { name: "20px", exact: true }),
+      peer.getByRole("radio", { name: "기본", exact: true }),
     ).toBeChecked();
     expect(
       await page.evaluate(

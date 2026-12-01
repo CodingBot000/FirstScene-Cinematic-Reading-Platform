@@ -151,6 +151,7 @@
       "attempts": 1,
       "blockers": [],
       "evidence": [
+        "evidence/qa/white-backgrounds.json",
         "evidence/design/contrast.json",
         "evidence/design/fonts.md",
         "tests/unit/tokens.test.ts"
@@ -929,6 +930,9 @@
       "attempts": 1,
       "blockers": [],
       "evidence": [
+        "evidence/qa/mobile-search-gap.json",
+        "evidence/qa/mobile-button-padding.json",
+        "evidence/qa/mobile-text-sizes.json",
         "evidence/qa/home-webkit-scroll.json",
         "evidence/feedback/verification-index.json",
         "evidence/responsive/native-zoom-blocker.json",

@@ -136,10 +136,15 @@ test("390px discover and settings controls preserve 44px touch targets", async (
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/discover");
   const search = page.getByRole("searchbox");
-  await expect(search).toHaveCSS("font-size", "16px");
+  await expect(search).toHaveCSS("font-size", "12px");
+  await expect(
+    page.getByRole("button", { name: "검색", exact: true }),
+  ).toHaveCSS("font-size", "12px");
   await page.getByRole("radio", { name: /공개 예정 34/ }).check();
 
   for (const selector of [
+    ".discovery-form .search-row input",
+    ".discovery-form .search-row button",
     ".discovery-filter-options label",
     ".discovery-reset",
   ]) {
@@ -164,6 +169,69 @@ test("390px discover and settings controls preserve 44px touch targets", async (
     );
   for (const height of controlHeights)
     expect(height).toBeGreaterThanOrEqual(43.5);
+});
+
+test("mobile button padding is 65 percent of desktop padding, rounded per side", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const controls = [
+    ["/", [".cinematic-scene-action", ".skip-link"]],
+    [
+      "/discover",
+      [
+        '.search-row button[type="submit"]',
+        ".discovery-filter-options span",
+        ".discovery-reset",
+      ],
+    ],
+    ["/design-system", [".button-examples .fs-button"]],
+    ["/read/post-office", [".fs-reading-toolbar button", ".fs-beat-bookmark"]],
+    ["/settings", [".fs-toggle-group .fs-radio span"]],
+  ] as const;
+
+  for (const [route, selectors] of controls) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(route);
+    if (route.startsWith("/read/")) {
+      // Hydration replaces the server-rendered reader and its buttons.
+      await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+        "data-reader-ready",
+        "true",
+      );
+    }
+    const measure = () =>
+      Promise.all(
+        selectors.map((selector) =>
+          page
+            .locator(selector)
+            .first()
+            .evaluate((element) => {
+              const style = getComputedStyle(element);
+              return [
+                style.paddingTop,
+                style.paddingRight,
+                style.paddingBottom,
+                style.paddingLeft,
+              ].map((side) => Number.parseFloat(side));
+            }),
+        ),
+      );
+    const desktop = await measure();
+    expect(
+      desktop.flat().every(Number.isFinite),
+      `${route} desktop padding`,
+    ).toBe(true);
+    const expected = desktop.map((padding) =>
+      padding.map((side) => Math.round(side * 0.65)),
+    );
+    for (const width of [640, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect
+        .poll(measure, { message: `${route} at ${width}px` })
+        .toEqual(expected);
+    }
+  }
 });
 
 test("library on an untouched browser shows an actionable empty state", async ({

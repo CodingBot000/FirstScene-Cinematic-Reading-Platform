@@ -32,3 +32,23 @@ export async function dispatchReaderDeparture(page: Page, beatId?: string) {
     window.dispatchEvent(new PageTransitionEvent("pagehide")),
   );
 }
+
+export async function waitForReaderScrollToSettle(page: Page) {
+  // WebKit may deliver one trusted wheel gesture over several frames.
+  await page.evaluate(async () => {
+    let previous = scrollY,
+      stable = 0;
+    for (let i = 0; i < 120; i++) {
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => resolve()),
+      );
+      if (scrollY === previous) stable++;
+      else {
+        previous = scrollY;
+        stable = 0;
+      }
+      if (stable >= 6) return;
+    }
+    throw new Error("TRUSTED_SCROLL_DID_NOT_SETTLE");
+  });
+}

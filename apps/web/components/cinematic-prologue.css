@@ -179,8 +179,8 @@
   transition: background-color .18s ease, border-color .18s ease;
 }
 .cinematic-scene-action:hover {
-  background: #fff0d2;
-  border-color: #fff0d2;
+  background: var(--fs-surface);
+  border-color: var(--fs-surface);
 }
 .cinematic-scene-action:focus-visible {
   outline: 3px solid #fff3c8;
@@ -424,8 +424,9 @@
   .cinematic-scene-action {
     font-size: 11px;
     min-height: 44px;
+    min-inline-size: 44px;
     margin-top: 12px;
-    padding: 9px 12px;
+    padding: 5px 10px;
   }
   .cinematic-visual .fs-asset {
     width: 100%;
@@ -472,7 +473,6 @@
   }
   .cinematic-scene-action {
     font-size: 12px;
-    padding-inline: 14px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -3,7 +3,7 @@ export const tokens = {
   schemaVersion: 1,
   primitive: {
     colors: {
-      paper: "#F5F1E8",
+      paper: "#FFFFFF",
       ink: "#242522",
       secondary: "#5B5E57",
       accent: "#8B3F2F",
@@ -27,7 +27,7 @@ export const tokens = {
   },
   semantic: {
     light: {
-      background: "#F5F1E8",
+      background: "#FFFFFF",
       surface: "#FFFFFF",
       text: "#242522",
       muted: "#5B5E57",
@@ -63,6 +63,7 @@ export const tokens = {
     reading: {
       family: '"Noto Serif KR", "Nanum Myeongjo", serif',
       defaultSizePx: 20,
+      mobileDefaultSizePx: 13,
       allowedSizesPx: [18, 20, 22, 24],
       weight: 400,
       lineHeight: 1.9,
@@ -94,13 +95,13 @@ export const tokens = {
     {
       name: "light body",
       fg: "#242522",
-      bg: "#F5F1E8",
+      bg: "#FFFFFF",
       minimum: 4.5,
     },
     {
       name: "light muted",
       fg: "#5B5E57",
-      bg: "#F5F1E8",
+      bg: "#FFFFFF",
       minimum: 4.5,
     },
     {
@@ -130,4 +131,4 @@ export const tokens = {
   ],
 } as const;
 export const sourceHash =
-  "48d6482b87e88a426c77a933f941c9a85661af1c1a99cbd919fb1d7e4164edc1";
+  "df974389cfb7d583d396301ae6b94fb092b9a283ef688a40c3f6ec32ab28bee9";

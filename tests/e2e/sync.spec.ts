@@ -6,6 +6,7 @@ import { SYNC_KEY } from "../../apps/web/features/reading-sync/outbox";
 import {
   dispatchReaderDeparture,
   startReadingSession,
+  waitForReaderScrollToSettle,
 } from "./reader-fixtures";
 import { verifyActiveTestDatabase } from "../../tools/database/isolated.mjs";
 async function saved(page: Page) {
@@ -501,6 +502,7 @@ test("P05 trusted scroll wins over a delayed initial server-only restoration", a
   await expect
     .poll(() => page.evaluate(() => scrollY))
     .toBeGreaterThan(initialY + 400);
+  await waitForReaderScrollToSettle(page);
   await expect(page.locator(".fs-reader")).not.toHaveAttribute(
     "data-active-beat",
     "mail-s04-b03",
@@ -508,7 +510,12 @@ test("P05 trusted scroll wins over a delayed initial server-only restoration", a
   const before = await page
     .locator(".fs-reader")
     .getAttribute("data-active-beat");
+  const received = page.waitForResponse(
+    (response) =>
+      new URL(response.url()).pathname === "/api/v1/me" && response.ok(),
+  );
   release();
+  await received;
   await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
   await expect(page.locator(".fs-reader")).toHaveAttribute(
     "data-active-beat",

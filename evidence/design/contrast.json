@@ -1,20 +1,20 @@
 {
-  "sourceHash": "48d6482b87e88a426c77a933f941c9a85661af1c1a99cbd919fb1d7e4164edc1",
+  "sourceHash": "df974389cfb7d583d396301ae6b94fb092b9a283ef688a40c3f6ec32ab28bee9",
   "scope": "opaque token pairs only; browser intermediate frames require visual QA",
   "pairs": [
     {
       "name": "light body",
       "fg": "#242522",
-      "bg": "#F5F1E8",
+      "bg": "#FFFFFF",
       "minimum": 4.5,
-      "ratio": 13.670884890211287
+      "ratio": 15.410136525805353
     },
     {
       "name": "light muted",
       "fg": "#5B5E57",
-      "bg": "#F5F1E8",
+      "bg": "#FFFFFF",
       "minimum": 4.5,
-      "ratio": 5.8519397246839455
+      "ratio": 6.596441329319806
     },
     {
       "name": "light CTA",

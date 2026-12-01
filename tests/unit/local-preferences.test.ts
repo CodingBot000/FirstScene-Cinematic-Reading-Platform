@@ -4,6 +4,7 @@ import type { Story, ReadingAnchor } from "@firstscene/story-schema";
 import { createReaderStore } from "../../apps/web/features/reading-sync/local-store";
 import {
   decodeCache,
+  emptyCache,
   LOCAL_CACHE_KEY,
   defaultPreferences,
   validPreferences,
@@ -40,6 +41,7 @@ it("P03 preference store keeps SSR deterministic, loads once and persists real l
   expect(store.getServerSnapshot().ready).toBe(false);
   expect(store.getServerSnapshot().preferences.mode).toBe("plain");
   expect(store.getSnapshot().preferences).toEqual(defaultPreferences);
+  expect(store.getSnapshot().usesDefaultFontSize).toBe(true);
   const p = {
     ...defaultPreferences,
     mode: "plain" as const,
@@ -49,6 +51,30 @@ it("P03 preference store keeps SSR deterministic, loads once and persists real l
   expect(
     createReaderStore(story, () => storage).getSnapshot().preferences,
   ).toEqual(p);
+});
+it("keeps a legacy saved 20px setting while persisting a new default selection", () => {
+  const storage = memory();
+  const legacy = {
+    ...emptyCache(),
+    usesDefaultFontSize: undefined,
+  };
+  storage.setItem(LOCAL_CACHE_KEY, JSON.stringify(legacy));
+  const store = createReaderStore(story, () => storage);
+  expect(store.getSnapshot().preferences.fontSize).toBe(20);
+  expect(store.getSnapshot().usesDefaultFontSize).toBe(false);
+
+  store.savePreferences(defaultPreferences, true);
+  store.savePreferences({ ...defaultPreferences, theme: "light" });
+  expect(createReaderStore(story, () => storage).getSnapshot()).toMatchObject({
+    preferences: { fontSize: 20, theme: "light" },
+    usesDefaultFontSize: true,
+  });
+
+  store.savePreferences({ ...defaultPreferences, theme: "light" }, false);
+  expect(createReaderStore(story, () => storage).getSnapshot()).toMatchObject({
+    preferences: { fontSize: 20, theme: "light" },
+    usesDefaultFontSize: false,
+  });
 });
 it("P03 anchor cache restores IDs/fractions and preserves furthest when going backward", () => {
   const storage = memory(),
