@@ -80,7 +80,7 @@ async function sceneAttempt(page, index, slowDecode = false) {
 }
 
 async function applyFilter(page, probe) {
-  const search = page.getByRole("searchbox", { name: "작품 제목 검색" });
+  const search = page.getByRole("searchbox");
   const results = page.getByRole("status");
   const beforeFilter = await page.evaluate(() => window.performance.now());
   if (probe) await mark(page, "filter_change_start");

@@ -108,21 +108,26 @@ test("390px touch journey: discover → introduction → reader → toolbar dial
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("mobile discover filters do not strand reader-only selections in upcoming genres", async ({
+test("mobile discover keeps availability selected until the reader changes it", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/discover");
   await page.getByRole("radio", { name: /지금 읽기 22/ }).check();
+  await expect(page.getByRole("group", { name: "예정작 장르" })).toHaveCount(0);
+  await expect(page.getByRole("status")).toHaveText("22편의 이야기");
+  await expect(page.locator(".discovery-classic-card")).toHaveCount(20);
+  await page.getByRole("radio", { name: /공개 예정 34/ }).check();
   await page.getByRole("radio", { name: "미스터리 · 도시" }).check();
   await expect(page.getByRole("radio", { name: /공개 예정 34/ })).toBeChecked();
   await expect(page.locator(".discovery-preview-card")).toHaveCount(7);
-  await expect(page).toHaveURL(/genre=city/);
+  await expect(page).toHaveURL(/status=coming&genre=city$/);
 
   await page.getByRole("radio", { name: /지금 읽기 22/ }).check();
-  await expect(page.getByRole("radio", { name: "모든 장르" })).toBeChecked();
+  await expect(page.getByRole("group", { name: "예정작 장르" })).toHaveCount(0);
   await expect(page.locator(".discovery-finished-card")).toHaveCount(2);
   await expect(page.locator(".discovery-preview-card")).toHaveCount(0);
+  await expect(page).toHaveURL(/status=ready$/);
 });
 
 test("390px discover and settings controls preserve 44px touch targets", async ({
@@ -130,8 +135,9 @@ test("390px discover and settings controls preserve 44px touch targets", async (
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/discover");
-  const search = page.getByRole("searchbox", { name: "작품 제목 검색" });
+  const search = page.getByRole("searchbox");
   await expect(search).toHaveCSS("font-size", "16px");
+  await page.getByRole("radio", { name: /공개 예정 34/ }).check();
 
   for (const selector of [
     ".discovery-filter-options label",
