@@ -168,6 +168,9 @@ test("library on an untouched browser shows an actionable empty state", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/library");
   await expect(
+    page.getByText("이 브라우저에서 머문 문장과 이야기.", { exact: true }),
+  ).toHaveCount(0);
+  await expect(
     page.getByText("아직 남긴 독서 기록이 없어요.", { exact: true }),
   ).toBeVisible();
   await expect(

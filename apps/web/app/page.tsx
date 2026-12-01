@@ -10,10 +10,6 @@ import { classicCover } from "../lib/classic-cover";
 import { ClassicCard } from "../components/ClassicCard";
 export default function Home() {
   const { originals, classics } = catalog;
-  const readableCounts = {
-    originals: originals.length,
-    classics: classics.length,
-  };
   return (
     <SiteShell>
       <CinematicPrologue
@@ -61,7 +57,7 @@ export default function Home() {
         </div>
       </section>
       <EditorialInterlude />
-      <PreviewCollection readableCounts={readableCounts} />
+      <PreviewCollection />
     </SiteShell>
   );
 }

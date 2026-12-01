@@ -13,7 +13,7 @@ const classicCovers = Object.fromEntries(
 );
 
 export const metadata = {
-  title: "이야기 탐색",
+  title: "탐색",
   description: `오리지널 ${originals.length}편, 읽을 수 있는 고전 ${classics.length}편과 공개 예정 콘셉트 ${previews.length}편을 둘러보세요.`,
 };
 
@@ -32,10 +32,6 @@ export default async function Discover({
           <br />
           머무르고 싶나요?
         </h1>
-        <p>
-          지금 읽을 수 있는 오리지널 {originals.length}편과 고전{" "}
-          {classics.length}편, 그리고 공개 예정 콘셉트 {previews.length}편.
-        </p>
       </div>
       <Discovery
         originals={originals}

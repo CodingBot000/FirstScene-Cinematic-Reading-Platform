@@ -1,7 +1,6 @@
 /* Discover: finished stories and previews share one searchable catalog. */
 .discovery-intro{padding-bottom:20px}
 .discovery-intro .preview-eyebrow{margin:0 0 24px}
-.discovery-intro p:last-child{font-size:16px;line-height:1.8}
 .discovery-form-wide{max-width:none;padding-bottom:15px}
 .discovery-form-wide>.search-row{max-width:740px}
 .discovery-form-wide fieldset{min-width:0}

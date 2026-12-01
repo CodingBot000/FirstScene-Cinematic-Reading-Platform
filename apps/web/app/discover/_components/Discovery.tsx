@@ -274,10 +274,6 @@ export function Discovery({
       )}
 
       <PreviewNotice
-        readableCounts={{
-          originals: originals.length,
-          classics: classics.length,
-        }}
         story={selected}
         onDismiss={() => setSelected(null)}
         href="/discover?status=ready"
