@@ -8,6 +8,7 @@ import { useEffect, useRef } from "react";
  */
 export function EditorialInterlude() {
   const rootRef = useRef<HTMLElement>(null);
+  const hasRevealed = useRef(false);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -25,7 +26,7 @@ export function EditorialInterlude() {
       removeAnimation();
       removeAnimation = () => {};
       root.dataset.editorialMotion = "static";
-      if (!allowed.matches) return;
+      if (hasRevealed.current || !allowed.matches) return;
 
       void Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
         .then(([gsapModule, scrollModule]) => {
@@ -40,17 +41,8 @@ export function EditorialInterlude() {
 
           try {
             context = gsap.context(() => {
-              gsap
-                .timeline({
-                  defaults: { ease: "none" },
-                  scrollTrigger: {
-                    trigger: root,
-                    start: "top 88%",
-                    end: "bottom 38%",
-                    scrub: 0.45,
-                    invalidateOnRefresh: true,
-                  },
-                })
+              const timeline = gsap
+                .timeline({ defaults: { ease: "none" }, paused: true })
                 .fromTo(
                   lines[0]!,
                   { clipPath: "inset(0 100% 0 0)", y: 20 },
@@ -77,6 +69,39 @@ export function EditorialInterlude() {
                   { scaleX: 1, duration: 1.0 },
                   0.25,
                 );
+
+              const trigger = ScrollTrigger.create({
+                animation: timeline,
+                trigger: root,
+                start: "top 88%",
+                end: "bottom 38%",
+                scrub: 0.45,
+                invalidateOnRefresh: true,
+              });
+              // A restored scroll position can jump straight to the final frame.
+              const initialProgress = timeline.progress();
+              let hasPlayed = initialProgress > 0 && initialProgress < 1;
+              timeline.eventCallback("onUpdate", () => {
+                const progress = timeline.progress();
+                if (progress > 0 && progress < 1) hasPlayed = true;
+              });
+              timeline.eventCallback("onComplete", () => {
+                if (!hasPlayed) return;
+                // Release the trigger after GSAP finishes updating the timeline.
+                queueMicrotask(() => {
+                  if (
+                    disposed ||
+                    ticket !== generation ||
+                    hasRevealed.current ||
+                    trigger.progress < 1 ||
+                    window.scrollY < trigger.end
+                  )
+                    return;
+                  hasRevealed.current = true;
+                  removeAnimation();
+                  removeAnimation = () => {};
+                });
+              });
             }, root);
             removeAnimation = () => {
               context?.revert();
