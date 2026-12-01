@@ -25,18 +25,7 @@ export default async function Discover({
   const initialFilters = parseDiscoveryParams(await searchParams);
   return (
     <SiteShell>
-      <div className="page-intro discovery-intro">
-        <p className="preview-eyebrow">THE FIRSTSCENE COLLECTION</p>
-        <h1>
-          어떤 장면에
-          <br />
-          머무르고 싶나요?
-        </h1>
-        <p>
-          지금 읽을 수 있는 오리지널 {originals.length}편과 고전{" "}
-          {classics.length}편, 그리고 공개 예정 콘셉트 {previews.length}편.
-        </p>
-      </div>
+      <h1 className="fs-sr-only">이야기 탐색</h1>
       <Discovery
         originals={originals}
         classics={classics}

@@ -134,9 +134,7 @@ test("390px discover and settings controls preserve 44px touch targets", async (
   await expect(search).toHaveCSS("font-size", "16px");
 
   for (const selector of [
-    ".discovery-status-filters label",
-    ".discovery-mood-filters label",
-    ".discovery-genre-options label",
+    ".discovery-filter-options label",
     ".discovery-reset",
   ]) {
     const heights = await page
