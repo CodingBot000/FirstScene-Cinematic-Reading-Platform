@@ -690,3 +690,9 @@ Task/Defect ID:
 
 - 이전 공개 홈의 Linux WebKit 390×844에서 장르 구역의 상단이 목표 118px 대신 126.1875px에 멈췄습니다. `63b5ee6`에서 CSS 여백을 반영한 스크롤 목표를 직접 지정했습니다. 수정 커밋의 Linux WebKit 모바일 시나리오 8회, GitHub Actions 19개 그룹, Docker 스모크 13건이 통과했습니다.
 - 최신 공개 `main` `1d0c35b`는 PR #45의 대표 예정작 목록과 기존 장르 주소를 사용합니다. 홈 개편에서 기존 장르 탭과 스크롤 코드가 제거됐습니다. 해당 홈 구현과 회귀 테스트를 유지하고 이전 수정 브랜치의 이력 및 검증 기록을 통합했습니다. [재현 및 검증](evidence/qa/home-webkit-scroll.json)
+
+## 2026-12-02 — 아이보리 배경을 흰색으로 변경
+
+- 공개 `ebdbe1a`를 기준으로 04:17:13 KST에 `codex/white-backgrounds`를 분기했습니다. 공통 밝은 배경과 홈 소개 구역, 오프닝 링크의 호버, 리더 툴팁에 흰색을 적용하고 디자인 원본과 생성 대비 자료를 갱신했습니다.
+- `8f78a9f`의 빌드·Storybook·lint·패키지 경계 검사와 단위 186건이 통과했습니다. 두 브라우저의 1440px·390px에서 배경색 124건을 검증하고 Chromium 및 고정 Linux WebKit의 회귀 검사 각 7건을 통과했습니다.
+- 호스트 macOS WebKit의 문장 북마크 Tab 초점 검사 실패를 패치 적용 전후 동일 지점에서 확인했습니다. 같은 검사는 CI와 동일한 Linux WebKit 이미지에서 통과했습니다. [검증 기록](evidence/qa/white-backgrounds.json)

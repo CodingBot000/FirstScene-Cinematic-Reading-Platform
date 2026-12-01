@@ -151,6 +151,7 @@
       "attempts": 1,
       "blockers": [],
       "evidence": [
+        "evidence/qa/white-backgrounds.json",
         "evidence/design/contrast.json",
         "evidence/design/fonts.md",
         "tests/unit/tokens.test.ts"

@@ -1,0 +1,65 @@
+{
+  "task": "P01-T02",
+  "baseCommit": "ebdbe1ab4e61d43aa08c2587c20a3fb4df6d5124",
+  "branch": "codex/white-backgrounds",
+  "actorType": "agent",
+  "startedAt": "2026-12-02T04:17:13+09:00",
+  "code": "8f78a9f758b3028950655d45b54ef753dff65c53",
+  "verifiedAt": "2026-12-02T04:21:31+09:00",
+  "background": "#FFFFFF",
+  "colorChecks": {
+    "profiles": [
+      {
+        "engine": "chromium",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "checks": 31
+      },
+      {
+        "engine": "chromium",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "checks": 31
+      },
+      {
+        "engine": "webkit",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "checks": 31
+      },
+      {
+        "engine": "webkit",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "checks": 31
+      }
+    ],
+    "total": 124,
+    "lightBodyContrast": 15.410136525805353,
+    "lightMutedContrast": 6.596441329319806
+  },
+  "checks": {
+    "productionBuild": true,
+    "storybookBuild": true,
+    "lint": true,
+    "moduleBoundaries": true,
+    "unitTestsPassed": 186,
+    "chromiumE2EPassed": 7,
+    "pinnedLinuxWebkitE2EPassed": 7,
+    "macWebkitTooltipFocusFailureOnBaseAndCandidate": true,
+    "localDisposablePostgresRemoved": true
+  },
+  "screenshots": {
+    "desktop-discover.png": "e0a66a9d1d073aaf4036905844a1144c80a21e7329fdad41fcbcd4c05b812143",
+    "mobile-home.png": "3e9260e08e167de7d9ac7020c595a8b35dc4b9a8e4b9fc3991a1d7ab157345fc",
+    "mobile-light-reader.png": "4fce3c2f7eeafea3bbde76fa84da0e8fc4736002a70f894e0d162fbb1dae4ed2"
+  }
+}
