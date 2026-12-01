@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import { EmptyState } from "@firstscene/ui/primitives";
 import { StoryBrowseCard } from "../../../components/StoryCoverTransition";
 import type { ClassicEntry, OriginalEntry } from "../../../lib/catalog-model";
@@ -23,6 +23,26 @@ import {
   filterDiscovery,
   type DiscoveryFilters,
 } from "../../../lib/discovery-model";
+
+function DiscoveryFilter({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <fieldset className="discovery-filter">
+      <legend className="fs-sr-only">{title}</legend>
+      <div className="discovery-filter-row">
+        <span className="discovery-filter-title" aria-hidden="true">
+          {title}
+        </span>
+        <div className="discovery-filter-options">{children}</div>
+      </div>
+    </fieldset>
+  );
+}
 
 function PreviewCard({
   story,
@@ -106,12 +126,7 @@ export function Discovery({
 
   return (
     <>
-      <form
-        className="discovery-form discovery-form-wide"
-        method="get"
-        action="/discover"
-      >
-        <label htmlFor="story-search">작품 제목 검색</label>
+      <form className="discovery-form" method="get" action="/discover">
         <div className="search-row">
           <input
             id="story-search"
@@ -122,59 +137,57 @@ export function Discovery({
             value={q}
             onChange={(event) => search(event.target.value)}
             placeholder="제목, 장르, 장면을 검색해 보세요"
+            aria-label="작품 제목 검색"
           />
           <button type="submit" className="fs-button fs-secondary">
             검색
           </button>
         </div>
 
-        <fieldset className="mood-filters discovery-status-filters">
-          <legend>공개 상태</legend>
-          {(
-            [
-              ["all", `전체 ${readableCount + previewCount}`],
-              ["ready", `지금 읽기 ${readableCount}`],
-              ["coming", `공개 예정 ${previewCount}`],
-            ] as const
-          ).map(([value, label]) => (
-            <label key={value}>
-              <input
-                type="radio"
-                name="status"
-                value={value}
-                checked={status === value}
-                onChange={() => transitionCatalog(() => query.status(value))}
-              />
-              <span>{label}</span>
-            </label>
-          ))}
-        </fieldset>
+        <div className="discovery-filters">
+          <DiscoveryFilter title="공개 상태">
+            {(
+              [
+                ["all", `전체 ${readableCount + previewCount}`],
+                ["ready", `지금 읽기 ${readableCount}`],
+                ["coming", `공개 예정 ${previewCount}`],
+              ] as const
+            ).map(([value, label]) => (
+              <label key={value}>
+                <input
+                  type="radio"
+                  name="status"
+                  value={value}
+                  checked={status === value}
+                  onChange={() => transitionCatalog(() => query.status(value))}
+                />
+                <span>{label}</span>
+              </label>
+            ))}
+          </DiscoveryFilter>
 
-        <fieldset className="mood-filters discovery-mood-filters">
-          <legend>분위기</legend>
-          {(
-            [
-              ["all", "모든 분위기"],
-              ["calm", "잔잔함"],
-              ["mystery", "미스터리"],
-            ] as const
-          ).map(([value, label]) => (
-            <label key={value}>
-              <input
-                type="radio"
-                name="mood"
-                value={value}
-                checked={mood === value}
-                onChange={() => transitionCatalog(() => query.mood(value))}
-              />
-              <span>{label}</span>
-            </label>
-          ))}
-        </fieldset>
+          <DiscoveryFilter title="분위기">
+            {(
+              [
+                ["all", "모든 분위기"],
+                ["calm", "잔잔함"],
+                ["mystery", "미스터리"],
+              ] as const
+            ).map(([value, label]) => (
+              <label key={value}>
+                <input
+                  type="radio"
+                  name="mood"
+                  value={value}
+                  checked={mood === value}
+                  onChange={() => transitionCatalog(() => query.mood(value))}
+                />
+                <span>{label}</span>
+              </label>
+            ))}
+          </DiscoveryFilter>
 
-        <fieldset className="discovery-genre-filter">
-          <legend>장르 컬렉션</legend>
-          <div className="discovery-genre-options">
+          <DiscoveryFilter title="장르 컬렉션">
             <label>
               <input
                 type="radio"
@@ -199,8 +212,8 @@ export function Discovery({
                 <span>{shelf.genre}</span>
               </label>
             ))}
-          </div>
-        </fieldset>
+          </DiscoveryFilter>
+        </div>
       </form>
 
       <p className="fs-sr-only" role="status">

@@ -1,26 +1,10 @@
 /*
  * Small-screen journey polish.
  * Layout-only overrides for existing public routes; components remain owned by
- * their current features (Discovery, StoryActions, Library, Settings, Reader).
- * 44px targets and >=16px text input avoid mobile mis-taps and Safari zoom.
+ * their current features (StoryActions, Library, Settings, Reader).
+ * 44px targets help prevent mobile mis-taps.
  */
 @media (max-width: 640px) {
-  .discovery-form-wide .search-row input {
-    font-size: 16px;
-  }
-  .discovery-form-wide .mood-filters label,
-  .discovery-genre-options label {
-    min-height: 44px;
-  }
-  .discovery-form-wide .mood-filters label span,
-  .discovery-genre-options label span {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-  .discovery-genre-options {
-    gap: 8px;
-  }
   .story-detail .story-actions {
     align-items: stretch;
     gap: 12px;
@@ -50,12 +34,6 @@
   }
 }
 @media (max-width: 359px) {
-  .discovery-genre-options {
-    gap: 6px;
-  }
-  .discovery-genre-options span {
-    padding-inline: 10px;
-  }
   .story-detail .story-actions .fs-button {
     flex: 1 1 100%;
   }

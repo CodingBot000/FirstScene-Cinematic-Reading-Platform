@@ -607,6 +607,29 @@ Task/Defect ID:
 - 1024×700에서 스크롤 중 프롤로그와 상단 메뉴를, 390×844에서 상단 메뉴와 장르 탭, 리더 도구막대를 확인했습니다. 키보드로 본문 바로가기 링크가 메뉴 위에서 동작하는 것을 확인하고 임시 PostgreSQL을 정리했습니다.
 - 로컬 검증 기록은 `artifacts/private/sticky-site-header/verification.json`에 있으며 SHA-256은 `8588c744f36f803f7ad2d8eadbf20ac56b8a4e5591c4da8ff6e9a2d5d30fed88`입니다.
 
+## 2026-12-01T10:30:39.094Z — P03-T05 탐색 검색과 필터 영역 축소
+
+- Codex가 공개 main `85cd847`에서 `codex/compact-discovery-filters`을 시작했습니다. 상태는 PENDING에서 IN_PROGRESS로 전환했습니다.
+- 첫 Chromium 관련 검사 29건은 통과했습니다. Linux WebKit의 320px 화면에서는 fieldset의 legend 아래 첫 열로 필터가 몰렸고 검색 행이 화면 폭을 넘었습니다. 제목과 선택지를 일반 그리드 안에 배치하고 검색 행의 최소 너비를 제한했습니다. 상태를 FAILED_REPAIR로 전환하고 동일 검사를 다시 실행합니다.
+
+## 2026-12-01T10:38:20.243Z — P03-T05
+- VERIFYING → DONE. Code commit: a79380abcc1e8955d65ab282bf97e812fe7eba43. Evidence: WORK_LOG.md.
+
+- 검색창과 검색 버튼을 유지하고 검색의 접근성 이름을 제공했습니다. 작은 화면의 선택지는 제목 오른쪽에서 줄바꿈하고 최소 44px 터치 영역을 확보했습니다.
+- Chromium과 Linux WebKit 관련 회귀 각 29건을 통과했습니다. 키보드 장르 선택, 검색·필터 URL, 초기화, 스크립트 없는 제출과 320px 화면 폭을 확인했습니다. production build, lint와 패키지 경계 검사도 통과했습니다.
+- Chromium 캡처에서 첫 작품 카드 상단 위치는 데스크톱 889→341px, 390px 모바일 872→369px, 320px 모바일 880→423px였습니다. 해당 세 화면의 axe 위반과 브라우저 콘솔 오류는 0건이었습니다.
+- 로컬 검증 파일 `verification.json`의 SHA-256은 `16cdab1f25f961d18a510136ab4f9cc497cd9585866d0b09ead742038e9fcfa7`입니다.
+
+## 2026-12-01T10:47:48.220Z — 탐색과 고정 헤더 통합 검증
+
+- 고정 헤더가 병합된 공개 `main`의 `a713a22`를 반영했습니다. 공통 헤더와 탐색 CSS를 함께 적용하고 두 PR의 작업 기록을 보존했습니다.
+- 통합 빌드에서 Chromium과 Linux WebKit 관련 검사 각 34건이 통과했습니다. 세 화면에서 스크롤 후 고정 헤더, 탐색 필터와 카드 위치를 확인했습니다. `integrated.json`의 SHA-256은 `11c3c03854f5a4dc6e9909148e816df0b98fd47ec7785a43dee3c367db5292c3`입니다.
+
+## 2026-12-01T10:52:46.794Z — 탐색 작업 원장 단위 검사 보완
+
+- PR 최초 실행의 브라우저와 성능 검사는 통과했습니다. `P03-T05`를 등록한 뒤 로컬 작업 분모를 30으로 고정한 단위 테스트에서 31이 반환되어 실패했습니다. 예상 분모를 실제 원장에 맞게 갱신했습니다.
+- 보완 뒤 단위 검사 185건, lint와 원장 검사를 다시 통과했습니다. [실패 실행 기록](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46628634816)
+
 - [PR #40](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/40)의 CI 검증 19개와 컨테이너 스모크 13건이 통과했습니다. 동일한 트리의 `a713a22`로 `main`에 병합했습니다. 운영 도메인에서 메뉴, 프롤로그, 장르 탭, 오리지널·고전 리더, 상태 점검 두 경로를 확인했습니다. [PR CI](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46627571995) · [Vercel 배포](https://vercel.com/miracle3days-projects/firstscene/Din269revY2kdzXcvbsnhPDiCVhd)
 - 운영 스모크 증거는 `artifacts/private/sticky-site-header/publication/production-smoke.json`에 있으며 SHA-256은 `36f3b9e3611b19715de54bec2d1d84d0c6b68c5eb209f7555b713b56a0ff8bc0`입니다.
 
