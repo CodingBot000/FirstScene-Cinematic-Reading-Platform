@@ -4,10 +4,18 @@ name: FirstScene development checks
   push:
     branches: [main]
   workflow_dispatch:
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('firstscene-check-pr-{0}', github.event.pull_request.number) || format('firstscene-check-run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
-  check:
+  suites:
+    name: suites (${{ matrix.group }})
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [core, rendering]
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -40,9 +48,14 @@ jobs:
       - run: pnpm db:ci:up
       - run: node tools/database/ci-run.mjs pnpm db:prepare-test
       - run: node tools/database/ci-run.mjs pnpm db:ci:verify
-      - run: node tools/database/ci-run.mjs pnpm check:ci
-      - run: pnpm container:build
-      - run: node tools/database/ci-run.mjs pnpm container:smoke
+      - name: Prepare the production build for rendering checks
+        if: matrix.group == 'rendering'
+        run: pnpm build
+      - run: node tools/database/ci-run.mjs pnpm check:ci -- --group=${{ matrix.group }}
+      - if: matrix.group == 'core'
+        run: pnpm container:build
+      - if: matrix.group == 'core'
+        run: node tools/database/ci-run.mjs pnpm container:smoke
       - name: Remove only owned disposable database
         if: always()
         run: pnpm db:ci:down
@@ -51,6 +64,40 @@ jobs:
         run: node tools/ci-public-summary.mjs
       - name: Upload CI evidence summary
         if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: firstscene-ci-${{ matrix.group }}
+          path: artifacts/private/ci-public-summary.json
+          if-no-files-found: error
+  check:
+    runs-on: ubuntu-24.04
+    needs: suites
+    if: always()
+    steps:
+      - name: Require all suite jobs to succeed
+        env:
+          SUITES_RESULT: ${{ needs.suites.result }}
+        run: test "$SUITES_RESULT" = success
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          clean: false
+          set-safe-directory: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.22.3"
+          package-manager-cache: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: firstscene-ci-*
+          path: artifacts/private/ci-groups
+      - name: Verify and combine all CI evidence
+        run: |
+          node tools/ci-combine-summary.mjs \
+            artifacts/private/ci-groups/firstscene-ci-core/ci-public-summary.json \
+            artifacts/private/ci-groups/firstscene-ci-rendering/ci-public-summary.json \
+            artifacts/private/ci-public-summary.json
+      - name: Upload CI evidence summary
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: firstscene-ci-summary

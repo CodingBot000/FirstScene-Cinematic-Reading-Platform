@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
+import { ciSuiteGroups, ciSuiteIds } from "./ci-suite-groups.mjs";
 
 const commit = execFileSync("git", ["rev-parse", "HEAD"], {
   encoding: "utf8",
@@ -19,27 +20,11 @@ const version = (value) =>
   typeof value === "string" && /^v?\d+(?:\.\d+){1,4}$/.test(value)
     ? value
     : null;
-const suiteIds = new Set([
-  "lint",
-  "type",
-  "boundaries",
-  "content",
-  "unit",
-  "database",
-  "api",
-  "production-build",
-  "storybook",
-  "chromium",
-  "webkit",
-  "accessibility",
-  "assets",
-  "security-negatives",
-  "external-packages",
-  "startup",
-  "performance",
-  "visual",
-  "ledger",
-]);
+const suiteIds = new Set(ciSuiteIds);
+const group = Object.hasOwn(ciSuiteGroups, current?.group)
+  ? current.group
+  : null;
+const expectedSuiteCount = group ? ciSuiteGroups[group].length : suiteIds.size;
 const suiteRows = (current?.suites ?? [])
   .filter((row) => suiteIds.has(row.id))
   .map((row) => ({
@@ -47,6 +32,11 @@ const suiteRows = (current?.suites ?? [])
     exitCode: count(row.exitCode),
     executed: row.executed === true,
     reportVerified: row.reportVerified === true,
+    durationSeconds: count(
+      Math.round(
+        (Date.parse(row.finishedAt) - Date.parse(row.startedAt)) / 1000,
+      ),
+    ),
     passedTests: count(row.tests?.passed ?? row.tests?.expected),
     failedTests: count(row.tests?.failed ?? row.tests?.unexpected),
     skippedTests: count(row.tests?.pending ?? row.tests?.skipped),
@@ -85,10 +75,13 @@ const performanceCodes = new Set([
 ]);
 const summary = {
   commit,
+  group,
   observedAt: new Date().toISOString(),
   status:
-    current?.automatedPassed === true && suiteRows.length === suiteIds.size
-      ? "CI_CHECKS_PASSED"
+    current?.automatedPassed === true && suiteRows.length === expectedSuiteCount
+      ? group
+        ? "CI_GROUP_PASSED"
+        : "CI_CHECKS_PASSED"
       : current
         ? "CI_CHECKS_INCOMPLETE_OR_FAILED"
         : "CI_NOT_RECORDED",
