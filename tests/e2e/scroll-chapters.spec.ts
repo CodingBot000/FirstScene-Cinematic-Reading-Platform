@@ -223,6 +223,11 @@ test("390px home presents one upcoming story per genre and opens all 34", async 
     exact: true,
   });
   await expect(all).toHaveAttribute("href", "/discover?status=coming");
+  await page.getByRole("link", { name: "새로운 장면을 만나러 가기" }).click();
+  await expect(page).toHaveURL(/#coming-soon$/);
+  const upcomingHeading = section.getByRole("heading", { level: 2 });
+  await expectHeadingBelowHeader(upcomingHeading);
+  await expect(upcomingHeading).toBeFocused();
   await all.click();
   await expect(page).toHaveURL(/\/discover\?status=coming$/);
   await expect(page.locator(".discovery-preview-card")).toHaveCount(34);
@@ -285,7 +290,9 @@ test("desktop legacy genre position remains visible after the prologue pins", as
     "data-scroll-mode",
     "pinned",
   );
-  await expectHeadingBelowHeader(page.locator("#preview-city"));
+  const city = page.locator("#preview-city");
+  await expectHeadingBelowHeader(city);
+  await expect(city).toBeFocused();
 });
 
 test.describe("without JavaScript", () => {
