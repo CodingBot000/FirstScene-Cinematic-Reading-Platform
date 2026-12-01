@@ -138,7 +138,17 @@ export function CinematicPrologue({
 
     const desktop = window.matchMedia(landingMotionViewport);
     const reduced = window.matchMedia(reducedMotionMedia);
+    const fragment = document.getElementById(window.location.hash.slice(1));
+    // A direct link below the prologue already has a native scroll position.
+    // Inserting the pin spacer there would move its target out of view.
+    const enteredBelowPrologue =
+      fragment &&
+      !root.contains(fragment) &&
+      (root.compareDocumentPosition(fragment) &
+        Node.DOCUMENT_POSITION_FOLLOWING) !==
+        0;
     const eligible = () =>
+      !enteredBelowPrologue &&
       allowsLandingMotion(desktop.matches, reduced.matches);
     let disposed = false;
     let generation = 0;
@@ -155,27 +165,7 @@ export function CinematicPrologue({
       void import("../lib/cinematic-scroll")
         .then(({ mountCinematicScroll }) => {
           if (disposed || current !== generation || !eligible()) return;
-          const focused = document.activeElement;
-          const fragment =
-            focused instanceof HTMLElement &&
-            focused.id &&
-            window.location.hash === "#" + focused.id
-              ? focused
-              : null;
-          const position = fragment?.getBoundingClientRect();
           cleanup = mountCinematicScroll(root);
-          // The pin spacer shifts a visible title after native fragment navigation.
-          if (
-            fragment &&
-            position &&
-            position.top >= 0 &&
-            position.bottom <= window.innerHeight
-          ) {
-            window.scrollBy({
-              top: fragment.getBoundingClientRect().top - position.top,
-              behavior: "instant",
-            });
-          }
         })
         .catch(() => {
           // Animation failures never hide the readable SSR scene layout.

@@ -281,15 +281,16 @@ test("390px legacy genre links reveal every featured title and begin keyboard na
   await expect(page.locator(".discovery-preview-card")).toHaveCount(7);
 });
 
-test("desktop legacy genre position remains visible after the prologue pins", async ({
+test("desktop legacy genre entry keeps its visible title and native focus", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#preview-city");
   await expect(page.locator(".cinematic-prologue")).toHaveAttribute(
     "data-scroll-mode",
-    "pinned",
+    "static",
   );
+  await expect(page.locator(".pin-spacer")).toHaveCount(0);
   const city = page.locator("#preview-city");
   await expectHeadingBelowHeader(city);
   await expect(city).toBeFocused();
