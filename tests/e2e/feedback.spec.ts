@@ -16,7 +16,7 @@ test.afterAll(async () => {
 async function entry(page: import("@playwright/test").Page) {
   await page.goto("/read/post-office#mail-s06-b06");
   const form = page.locator(".reader-feedback");
-  await form.scrollIntoViewIfNeeded();
+  await form.getByText("읽기 평가 남기기", { exact: true }).click();
   await expect(form.getByRole("radio").first()).toBeEnabled();
   return form;
 }
@@ -34,6 +34,38 @@ async function rows(page: import("@playwright/test").Page) {
     )
   ).rows;
 }
+test("the next story precedes optional feedback and plain reading offers a relevant choice", async ({
+  page,
+}) => {
+  await page.goto("/read/post-office#mail-s06-b06");
+  await page.getByRole("button", { name: "설정", exact: true }).click();
+  const settings = page.getByRole("dialog", { name: "읽기 설정" });
+  await settings.getByRole("radio", { name: "일반 읽기" }).check();
+  await settings.getByRole("button", { name: "닫기", exact: true }).click();
+  await expect(page.locator(".fs-reader")).toHaveClass(/fs-reader-plain/);
+
+  const form = page.locator(".reader-next-story + .reader-feedback");
+  const trigger = form.getByText("읽기 평가 남기기", { exact: true });
+  await expect(
+    page.getByRole("heading", { name: "다음 이야기" }),
+  ).toBeVisible();
+  await expect(form.getByRole("radio")).toHaveCount(0);
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const comfortable = form.getByRole("radio", { name: "편안하게 읽었어요" });
+  await expect(comfortable).toBeVisible();
+  await expect(form.getByRole("radio")).toHaveCount(1);
+  await comfortable.check();
+  await trigger.click();
+  await expect(form.getByRole("radio")).toHaveCount(0);
+  await trigger.click();
+  await expect(comfortable).toBeChecked();
+  await form.getByRole("button", { name: "평가 보내기", exact: true }).click();
+  await expect(form.getByRole("status")).toContainText(
+    "평가가 서버에 저장됐어요",
+  );
+  expect(await rows(page)).toEqual([{ code: "comfortable" }]);
+});
 test("KST feedback keyboard submit stores actual SQL, cookieA/B quota isolation and readable limit UI", async ({
   page,
   playwright,
