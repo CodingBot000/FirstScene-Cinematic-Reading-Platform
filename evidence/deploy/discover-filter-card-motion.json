@@ -1,0 +1,46 @@
+{
+  "verifiedAt": "2026-12-02T03:08:58+09:00",
+  "url": "https://firstscene-one.vercel.app/discover",
+  "project": "miracle3days-projects/firstscene",
+  "previousDeployment": "dpl_8uM98L3gHBgb1Pos3UuDMfGpiHc6",
+  "deployment": "dpl_3nijGrV7rYLia7WKPzxyhGxgvrak",
+  "deploymentUrl": "https://firstscene-mia70v0p8-miracle3days-projects.vercel.app",
+  "stagedSourceCommit": "7f1d1a17298d6c59aa89dea4d0fcb5258fbff712",
+  "stagedSourceTree": "7a9c13338ad168848f96d26a59fc9517eb9964a8",
+  "fixCommit": "be04581f27615ff4d9e6a1ced37e1615cd911030",
+  "browserVerification": {
+    "engines": [
+      {
+        "name": "chromium",
+        "version": "159.0.8154.6"
+      },
+      {
+        "name": "webkit",
+        "version": "27.2"
+      }
+    ],
+    "desktopWidths": [
+      1440,
+      960
+    ],
+    "filterGroups": [
+      "status",
+      "mood",
+      "genre"
+    ],
+    "passedTransitions": 36,
+    "sampledFrames": 1765,
+    "cardBoundsOrOverlapViolations": 0,
+    "allRestored56Results": true,
+    "browserErrors": 0,
+    "sha256": "351787e1c8a4d709f8458d88b766d952751053aea85d7d9b3764a12f12003e03"
+  },
+  "http": {
+    "/discover": 200,
+    "/health/live": 200,
+    "/health/ready": 200
+  },
+  "recordedRuntimeErrorLogs": 0,
+  "duringTransitionScreenshotSha256": "0dba29775f32d359869fe2bf94d383dbafac2fd224f45e91d832bd5f9c1948c7",
+  "verifiedBeforeRemotePush": true
+}
