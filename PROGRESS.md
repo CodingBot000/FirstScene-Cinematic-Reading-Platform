@@ -46,3 +46,7 @@
 ## 아키텍처 리팩토링
 
 공개 기준 `7525576`에서 시작한 아키텍처 변경의 진행과 검증은 RF 원장에서 관리합니다. 기존 출시 판정은 기존 원장을 따릅니다. [RF 진행](docs/refactoring/PROGRESS.md) · [검증용 PR](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/35)
+
+## 홈 소개 문구 연출
+
+`codex/editorial-reveal-once`의 `e16d77a`에서 첫 공개를 마친 문구를 역스크롤해도 읽을 수 있게 수정했습니다. 새로고침 후 다시 재생되는 흐름을 Chromium과 Linux WebKit에서 확인했습니다.
