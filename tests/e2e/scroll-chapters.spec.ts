@@ -99,6 +99,20 @@ test("desktop scroll scrubs three scenes and reaches the story collection", asyn
       exact: true,
     }),
   ).toHaveCount(0);
+
+  const previews = page.getByRole("region", { name: /아직 열리지 않은/ });
+  for (const copy of [
+    "EXPLORE WHAT IS NEXT",
+    "SCROLL TO DISCOVER",
+    /첫 장면을 기다리는 이야기들/,
+    /^CHAPTER \d+ \/ \d+$/,
+    /^\d+ STORIES · COMING SOON$/,
+  ]) {
+    await expect(previews.getByText(copy, { exact: true })).toHaveCount(0);
+  }
+  await expect(previews.getByRole("navigation").getByRole("link")).toHaveCount(
+    5,
+  );
 });
 
 test("editorial text stays revealed after the first pass and can reveal again after reload", async ({
@@ -221,9 +235,28 @@ test("mobile is a native scroll page with usable chapter links and preview dialo
       name: /지하철이 지나지 않는 역, 공개 준비 중 안내 열기/,
     })
     .click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await expect(page.getByRole("dialog")).toContainText("공개 준비 중");
-  await page.getByRole("button", { name: "닫기" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText("공개 준비 중");
+  await expect(
+    dialog.getByRole("link", { name: "읽을 수 있는 작품 둘러보기" }),
+  ).toHaveAttribute("href", "/discover?status=ready");
+  const layout = await dialog.evaluate((element) => {
+    const modal = element.getBoundingClientRect();
+    const link = element.querySelector("a")!.getBoundingClientRect();
+    const close = element.querySelector("button")!.getBoundingClientRect();
+    return {
+      gap: close.top - link.bottom,
+      leftGutter: link.left - modal.left,
+      rightGutter: modal.right - close.right,
+      bottomGutter: modal.bottom - close.bottom,
+    };
+  });
+  expect(layout.gap).toBeGreaterThanOrEqual(16);
+  expect(layout.rightGutter).toBeCloseTo(layout.leftGutter, 0);
+  expect(layout.bottomGutter).toBeCloseTo(layout.leftGutter, 0);
+  await dialog.getByRole("button", { name: "닫기" }).click();
+  await expect(dialog).toHaveCount(0);
 
   const lastChapterLink = page.getByRole("link", {
     name: "잠들지 않는 장면",

@@ -4,7 +4,16 @@ test("discover separates 2 originals, 20 readable classics and 34 unpublished co
   page,
 }) => {
   await page.goto("/discover");
-  await expect(page.getByRole("status")).toContainText("56편의 이야기");
+  await expect(page).toHaveTitle("탐색 | FirstScene");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "탐색", exact: true }),
+  ).toHaveCSS("clip-path", "inset(50%)");
+  const results = page.getByRole("status");
+  await expect(results).toHaveText("56편의 이야기");
+  await expect(results).toHaveCSS("clip-path", "inset(50%)");
+  await expect(
+    page.getByText(/지금 읽을 수 있는 오리지널 \d+편과 고전/),
+  ).toHaveCount(0);
   await expect(page.locator(".discovery-finished-card")).toHaveCount(2);
   await expect(page.locator(".discovery-classic-card")).toHaveCount(20);
   await expect(page.locator(".discovery-preview-card")).toHaveCount(34);
@@ -23,11 +32,16 @@ test("discover separates 2 originals, 20 readable classics and 34 unpublished co
   await page
     .getByRole("button", { name: /새벽 0시의 복원실, 공개 준비 중 안내 열기/ })
     .click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await expect(page.getByRole("dialog")).toContainText(
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText(
     "본문과 읽기 기능은 아직 공개되지 않았습니다.",
   );
-  await page.getByRole("button", { name: "닫기" }).click();
+  await expect(dialog).not.toContainText(/\d+편은 지금 읽을 수 있습니다/);
+  await expect(
+    dialog.getByRole("link", { name: "지금 읽을 수 있는 작품 보기" }),
+  ).toHaveAttribute("href", "/discover?status=ready");
+  await dialog.getByRole("button", { name: "닫기" }).click();
 });
 
 test("genre and title filtering preserve query URL and remain keyboard operable", async ({

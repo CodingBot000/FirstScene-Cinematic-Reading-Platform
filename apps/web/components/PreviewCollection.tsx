@@ -3,7 +3,7 @@
 import { type MouseEvent, useRef, useState } from "react";
 import { PreviewCover } from "./preview/PreviewCover";
 import { usePreviewShelfNavigation } from "./usePreviewShelfNavigation";
-import { PreviewNotice, type ReadableCounts } from "./preview/PreviewNotice";
+import { PreviewNotice } from "./preview/PreviewNotice";
 import { reducedMotionMedia } from "../lib/motion-policy";
 import {
   previewCount,
@@ -34,11 +34,7 @@ function scrollToShelf(event: MouseEvent<HTMLAnchorElement>) {
   shelf.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-export function PreviewCollection({
-  readableCounts,
-}: {
-  readableCounts: ReadableCounts;
-}) {
+export function PreviewCollection() {
   const [selected, setSelected] = useState<PreviewStory | null>(null);
   const rootRef = useRef<HTMLElement>(null);
   const activeShelf = usePreviewShelfNavigation(rootRef);
@@ -51,19 +47,11 @@ export function PreviewCollection({
       ref={rootRef}
     >
       <div className="preview-collection-intro">
-        <span className="preview-eyebrow">EXPLORE WHAT IS NEXT</span>
-        <div className="preview-intro-line">
-          <h2 id="preview-heading">
-            아직 열리지 않은
-            <br />
-            {previewCount}개의 세계
-          </h2>
-          <p>
-            첫 장면을 기다리는 이야기들. 다른 계절, 다른 도시,
-            <br className="preview-desktop-break" />
-            다른 마음의 문을 하나씩 넘겨 보세요.
-          </p>
-        </div>
+        <h2 id="preview-heading">
+          아직 열리지 않은
+          <br />
+          {previewCount}개의 세계
+        </h2>
         <p className="preview-availability">
           아래 작품들은 콘셉트 미리보기이며, 본문은 아직 공개되지 않았습니다.
         </p>
@@ -73,7 +61,6 @@ export function PreviewCollection({
         className="preview-jump-nav"
         aria-label="공개 예정 이야기 장르 바로가기"
       >
-        <span className="preview-jump-label">SCROLL TO DISCOVER</span>
         {previewShelves.map((shelf) => (
           <a
             key={shelf.id}
@@ -98,16 +85,9 @@ export function PreviewCollection({
           key={shelf.id}
         >
           <div className="preview-shelf-heading">
-            <span className="preview-shelf-index">
-              CHAPTER {shelf.index} /{" "}
-              {previewShelves.length.toString().padStart(2, "0")}
-            </span>
             <p className="preview-shelf-genre">{shelf.genre}</p>
             <h3 id={`preview-heading-${shelf.id}`}>{shelf.title}</h3>
             <p className="preview-shelf-description">{shelf.description}</p>
-            <span className="preview-shelf-count">
-              {shelf.stories.length} STORIES · COMING SOON
-            </span>
           </div>
 
           <div className="preview-grid">
@@ -141,7 +121,6 @@ export function PreviewCollection({
       ))}
 
       <PreviewNotice
-        readableCounts={readableCounts}
         story={selected}
         onDismiss={() => setSelected(null)}
         href="/discover?status=ready"

@@ -12,6 +12,9 @@ test("P03 QA-U01 home -> introduction -> complete real first chapter without sig
     .getByRole("link")
     .click();
   await expect(page).toHaveURL(/\/stories\/post-office$/);
+  await expect(
+    page.getByRole("link", { name: "이야기 탐색", exact: true }),
+  ).toHaveCount(0);
   await page.getByRole("link", { name: "첫 장면 읽기", exact: true }).click();
   await expect(page).toHaveURL(/\/read\/post-office#mail-s01-b01$/);
   await expect(page.locator(".fs-reader")).toHaveAttribute(
@@ -103,6 +106,15 @@ test("P03 responsive public surfaces fit320px and missing stories return404", as
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "찾을 수 없어요",
   );
+  await expect(
+    page.getByRole("link", { name: "이야기 탐색", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("navigation", { name: "주 메뉴" }).getByRole("link", {
+      name: "탐색",
+      exact: true,
+    }),
+  ).toHaveAttribute("href", "/discover");
   for (const path of [
     "/read/nonexistent",
     "/stories/midnight-restoration",
@@ -112,6 +124,20 @@ test("P03 responsive public surfaces fit320px and missing stories return404", as
   ]) {
     expect((await page.goto(path))?.status(), path).toBe(404);
   }
+});
+test("the about page keeps privacy help without development status copy", async ({
+  page,
+}) => {
+  await page.goto("/about");
+  await expect(
+    page.getByRole("heading", { name: "검수와 공개 상태" }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByText(/현재 원고·삽화·읽기 화면·서재·설정과 기록 저장을/),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "설정에서 독서 기록 모두 삭제" }),
+  ).toHaveAttribute("href", "/settings");
 });
 test("P03 capture initial desktop and mobile screenshots", async ({ page }) => {
   for (const viewport of [

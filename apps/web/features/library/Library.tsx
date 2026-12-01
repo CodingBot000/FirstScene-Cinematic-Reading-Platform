@@ -65,7 +65,6 @@ export function Library({ catalog }: { catalog: readonly LibraryStory[] }) {
             독서 기록을 확인하려면 JavaScript를 켜 주세요. 이야기는 설정 없이도
             읽을 수 있어요.
           </p>
-          <a href="/discover">이야기 탐색</a>
         </noscript>
       </div>
     );
