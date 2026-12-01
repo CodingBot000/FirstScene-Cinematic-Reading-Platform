@@ -606,3 +606,13 @@ Task/Defect ID:
 - 기능 커밋 `17022680228b73b197be6c8d13da820bf648e035`의 운영 빌드, lint, 경계 검사, Chromium 44건과 WebKit 41건을 통과했습니다. 홈 스크롤과 장르 이동, 작품 소개, 탐색, 서재, 설정, 안내, 디자인 시스템, 오리지널·고전 리더를 검사했습니다. 자바스크립트가 꺼진 상태에서도 장르 앵커가 고정 메뉴 아래에 위치했습니다.
 - 1024×700에서 스크롤 중 프롤로그와 상단 메뉴를, 390×844에서 상단 메뉴와 장르 탭, 리더 도구막대를 확인했습니다. 키보드로 본문 바로가기 링크가 메뉴 위에서 동작하는 것을 확인하고 임시 PostgreSQL을 정리했습니다.
 - 로컬 검증 기록은 `artifacts/private/sticky-site-header/verification.json`에 있으며 SHA-256은 `8588c744f36f803f7ad2d8eadbf20ac56b8a4e5591c4da8ff6e9a2d5d30fed88`입니다.
+
+- [PR #40](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/40)의 CI 검증 19개와 컨테이너 스모크 13건이 통과했습니다. 동일한 트리의 `a713a22`로 `main`에 병합했습니다. 운영 도메인에서 메뉴, 프롤로그, 장르 탭, 오리지널·고전 리더, 상태 점검 두 경로를 확인했습니다. [PR CI](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46627571995) · [Vercel 배포](https://vercel.com/miracle3days-projects/firstscene/Din269revY2kdzXcvbsnhPDiCVhd)
+- 운영 스모크 증거는 `artifacts/private/sticky-site-header/publication/production-smoke.json`에 있으며 SHA-256은 `36f3b9e3611b19715de54bec2d1d84d0c6b68c5eb209f7555b713b56a0ff8bc0`입니다.
+
+## 2026-12-01T19:51:51+09:00 — 탐색 집계 문구 정리
+
+- Codex가 2026-12-01 19:47:31 KST에 공개 `main`의 `a713a22`에서 `codex/simplify-discovery-summary` 작업을 시작했습니다. 탐색 필터 아래의 작품 집계 줄을 화면에서 제거하고 스크린리더에 검색 결과 수를 전달합니다.
+- 기능 커밋 `3b03315aa1b6f9af0651d8efd45869bdc6c61f63`의 운영 빌드, lint, 패키지 경계 검사, Chromium과 WebKit 각 29건이 통과했습니다. 1440×900과 390×844 화면에서 집계 문구가 사라지고 검색과 필터 초기화가 동작하는 것을 확인했으며, 임시 PostgreSQL을 정리했습니다.
+- 운영 화면과 소스에서 탐색 소개의 편수 나열, 예정작 안내 창의 편수, 홈 장르 설명과 장식 표기, 안내의 구현·검수 현황, 서재 부제와 디자인 시스템 소개를 정리 후보로 확인했습니다.
+- 로컬 검증은 `artifacts/private/discovery-copy-audit/verification.json`에 있으며 SHA-256은 `996a96ec688e22b5a07d3fb991cfedb7f556b08be6f782cbed51c1a014dcc0c3`입니다. 확인한 운영 문구는 같은 폴더의 `copy-audit.json`에 있으며 SHA-256은 `efe23630a2a94c257b504587a8ba4188d8e7e450ad0fae39861cd0641497d17c`입니다.

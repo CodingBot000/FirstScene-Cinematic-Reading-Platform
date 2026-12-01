@@ -19,3 +19,9 @@
 ## 사이트 상단 메뉴 고정
 
 `codex/sticky-site-header`의 기능 커밋은 `1702268`입니다. 공통 메뉴, 홈의 고정 프롤로그와 장르 탭, 오리지널·고전 읽기 화면을 검증했습니다. [작업 기록](WORK_LOG.md)
+
+사이트 상단 메뉴와 홈 마무리 블록 삭제는 [PR #40](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/40)에서 `main`의 `a713a22`로 병합했고 운영 스모크를 확인했습니다.
+
+## 탐색 집계 문구 정리
+
+운영 기준 `a713a22`에서 분기한 `codex/simplify-discovery-summary`의 기능 커밋은 `3b03315`입니다. 화면 집계 문구 삭제와 검색 필터 동작을 로컬에서 검증했고, 설명 문구 후보를 운영 화면에서 확인했습니다. [작업 기록](WORK_LOG.md)

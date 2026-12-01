@@ -62,3 +62,9 @@
 ## 사이트 상단 메뉴 고정
 
 `codex/sticky-site-header`의 `1702268`에서 스크롤할 때 사이트 상단 메뉴를 고정했습니다. 오리지널과 고전 본문 화면은 전용 도구막대를 표시합니다. Chromium 44건과 WebKit 41건을 통과했습니다.
+
+[PR #40](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/40)의 병합 커밋 `a713a22`가 Vercel 운영 도메인에 배포됐습니다. 운영 홈·탐색·리더에서 메뉴 고정과 본문 화면 예외를 확인했습니다.
+
+## 탐색 집계 문구 정리
+
+`codex/simplify-discovery-summary`의 `3b03315`에서 탐색 결과의 화면용 집계 문구를 제거했습니다. 스크린리더용 결과 수와 필터 사용을 Chromium과 WebKit에서 각 29건 검증했습니다.
