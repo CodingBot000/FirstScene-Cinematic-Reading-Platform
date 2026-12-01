@@ -176,8 +176,8 @@ test("P05 navigation preserves the latest setting while another document holds t
     );
     await holder.close();
   }
-  await saved(page);
-  expect((await me(page)).preferences.fontSize).toBe(18);
+  await expect.poll(async () => (await me(page)).preferences.fontSize).toBe(18);
+  await expect(page.locator(".fs-save-status")).toHaveCount(0);
   await page.reload();
   await expect(page.locator("#mail-s01-b01")).toHaveCSS("font-size", "18px");
 });
