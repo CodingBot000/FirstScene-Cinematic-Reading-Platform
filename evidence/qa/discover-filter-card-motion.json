@@ -1,0 +1,65 @@
+{
+  "verifiedAt": "2026-12-02T03:02:31+09:00",
+  "task": "P03-T05",
+  "actorType": "agent",
+  "branch": "codex/discover-filter-card-motion",
+  "startedAt": "2026-12-02T02:52:36+09:00",
+  "code": "be04581f27615ff4d9e6a1ced37e1615cd911030",
+  "production": {
+    "url": "https://firstscene-one.vercel.app/discover",
+    "commit": "99c6371bdd116bfd48f67c2c944509ae24b2849a",
+    "reproducedIn": [
+      "chromium",
+      "webkit"
+    ],
+    "reproducedFilterGroups": [
+      "status",
+      "mood",
+      "genre"
+    ],
+    "firstUpwardOffsetInBaselineRegressionPx": {
+      "chromium": 318,
+      "webkit": 328
+    },
+    "fixDeployed": false
+  },
+  "local": {
+    "productionBuild": true,
+    "storybookBuild": true,
+    "lint": true,
+    "moduleBoundaries": true,
+    "unitPassed": 185,
+    "browserTestsPassed": 54,
+    "browserTestsByEngine": {
+      "chromium": 27,
+      "webkit": 27
+    },
+    "browsersFailed": 0,
+    "browsersSkipped": 0,
+    "browsersFlaky": 0,
+    "regressionDesktopWidths": [
+      1440,
+      960
+    ],
+    "viewportGeometryAndMotionChecks": [
+      "390px touch",
+      "1440px reduced motion",
+      "1440px default motion"
+    ],
+    "sampledExpansionFrames": 398,
+    "framesWithGridViolations": 0,
+    "consoleErrors": 0,
+    "disposablePostgresRemoved": true
+  },
+  "screenshots": {
+    "production-before.jpg": {
+      "sha256": "a84cf128fc140a59d498998642d9a434841a8b87b85788ebe66abe87c2a9e2dd"
+    },
+    "local-after.jpg": {
+      "sha256": "0dba29775f32d359869fe2bf94d383dbafac2fd224f45e91d832bd5f9c1948c7"
+    },
+    "local-mobile.jpg": {
+      "sha256": "0e2eac1e4b7c39d738d05a7d8b1088c1f77e0ccf2e9b7a965288fb3ec3f524db"
+    }
+  }
+}

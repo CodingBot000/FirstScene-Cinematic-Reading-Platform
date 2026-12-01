@@ -39,3 +39,7 @@
 ## 뷰어 북마크 툴팁과 이탈 저장
 
 `codex/reader-exit-save`의 기능 커밋은 `d08ece258107faca16329b8c235f621fe2d77b08`입니다. 문단 체크포인트와 이탈 시 진도 전송은 [동기화 결정 기록](docs/adr/0002-reading-state-synchronization.md)에 있습니다. 브라우저·DB 검증은 [검증 기록](evidence/qa/reader-exit-save/index.json)에 보존했습니다. 공개 배포는 대기 상태입니다.
+
+## 탐색 필터 전환 겹침 수정
+
+공개 `99c6371` 기준의 `codex/discover-filter-card-motion` 기능 커밋은 `be04581f27615ff4d9e6a1ced37e1615cd911030`입니다. Chromium과 WebKit에서 운영 재현 및 로컬 수정을 확인했습니다. 공개 반영이 승인되면 최신 공개 main과 대조하고 브라우저 회귀를 통과한 트리로 반영한 뒤, 운영 `/discover`에서 세 기본값 복귀를 다시 확인합니다. [검증 기록](evidence/qa/discover-filter-card-motion.json)
