@@ -8,11 +8,12 @@ type ReaderSettingsDialogProps = Pick<
 > &
   Pick<
     ComponentProps<typeof PreferenceControls>,
-    "preferences" | "onChange" | "showPresentation"
+    "preferences" | "usesDefaultFontSize" | "onChange" | "showPresentation"
   > & { writesPaused: boolean; children?: ReactNode };
 
 export function ReaderSettingsDialog({
   preferences,
+  usesDefaultFontSize,
   onChange,
   showPresentation = true,
   writesPaused,
@@ -30,6 +31,7 @@ export function ReaderSettingsDialog({
         <legend className="fs-sr-only">읽기 환경</legend>
         <PreferenceControls
           preferences={preferences}
+          usesDefaultFontSize={usesDefaultFontSize}
           onChange={onChange}
           showPresentation={showPresentation}
         />

@@ -34,6 +34,7 @@ export type ReaderSnapshot = {
   anchors: Readonly<Record<string, ReadingAnchor>>;
   ready: boolean;
   preferences: ReaderPrefs;
+  usesDefaultFontSize: boolean;
   initialAnchor: ReadingAnchor | null;
   storageError: boolean;
   notice: string | null;
@@ -42,6 +43,7 @@ export const serverSnapshot: ReaderSnapshot = {
   anchors: {},
   ready: false,
   preferences: { ...defaultPreferences, mode: "plain" },
+  usesDefaultFontSize: true,
   initialAnchor: null,
   storageError: false,
   notice: null,
@@ -58,6 +60,9 @@ export function createReaderStore(
   let cache = emptyCache();
   let snapshot = serverSnapshot;
   let initialized = false;
+  const usesDefaultFontSize = () =>
+    cache.usesDefaultFontSize &&
+    cache.preferences.fontSize === defaultPreferences.fontSize;
   const listeners = new Set<() => void>();
   const notify = () => {
     for (const listener of listeners) listener();
@@ -118,6 +123,7 @@ export function createReaderStore(
       anchors: cache.anchors,
       ready: true,
       preferences: cache.preferences,
+      usesDefaultFontSize: usesDefaultFontSize(),
       initialAnchor: anchor,
       storageError: error,
       notice,
@@ -196,15 +202,25 @@ export function createReaderStore(
     notify();
     return true;
   }
-  function savePreferences(preferences: ReaderPrefs) {
+  function savePreferences(
+    preferences: ReaderPrefs,
+    defaultFontSizeSelected?: boolean,
+  ) {
     if (!validPreferences(preferences)) throw new Error("PREFERENCES_INVALID");
     if (!initialized) load();
     refreshForWrite();
-    cache = { ...cache, preferences: { ...preferences } };
+    cache = {
+      ...cache,
+      preferences: { ...preferences },
+      usesDefaultFontSize:
+        (defaultFontSizeSelected ?? cache.usesDefaultFontSize) &&
+        preferences.fontSize === defaultPreferences.fontSize,
+    };
     const saved = write();
     snapshot = {
       ...snapshot,
       preferences: cache.preferences,
+      usesDefaultFontSize: usesDefaultFontSize(),
       storageError: !saved,
       notice: saved
         ? null
@@ -225,8 +241,10 @@ export function createReaderStore(
       const preferencesChanged =
         JSON.stringify(snapshot.preferences) !==
         JSON.stringify(cache.preferences);
+      const defaultSize = usesDefaultFontSize();
       if (
         preferencesChanged ||
+        snapshot.usesDefaultFontSize !== defaultSize ||
         JSON.stringify(snapshot.anchors) !== JSON.stringify(cache.anchors)
       ) {
         snapshot = {
@@ -234,6 +252,7 @@ export function createReaderStore(
           preferences: preferencesChanged
             ? cache.preferences
             : snapshot.preferences,
+          usesDefaultFontSize: defaultSize,
           anchors: cache.anchors,
           notice: next.notice,
         };

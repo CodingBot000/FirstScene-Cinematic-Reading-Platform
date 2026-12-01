@@ -19,12 +19,14 @@
 |---|---|---|---|
 | Display | Noto Serif KR 우선, serif fallback | clamp(36px, 4.5vw, 64px) / 36px | 600 / 1.2 |
 | 작품 제목 | 같은 명조 | 36 / 28 | 600 / 1.35 |
-| 본문 | Noto Serif KR 또는 시스템 serif | 기본 20 / 20 | 400 / 1.9 |
+| 본문 | Noto Serif KR 또는 시스템 serif | 기본 20 / 13 | 400 / 1.9 |
 | UI·버튼 | Noto Sans KR 또는 시스템 sans | 15 / 15 | 500 / 1.45 |
 | 보조 설명 | sans | 14 / 14 | 400 / 1.6 |
 | 장면 번호 | sans, tabular-nums | 12 / 12 | 600 / 1.5 |
 
 폰트 바이너리는 이 패키지에 포함하지 않는다. 개발 시 공식 배포처·라이선스·checksum을 확인해 OFL 등 허용 조건의 WOFF2만 사용하고 고지를 보존한다. 기본 실패 대응은 시스템 폰트이며 그 이유로 전체 개발을 멈추지 않는다. 2계열·각 2weight를 넘기지 않는다. 한국어 전체 폰트가 커지면 콘텐츠 사용 글자 기반 서브셋+시스템 fallback을 검증하고 public 폰트의 재배포 권한을 확인한다. 읽기 위치 측정은 `document.fonts.ready` 이후 재실행한다. font-display swap, fallback metrics·CLS 확인. 글자 크기 확대를 CSS transform으로 흉내내지 않는다.
+
+640px 이하에서 리더의 기본 글자 크기는 13px이고 탐색의 검색 입력과 제출 버튼은 12px이다. 사용자가 저장한 리더의 고정 크기 18·20·22·24px은 화면 폭과 관계없이 적용된다.
 
 한글 `word-break: keep-all; overflow-wrap: anywhere`를 기본으로 긴 토큰에만 줄바꿈 허용. 본문 양쪽 정렬, 과도한 자간, 강제 `<br>` 줄맞춤 금지. UI 문구와 본문을 같은 폰트 크기로 처리하지 않는다.
 

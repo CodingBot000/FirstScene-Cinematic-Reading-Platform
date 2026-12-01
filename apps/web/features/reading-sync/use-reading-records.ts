@@ -32,10 +32,10 @@ function useLocalRecords(story?: Story) {
 
 function useSavePreferences(cache: ReturnType<typeof createReaderStore>) {
   return useCallback(
-    (preferences: ReaderPrefs) => {
+    (preferences: ReaderPrefs, defaultFontSizeSelected?: boolean) => {
       if (!readingSync.canWriteLocal()) return;
       readingSync.savePreferences(preferences);
-      cache.savePreferences(preferences);
+      cache.savePreferences(preferences, defaultFontSizeSelected);
     },
     [cache],
   );
@@ -74,6 +74,7 @@ export function useReaderPreferences() {
   const { local, remote, savePreferences } = usePreferenceControls();
   return {
     preferences: local.preferences,
+    usesDefaultFontSize: local.usesDefaultFontSize,
     ready: local.ready,
     paused: remote.paused,
     notice: remote.notice,
@@ -85,6 +86,7 @@ export function useRecordSettings() {
   const { local, remote, savePreferences } = usePreferenceControls();
   return {
     preferences: local.preferences,
+    usesDefaultFontSize: local.usesDefaultFontSize,
     ready: local.ready,
     paused: remote.paused,
     status: remote.status,

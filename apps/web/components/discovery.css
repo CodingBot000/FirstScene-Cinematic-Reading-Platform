@@ -127,7 +127,8 @@
 }
 @media (max-width:640px){
   .discovery-form{padding-block-start:16px}
-  .discovery-form .search-row input{font-size:16px}
+  .discovery-form .search-row input,
+  .discovery-form .search-row button[type="submit"]{font-size:12px}
   .discovery-filter-row{column-gap:8px}
   .discovery-filter-options{column-gap:4px;font-size:12px}
   .discovery-filter-options span{padding-inline:6px}

@@ -63,6 +63,7 @@ export const tokens = {
     reading: {
       family: '"Noto Serif KR", "Nanum Myeongjo", serif',
       defaultSizePx: 20,
+      mobileDefaultSizePx: 13,
       allowedSizesPx: [18, 20, 22, 24],
       weight: 400,
       lineHeight: 1.9,
@@ -130,4 +131,4 @@ export const tokens = {
   ],
 } as const;
 export const sourceHash =
-  "588329084f4ecd4a215dda5c38e11089417ff8d5ab63875aa8cddcb542a4b080";
+  "df974389cfb7d583d396301ae6b94fb092b9a283ef688a40c3f6ec32ab28bee9";

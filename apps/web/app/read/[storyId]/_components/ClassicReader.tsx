@@ -16,13 +16,23 @@ export function ClassicReader({
   title: string;
   children: ReactNode;
 }) {
-  const { preferences, ready, paused, notice, savePreferences } =
-    useReaderPreferences();
+  const {
+    preferences,
+    usesDefaultFontSize,
+    ready,
+    paused,
+    notice,
+    savePreferences,
+  } = useReaderPreferences();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsButton = useRef<HTMLButtonElement>(null);
 
   return (
-    <ReaderFrame theme={preferences.theme} ready={ready}>
+    <ReaderFrame
+      theme={preferences.theme}
+      ready={ready}
+      usesDefaultFontSize={usesDefaultFontSize}
+    >
       <ReadingToolbar
         title={title}
         backHref={"/stories/" + storyId}
@@ -47,6 +57,7 @@ export function ClassicReader({
         onOpenChange={setSettingsOpen}
         writesPaused={paused}
         preferences={preferences}
+        usesDefaultFontSize={usesDefaultFontSize}
         onChange={savePreferences}
         showPresentation={false}
       >

@@ -19,6 +19,7 @@ export type LocalCache = {
   sessionEpoch: string | null;
   expiresAt: string;
   preferences: ReaderPrefs;
+  usesDefaultFontSize: boolean;
   anchors: Record<string, ReadingAnchor>;
   anchorOwners: Record<string, string>;
   departures: Record<string, ProgressDeparture>;
@@ -114,6 +115,7 @@ export function emptyCache(): LocalCache {
     sessionEpoch: null,
     expiresAt: new Date(Date.now() + 30 * 86400000).toISOString(),
     preferences: { ...defaultPreferences },
+    usesDefaultFontSize: true,
     anchors: {},
     anchorOwners: {},
     departures: {},
@@ -159,6 +161,8 @@ export function decodeCache(raw: string | null): {
       sessionEpoch: epoch,
       expiresAt: value.expiresAt,
       preferences: { ...value.preferences },
+      // Legacy records only stored a numeric size, so preserve that setting.
+      usesDefaultFontSize: value.usesDefaultFontSize === true,
       anchors,
       departures: Object.fromEntries(
         Object.entries(value.departures ?? {})

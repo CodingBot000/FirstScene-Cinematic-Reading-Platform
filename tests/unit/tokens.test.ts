@@ -21,6 +21,7 @@ describe("P01 token contract", () => {
   it("preserves readable mobile type and OS-reduction policy", () => {
     expect(tokens.typography.reading.allowedSizesPx).toEqual([18, 20, 22, 24]);
     expect(tokens.typography.reading.defaultSizePx).toBe(20);
+    expect(tokens.typography.reading.mobileDefaultSizePx).toBe(13);
     expect(tokens.motion.reducedDurationMs).toBe(0);
   });
 });

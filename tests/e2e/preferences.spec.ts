@@ -61,6 +61,46 @@ async function jump(page: Page, id: string) {
     id,
   );
 }
+test("reading defaults follow viewport width and an explicit 20px stays fixed", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/read/post-office");
+  await ready(page);
+  const paragraph = page.locator("#mail-s01-b01");
+  await expect(paragraph).toHaveCSS("font-size", "13px");
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(paragraph).toHaveCSS("font-size", "20px");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(paragraph).toHaveCSS("font-size", "13px");
+
+  const settings = page.getByRole("button", { name: "설정", exact: true });
+  const dialog = page.getByRole("dialog", { name: "읽기 설정" });
+  const defaultSize = dialog.getByRole("radio", { name: "기본", exact: true });
+  await settings.click();
+  await expect(defaultSize).toBeChecked();
+  await dialog.getByRole("radio", { name: "20px", exact: true }).check();
+  await expect(paragraph).toHaveCSS("font-size", "20px");
+  await page.keyboard.press("Escape");
+  await page.reload();
+  await ready(page);
+  await expect(paragraph).toHaveCSS("font-size", "20px");
+
+  await page.goto("/read/classic-camellias");
+  await ready(page);
+  const classicParagraph = page.locator("[data-classic-text] > p").first();
+  await expect(classicParagraph).toHaveCSS("font-size", "20px");
+  await settings.click();
+  await defaultSize.check();
+  await expect(classicParagraph).toHaveCSS("font-size", "13px");
+  await page.keyboard.press("Escape");
+  await page.goto("/read/post-office");
+  await ready(page);
+  await expect(paragraph).toHaveCSS("font-size", "13px");
+});
+
 test("P03 QA-R05 local font/mode/theme preferences and anchor survive actual reload", async ({
   page,
 }, testInfo) => {

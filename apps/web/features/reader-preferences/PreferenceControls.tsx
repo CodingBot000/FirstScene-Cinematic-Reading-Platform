@@ -1,13 +1,16 @@
 "use client";
 import { ToggleGroup } from "@firstscene/ui/fields";
 import type { ReaderPrefs } from "@firstscene/story-schema";
+import { defaultPreferences } from "../../lib/reading-cache";
 export function PreferenceControls({
   preferences: prefs,
+  usesDefaultFontSize,
   onChange,
   showPresentation = true,
 }: {
   preferences: ReaderPrefs;
-  onChange: (p: ReaderPrefs) => void;
+  usesDefaultFontSize: boolean;
+  onChange: (p: ReaderPrefs, defaultFontSizeSelected?: boolean) => void;
   showPresentation?: boolean;
 }) {
   return (
@@ -40,17 +43,21 @@ export function PreferenceControls({
       ) : null}
       <ToggleGroup
         label="글자 크기"
-        value={String(prefs.fontSize)}
-        onValueChange={(size) =>
-          onChange({
-            ...prefs,
-            fontSize: Number(size) as ReaderPrefs["fontSize"],
-          })
-        }
-        options={[18, 20, 22, 24].map((size) => ({
-          value: String(size),
-          label: size + "px",
-        }))}
+        value={usesDefaultFontSize ? "default" : String(prefs.fontSize)}
+        onValueChange={(size) => {
+          const isDefault = size === "default";
+          const fontSize = isDefault
+            ? defaultPreferences.fontSize
+            : (Number(size) as ReaderPrefs["fontSize"]);
+          onChange({ ...prefs, fontSize }, isDefault);
+        }}
+        options={[
+          { value: "default", label: "기본" },
+          ...[18, 20, 22, 24].map((size) => ({
+            value: String(size),
+            label: size + "px",
+          })),
+        ]}
       />
       <ToggleGroup
         label="읽기 면"

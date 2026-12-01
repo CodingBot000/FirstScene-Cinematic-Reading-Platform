@@ -136,10 +136,15 @@ test("390px discover and settings controls preserve 44px touch targets", async (
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/discover");
   const search = page.getByRole("searchbox");
-  await expect(search).toHaveCSS("font-size", "16px");
+  await expect(search).toHaveCSS("font-size", "12px");
+  await expect(
+    page.getByRole("button", { name: "검색", exact: true }),
+  ).toHaveCSS("font-size", "12px");
   await page.getByRole("radio", { name: /공개 예정 34/ }).check();
 
   for (const selector of [
+    ".discovery-form .search-row input",
+    ".discovery-form .search-row button",
     ".discovery-filter-options label",
     ".discovery-reset",
   ]) {

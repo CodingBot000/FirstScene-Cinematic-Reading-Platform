@@ -19,6 +19,7 @@ export function SettingsPanel() {
         <legend className="fs-sr-only">읽기 환경</legend>
         <PreferenceControls
           preferences={records.preferences}
+          usesDefaultFontSize={records.usesDefaultFontSize}
           onChange={records.savePreferences}
         />
       </fieldset>

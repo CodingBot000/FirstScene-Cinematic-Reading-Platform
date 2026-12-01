@@ -108,6 +108,7 @@ export function ReaderController({
     <ReaderFrame
       theme={prefs.theme}
       ready={snapshot.ready}
+      usesDefaultFontSize={snapshot.usesDefaultFontSize}
       onSkipToContent={(event) => {
         if (
           !main.current ||
@@ -212,6 +213,7 @@ export function ReaderController({
         }}
         onCloseAutoFocus={position.restoreSettingsPosition}
         preferences={prefs}
+        usesDefaultFontSize={snapshot.usesDefaultFontSize}
         onChange={store.savePreferences}
         writesPaused={writesPaused}
       >
