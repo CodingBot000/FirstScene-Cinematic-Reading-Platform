@@ -50,7 +50,9 @@ jobs:
       - run: node tools/database/ci-run.mjs pnpm db:ci:verify
       - name: Prepare the production build for rendering checks
         if: matrix.group == 'rendering'
-        run: pnpm build
+        run: |
+          mkdir -p test-results
+          pnpm build
       - run: node tools/database/ci-run.mjs pnpm check:ci -- --group=${{ matrix.group }}
       - if: matrix.group == 'core'
         run: pnpm container:build
