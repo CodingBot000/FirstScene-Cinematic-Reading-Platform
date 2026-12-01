@@ -1,0 +1,51 @@
+{
+  "task": "P06-T01",
+  "code": "6cbbc93d734a592195876272c8bee361b2e72ed4",
+  "verifiedAt": "2026-12-02T04:42:01+09:00",
+  "factor": 0.65,
+  "mobileMaxWidthPx": 640,
+  "desktopGapPx": 12,
+  "mobileGapPx": 8,
+  "renderedMeasurements": [
+    {
+      "width": 320,
+      "cssGap": 8,
+      "renderedGap": 8,
+      "inputHeight": 52,
+      "buttonHeight": 52
+    },
+    {
+      "width": 390,
+      "cssGap": 8,
+      "renderedGap": 8,
+      "inputHeight": 52,
+      "buttonHeight": 52
+    },
+    {
+      "width": 640,
+      "cssGap": 8,
+      "renderedGap": 8,
+      "inputHeight": 52,
+      "buttonHeight": 52
+    },
+    {
+      "width": 641,
+      "cssGap": 12,
+      "renderedGap": 12,
+      "inputHeight": 52,
+      "buttonHeight": 52
+    },
+    {
+      "width": 1440,
+      "cssGap": 12,
+      "renderedGap": 12,
+      "inputHeight": 52,
+      "buttonHeight": 52
+    }
+  ],
+  "testsPassed": {
+    "chromium": 8,
+    "pinnedLinuxWebkit": 8
+  },
+  "screenshotSha256": "dfdf725a4ce4304a29eac6a1aa07196791fe1bd5ec1bf1da4840706bcc3b5345"
+}
