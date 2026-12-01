@@ -714,3 +714,9 @@ Task/Defect ID:
 
 - 기존 검색 행의 12px 간격은 모바일에서도 적용됐습니다. `6cbbc93`에서 640px 이하의 가로 간격을 12px의 65%를 반올림한 8px로 설정했습니다.
 - 320·390·640px에서 실제 요소 사이 8px, 641·1440px에서 12px, 모든 검증 화면에서 검색 컨트롤 높이 52px을 확인했습니다. Chromium과 Linux WebKit 각 8건이 통과했고 임시 DB를 정리했습니다. [검증 기록](evidence/qa/mobile-search-gap.json)
+
+## 2026-12-02 — 흰 배경과 모바일 규칙 통합 CI 보완
+
+- PR #47의 첫 전체 검사에서 WebKit 리더 검사 1건이 실패했습니다. 고정 Linux WebKit으로 같은 검사를 여섯 번 실행해 네 번 재현했습니다. 실패 트레이스에서 서버 응답 전 스크롤 위치가 573px에서 621px로 계속 움직였고 응답 이후 650px에 도달했습니다.
+- 기존 글꼴 준비 검사가 쓰던 스크롤 안정화 대기를 공용 테스트 헬퍼로 옮겼습니다. 서버 응답을 보류한 채 휠 스크롤이 끝나기를 기다리고, 실제 응답이 돌아온 뒤 기존과 같은 활성 문단을 비교합니다. 제품 코드와 원래 위치 검증은 그대로입니다.
+- 두 스크롤 검사의 반복 검증은 Linux WebKit 12건과 Chromium 4건이 통과했습니다. [최초 CI](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46729589725)

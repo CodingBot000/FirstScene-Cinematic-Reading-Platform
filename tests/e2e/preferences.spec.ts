@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { waitForReaderScrollToSettle } from "./reader-fixtures";
 import {
   LOCAL_CACHE_KEY,
   defaultPreferences,
@@ -402,24 +403,7 @@ test("P03 QA-R07 trusted user scroll wins over delayed font-ready restoration", 
   await ready(page);
   await page.mouse.wheel(0, 700);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(400);
-  // WebKit may deliver one wheel gesture in multiple compositor frames. Compare
-  // positions only after that gesture settles, while fonts are still held.
-  await page.evaluate(async () => {
-    let previous = scrollY,
-      stable = 0;
-    for (let i = 0; i < 120; i++) {
-      await new Promise<void>((resolve) =>
-        requestAnimationFrame(() => resolve()),
-      );
-      if (scrollY === previous) stable++;
-      else {
-        previous = scrollY;
-        stable = 0;
-      }
-      if (stable >= 6) return;
-    }
-    throw new Error("TRUSTED_SCROLL_DID_NOT_SETTLE");
-  });
+  await waitForReaderScrollToSettle(page);
   const before = await page.evaluate(() => scrollY);
   await page.evaluate(() =>
     (window as unknown as { releaseFontReady: () => void }).releaseFontReady(),
