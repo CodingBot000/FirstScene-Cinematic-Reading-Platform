@@ -22,6 +22,7 @@ export function ReaderSettingsDialog({
   return (
     <Dialog
       {...dialog}
+      theme={preferences.theme}
       title="읽기 설정"
       description="설정은 바로 반영되고 이 기기에 임시 저장돼요."
     >

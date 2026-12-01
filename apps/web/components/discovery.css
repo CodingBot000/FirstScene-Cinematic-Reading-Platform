@@ -40,10 +40,15 @@
 }
 .discovery-filter-title {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   min-block-size: 44px;
   color: var(--fs-muted);
   font-weight: 600;
+}
+.discovery-filter-title small {
+  font-size: 0.85em;
+  font-weight: 400;
 }
 .discovery-filter-options {
   display: flex;

@@ -12,6 +12,7 @@ import type {
 } from "@firstscene/story-schema";
 import {
   anchorFromLayout,
+  readBeatFragment,
   restoreAnchor,
   scrollTopForAnchor,
   storyBeats,
@@ -215,13 +216,8 @@ export function useReadingLayout({
         manual();
     };
     const onHashChange = () => {
-      if (!location.hash) return;
-      let id = location.hash.slice(1);
-      try {
-        id = decodeURIComponent(id);
-      } catch {
-        id = "invalid-hash";
-      }
+      const id = readBeatFragment(location.hash);
+      if (id === undefined) return;
       const entry = all.find((item) => item.beat.id === id) ?? all[0]!;
       manualNavigation.current++;
       bootDone.current = true;
@@ -267,14 +263,9 @@ export function useReadingLayout({
       if (root.current) observer.observe(root.current);
       const epoch = manualNavigation.current;
       let saved = initialAnchor;
-      let hash = location.hash.slice(1);
-      try {
-        hash = decodeURIComponent(hash);
-      } catch {
-        hash = "invalid-hash";
-      }
+      const hash = readBeatFragment(location.hash);
       const linked = all.find((entry) => entry.beat.id === hash);
-      if (hash && !linked) saved = null;
+      if (hash !== undefined && !linked) saved = null;
       if (linked)
         saved = {
           storyId: story.id,

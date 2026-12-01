@@ -1187,6 +1187,94 @@
       "actorType": "agent"
     },
     {
+      "id": "P07-T04",
+      "phase": "P07",
+      "title": "읽기 위치 보존과 탐색·독서 UI 수정",
+      "dependencies": [
+        "P03-T04",
+        "P03-T05",
+        "P05-T03"
+      ],
+      "outputs": [
+        "apps/web",
+        "packages/reader-core",
+        "packages/reader-react",
+        "packages/ui",
+        "tests/e2e",
+        "evidence/qa/ux-remediation"
+      ],
+      "commandIds": [
+        "CMD-UNIT",
+        "CMD-E2E",
+        "CMD-A11Y"
+      ],
+      "acceptance": [
+        "키보드 본문 바로가기로 복원된 문단과 문단 내 비율을 유지하며 실제 문단 링크와 이탈 저장을 검증한다.",
+        "탐색의 공개 상태·필터·검색을 주소와 동기화하고 키보드·JS 없는 제출을 검증한다.",
+        "읽기 작품을 홈에서 앞당기고 문장 저장·상태·읽기 면·완독·고전 안내를 화면과 회귀에서 검증한다."
+      ],
+      "requirementIds": [
+        "R01",
+        "R06",
+        "R07",
+        "R08",
+        "R12"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "evidence/qa/ux-remediation/index.json"
+      ],
+      "commit": "9f092b31ca57a112115b4fb0b209f486e5c65ee8",
+      "startedAt": "2026-12-01T17:50:33.175Z",
+      "updatedAt": "2026-12-01T18:10:17.818Z",
+      "branch": "codex/ux-remediation",
+      "actorType": "agent"
+    },
+    {
+      "id": "P07-T05",
+      "phase": "P07",
+      "title": "홈 예정작 대표 5편과 기존 장르 주소",
+      "dependencies": [
+        "P07-T04"
+      ],
+      "outputs": [
+        "apps/web/components",
+        "tests/e2e",
+        "evidence/qa/home-upcoming"
+      ],
+      "commandIds": [
+        "CMD-E2E",
+        "CMD-A11Y"
+      ],
+      "acceptance": [
+        "홈에 다섯 장르의 첫 작품만 소개하고 전체 보기로 탐색의 예정작 34편을 연다.",
+        "준비된 다섯 장르 주소와 예정작 섹션 주소가 해당 제목을 가리키고 JS 없이도 링크가 작동한다.",
+        "390px 모바일 WebKit에서 고정 헤더가 대상 제목을 가리지 않으며 키보드 초점과 장르 탐색 링크를 검증한다."
+      ],
+      "requirementIds": [
+        "R01",
+        "R12",
+        "R13"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "evidence/qa/home-upcoming/index.json"
+      ],
+      "commit": "2574a75f1dad3517dbc0baf520f6f0530819b08b",
+      "startedAt": "2026-12-01T18:23:24.240Z",
+      "updatedAt": "2026-12-01T18:36:01.258Z",
+      "branch": "codex/ux-remediation",
+      "actorType": "agent"
+    },
+    {
       "id": "P08-T01",
       "phase": "P08",
       "title": "제품 README·사례 연구·운영 가이드",

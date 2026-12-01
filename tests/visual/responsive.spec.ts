@@ -37,9 +37,10 @@ test("public surfaces keep readable geometry, keyboard entry and AA-tag axe chec
     ).toBeFocused();
   }
   await page.goto("/discover");
-  await page.getByLabel("작품 제목 검색").fill("찾을수없는제목");
+  const search = page.getByRole("searchbox");
+  await search.fill("찾을수없는제목");
   await expect(page.getByRole("status")).toHaveText("0편의 이야기");
-  await expect(page.getByLabel("작품 제목 검색")).toBeFocused();
+  await expect(search).toBeFocused();
   await axe(page);
   await capture(page, "discover", "paper", "empty", true);
   const response = await page.goto("/stories/no-such-story");

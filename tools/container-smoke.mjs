@@ -219,9 +219,7 @@ try {
     pageB = await b.newPage();
   const targetBeat = "mail-s03-b02";
   await pageA.goto("/read/post-office#" + targetBeat);
-  await expect(pageA.locator(".fs-save-status")).toHaveText(
-    "이 기기에 임시 저장 중",
-  );
+  await expect(pageA.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
   await expect(pageA.locator(".fs-reader-main p.fs-type-reading")).toHaveCount(
     36,
   );

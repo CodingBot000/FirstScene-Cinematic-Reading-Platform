@@ -87,15 +87,15 @@ test("each narrow-screen scene pairs its own art, text, and working destination"
   }
 });
 
-test("preview card copy stays opaque during scroll reveal", async ({
+test("featured preview card copy stays visible during scrolling", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
 
-  const first = page.locator(".preview-tile").first();
-  const last = page.locator(".preview-tile").last();
+  const first = page.locator(".preview-featured-card").first();
+  const last = page.locator(".preview-featured-card").last();
 
   for (const tile of [first, last]) {
     await expect
@@ -154,7 +154,7 @@ test.describe("without JavaScript", () => {
       scenes.nth(2).getByRole("link", { name: "전체 컬렉션 탐색" }),
     ).toHaveAttribute("href", "/discover");
     await expect(
-      scenes.nth(1).getByRole("link", { name: /두 번째 이야기 읽기/ }),
+      scenes.nth(1).getByRole("link", { name: "수심 없는 역 읽기" }),
     ).toHaveAttribute("href", "/read/tide-station");
   });
 });

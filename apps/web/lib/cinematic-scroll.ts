@@ -44,7 +44,7 @@ export function mountCinematicScroll(root: HTMLElement): () => void {
               .trim();
             return `top top+=${headerHeight || "0px"}`;
           },
-          end: () => "+=" + Math.round(window.innerHeight * 2.25),
+          end: () => "+=" + Math.round(window.innerHeight * 1.5),
           scrub: 0.55,
           anticipatePin: 1,
           invalidateOnRefresh: true,

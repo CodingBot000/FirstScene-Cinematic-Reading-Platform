@@ -176,8 +176,8 @@ test("P05 navigation preserves the latest setting while another document holds t
     );
     await holder.close();
   }
-  await saved(page);
-  expect((await me(page)).preferences.fontSize).toBe(18);
+  await expect.poll(async () => (await me(page)).preferences.fontSize).toBe(18);
+  await expect(page.locator(".fs-save-status")).toHaveCount(0);
   await page.reload();
   await expect(page.locator("#mail-s01-b01")).toHaveCSS("font-size", "18px");
 });
@@ -191,15 +191,14 @@ test("P05 offline latest intent is bounded, honestly marked, and converges to Po
     "data-reader-ready",
     "true",
   );
-  await saved(page);
+  expect((await me(page)).progress).toHaveLength(0);
+  await expect(page.locator(".fs-save-status")).toHaveCount(0);
   await context.setOffline(true);
   await page.getByRole("button", { name: "설정", exact: true }).click();
   for (const size of [22, 24, 18, 24])
     await page.getByRole("radio", { name: `${size}px`, exact: true }).check();
   await page.keyboard.press("Escape");
-  await expect(
-    page.getByText("오프라인 · 임시 저장 중", { exact: true }),
-  ).toBeVisible();
+  await expect(page.locator(".fs-save-status")).toHaveText("오프라인");
   const queued = await page.evaluate(
     (key) => JSON.parse(localStorage.getItem(key)!).queue,
     SYNC_KEY,
@@ -437,9 +436,11 @@ test("P05 pagehide flush sends a real keepalive write without claiming unload de
   page,
 }) => {
   await page.goto("/read/post-office");
-  await expect(page.locator(".fs-save-status")).toHaveText(
-    "이 기기에 임시 저장 중",
+  await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
   );
+  await expect(page.locator(".fs-save-status")).toHaveCount(0);
   await page.locator("#mail-s03-b02").evaluate((element) => {
     const r = element.getBoundingClientRect();
     scrollTo({
@@ -508,9 +509,7 @@ test("P05 trusted scroll wins over a delayed initial server-only restoration", a
     .locator(".fs-reader")
     .getAttribute("data-active-beat");
   release();
-  await expect(page.locator(".fs-save-status")).toHaveText(
-    "이 기기에 임시 저장 중",
-  );
+  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
   await expect(page.locator(".fs-reader")).toHaveAttribute(
     "data-active-beat",
     before!,

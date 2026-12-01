@@ -138,7 +138,17 @@ export function CinematicPrologue({
 
     const desktop = window.matchMedia(landingMotionViewport);
     const reduced = window.matchMedia(reducedMotionMedia);
+    const fragment = document.getElementById(window.location.hash.slice(1));
+    // A direct link below the prologue already has a native scroll position.
+    // Inserting the pin spacer there would move its target out of view.
+    const enteredBelowPrologue =
+      fragment &&
+      !root.contains(fragment) &&
+      (root.compareDocumentPosition(fragment) &
+        Node.DOCUMENT_POSITION_FOLLOWING) !==
+        0;
     const eligible = () =>
+      !enteredBelowPrologue &&
       allowsLandingMotion(desktop.matches, reduced.matches);
     let disposed = false;
     let generation = 0;

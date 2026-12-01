@@ -1,4 +1,24 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
+
+const searchName = "제목·저자·키워드 검색";
+
+async function typeAndFollowLink(search: Locator, value: string, href: string) {
+  // Keep the text input and link click within one browser task.
+  await search.evaluate(
+    (input, { value, href }) => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )!.set!;
+      setValue.call(input, value);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      document
+        .querySelector<HTMLAnchorElement>(`nav a[href="${href}"]`)!
+        .click();
+    },
+    { value, href },
+  );
+}
 
 test("discover separates 2 originals, 20 readable classics and 34 unpublished concepts", async ({
   page,
@@ -48,7 +68,8 @@ test("genre and title filtering preserve query URL and remain keyboard operable"
   page,
 }) => {
   await page.goto("/discover");
-  const genres = page.getByRole("group", { name: "장르 컬렉션" });
+  await page.getByRole("radio", { name: /공개 예정 34/ }).check();
+  const genres = page.getByRole("group", { name: "예정작 장르" });
   await genres.getByRole("radio", { name: "모든 장르" }).focus();
   await page.keyboard.press("ArrowRight");
   const sciFi = genres.getByRole("radio", { name: "SF · 시간" });
@@ -58,9 +79,9 @@ test("genre and title filtering preserve query URL and remain keyboard operable"
     genres.getByRole("radio", { name: "미스터리 · 도시" }),
   ).toBeChecked();
   await expect(page.locator(".discovery-preview-card")).toHaveCount(7);
-  await expect(page).toHaveURL(/genre=city/);
+  await expect(page).toHaveURL(/status=coming&genre=city$/);
 
-  const search = page.getByRole("searchbox", { name: "작품 제목 검색" });
+  const search = page.getByRole("searchbox", { name: searchName });
   await search.fill("지도");
   await expect(page.locator(".discovery-preview-card")).toHaveCount(1);
   await expect(page.getByRole("status")).toContainText("1편의 이야기");
@@ -80,29 +101,48 @@ test("restoring all discovery results keeps moving cards below the filters", asy
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/discover");
 
-    for (const { group, option, value, first } of [
+    for (const {
+      group,
+      option,
+      query,
+      reset,
+      resetGroup = group,
+      resetQuery = "",
+      count = 56,
+    } of [
       {
         group: "공개 상태",
         option: "공개 예정 34",
-        value: "status=coming",
-        first: "전체 56",
+        query: "?status=coming",
+        reset: "전체 56",
       },
       {
-        group: "분위기",
+        group: "분위기 (고전 제외)",
         option: "잔잔함",
-        value: "mood=calm",
-        first: "모든 분위기",
+        query: "?mood=calm",
+        reset: "모든 분위기",
       },
       {
-        group: "장르 컬렉션",
+        group: "예정작 장르",
         option: "미스터리 · 도시",
-        value: "genre=city",
-        first: "모든 장르",
+        query: "?status=coming&genre=city",
+        reset: "모든 장르",
+        resetQuery: "?status=coming",
+        count: 34,
+      },
+      {
+        group: "예정작 장르",
+        option: "미스터리 · 도시",
+        query: "?status=coming&genre=city",
+        resetGroup: "공개 상태",
+        reset: "전체 56",
       },
     ]) {
+      if (group === "예정작 장르")
+        await page.getByRole("radio", { name: "공개 예정 34" }).check();
       const filters = page.getByRole("group", { name: group, exact: true });
       await filters.getByRole("radio", { name: option, exact: true }).check();
-      await expect(page).toHaveURL(new RegExp(`\\?${value}$`));
+      await expect(page).toHaveURL((url) => url.search === query);
 
       // The settled grid can be correct even if cards cover the controls mid-motion.
       const frames = await page.evaluateHandle(() => {
@@ -158,13 +198,20 @@ test("restoring all discovery results keeps moving cards below the filters", asy
         return { violation };
       });
       try {
-        await filters.getByRole("radio", { name: first, exact: true }).check();
+        await page
+          .getByRole("group", { name: resetGroup, exact: true })
+          .getByRole("radio", { name: reset, exact: true })
+          .check();
         expect(
           await frames.evaluate(({ violation }) => violation),
           `${group} at ${width}px`,
         ).toBeNull();
-        await expect(page.getByRole("status")).toHaveText("56편의 이야기");
-        await expect(page).toHaveURL(/\/discover$/);
+        await expect(page.getByRole("status")).toHaveText(
+          `${count}편의 이야기`,
+        );
+        await expect(page).toHaveURL(
+          (url) => url.pathname === "/discover" && url.search === resetQuery,
+        );
       } finally {
         await frames.dispose();
       }
@@ -183,11 +230,9 @@ test("discovery fits its filters beside their titles and brings results into vie
     await page.setViewportSize(viewport);
     await page.goto("/discover");
     await expect(page.getByText("THE FIRSTSCENE COLLECTION")).toHaveCount(0);
-    await expect(page.getByText("작품 제목 검색", { exact: true })).toHaveCount(
-      0,
-    );
+    await expect(page.getByText(searchName, { exact: true })).toHaveCount(0);
     await expect(
-      page.getByRole("searchbox", { name: "작품 제목 검색" }),
+      page.getByRole("searchbox", { name: searchName }),
     ).toBeVisible();
     await expect(page.locator(".discovery-preview-card")).toHaveCount(34);
     await expect(
@@ -201,7 +246,11 @@ test("discovery fits its filters beside their titles and brings results into vie
       ),
     ).toBe(true);
 
-    for (const name of ["공개 상태", "분위기", "장르 컬렉션"]) {
+    await expect(page.getByRole("group", { name: "예정작 장르" })).toHaveCount(
+      0,
+    );
+    await page.getByRole("radio", { name: /공개 예정 34/ }).check();
+    for (const name of ["공개 상태", "분위기 (고전 제외)", "예정작 장르"]) {
       const group = page.getByRole("group", { name, exact: true });
       const title = await group
         .locator(".discovery-filter-title")
@@ -224,7 +273,7 @@ test("mobile catalog keeps input entered before hydration and restores search hi
   await page.setViewportSize({ width: 320, height: 740 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/discover?q=" + encodeURIComponent("동백꽃"));
-  const search = page.getByRole("searchbox", { name: "작품 제목 검색" });
+  const search = page.getByRole("searchbox", { name: searchName });
   const results = page.getByRole("status");
   await expect(search).toHaveValue("동백꽃");
   await expect(results).toContainText("1편의 이야기");
@@ -276,6 +325,124 @@ test("mobile catalog keeps input entered before hydration and restores search hi
   await expect(results).toContainText("56편의 이야기");
 });
 
+test("discover resets through the menu without a document or RSC request and restores history", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/discover");
+  const search = page.getByRole("searchbox", { name: searchName });
+  const discover = page.getByRole("link", { name: "탐색", exact: true });
+  const results = page.getByRole("status");
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname !== "/discover") return;
+    const headers = request.headers();
+    if (
+      request.isNavigationRequest() ||
+      (headers["rsc"] &&
+        !headers["next-router-prefetch"] &&
+        !headers["next-router-segment-prefetch"])
+    )
+      requests.push(request.url());
+  });
+
+  await expect(search).toHaveAttribute("placeholder", searchName);
+  await search.fill("동백꽃");
+  await expect(page).toHaveURL(/\?q=/);
+  await expect(results).toHaveText("1편의 이야기");
+  await discover.click();
+  await expect(page).toHaveURL(/\/discover$/);
+  await expect(search).toHaveValue("");
+  await expect(results).toHaveText("56편의 이야기");
+
+  await page.goBack();
+  await expect(search).toHaveValue("동백꽃");
+  await expect(results).toHaveText("1편의 이야기");
+  await page.goForward();
+  await expect(search).toHaveValue("");
+  await expect(results).toHaveText("56편의 이야기");
+
+  await typeAndFollowLink(search, "김유정", "/discover");
+  await page.clock.runFor(250);
+  await expect(search).toHaveValue("");
+  await expect(results).toHaveText("56편의 이야기");
+  await expect(page).toHaveURL(/\/discover$/);
+  expect(requests).toEqual([]);
+});
+
+test("a pending search leaves a slow navigation to the library intact", async ({
+  page,
+}) => {
+  await page.clock.install();
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let held = 0;
+  await page.route("**/library**", async (route) => {
+    if (new URL(route.request().url()).pathname === "/library") {
+      held++;
+      await pending;
+    }
+    await route.continue();
+  });
+
+  try {
+    await page.goto("/discover");
+    const search = page.getByRole("searchbox", { name: searchName });
+    await typeAndFollowLink(search, "동백꽃", "/library");
+    await expect.poll(() => held).toBeGreaterThan(0);
+    await page.clock.runFor(250);
+    await expect(page).toHaveURL(/\/discover$/);
+  } finally {
+    release();
+  }
+
+  await expect(page).toHaveURL(/\/library$/);
+  await expect(page.getByRole("heading", { name: "내 서재" })).toBeVisible();
+});
+
+test("discover keeps focus and waits for Korean composition before applying the query", async ({
+  page,
+}) => {
+  await page.goto("/discover");
+  const search = page.getByRole("searchbox", { name: searchName });
+  const results = page.getByRole("status");
+  await search.focus();
+  await search.dispatchEvent("compositionstart");
+  await search.fill("동백꼬");
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue("동백꼬");
+  await expect(results).toHaveText("56편의 이야기");
+  await expect(page).toHaveURL(/\/discover$/);
+
+  await search.fill("동백꽃");
+  await search.dispatchEvent("compositionend", { data: "동백꽃" });
+  await expect(search).toBeFocused();
+  await expect(results).toHaveText("1편의 이야기");
+  await expect(page).toHaveURL(/\?q=/);
+  await page.reload();
+  await expect(search).toHaveValue("동백꽃");
+  await expect(results).toHaveText("1편의 이야기");
+});
+
+test("discover restores legacy and canonical genre links", async ({ page }) => {
+  for (const params of ["genre=city", "status=coming&genre=city"]) {
+    await page.goto("/discover?" + params);
+    await expect(
+      page.getByRole("radio", { name: /공개 예정 34/ }),
+    ).toBeChecked();
+    await expect(
+      page.getByRole("radio", { name: "미스터리 · 도시" }),
+    ).toBeChecked();
+    await expect(page.locator(".discovery-preview-card")).toHaveCount(7);
+  }
+  await page.goto("/discover?status=ready&genre=city");
+  await expect(page.getByRole("radio", { name: /지금 읽기 22/ })).toBeChecked();
+  await expect(page.getByRole("group", { name: "예정작 장르" })).toHaveCount(0);
+  await expect(page.getByRole("status")).toHaveText("22편의 이야기");
+});
+
 test.describe("discover works without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("server-rendered catalog respects ready status", async ({ page }) => {
@@ -303,5 +470,33 @@ test.describe("discover works without JavaScript", () => {
     await expect(page.getByRole("searchbox")).toHaveValue("동백꽃");
     await expect(page.locator(".discovery-classic-card")).toHaveCount(1);
     await expect(page.locator(".discovery-preview-card")).toHaveCount(0);
+  });
+
+  test("GET forms keep the selected availability when submitting a genre", async ({
+    page,
+  }) => {
+    await page.goto("/discover");
+    const submit = page.getByRole("button", { name: "검색", exact: true });
+    await page.getByRole("radio", { name: /공개 예정 34/ }).check();
+    await submit.click();
+    await expect(
+      page.getByRole("radio", { name: /공개 예정 34/ }),
+    ).toBeChecked();
+    await expect(page.locator(".discovery-preview-card")).toHaveCount(34);
+    await page.getByRole("radio", { name: "미스터리 · 도시" }).check();
+    await submit.click();
+    await expect(page).toHaveURL(/status=coming.*genre=city/);
+    await expect(
+      page.getByRole("radio", { name: "미스터리 · 도시" }),
+    ).toBeChecked();
+    await expect(page.locator(".discovery-preview-card")).toHaveCount(7);
+
+    await page.getByRole("radio", { name: /전체 56/ }).check();
+    await submit.click();
+    await expect(page.getByRole("radio", { name: /전체 56/ })).toBeChecked();
+    await expect(page.getByRole("group", { name: "예정작 장르" })).toHaveCount(
+      0,
+    );
+    await expect(page.getByRole("status")).toHaveText("56편의 이야기");
   });
 });

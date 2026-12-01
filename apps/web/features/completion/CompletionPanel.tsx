@@ -16,6 +16,7 @@ import {
   allowsReadingMotion,
   reducedMotionMedia,
 } from "../../lib/motion-policy";
+import styles from "./CompletionPanel.module.css";
 
 function completionAnchor(story: Story): ReadingAnchor | null {
   const last = storyBeats(story).at(-1);
@@ -134,19 +135,23 @@ export function CompletionPanel({
           </span>
         ) : null}
       </div>
-      <FeedbackForm
-        key={story.id + (remote.paused ? ":paused" : "")}
-        storyId={story.id}
-        remote={remote}
-        prepareSession={prepareFeedbackSession}
-        onSubmit={onFeedback}
-      />
       {nextStory ? (
         <div className="reader-next-story">
           <h2>다음 이야기</h2>
           <StoryBrowseCard {...nextStory} />
         </div>
       ) : null}
+      <details className="reader-feedback">
+        <summary className={styles.feedbackTrigger}>읽기 평가 남기기</summary>
+        <FeedbackForm
+          key={story.id + (remote.paused ? ":paused" : "")}
+          storyId={story.id}
+          cinematic={local.preferences.mode === "cinematic"}
+          remote={remote}
+          prepareSession={prepareFeedbackSession}
+          onSubmit={onFeedback}
+        />
+      </details>
     </section>
   );
 }

@@ -24,19 +24,27 @@ import {
   type DiscoveryFilters,
 } from "../../../lib/discovery-model";
 
+const searchLabel = "제목·저자·키워드 검색";
+
 function DiscoveryFilter({
   title,
+  scope,
   children,
 }: {
   title: string;
+  scope?: string;
   children: ReactNode;
 }) {
   return (
     <fieldset className="discovery-filter">
-      <legend className="fs-sr-only">{title}</legend>
+      <legend className="fs-sr-only">
+        {title}
+        {scope ? ` (${scope})` : null}
+      </legend>
       <div className="discovery-filter-row">
         <span className="discovery-filter-title" aria-hidden="true">
           {title}
+          {scope ? <small>{scope}</small> : null}
         </span>
         <div className="discovery-filter-options">{children}</div>
       </div>
@@ -102,7 +110,7 @@ export function Discovery({
     },
     [search],
   );
-  const { q, mood, status, genre } = query.filters;
+  const { mood, status, genre } = query.filters;
   const {
     ready: visibleReady,
     classics: visibleClassics,
@@ -126,7 +134,15 @@ export function Discovery({
 
   return (
     <>
-      <form className="discovery-form" method="get" action="/discover">
+      <form
+        className="discovery-form"
+        method="get"
+        action="/discover"
+        onSubmit={(event) => {
+          event.preventDefault();
+          query.submit();
+        }}
+      >
         <div className="search-row">
           <input
             id="story-search"
@@ -134,10 +150,14 @@ export function Discovery({
             name="q"
             type="search"
             maxLength={80}
-            value={q}
+            value={query.query}
             onChange={(event) => search(event.target.value)}
-            placeholder="제목, 장르, 장면을 검색해 보세요"
-            aria-label="작품 제목 검색"
+            onCompositionStart={query.compositionStart}
+            onCompositionEnd={(event) =>
+              query.compositionEnd(event.currentTarget.value)
+            }
+            placeholder={searchLabel}
+            aria-label={searchLabel}
           />
           <button type="submit" className="fs-button fs-secondary">
             검색
@@ -166,7 +186,7 @@ export function Discovery({
             ))}
           </DiscoveryFilter>
 
-          <DiscoveryFilter title="분위기">
+          <DiscoveryFilter title="분위기" scope="고전 제외">
             {(
               [
                 ["all", "모든 분위기"],
@@ -187,32 +207,34 @@ export function Discovery({
             ))}
           </DiscoveryFilter>
 
-          <DiscoveryFilter title="장르 컬렉션">
-            <label>
-              <input
-                type="radio"
-                name="genre"
-                value="all"
-                checked={genre === "all"}
-                onChange={() => transitionCatalog(() => query.genre("all"))}
-              />
-              <span>모든 장르</span>
-            </label>
-            {previewShelves.map((shelf) => (
-              <label key={shelf.id}>
+          {status === "coming" ? (
+            <DiscoveryFilter title="예정작 장르">
+              <label>
                 <input
                   type="radio"
                   name="genre"
-                  value={shelf.id}
-                  checked={genre === shelf.id}
-                  onChange={() =>
-                    transitionCatalog(() => query.genre(shelf.id))
-                  }
+                  value="all"
+                  checked={genre === "all"}
+                  onChange={() => transitionCatalog(() => query.genre("all"))}
                 />
-                <span>{shelf.genre}</span>
+                <span>모든 장르</span>
               </label>
-            ))}
-          </DiscoveryFilter>
+              {previewShelves.map((shelf) => (
+                <label key={shelf.id}>
+                  <input
+                    type="radio"
+                    name="genre"
+                    value={shelf.id}
+                    checked={genre === shelf.id}
+                    onChange={() =>
+                      transitionCatalog(() => query.genre(shelf.id))
+                    }
+                  />
+                  <span>{shelf.genre}</span>
+                </label>
+              ))}
+            </DiscoveryFilter>
+          ) : null}
         </div>
       </form>
 
@@ -269,7 +291,7 @@ export function Discovery({
       ) : (
         <EmptyState
           title="조건에 맞는 이야기가 없어요."
-          description="다른 제목이나 장르를 선택해 보세요."
+          description="다른 검색어를 입력하거나 필터를 바꿔 보세요."
           action={
             <button
               type="button"

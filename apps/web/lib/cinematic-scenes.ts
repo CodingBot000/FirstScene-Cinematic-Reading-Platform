@@ -30,7 +30,7 @@ export const cinematicScenes: readonly CinematicSceneDefinition[] = [
     illustration: "post",
     artworkCaption: "THE LAST POST OFFICE · NO. 01",
     href: "/read/post-office",
-    action: "첫 장면 바로 읽기",
+    action: "빛을 접어 보내는 우체국 읽기",
   },
   {
     id: "station",
@@ -45,7 +45,7 @@ export const cinematicScenes: readonly CinematicSceneDefinition[] = [
     illustration: "tide",
     artworkCaption: "THE TIDELESS STATION · NO. 02",
     href: "/read/tide-station",
-    action: "두 번째 이야기 읽기",
+    action: "수심 없는 역 읽기",
   },
   {
     id: "archive",

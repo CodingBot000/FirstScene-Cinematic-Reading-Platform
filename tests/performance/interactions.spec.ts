@@ -83,9 +83,10 @@ test("production controls expose lab Event Timing and animation avoids repeated 
       );
   });
   await page.goto("/read/post-office");
-  await expect(
-    page.getByText("이 기기에 임시 저장 중", { exact: true }),
-  ).toBeVisible();
+  await expect(page.locator(".reader-page")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
+  );
   const samples: unknown[] = [];
   async function measure(label: string, action: () => Promise<void>) {
     const from = await page.evaluate((label) => {
