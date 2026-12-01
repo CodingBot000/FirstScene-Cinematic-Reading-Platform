@@ -1,9 +1,9 @@
 # PROGRESS
 
 - 제품 상태: **IN_PROGRESS**
-- 제품 작업 완료: **30 / 35**
-- local gate: 30 / 32; public gate: 0 / 3
-- 현재: P07-T04 읽기 위치 보존과 탐색·독서 UI 수정
+- 제품 작업 완료: **31 / 35**
+- local gate: 31 / 32; public gate: 0 / 3
+- 현재: 없음
 - 다음 실행 가능: 
 - 실제 제품 QA·생성 이미지·DB·배포의 완료는 각 작업 증거로만 확인한다.
 
@@ -38,7 +38,7 @@
 | P07-T01 전체 자동 회귀와 결함 수집 | DONE |
 | P07-T02 전 화면·12씬 실제 시각 검수 | DONE |
 | P07-T03 결함 자동 보완·회귀 재검증 | DONE |
-| P07-T04 읽기 위치 보존과 탐색·독서 UI 수정 | IN_PROGRESS |
+| P07-T04 읽기 위치 보존과 탐색·독서 UI 수정 | DONE |
 | P08-T01 제품 README·사례 연구·운영 가이드 | DONE |
 | P08-T02 제품 QA 증거·출시 조건 인계 | DONE |
 | P09-T01 외부 배포 환경·권한·비용 확인 | BLOCKED_EXTERNAL |
@@ -84,3 +84,7 @@
 ## 뷰어 북마크 툴팁과 이탈 저장
 
 `codex/reader-exit-save`의 `d08ece2`에서 포인터 이동 시 북마크 툴팁이 닫히도록 수정했습니다. 진도는 읽는 동안 브라우저에 기록되고 뷰어를 나갈 때 서버에 전송됩니다. Chromium과 Linux WebKit에서 각각 35건의 읽기·저장 회귀를 확인했습니다. [검증](evidence/qa/reader-exit-save/index.json)
+
+## UI·UX 수정 — 2026-12-02
+
+본문 바로가기·읽기 위치, 탐색·검색, 홈 오프닝, 읽기 도구, 완독과 고전 안내를 소스 `9f092b3`에서 확인했습니다. 홈 예정작 변경은 보류했습니다. [검증 기록](evidence/qa/ux-remediation/index.json)

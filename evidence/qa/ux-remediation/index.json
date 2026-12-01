@@ -1,0 +1,168 @@
+{
+  "status": "IMPLEMENTED_WITH_DEFERRED_HOME_REGRESSION",
+  "reviewer": "agent",
+  "humanReviews": 0,
+  "baselineCommit": "99c6371bdd116bfd48f67c2c944509ae24b2849a",
+  "sourceCommit": "9f092b31ca57a112115b4fb0b209f486e5c65ee8",
+  "branch": "codex/ux-remediation",
+  "observations": {
+    "reader": "이어 읽은 문단에 키보드 초점을 옮겨도 스크롤 위치가 같고 브라우저·서버의 이탈 진도와 재진입 위치가 일치했다.",
+    "discovery": "지금 읽기에서 예정작 장르를 숨기고 공개 예정으로 전환한 뒤 장르를 표시했다. 검색 초기화와 주소·결과 동기화를 검사했다.",
+    "home": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "readNowStartBeforePx": 2330,
+      "readNowStartAfterPx": 1790
+    },
+    "readerLayout": "문장 버튼 44px, 320·390·1024·1440px에서 줄 겹침과 가로 넘침, 밝고 어두운 목차·설정의 키보드 초점을 검사했다.",
+    "completionAndClassics": "다음 이야기가 선택형 평가보다 앞서고, 일반 읽기는 현재 모드의 평가만 제공했다. 고전 소개에 다시 열 때의 시작 위치를 명시했다."
+  },
+  "checks": {
+    "build": {
+      "status": "PASS",
+      "log": {
+        "path": "artifacts/private/ux-remediation/build-final.log",
+        "sha256": "2fdf96dd7763fa73851d6ce44bb5153165b10f7ecd8b2853cc18af4e7b11d1a4"
+      }
+    },
+    "lint": {
+      "status": "PASS",
+      "log": {
+        "path": "artifacts/private/ux-remediation/lint-final.log",
+        "sha256": "ffe71a5d25fd76bae0f178e2cb7fe5c47bddfad2e25cd47792498f840c477498"
+      }
+    },
+    "packageBoundaries": "PASS",
+    "taskLedger": "PASS",
+    "unit": {
+      "passed": 186,
+      "failed": 0,
+      "log": {
+        "path": "artifacts/private/ux-remediation/unit-final.log",
+        "sha256": "78440b3fc4a96cc6b1da92b2762e6dbb2cdce1f713399d73ffd7a723143f7fc9"
+      }
+    },
+    "database": {
+      "passed": 24,
+      "failed": 0,
+      "postgres": "17.12",
+      "report": {
+        "path": "artifacts/private/ux-remediation/db-final.json",
+        "sha256": "3475960b8243add751ca8342bde9d8aa085ff9cf838cc797cc35c5e8f3f2266f"
+      }
+    },
+    "api": {
+      "name": "isolated PostgreSQL and standalone HTTP",
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "report": {
+        "path": "artifacts/private/ux-remediation/api-final.json",
+        "sha256": "9be2b633fb197306258c65876c975e9d847889dfc0256aaad2c516eeca623659"
+      }
+    },
+    "chromium": {
+      "name": "Chromium functional suite",
+      "passed": 113,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "report": {
+        "path": "artifacts/private/ux-remediation/chromium-final.json",
+        "sha256": "54c139fad5141b63e394c4c2ee0db4e951d6849cc96708086a4d8965a8a1f042"
+      }
+    },
+    "webkit": {
+      "name": "Linux WebKit functional suite",
+      "passed": 106,
+      "failed": 1,
+      "skipped": 0,
+      "flaky": 0,
+      "report": {
+        "path": "artifacts/private/ux-remediation/webkit-9f092b3-full.json",
+        "sha256": "eb322f498d4d78e4500bf43ed16ff2d10c8946e4383d35694ffb6ed47523e79c"
+      }
+    },
+    "readerWebkit": {
+      "name": "Linux WebKit four-spec reader regression",
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "report": {
+        "path": "artifacts/private/ux-remediation/webkit-9f092b3-part4.json",
+        "sha256": "9a083a7b336698a58811dde24233ec0584ea549b9755325d01109ad0d0d6893b"
+      }
+    },
+    "visual": {
+      "name": "Chromium and macOS WebKit responsive and axe checks",
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "report": {
+        "path": "evidence/visual/current/browser-results.json",
+        "sha256": "6c3324a8afe32b3fe4c08e8cfc6a295d4df0e040394010b0c8c41fb81c7703c6"
+      },
+      "captures": 104,
+      "collectionStatus": "CAPTURES_COLLECTED_REVIEW_REQUIRED",
+      "captureIndex": {
+        "path": "evidence/visual/current/result.json",
+        "sha256": "fdb1791e3a3c1437ed631cbbe1b94fd277bbcadb0d7e48a45b4f464a6510fc0f"
+      },
+      "openedSelectedCaptures": [
+        {
+          "path": "artifacts/private/ux-remediation/09-final-skip-mobile.jpg",
+          "sha256": "41d17d6782217d0c8287079f96ae18f60cb867dacf34a60394200ebffe0887e6"
+        },
+        {
+          "path": "evidence/visual/current/discover-390x844-paper-empty.png",
+          "sha256": "76023338d0fff1a8411c8b94594b8837ed5292bc02df312ed41df7af9b4b9012"
+        },
+        {
+          "path": "evidence/visual/current/reader-bookmark-390x844-cinematic-saved.png",
+          "sha256": "c4ca32d1cdafb9f4d1868ca38b05484fc5d12e03efc8a7b18896d4e103f6aff1"
+        },
+        {
+          "path": "evidence/visual/current/reader-reflow-settings-390x844-cinematic-initial-webkit.png",
+          "sha256": "6f603ba862364ea69b64a33cd9dab59f9ad2a480a8b9772d1c7c32def61f481c"
+        }
+      ]
+    },
+    "performanceBrowser": {
+      "name": "browser interaction, resources, and renderer lifecycle",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "report": {
+        "path": "evidence/performance/current/browser-results.json",
+        "sha256": "948d5539974ebd1b1d41c45843541c911f223a8bb4d43011204f0cb3e94873e3"
+      },
+      "maxObservedInteractionPaintMs": 67,
+      "labLongTasks": 0
+    }
+  },
+  "deferred": {
+    "scope": "홈의 예정작 목록, 장르 이동과 공개 예정 안내",
+    "remainingWebKitFailure": "390px 홈 예정작 이동에서 shelfAtAnchor 좌표가 전체 실행 중 1회 목표에서 약 7px 차이 났다. 장르 제목, 첫 카드, 초점과 활성 탭은 확인됐다.",
+    "previouslyReportedRun": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46641251327",
+    "isolatedRepeats": {
+      "baselinePassed": 3,
+      "baselineRuns": 3,
+      "candidatePassed": 3,
+      "candidateRuns": 3
+    },
+    "failureTrace": {
+      "path": "artifacts/private/ux-remediation/webkit-9f092b3-mobile-home-reproduction/trace.zip",
+      "sha256": "823e1b7e4f6061f631fc83a85c68b043b6752b4c2239e63d27a791c6f7375aaa"
+    },
+    "comparison": {
+      "path": "artifacts/private/ux-remediation/webkit-mobile-home-comparison.json",
+      "sha256": "73941197b5c68d0e3a23f985be70b2f58327ebe36230e2c757e310241dc310ea"
+    }
+  }
+}

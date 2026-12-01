@@ -1195,6 +1195,7 @@
       ],
       "outputs": [
         "apps/web",
+        "packages/reader-core",
         "packages/reader-react",
         "packages/ui",
         "tests/e2e",
@@ -1219,13 +1220,15 @@
       ],
       "gate": "local",
       "weight": 1,
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "attempts": 1,
       "blockers": [],
-      "evidence": [],
-      "commit": null,
+      "evidence": [
+        "evidence/qa/ux-remediation/index.json"
+      ],
+      "commit": "9f092b31ca57a112115b4fb0b209f486e5c65ee8",
       "startedAt": "2026-12-01T17:50:33.175Z",
-      "updatedAt": "2026-12-01T17:50:33.175Z",
+      "updatedAt": "2026-12-01T18:10:17.818Z",
       "branch": "codex/ux-remediation",
       "actorType": "agent"
     },
