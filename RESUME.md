@@ -24,6 +24,18 @@
 
 기능 커밋은 `a79380a`입니다. 로컬 production build에서 검색, 세 필터, 초기화, 키보드와 스크립트 없는 검색을 검증했습니다. [작업 기록](WORK_LOG.md)
 
+사이트 상단 메뉴와 홈 마무리 블록 삭제는 [PR #40](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/40)에서 `main`의 `a713a22`로 병합했고 운영 스모크를 확인했습니다.
+
+## 탐색 집계 문구 정리
+
+운영 기준 `a713a22`에서 분기한 `codex/simplify-discovery-summary`의 기능 커밋은 `3b03315`입니다. 화면 집계 문구 삭제와 검색 필터 동작을 로컬에서 검증했고, 설명 문구 후보를 운영 화면에서 확인했습니다. [작업 기록](WORK_LOG.md)
+
+## 공개 화면 문구와 예정작 모달 정리
+
+탐색 집계 정리 커밋을 포함한 `1594df0`을 기준으로 만든 `codex/remove-redundant-site-copy`의 기능 커밋은 `f488d7a`입니다. 문구 삭제, 장르 탭, 예정작 모달 닫기와 읽을 수 있는 작품으로 이동하는 흐름을 로컬에서 확인했습니다. [작업 기록](WORK_LOG.md)
+
+공개 `main`의 `94da661`을 `1c4e391`에서 통합했습니다. 통합 검증 결과는 작업 기록에서 확인할 수 있습니다. [작업 기록](WORK_LOG.md)
+
 ## 뷰어 북마크 툴팁과 이탈 저장
 
 `codex/reader-exit-save`의 기능 커밋은 `d08ece258107faca16329b8c235f621fe2d77b08`입니다. 문단 체크포인트와 이탈 시 진도 전송은 [동기화 결정 기록](docs/adr/0002-reading-state-synchronization.md)에 있습니다. 브라우저·DB 검증은 [검증 기록](evidence/qa/reader-exit-save/index.json)에 보존했습니다. 공개 배포는 대기 상태입니다.

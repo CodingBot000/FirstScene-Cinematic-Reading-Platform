@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { StoryCoverTransition } from "../../../../components/StoryCoverTransition";
 import { SiteShell } from "../../../../components/SiteShell";
 
@@ -26,9 +25,6 @@ export function StoryDetail({
 }) {
   return (
     <SiteShell>
-      <Link href="/discover" className="fs-text-link">
-        이야기 탐색
-      </Link>
       <section className="story-detail">
         <StoryCoverTransition storyId={storyId}>
           <div className="detail-cover">{cover}</div>

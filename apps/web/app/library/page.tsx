@@ -17,7 +17,6 @@ export default function LibraryPage() {
     <SiteShell>
       <div className="page-intro">
         <h1>내 서재</h1>
-        <p>이 브라우저에서 머문 문장과 이야기.</p>
       </div>
       <ReadingLibrary catalog={catalog} />
     </SiteShell>
