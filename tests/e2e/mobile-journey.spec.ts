@@ -171,6 +171,56 @@ test("390px discover and settings controls preserve 44px touch targets", async (
     expect(height).toBeGreaterThanOrEqual(43.5);
 });
 
+test("mobile button padding is 65 percent of desktop padding, rounded per side", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const controls = [
+    ["/", [".cinematic-scene-action", ".skip-link"]],
+    [
+      "/discover",
+      [
+        '.search-row button[type="submit"]',
+        ".discovery-filter-options span",
+        ".discovery-reset",
+      ],
+    ],
+    ["/design-system", [".button-examples .fs-button"]],
+    ["/read/post-office", [".fs-reading-toolbar button", ".fs-beat-bookmark"]],
+    ["/settings", [".fs-toggle-group .fs-radio span"]],
+  ] as const;
+
+  for (const [route, selectors] of controls) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(route);
+    const measure = () =>
+      Promise.all(
+        selectors.map((selector) =>
+          page
+            .locator(selector)
+            .first()
+            .evaluate((element) => {
+              const style = getComputedStyle(element);
+              return [
+                style.paddingTop,
+                style.paddingRight,
+                style.paddingBottom,
+                style.paddingLeft,
+              ].map((side) => Number.parseFloat(side));
+            }),
+        ),
+      );
+    const desktop = await measure();
+    const expected = desktop.map((padding) =>
+      padding.map((side) => Math.round(side * 0.65)),
+    );
+    for (const width of [640, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      expect(await measure(), `${route} at ${width}px`).toEqual(expected);
+    }
+  }
+});
+
 test("library on an untouched browser shows an actionable empty state", async ({
   page,
 }) => {

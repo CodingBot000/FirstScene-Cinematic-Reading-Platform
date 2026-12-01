@@ -9,3 +9,9 @@
   outline: 2px solid var(--fs-focus);
   outline-offset: 3px;
 }
+
+@media (max-width: 640px) {
+  .feedbackTrigger {
+    padding-block: 7px;
+  }
+}

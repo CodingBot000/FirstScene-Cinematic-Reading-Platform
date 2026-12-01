@@ -104,7 +104,7 @@
   cursor: pointer;
   font: inherit;
   font-size: 12px;
-  padding-inline: 4px;
+  padding: 2px 4px;
 }
 .discovery-catalog{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
@@ -131,7 +131,8 @@
   .discovery-form .search-row button[type="submit"]{font-size:12px}
   .discovery-filter-row{column-gap:8px}
   .discovery-filter-options{column-gap:4px;font-size:12px}
-  .discovery-filter-options span{padding-inline:6px}
+  .discovery-filter-options span{padding:3px 7px}
+  .discovery-reset{min-inline-size:44px;padding:1px 3px}
   .discovery-catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
   .discovery-catalog>.discovery-finished-card{grid-column:span 2}
   .discovery-catalog .discovery-finished-card .fs-story-card{gap:16px}

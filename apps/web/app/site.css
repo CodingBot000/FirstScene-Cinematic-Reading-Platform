@@ -50,6 +50,15 @@ html{scroll-behavior:auto}#main:not(.site-main){scroll-margin-top:96px}body{marg
     font-size: var(--fs-typography-reading-mobile-default-size-px);
   }
 
+  .feedback-options label {
+    padding: 7px 8px;
+  }
+
+  .skip-link {
+    min-block-size: 44px;
+    padding: 8px 12px;
+  }
+
   /* Compact navigation remains fully visible on narrow phones. */
   .site-header-inner {
     min-width: 0;
