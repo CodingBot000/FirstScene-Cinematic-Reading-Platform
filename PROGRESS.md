@@ -77,3 +77,5 @@
 ## 공개 화면 문구와 예정작 모달 정리
 
 `codex/remove-redundant-site-copy`의 `f488d7a`에서 요청한 설명 문구와 ‘이야기 탐색’ 링크를 제거하고 예정작 모달의 닫기 버튼을 오른쪽 아래에 배치했습니다. Chromium과 WebKit 테스트가 각 46건 통과했습니다.
+
+`1c4e391`에서 최신 `main`의 탐색 검색·필터 배치와 공개 화면 변경을 통합했습니다. 통합 브라우저 테스트 92건을 통과했습니다. [탐색 배치 PR #41](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/41)

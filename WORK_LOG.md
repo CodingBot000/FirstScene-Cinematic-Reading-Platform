@@ -647,3 +647,9 @@ Task/Defect ID:
 - 예정작 모달에는 닫기 버튼을 오른쪽 아래에 배치했습니다. 1440×900, 390×844, 320×740에서 둘러보기 링크와 닫기 버튼 사이 24px 간격과 44px 높이의 닫기 버튼을 확인했습니다. 둘러보기 링크를 눌러 지금 읽기 필터가 선택되는 것을 확인했습니다.
 - 기능 커밋 `f488d7a46b1047a545a3c6aa3415a050a947cfd4`의 운영 빌드, Storybook 빌드, lint, 패키지 경계 검사, Chromium과 WebKit 각 46건이 통과했습니다. 시각 검사에서 발견한 HTTP 401은 익명 브라우저의 세션 조회 응답임을 경로로 확인해 재검증했습니다. 임시 PostgreSQL을 정리했습니다.
 - 로컬 검증 기록은 `artifacts/private/redundant-site-copy/verification.json`에 있으며 SHA-256은 `0903a6bf834154b73e1822e8aef5668caa73adab07f57b184e0a708413ae78eb`입니다.
+
+## 2026-12-01T20:18:29+09:00 — 탐색 배치와 공개 화면 변경 통합
+
+- [PR #41](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/41)이 병합된 `94da661`을 공개 화면 브랜치에 통합했습니다. 검색·필터 배치와 작업 원장을 함께 적용하고 탐색 집계는 스크린리더로 안내하도록 했습니다.
+- 통합 커밋 `1c4e3919c24f6f2698662859764b5b6dee965104`에서 운영 빌드, lint, 패키지 경계 검사, 작업 원장 단위 검사 5건, Chromium과 WebKit 각 46건이 통과했습니다. 320px, 390px, 데스크톱에서 탐색의 필터 정렬·첫 작품 카드와 예정작 모달의 닫기 위치를 확인했습니다.
+- 로컬 통합 검증은 `artifacts/private/redundant-site-copy-release/verification.json`에 있으며 SHA-256은 `f145f60513fde61eaf8e66675878397374991cdd6b43f88d6b3fd7b395215b50`입니다.
