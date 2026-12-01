@@ -574,6 +574,48 @@
       "actorType": "agent"
     },
     {
+      "id": "P03-T05",
+      "phase": "P03",
+      "title": "탐색 검색과 필터 영역 축소",
+      "dependencies": [
+        "P03-T01",
+        "P06-T01"
+      ],
+      "outputs": [
+        "apps/web/app/discover",
+        "apps/web/components/discovery.css",
+        "WORK_LOG.md"
+      ],
+      "commandIds": [
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-WEBKIT",
+        "CMD-VISUAL"
+      ],
+      "acceptance": [
+        "탐색 도입 문구와 검색창 위 제목을 화면에서 제거한다. 검색창과 검색 버튼, 보조 기술용 이름을 유지한다.",
+        "공개 상태·분위기·장르 컬렉션의 선택지를 제목 오른쪽에 정렬한다. 좁은 화면에서도 모든 선택지가 보이고 터치 영역은 44px 이상이다.",
+        "데스크톱과 모바일에서 첫 작품 카드가 이전보다 위에 표시된다. 검색·필터·초기화, 키보드와 스크립트 없는 검색 제출을 검증한다."
+      ],
+      "requirementIds": [
+        "R01",
+        "R12"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 2,
+      "blockers": [],
+      "evidence": [
+        "WORK_LOG.md"
+      ],
+      "commit": "a79380abcc1e8955d65ab282bf97e812fe7eba43",
+      "startedAt": "2026-12-01T10:30:39.094Z",
+      "updatedAt": "2026-12-01T10:38:20.243Z",
+      "branch": "codex/compact-discovery-filters",
+      "actorType": "agent"
+    },
+    {
       "id": "P04-T01",
       "phase": "P04",
       "title": "로컬 PostgreSQL·migration·역할",

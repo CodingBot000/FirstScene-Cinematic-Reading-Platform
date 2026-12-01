@@ -592,3 +592,16 @@ Task/Defect ID:
 - 예정작 목록의 `THE NEXT SCENE IS YOURS`는 소스에서 마무리 카피와 홈의 `#read-now` 링크로 확인했습니다. 작업계획서와 설계 기록에는 이 블록을 대상으로 한 별도 요구사항이 기재돼 있지 않았습니다.
 - 코드 커밋 `36da78fa06443fe0f5361ff509e3f4c7083c518c`의 빌드, Storybook 빌드, lint, 경계 검사와 Chromium·Linux WebKit 관련 각 23건이 통과했습니다. Chrome에서 장르 탭의 실제 스크롤 위치, 안내 문구와 320px 리더를 확인했습니다.
 - 서버 패키지 빌드 뒤 소유한 임시 PostgreSQL 서비스를 다시 준비했으며, 검증 종료 후 정리했습니다. 로컬 증거는 `artifacts/private/home-skip-removal/verification.json`에 있고 SHA-256은 `c446acbaca06f76139c5de134225793c5676dc3e049bab3dd4cef2f720afb633`입니다.
+
+## 2026-12-01T10:30:39.094Z — P03-T05 탐색 검색과 필터 영역 축소
+
+- Codex가 공개 main `85cd847`에서 `codex/compact-discovery-filters`을 시작했습니다. 상태는 PENDING에서 IN_PROGRESS로 전환했습니다.
+- 첫 Chromium 관련 검사 29건은 통과했습니다. Linux WebKit의 320px 화면에서는 fieldset의 legend 아래 첫 열로 필터가 몰렸고 검색 행이 화면 폭을 넘었습니다. 제목과 선택지를 일반 그리드 안에 배치하고 검색 행의 최소 너비를 제한했습니다. 상태를 FAILED_REPAIR로 전환하고 동일 검사를 다시 실행합니다.
+
+## 2026-12-01T10:38:20.243Z — P03-T05
+- VERIFYING → DONE. Code commit: a79380abcc1e8955d65ab282bf97e812fe7eba43. Evidence: WORK_LOG.md.
+
+- 검색창과 검색 버튼을 유지하고 검색의 접근성 이름을 제공했습니다. 작은 화면의 선택지는 제목 오른쪽에서 줄바꿈하고 최소 44px 터치 영역을 확보했습니다.
+- Chromium과 Linux WebKit 관련 회귀 각 29건을 통과했습니다. 키보드 장르 선택, 검색·필터 URL, 초기화, 스크립트 없는 제출과 320px 화면 폭을 확인했습니다. production build, lint와 패키지 경계 검사도 통과했습니다.
+- Chromium 캡처에서 첫 작품 카드 상단 위치는 데스크톱 889→341px, 390px 모바일 872→369px, 320px 모바일 880→423px였습니다. 해당 세 화면의 axe 위반과 브라우저 콘솔 오류는 0건이었습니다.
+- 로컬 검증 파일 `verification.json`의 SHA-256은 `16cdab1f25f961d18a510136ab4f9cc497cd9585866d0b09ead742038e9fcfa7`입니다.

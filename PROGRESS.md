@@ -1,8 +1,8 @@
 # PROGRESS
 
 - 제품 상태: **IN_PROGRESS**
-- 제품 작업 완료: **29 / 33**
-- local gate: 29 / 30; public gate: 0 / 3
+- 제품 작업 완료: **30 / 34**
+- local gate: 30 / 31; public gate: 0 / 3
 - 현재: 없음
 - 다음 실행 가능: 
 - 실제 제품 QA·생성 이미지·DB·배포의 완료는 각 작업 증거로만 확인한다.
@@ -23,6 +23,7 @@
 | P03-T02 순수 Reader Core | DONE |
 | P03-T03 시네마틱 렌더러와 텍스트 효과 | DONE |
 | P03-T04 설정·모드·위치 복원 | DONE |
+| P03-T05 탐색 검색과 필터 영역 축소 | DONE |
 | P04-T01 로컬 PostgreSQL·migration·역할 | DONE |
 | P04-T02 익명 세션·Origin·오류 계약 | DONE |
 | P04-T03 진도·설정·북마크 API | DONE |
@@ -54,3 +55,7 @@
 ## 홈 탐색과 안내 문구 정리
 
 `codex/remove-home-skip-link`의 `36da78f`에서 홈 구역과 링크 표기를 정리하고, 장르 탭의 부드러운 이동과 안내 문구를 반영했습니다. Chromium과 Linux WebKit 관련 검사 각 23건을 통과했습니다.
+
+## 탐색 검색과 필터 영역 축소
+
+도입 문구와 검색 제목을 화면에서 제거했습니다. 공개 상태, 분위기, 장르 컬렉션의 선택지를 제목 오른쪽에 배치했습니다. 기능 커밋은 `a79380a`이며 Chromium과 Linux WebKit 관련 검사 각 29건을 통과했습니다. [검증 기록](WORK_LOG.md)
