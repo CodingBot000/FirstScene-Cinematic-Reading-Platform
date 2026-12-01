@@ -61,3 +61,7 @@
 ## 밝은 배경을 흰색으로 변경
 
 `8f78a9f`에서 아이보리 계열의 밝은 배경을 흰색으로 변경했습니다. 데스크톱과 모바일의 화면을 확인했고 운영 반영은 대기 상태입니다. [검증 기록](evidence/qa/white-backgrounds.json)
+
+## 모바일 검색과 읽기 기본 글자 크기
+
+`5020b2f`에서 모바일 검색 글자와 리더 기본 크기를 조정했습니다. Chromium과 Linux WebKit 76건이 통과했습니다. 운영 반영은 대기 상태입니다. [검증 기록](evidence/qa/mobile-text-sizes.json)
