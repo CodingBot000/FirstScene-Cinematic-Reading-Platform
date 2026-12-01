@@ -929,6 +929,7 @@
       "attempts": 1,
       "blockers": [],
       "evidence": [
+        "evidence/qa/home-webkit-scroll.json",
         "evidence/feedback/verification-index.json",
         "evidence/responsive/native-zoom-blocker.json",
         "evidence/qa/full-run/2026-11-18T09-30-21-703Z-81108322/index.json",

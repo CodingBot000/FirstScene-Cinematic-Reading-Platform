@@ -87,3 +87,7 @@
 ## 탐색 필터 전환 겹침 수정
 
 공개 `99c6371`에서 세 필터의 기본값 복귀 중 카드가 검색창을 가리는 현상을 재현했습니다. 로컬 `be04581`의 관련 브라우저 검사 54건이 통과했습니다. 운영 배포를 마쳤고 공개 탐색의 기본값 복귀 36회와 1,765프레임에서 카드 겹침이 없었습니다. [운영 검증](evidence/deploy/discover-filter-card-motion.json) [검증 기록](evidence/qa/discover-filter-card-motion.json)
+
+## 모바일 홈 WebKit 장르 이동
+
+`63b5ee6`에서 장르 이동의 스크롤 목표 위치를 보정했습니다. Linux WebKit 모바일 시나리오 8회와 두 브라우저의 홈 회귀 검증이 통과했습니다. 수정 브랜치의 전체 GitHub Actions는 실행 중입니다. [재현과 검증](evidence/qa/home-webkit-scroll.json)

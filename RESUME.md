@@ -43,3 +43,7 @@
 ## 탐색 필터 전환 겹침 수정
 
 공개 `99c6371` 기준의 `codex/discover-filter-card-motion` 기능 커밋은 `be04581f27615ff4d9e6a1ced37e1615cd911030`입니다. Chromium과 WebKit에서 운영 재현 및 로컬 수정을 확인했습니다. 원격 푸시 전에 운영 배포와 공개 탐색 기본값 복귀 36회를 확인했습니다. [운영 검증](evidence/deploy/discover-filter-card-motion.json) [검증 기록](evidence/qa/discover-filter-card-motion.json)
+
+## 모바일 홈 WebKit 장르 이동
+
+`63b5ee6`에서 장르 이동의 스크롤 목표 위치를 보정했습니다. Linux WebKit 모바일 시나리오 8회와 두 브라우저의 홈 회귀 검증이 통과했습니다. 수정 브랜치의 전체 GitHub Actions는 실행 중입니다. [재현과 검증](evidence/qa/home-webkit-scroll.json)
