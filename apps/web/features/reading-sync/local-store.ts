@@ -3,7 +3,7 @@ import type {
   ReadingAnchor,
   ReaderPrefs,
 } from "@firstscene/story-schema";
-import { restoreAnchor } from "@firstscene/reader-core";
+import { readBeatFragment, restoreAnchor } from "@firstscene/reader-core";
 import {
   readPreferenceIntent,
   intentInScope,
@@ -100,13 +100,11 @@ export function createReaderStore(
         notice = "이야기가 갱신되어 가까운 위치에서 이어 읽어요.";
       anchor = resolved.anchor;
     }
-    if (story && typeof location !== "undefined" && location.hash) {
-      let linked = location.hash.slice(1);
-      try {
-        linked = decodeURIComponent(linked);
-      } catch {
-        linked = "invalid-hash";
-      }
+    const linked =
+      typeof location === "undefined"
+        ? undefined
+        : readBeatFragment(location.hash);
+    if (story && linked !== undefined) {
       if (
         !story.scenes.some((scene) =>
           scene.beats.some((beat) => beat.id === linked),
@@ -247,14 +245,9 @@ export function createReaderStore(
   }
   function onHashChange() {
     if (!initialized || !story) return;
-    let id = location.hash.slice(1);
-    try {
-      id = decodeURIComponent(id);
-    } catch {
-      id = "invalid-hash";
-    }
+    const id = readBeatFragment(location.hash);
     const invalid =
-      id &&
+      id !== undefined &&
       !story.scenes.some((scene) => scene.beats.some((beat) => beat.id === id));
     const message = "이 문장 위치를 찾지 못해 첫 장면을 표시해요.";
     if (invalid || snapshot.notice === message) {

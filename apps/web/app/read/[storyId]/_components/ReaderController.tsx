@@ -75,6 +75,7 @@ export function ReaderController({
   );
   const [dialog, setDialog] = useState<"settings" | "toc" | null>(null);
   const tocDestination = useRef<string | null>(null);
+  const main = useRef<HTMLElement>(null);
   const settingsButton = useRef<HTMLButtonElement>(null);
   const tocButton = useRef<HTMLButtonElement>(null);
   const settingsOpen = dialog === "settings";
@@ -106,7 +107,24 @@ export function ReaderController({
     [sync, story.id, story.version, bookmarked],
   );
   return (
-    <ReaderFrame theme={prefs.theme} ready={snapshot.ready}>
+    <ReaderFrame
+      theme={prefs.theme}
+      ready={snapshot.ready}
+      onSkipToContent={(event) => {
+        if (
+          !main.current ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        )
+          return;
+        event.preventDefault();
+        const beatId = position.currentBeatId();
+        const beat = beatId ? document.getElementById(beatId) : null;
+        (beat ?? main.current).focus({ preventScroll: true });
+      }}
+    >
       <ReadingToolbar
         settingsButtonRef={settingsButton}
         tocButtonRef={tocButton}
@@ -135,7 +153,7 @@ export function ReaderController({
           setDialog("toc");
         }}
       />
-      <main id="main">
+      <main id="main" ref={main} tabIndex={-1}>
         {snapshot.notice ? (
           <p className="reader-notice">{snapshot.notice}</p>
         ) : null}

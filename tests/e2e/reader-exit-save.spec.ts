@@ -183,3 +183,59 @@ test("browser Back from an internal reader route saves exactly one progress revi
     })
     .toMatchObject({ beatId: id, revision: 1 });
 });
+
+test("keyboard skip to the body preserves the resumed paragraph and fraction", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/read/post-office");
+  await expect(page.locator(".reader-page")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
+  );
+  const beat = "mail-s03-b03";
+  await positionAt(page, beat, 0.52);
+  const intro = page.getByRole("button", { name: "작품 소개", exact: true });
+  await intro.click();
+  await expect
+    .poll(async () => {
+      const response = await page.request.get("/api/v1/me");
+      return response.ok() ? (await response.json()).progress[0]?.beatId : null;
+    })
+    .toBe(beat);
+  const [saved] = await progressFor(page);
+  expect(saved.fraction).toBeCloseTo(0.52, 1);
+
+  const continueReading = page.getByRole("link", {
+    name: "이어 읽기",
+    exact: true,
+  });
+  await continueReading.click();
+  const reader = page.locator(".fs-reader");
+  await expect(reader).toHaveAttribute("data-active-beat", beat);
+  const paragraph = page.locator("#" + beat);
+  const skip = page.getByRole("link", { name: "본문 바로가기", exact: true });
+  await skip.focus();
+  const previousScroll = await page.evaluate(() => scrollY);
+  await page.keyboard.press("Enter");
+  await expect(paragraph).toBeFocused();
+  expect(
+    Math.abs((await page.evaluate(() => scrollY)) - previousScroll),
+  ).toBeLessThan(2);
+  await expect(reader).toHaveAttribute("data-active-beat", beat);
+  await expect(
+    page.getByText("이 문장 위치를 찾지 못해 첫 장면을 표시해요."),
+  ).toHaveCount(0);
+
+  await page.keyboard.press("Tab");
+  await expect(
+    paragraph.locator("..").getByRole("button", { name: "이 문장 저장" }),
+  ).toBeFocused();
+  await expect(reader).toHaveAttribute("data-active-beat", beat);
+  await intro.click();
+  await continueReading.click();
+  await expect(reader).toHaveAttribute("data-active-beat", beat);
+  const [after] = await progressFor(page);
+  expect(after.fraction).toBeCloseTo(saved.fraction, 1);
+  expect(after.furthestOrdinal).toBe(saved.furthestOrdinal);
+});

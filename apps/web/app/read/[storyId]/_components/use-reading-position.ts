@@ -8,6 +8,7 @@ import {
 } from "react";
 import type { ReadingAnchor, Story } from "@firstscene/story-schema";
 import type { ReadingPositionTracking } from "@firstscene/reader-react";
+import { readBeatFragment } from "@firstscene/reader-core";
 import { sameReadingPosition } from "../../../../lib/reading-cache";
 
 export function useReadingPosition({
@@ -42,7 +43,11 @@ export function useReadingPosition({
   const lastDeparture = useRef<ReadingAnchor | null>(null);
 
   const initialServerLayout =
-    ready && !initialAnchor && !remoteRestored && !interacted && !location.hash
+    ready &&
+    !initialAnchor &&
+    !remoteRestored &&
+    !interacted &&
+    readBeatFragment(location.hash) === undefined
       ? remoteInitial
       : null;
   const canRecord =
@@ -57,7 +62,10 @@ export function useReadingPosition({
         ? savedPosition.beatId === first?.beatId
         : first?.furthestOrdinal === 0;
       const visibleStart =
-        !location.hash && firstBeatIsStartingPosition ? first : savedPosition;
+        readBeatFragment(location.hash) === undefined &&
+        firstBeatIsStartingPosition
+          ? first
+          : savedPosition;
       const before = lastDeparture.current ?? visibleStart;
       const retainedLocalPosition =
         leaving &&
@@ -164,6 +172,9 @@ export function useReadingPosition({
     tracking,
     leave,
     onLayoutRestored,
+    currentBeatId() {
+      return latest.current?.beatId;
+    },
     rememberSettingsPosition() {
       settingsTarget.current = latest.current;
       setLayoutAnchor(latest.current);

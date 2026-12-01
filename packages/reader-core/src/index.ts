@@ -39,6 +39,18 @@ export type AnchorResolution = {
 };
 const clamp = (value: number, min: number, max: number) =>
   Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : min;
+
+// An absent or structural fragment leaves reading-position restoration alone.
+// A malformed fragment still counts as an invalid explicit sentence link.
+export function readBeatFragment(hash: string): string | null | undefined {
+  try {
+    const id = decodeURIComponent(hash.slice(1));
+    return id && id !== "main" ? id : undefined;
+  } catch {
+    return null;
+  }
+}
+
 export function storyBeats(
   story: Story,
 ): Array<{ beat: Beat; scene: Scene; ordinal: number }> {
