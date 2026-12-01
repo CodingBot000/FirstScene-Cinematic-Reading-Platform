@@ -599,3 +599,10 @@ Task/Defect ID:
 - 기능 커밋 `a03ca457c8abccbfa45eadab3c494a4d2bca9979`에서 운영 빌드, Storybook 빌드, lint, 패키지 경계 검사와 Chromium·WebKit 홈 검사 각 5건이 통과했습니다. 1440×900과 390×844 화면에서 마지막 장르 탭으로 이동해 푸터까지 스크롤했고, 스크롤 진행값 100%와 섹션·푸터 사이 간격을 확인했습니다.
 - 첫 시각 검사는 Chromium의 WebGL 드라이버 경고를 감지했습니다. 기존 운영 화면에서 동일한 경고 4건을 재현했고, 재검사에서 앱 오류 0건과 페이지 동작을 확인했습니다. 임시 PostgreSQL을 정리했습니다.
 - 로컬 검증 기록은 `artifacts/private/home-outro-removal/verification.json`에 있으며 SHA-256은 `7b6787a1e98b9c3cbf95da823d808b935883a6aafbb99c48bad554ebb9db9bf0`입니다.
+
+## 2026-12-01T19:31:31+09:00 — 사이트 상단 메뉴 고정
+
+- Codex가 2026-12-01 19:25:26 KST에 홈 마지막 블록 삭제를 포함한 `f950e9c`에서 `codex/sticky-site-header` 작업을 시작했습니다. 공통 메뉴를 고정하고 프롤로그와 장르 탭의 위치를 메뉴 높이에 맞췄습니다.
+- 기능 커밋 `17022680228b73b197be6c8d13da820bf648e035`의 운영 빌드, lint, 경계 검사, Chromium 44건과 WebKit 41건을 통과했습니다. 홈 스크롤과 장르 이동, 작품 소개, 탐색, 서재, 설정, 안내, 디자인 시스템, 오리지널·고전 리더를 검사했습니다. 자바스크립트가 꺼진 상태에서도 장르 앵커가 고정 메뉴 아래에 위치했습니다.
+- 1024×700에서 스크롤 중 프롤로그와 상단 메뉴를, 390×844에서 상단 메뉴와 장르 탭, 리더 도구막대를 확인했습니다. 키보드로 본문 바로가기 링크가 메뉴 위에서 동작하는 것을 확인하고 임시 PostgreSQL을 정리했습니다.
+- 로컬 검증 기록은 `artifacts/private/sticky-site-header/verification.json`에 있으며 SHA-256은 `8588c744f36f803f7ad2d8eadbf20ac56b8a4e5591c4da8ff6e9a2d5d30fed88`입니다.
