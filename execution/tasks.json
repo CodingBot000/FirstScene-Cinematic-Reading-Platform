@@ -608,7 +608,8 @@
       "blockers": [],
       "evidence": [
         "WORK_LOG.md",
-        "evidence/qa/discover-filter-card-motion.json"
+        "evidence/qa/discover-filter-card-motion.json",
+        "evidence/deploy/discover-filter-card-motion.json"
       ],
       "commit": "a79380abcc1e8955d65ab282bf97e812fe7eba43",
       "startedAt": "2026-12-01T10:30:39.094Z",

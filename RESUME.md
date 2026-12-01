@@ -42,4 +42,4 @@
 
 ## 탐색 필터 전환 겹침 수정
 
-공개 `99c6371` 기준의 `codex/discover-filter-card-motion` 기능 커밋은 `be04581f27615ff4d9e6a1ced37e1615cd911030`입니다. Chromium과 WebKit에서 운영 재현 및 로컬 수정을 확인했습니다. 공개 반영이 승인되면 최신 공개 main과 대조하고 브라우저 회귀를 통과한 트리로 반영한 뒤, 운영 `/discover`에서 세 기본값 복귀를 다시 확인합니다. [검증 기록](evidence/qa/discover-filter-card-motion.json)
+공개 `99c6371` 기준의 `codex/discover-filter-card-motion` 기능 커밋은 `be04581f27615ff4d9e6a1ced37e1615cd911030`입니다. Chromium과 WebKit에서 운영 재현 및 로컬 수정을 확인했습니다. 원격 푸시 전에 운영 배포와 공개 탐색 기본값 복귀 36회를 확인했습니다. [운영 검증](evidence/deploy/discover-filter-card-motion.json) [검증 기록](evidence/qa/discover-filter-card-motion.json)
