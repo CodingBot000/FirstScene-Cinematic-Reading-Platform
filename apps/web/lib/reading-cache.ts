@@ -7,6 +7,13 @@ export const defaultPreferences: ReaderPrefs = {
   theme: "dark",
 };
 export type StoragePort = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+export type ProgressDeparture = {
+  anchor: ReadingAnchor;
+  operationId: string;
+  changedAt: number;
+  reset: string;
+  ownerId?: string;
+};
 export type LocalCache = {
   schemaVersion: 1;
   sessionEpoch: string | null;
@@ -14,6 +21,7 @@ export type LocalCache = {
   preferences: ReaderPrefs;
   anchors: Record<string, ReadingAnchor>;
   anchorOwners: Record<string, string>;
+  departures: Record<string, ProgressDeparture>;
 };
 const id = (v: unknown): v is string =>
   typeof v === "string" && /^[a-z][a-z0-9-]{1,63}$/.test(v);
@@ -70,6 +78,36 @@ export function validAnchor(value: unknown): value is ReadingAnchor {
     typeof a.completed === "boolean"
   );
 }
+type ReadingPosition = Pick<
+  ReadingAnchor,
+  "contentHash" | "beatId" | "fraction"
+>;
+export function sameReadingPosition(
+  a: ReadingPosition | null | undefined,
+  b: ReadingPosition | null | undefined,
+) {
+  return Boolean(
+    a &&
+    b &&
+    a.contentHash === b.contentHash &&
+    a.beatId === b.beatId &&
+    Math.round(a.fraction * 10000) === Math.round(b.fraction * 10000),
+  );
+}
+const uuid = (value: unknown) =>
+  typeof value === "string" && /^[a-f0-9-]{36}$/i.test(value);
+function validDeparture(key: string, value: ProgressDeparture) {
+  return (
+    value &&
+    validAnchor(value.anchor) &&
+    value.anchor.storyId === key &&
+    uuid(value.operationId) &&
+    (value.ownerId === undefined || uuid(value.ownerId)) &&
+    (value.reset === "" || uuid(value.reset)) &&
+    Number.isFinite(value.changedAt) &&
+    value.changedAt > 0
+  );
+}
 export function emptyCache(): LocalCache {
   return {
     schemaVersion: 1,
@@ -78,6 +116,7 @@ export function emptyCache(): LocalCache {
     preferences: { ...defaultPreferences },
     anchors: {},
     anchorOwners: {},
+    departures: {},
   };
 }
 export function decodeCache(raw: string | null): {
@@ -121,6 +160,11 @@ export function decodeCache(raw: string | null): {
       expiresAt: value.expiresAt,
       preferences: { ...value.preferences },
       anchors,
+      departures: Object.fromEntries(
+        Object.entries(value.departures ?? {})
+          .filter(([key, departure]) => validDeparture(key, departure))
+          .slice(0, 2),
+      ),
       anchorOwners: Object.fromEntries(
         Object.entries(value.anchorOwners ?? {})
           .filter(

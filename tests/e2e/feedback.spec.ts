@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { randomUUID } from "node:crypto";
 import { createPool } from "@firstscene/server-data";
 import type { Pool } from "@firstscene/server-data";
+import { startReadingSession } from "./reader-fixtures";
 import { verifyActiveTestDatabase } from "../../tools/database/isolated.mjs";
 let owner: Pool;
 test.beforeAll(async () => {
@@ -14,9 +15,9 @@ test.afterAll(async () => {
 });
 async function entry(page: import("@playwright/test").Page) {
   await page.goto("/read/post-office#mail-s06-b06");
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
   const form = page.locator(".reader-feedback");
   await form.scrollIntoViewIfNeeded();
+  await expect(form.getByRole("radio").first()).toBeEnabled();
   return form;
 }
 async function rows(page: import("@playwright/test").Page) {
@@ -42,6 +43,7 @@ test("KST feedback keyboard submit stores actual SQL, cookieA/B quota isolation 
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const form = await entry(page);
+  expect((await page.request.get("/api/v1/me")).status()).toBe(401);
   await expect(page).toHaveTitle(/빛을 접어 보내는 우체국/);
   await expect(page.locator("nextjs-portal")).toHaveCount(0);
   const radio = form.getByRole("radio", {
@@ -169,6 +171,7 @@ test("deletion in another tab waits for in-flight feedback and clears actual row
   page,
   context,
 }) => {
+  await startReadingSession(page);
   const form = await entry(page);
   const me = await (await page.request.get("/api/v1/me")).json();
   const id = (

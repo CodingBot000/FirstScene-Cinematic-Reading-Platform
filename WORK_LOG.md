@@ -653,3 +653,9 @@ Task/Defect ID:
 - [PR #41](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/41)이 병합된 `94da661`을 공개 화면 브랜치에 통합했습니다. 검색·필터 배치와 작업 원장을 함께 적용하고 탐색 집계는 스크린리더로 안내하도록 했습니다.
 - 통합 커밋 `1c4e3919c24f6f2698662859764b5b6dee965104`에서 운영 빌드, lint, 패키지 경계 검사, 작업 원장 단위 검사 5건, Chromium과 WebKit 각 46건이 통과했습니다. 320px, 390px, 데스크톱에서 탐색의 필터 정렬·첫 작품 카드와 예정작 모달의 닫기 위치를 확인했습니다.
 - 로컬 통합 검증은 `artifacts/private/redundant-site-copy-release/verification.json`에 있으며 SHA-256은 `f145f60513fde61eaf8e66675878397374991cdd6b43f88d6b3fd7b395215b50`입니다.
+
+## 2026-12-01 — 뷰어 북마크 툴팁과 이탈 저장
+
+- 포인터가 북마크를 떠났을 때 버튼 포커스만으로 툴팁이 남는 현상을 Chromium에서 재현했습니다. 포인터 클릭 후 포커스를 유지하면서 툴팁이 닫히는 화면과 키보드 탐색 시 툴팁 표시를 확인했습니다.
+- 문단 변경과 탭 숨김에서 브라우저 위치를 기록합니다. 동일 문단의 200ms 저장을 없앴습니다. 새 진도는 뷰어 이탈 때 전송하고 미확정 요청은 기존 큐에서 복구합니다. 북마크·설정·완독과 첫 피드백의 명시 저장을 확인했습니다.
+- 기능 커밋 `d08ece258107faca16329b8c235f621fe2d77b08`은 프로덕션 빌드, lint, 패키지 경계와 단위 185건을 통과했습니다. 실제 격리 PostgreSQL에서 Chromium·Linux WebKit 각 35건과 Chromium 성능 3건이 통과했습니다. 세션 발급 제한에 도달한 단일 배치는 제한값 그대로 격리 DB 두 묶음으로 나눴습니다. [검증](evidence/qa/reader-exit-save/index.json)

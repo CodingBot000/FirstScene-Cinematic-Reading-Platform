@@ -38,6 +38,7 @@ export function CompletionPanel({
   remote,
   onComplete,
   onFeedback,
+  prepareFeedbackSession,
 }: {
   story: Story;
   nextStory: StoryCardProps | undefined;
@@ -56,6 +57,7 @@ export function CompletionPanel({
     | "storageError"
   >;
   onComplete: (anchor: ReadingAnchor) => boolean;
+  prepareFeedbackSession: () => Promise<string | null>;
   onFeedback: (
     input: FeedbackWrite,
     epoch: string,
@@ -133,9 +135,10 @@ export function CompletionPanel({
         ) : null}
       </div>
       <FeedbackForm
-        key={story.id + ":" + (remote.epoch ?? "none")}
+        key={story.id + (remote.paused ? ":paused" : "")}
         storyId={story.id}
         remote={remote}
+        prepareSession={prepareFeedbackSession}
         onSubmit={onFeedback}
       />
       {nextStory ? (

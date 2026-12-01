@@ -160,6 +160,7 @@ export function useLibraryRecords() {
 const readerCommands = {
   retry: readingSync.retry,
   setBookmark: readingSync.setBookmark,
+  prepareFeedbackSession: readingSync.prepareFeedbackSession,
   sendFeedback: readingSync.sendFeedback,
 };
 
@@ -170,10 +171,11 @@ export function useReaderRecords(story: Story) {
   const store = useMemo(
     () => ({
       savePreferences,
-      saveAnchor: (anchor: ReadingAnchor) => {
-        if (!readingSync.canWriteLocal()) return;
-        if (cache.saveAnchor(anchor))
-          readingSync.saveAnchor(anchor, cache.owner());
+      saveLocalAnchor: (anchor: ReadingAnchor) =>
+        readingSync.canWriteLocal() && cache.saveAnchor(anchor),
+      syncAnchorOnExit: (anchor: ReadingAnchor) => {
+        if (readingSync.canWriteLocal() && cache.saveAnchor(anchor))
+          readingSync.syncAnchorOnExit(anchor, cache.owner());
       },
       completeAnchor: (anchor: ReadingAnchor) => {
         if (

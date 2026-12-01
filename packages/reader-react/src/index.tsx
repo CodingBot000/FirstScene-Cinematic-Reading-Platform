@@ -8,6 +8,8 @@ import type {
 } from "@firstscene/story-schema";
 import { resolvePresentation } from "@firstscene/reader-core";
 import { useReadingLayout } from "./use-reading-layout.js";
+import type { ReadingPositionTracking } from "./use-reading-layout.js";
+export type { ReadingPositionTracking } from "./use-reading-layout.js";
 import { useReaderMotion } from "./use-reader-motion.js";
 import { ReadingDocument } from "./reading-document.js";
 export { ReadingDocument } from "./reading-document.js";
@@ -25,6 +27,7 @@ export type StoryReaderProps = {
   layoutRevision?: number;
   onLayoutRestored?: () => void;
   onAnchorChange?: (anchor: ReadingAnchor) => void;
+  positionTracking?: ReadingPositionTracking;
   onBookmark?: (beatId: string) => void;
   bookmarkedBeatIds?: readonly string[];
   bookmarkDisabled?: boolean;
@@ -62,6 +65,7 @@ export function StoryReader({
   layoutRevision = 0,
   onLayoutRestored,
   onAnchorChange,
+  positionTracking,
   onBookmark,
   bookmarkedBeatIds = [],
   bookmarkDisabled = false,
@@ -87,6 +91,7 @@ export function StoryReader({
     layoutRevision,
     onLayoutRestored,
     onAnchorChange,
+    positionTracking,
     preferences,
     mobile,
   });

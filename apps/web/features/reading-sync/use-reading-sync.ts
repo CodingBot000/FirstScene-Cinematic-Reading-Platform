@@ -64,12 +64,12 @@ function attach() {
     if ([SYNC_KEY, RESET_KEY, PREFERENCES_INTENT_KEY].includes(event.key ?? ""))
       externalChange();
   };
-  const hidden = () => {
-    if (document.visibilityState === "hidden") void readingSync.flush(true);
-    else readingSync.external();
-  };
   const hide = () => {
-    void readingSync.flush(true);
+    if (readingSync.getSnapshot().queue.length) void readingSync.flush(true);
+  };
+  const hidden = () => {
+    if (document.visibilityState === "hidden") hide();
+    else readingSync.external();
   };
   const restore = (event: PageTransitionEvent) => {
     if (event.persisted) externalChange();

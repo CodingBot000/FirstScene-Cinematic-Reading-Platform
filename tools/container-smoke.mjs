@@ -217,19 +217,43 @@ try {
   });
   const pageA = await a.newPage(),
     pageB = await b.newPage();
-  await pageA.goto("/read/post-office#mail-s01-b01");
-  await expect(pageA.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  const targetBeat = "mail-s03-b02";
+  await pageA.goto("/read/post-office#" + targetBeat);
+  await expect(pageA.locator(".fs-save-status")).toHaveText(
+    "이 기기에 임시 저장 중",
+  );
   await expect(pageA.locator(".fs-reader-main p.fs-type-reading")).toHaveCount(
     36,
   );
+  await expect(pageA.locator(".fs-reader")).toHaveAttribute(
+    "data-active-beat",
+    targetBeat,
+  );
+  expect((await pageA.request.get("/api/v1/me")).status()).toBe(401);
   await pageA.getByRole("button", { name: "설정", exact: true }).click();
   await pageA.getByRole("radio", { name: "24px", exact: true }).check();
   await pageA.keyboard.press("Escape");
-  await expect(pageA.getByText("서버에 저장됨", { exact: true })).toBeVisible();
-  const meA = await (await pageA.request.get("/api/v1/me")).json();
+  async function readBrowserA() {
+    const response = await pageA.request.get("/api/v1/me");
+    return response.ok() ? await response.json() : null;
+  }
+  await expect
+    .poll(async () => (await readBrowserA())?.preferences.fontSize)
+    .toBe(24);
+  expect((await readBrowserA()).progress).toEqual([]);
+  await pageA.getByRole("button", { name: "작품 소개", exact: true }).click();
+  await expect(pageA).toHaveURL(/\/stories\/post-office$/);
+  await expect
+    .poll(async () => (await readBrowserA())?.progress[0])
+    .toMatchObject({
+      storyId: "post-office",
+      beatId: targetBeat,
+      revision: 1,
+    });
+  const meA = await readBrowserA();
   check(
-    "browserA writes preferences through API to PostgreSQL",
-    meA.preferences.fontSize === 24,
+    "browserA writes preferences and an exit progress checkpoint through API to PostgreSQL",
+    meA.preferences.fontSize === 24 && meA.progress.length === 1,
   );
   await pageB.goto("/library");
   await expect(
@@ -266,6 +290,11 @@ try {
       authenticationCookies.every((cookie) => cookie.httpOnly) &&
       !(await pageA.evaluate(() => document.cookie)).includes("firstscene_dev"),
   );
+  await pageA.goto("/read/post-office");
+  await expect(pageA.locator(".fs-reader")).toHaveAttribute(
+    "data-active-beat",
+    targetBeat,
+  );
   await pageA.screenshot({
     path: "evidence/container/reader-390.png",
     fullPage: false,
@@ -273,11 +302,17 @@ try {
   docker(["restart", "--time", "10", id]);
   await ready(origin);
   await pageA.reload();
-  await expect(pageA.getByText("서버에 저장됨", { exact: true })).toBeVisible();
-  const restored = await (await pageA.request.get("/api/v1/me")).json();
+  await expect(pageA.locator(".fs-reader")).toHaveAttribute(
+    "data-active-beat",
+    targetBeat,
+  );
+  await expect(pageA.locator("#" + targetBeat)).toHaveCSS("font-size", "24px");
+  const restored = await readBrowserA();
   check(
-    "process restart preserves actual session expiry and saved preferences",
+    "process restart preserves the session, preferences and exit progress",
     restored.preferences.fontSize === 24 &&
+      restored.progress[0]?.beatId === targetBeat &&
+      restored.progress[0]?.revision === meA.progress[0].revision &&
       restored.session.epoch === meA.session.epoch &&
       restored.session.expiresAt === meA.session.expiresAt,
   );

@@ -1,0 +1,76 @@
+{
+  "observedAt": "2026-12-01T11:12:56.107Z",
+  "commit": "d08ece258107faca16329b8c235f621fe2d77b08",
+  "baseCommit": "a713a22d411dd216c92bfb0a482547642f8ea712",
+  "productionBuild": "PASS",
+  "lint": "PASS",
+  "packageBoundaries": "PASS",
+  "unitTestsPassed": 185,
+  "browserTests": {
+    "chromium": [
+      {
+        "passed": 12,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "reportSha256": "80ebef81227b057546980cd8dffbc3a640c85b5f73680cab04e57721ad9af98f"
+      },
+      {
+        "passed": 23,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "reportSha256": "0313fbdcc14781d5517ddc53d8560e545f20223a12f3fdbbf01c3a17e7f1e882"
+      }
+    ],
+    "linuxWebKit": [
+      {
+        "passed": 12,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "reportSha256": "2459ed97ce4f05cb8d23b3492f1cdfec8dea7c0854eb94d48ab2bc1603c7d617"
+      },
+      {
+        "passed": 23,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "reportSha256": "e1e65d6fd3c8ac245f23adbbc9d8ad897b9454182ce8752c2f11a2ff1797b44b"
+      }
+    ],
+    "chromiumPerformance": {
+      "passed": 3,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "reportSha256": "077bf670f8d01151a5d731d2d99c35cef9e8d198b21082066feee6aec9703a24"
+    },
+    "postgres": "17.12",
+    "sessionLimitsApplied": true
+  },
+  "tooltip": {
+    "beforePointerLeave": {
+      "focused": true,
+      "focusVisible": false,
+      "hover": false,
+      "tooltip": "visible"
+    },
+    "afterPointerLeave": {
+      "label": "이 문장 저장 해제",
+      "focused": true,
+      "focusVisible": false,
+      "tooltip": "hidden"
+    },
+    "keyboardFocus": "PASS"
+  },
+  "progress": {
+    "readingPuts": 0,
+    "tabHiddenPuts": 0,
+    "toolbarExitPuts": 1,
+    "nativeReloadRevision": 1,
+    "browserBackRevision": 1,
+    "sameParagraphTimerWrites": 0,
+    "bookmarkPutBeforeExit": 200
+  }
+}

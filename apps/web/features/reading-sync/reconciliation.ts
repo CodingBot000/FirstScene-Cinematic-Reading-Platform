@@ -1,7 +1,6 @@
-import type { ReadingAnchor } from "@firstscene/story-schema";
 import type { Durable, Pending, ResetPhase } from "./outbox";
 import { prefsFromDto } from "./selectors";
-import type { Me, ProgressWrite } from "./transport.generated";
+import type { Me } from "./transport.generated";
 import { isTransport } from "./validate";
 
 export function assessSnapshot(
@@ -85,17 +84,6 @@ export function revisionForWrite(me: Me, key: string) {
     ? me.preferences.revision
     : (me.progress.find((p) => p.storyId === key.slice("progress:".length))
         ?.revision ?? 0);
-}
-
-export function movedAfterCompletion(
-  latest: ReadingAnchor | undefined,
-  sent: ProgressWrite,
-): latest is ReadingAnchor {
-  return (
-    latest?.contentHash === sent.contentHash &&
-    (latest.beatId !== sent.beatId ||
-      Math.abs(latest.fraction - sent.fraction) >= 0.005)
-  );
 }
 
 export function pendingReset(phase: ResetPhase) {
