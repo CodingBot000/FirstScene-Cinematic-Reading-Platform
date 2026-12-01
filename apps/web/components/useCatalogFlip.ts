@@ -24,8 +24,7 @@ export function useCatalogFlip(signature: string) {
     const nodes =
       container.current?.querySelectorAll<HTMLElement>("[data-flip-id]");
     if (nodes?.length) {
-      // Complete the geometry transaction before dropping the animation.
-      // A bare timeline.kill() can strand absolute-positioned cards.
+      // Complete the Flip timeline to restore the cards' original styles.
       plugin.current?.killFlipsOf(Array.from(nodes), true);
     }
     active.current?.kill();
@@ -86,27 +85,28 @@ export function useCatalogFlip(signature: string) {
     const targets = root.querySelectorAll<HTMLElement>("[data-flip-id]");
     if (!targets.length) return;
     finishCurrent();
+    const previous = new Set(state.targets);
+    const added = Array.from(targets).filter(
+      (element) => !previous.has(element),
+    );
+    if (added.length) {
+      // Let existing cards settle before new cards animate in their grid cells.
+      // Moving both groups at once can temporarily cover the new results.
+      entrants.current = added.map((element) =>
+        element.animate(
+          [{ transform: "translateY(18px) scale(.96)" }, { transform: "none" }],
+          { duration: 420, easing: "ease-out" },
+        ),
+      );
+      return;
+    }
+
     active.current = flip.from(state, {
       targets,
       duration: 0.62,
       ease: "power2.inOut",
       scale: true,
-      absolute: true,
       stagger: 0.025,
-      onEnter: (elements) => {
-        // Avoid opacity fades on readable text: keep WCAG contrast stable.
-        for (const element of elements) {
-          entrants.current.push(
-            element.animate(
-              [
-                { transform: "translateY(18px) scale(.96)" },
-                { transform: "none" },
-              ],
-              { duration: 420, easing: "ease-out" },
-            ),
-          );
-        }
-      },
       onComplete: () => {
         active.current = null;
       },

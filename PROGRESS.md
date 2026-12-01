@@ -86,6 +86,10 @@
 
 `codex/reader-exit-save`의 `d08ece2`에서 포인터 이동 시 북마크 툴팁이 닫히도록 수정했습니다. 진도는 읽는 동안 브라우저에 기록되고 뷰어를 나갈 때 서버에 전송됩니다. Chromium과 Linux WebKit에서 각각 35건의 읽기·저장 회귀를 확인했습니다. [검증](evidence/qa/reader-exit-save/index.json)
 
+## 탐색 필터 전환 겹침 수정
+
+공개 `99c6371`에서 세 필터의 기본값 복귀 중 카드가 검색창을 가리는 현상을 재현했습니다. 로컬 `be04581`의 관련 브라우저 검사 54건이 통과했습니다. 운영 배포를 마쳤고 공개 탐색의 기본값 복귀 36회와 1,765프레임에서 카드 겹침이 없었습니다. [운영 검증](evidence/deploy/discover-filter-card-motion.json) [검증 기록](evidence/qa/discover-filter-card-motion.json)
+
 ## UI·UX 수정 — 2026-12-02
 
 본문 바로가기·읽기 위치, 탐색·검색, 홈 오프닝, 읽기 도구, 완독과 고전 안내를 소스 `9f092b3`에서 확인했습니다. 홈 예정작 변경은 보류했습니다. [검증 기록](evidence/qa/ux-remediation/index.json)

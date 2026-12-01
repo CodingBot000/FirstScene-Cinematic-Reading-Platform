@@ -92,6 +92,133 @@ test("genre and title filtering preserve query URL and remain keyboard operable"
   await expect(page.getByRole("status")).toContainText("56편의 이야기");
 });
 
+test("restoring all discovery results keeps moving cards below the filters", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+
+  for (const width of [1440, 960]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/discover");
+
+    for (const {
+      group,
+      option,
+      query,
+      reset,
+      resetGroup = group,
+      resetQuery = "",
+      count = 56,
+    } of [
+      {
+        group: "공개 상태",
+        option: "공개 예정 34",
+        query: "?status=coming",
+        reset: "전체 56",
+      },
+      {
+        group: "분위기 (고전 제외)",
+        option: "잔잔함",
+        query: "?mood=calm",
+        reset: "모든 분위기",
+      },
+      {
+        group: "예정작 장르",
+        option: "미스터리 · 도시",
+        query: "?status=coming&genre=city",
+        reset: "모든 장르",
+        resetQuery: "?status=coming",
+        count: 34,
+      },
+      {
+        group: "예정작 장르",
+        option: "미스터리 · 도시",
+        query: "?status=coming&genre=city",
+        resetGroup: "공개 상태",
+        reset: "전체 56",
+      },
+    ]) {
+      if (group === "예정작 장르")
+        await page.getByRole("radio", { name: "공개 예정 34" }).check();
+      const filters = page.getByRole("group", { name: group, exact: true });
+      await filters.getByRole("radio", { name: option, exact: true }).check();
+      await expect(page).toHaveURL((url) => url.search === query);
+
+      // The settled grid can be correct even if cards cover the controls mid-motion.
+      const frames = await page.evaluateHandle(() => {
+        const violation = new Promise<string | null>((resolve) => {
+          document.addEventListener(
+            "change",
+            () => {
+              const startedAt = performance.now();
+              function sample(now: number) {
+                const catalog = document.querySelector(".discovery-catalog");
+                if (!catalog) {
+                  resolve("catalog missing during filter transition");
+                  return;
+                }
+                const bounds = catalog.getBoundingClientRect();
+                const visibleCards: DOMRect[] = [];
+                for (const card of catalog.querySelectorAll("[data-flip-id]")) {
+                  const rect = card.getBoundingClientRect();
+                  const x = Math.round(rect.left - bounds.left);
+                  const y = Math.round(rect.top - bounds.top);
+                  if (x < -2 || y < -2 || rect.right > bounds.right + 2) {
+                    resolve(
+                      `${card.getAttribute("data-flip-id")} at (${x}, ${y})`,
+                    );
+                    return;
+                  }
+                  if (rect.bottom < 0 || rect.top > window.innerHeight)
+                    continue;
+                  if (
+                    visibleCards.some(
+                      (other) =>
+                        rect.left < other.right - 2 &&
+                        rect.right > other.left + 2 &&
+                        rect.top < other.bottom - 2 &&
+                        rect.bottom > other.top + 2,
+                    )
+                  ) {
+                    resolve(
+                      `${card.getAttribute("data-flip-id")} overlaps a card`,
+                    );
+                    return;
+                  }
+                  visibleCards.push(rect);
+                }
+                if (now - startedAt < 800) requestAnimationFrame(sample);
+                else resolve(null);
+              }
+              requestAnimationFrame(sample);
+            },
+            { capture: true, once: true },
+          );
+        });
+        return { violation };
+      });
+      try {
+        await page
+          .getByRole("group", { name: resetGroup, exact: true })
+          .getByRole("radio", { name: reset, exact: true })
+          .check();
+        expect(
+          await frames.evaluate(({ violation }) => violation),
+          `${group} at ${width}px`,
+        ).toBeNull();
+        await expect(page.getByRole("status")).toHaveText(
+          `${count}편의 이야기`,
+        );
+        await expect(page).toHaveURL(
+          (url) => url.pathname === "/discover" && url.search === resetQuery,
+        );
+      } finally {
+        await frames.dispose();
+      }
+    }
+  }
+});
+
 test("discovery fits its filters beside their titles and brings results into view", async ({
   page,
 }) => {

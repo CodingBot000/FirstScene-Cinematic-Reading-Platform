@@ -252,11 +252,7 @@ export function Discovery({
       </div>
 
       {count ? (
-        <div
-          className="discovery-catalog"
-          ref={catalogRef}
-          key={`${status}:${mood}:${genre}`}
-        >
+        <div className="discovery-catalog" ref={catalogRef}>
           {visibleReady.map((story) => (
             <div
               key={story.id}

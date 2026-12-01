@@ -40,6 +40,10 @@
 
 `codex/reader-exit-save`의 기능 커밋은 `d08ece258107faca16329b8c235f621fe2d77b08`입니다. 문단 체크포인트와 이탈 시 진도 전송은 [동기화 결정 기록](docs/adr/0002-reading-state-synchronization.md)에 있습니다. 브라우저·DB 검증은 [검증 기록](evidence/qa/reader-exit-save/index.json)에 보존했습니다. 공개 배포는 대기 상태입니다.
 
+## 탐색 필터 전환 겹침 수정
+
+공개 `99c6371` 기준의 `codex/discover-filter-card-motion` 기능 커밋은 `be04581f27615ff4d9e6a1ced37e1615cd911030`입니다. Chromium과 WebKit에서 운영 재현 및 로컬 수정을 확인했습니다. 원격 푸시 전에 운영 배포와 공개 탐색 기본값 복귀 36회를 확인했습니다. [운영 검증](evidence/deploy/discover-filter-card-motion.json) [검증 기록](evidence/qa/discover-filter-card-motion.json)
+
 ## UI·UX 수정 검증 — 2026-12-02
 
 구현 소스 `9f092b3`에서 본문 바로가기와 재진입, 탐색·검색, 홈 오프닝, 읽기 도구, 완독·고전 안내를 검증했습니다. Chromium 113건, PostgreSQL 24건, API 25건, 시각 테스트 16건이 통과했습니다. [검증 결과](evidence/qa/ux-remediation/index.json)
