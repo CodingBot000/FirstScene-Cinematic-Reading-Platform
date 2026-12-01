@@ -198,6 +198,9 @@ test("keyboard skip to the body preserves the resumed paragraph and fraction", a
   );
   const beat = "mail-s03-b03";
   await positionAt(page, beat, 0.52);
+  await expect
+    .poll(async () => (await readLocalPosition(page))?.beatId)
+    .toBe(beat);
   const intro = page.getByRole("button", { name: "작품 소개", exact: true });
   await intro.click();
   await expect
@@ -208,6 +211,9 @@ test("keyboard skip to the body preserves the resumed paragraph and fraction", a
     .toBe(beat);
   const [saved] = await progressFor(page);
   expect(saved.fraction).toBeCloseTo(0.52, 1);
+  const retained = await readLocalPosition(page);
+  expect(retained.beatId).toBe(beat);
+  expect(retained.fraction).toBeCloseTo(saved.fraction, 1);
 
   const continueReading = page.getByRole("link", {
     name: "이어 읽기",

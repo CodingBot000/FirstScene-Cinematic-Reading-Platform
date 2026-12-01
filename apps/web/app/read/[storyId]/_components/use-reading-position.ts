@@ -12,6 +12,7 @@ import { readBeatFragment } from "@firstscene/reader-core";
 import { sameReadingPosition } from "../../../../lib/reading-cache";
 
 export function useReadingPosition({
+  storyId,
   scenes,
   ready,
   hydrated,
@@ -22,6 +23,7 @@ export function useReadingPosition({
   syncAnchorOnExit,
   settingsOpen,
 }: {
+  storyId: Story["id"];
   scenes: Story["scenes"];
   ready: boolean;
   hydrated: boolean;
@@ -41,6 +43,7 @@ export function useReadingPosition({
   const latest = useRef<ReadingAnchor | null>(null);
   const firstVisible = useRef<ReadingAnchor | null>(null);
   const lastDeparture = useRef<ReadingAnchor | null>(null);
+  const readerPath = "/read/" + storyId;
 
   const initialServerLayout =
     ready &&
@@ -55,7 +58,8 @@ export function useReadingPosition({
 
   const record = useCallback(
     (anchor: ReadingAnchor, leaving = false) => {
-      if (!canRecord) return;
+      // The router can change the URL and scroll before the old reader unmounts.
+      if (!canRecord || (!leaving && location.pathname !== readerPath)) return;
       const savedPosition = initialAnchor ?? remoteInitial;
       const first = firstVisible.current;
       const firstBeatIsStartingPosition = savedPosition
@@ -88,6 +92,7 @@ export function useReadingPosition({
     },
     [
       canRecord,
+      readerPath,
       initialAnchor,
       remoteInitial,
       saveLocalAnchor,
@@ -97,22 +102,24 @@ export function useReadingPosition({
 
   const onCheckpoint: ReadingPositionTracking["onCheckpoint"] = useCallback(
     (anchor, reason) => {
+      if (location.pathname !== readerPath) return;
       firstVisible.current ??= anchor;
       if (reason === "beat")
         setSceneIndex(scenes.findIndex((scene) => scene.id === anchor.sceneId));
       record(anchor, reason === "pagehide");
     },
-    [record, scenes],
+    [readerPath, record, scenes],
   );
   const tracking = useMemo(
     () => ({
       onPosition(anchor: ReadingAnchor) {
+        if (location.pathname !== readerPath) return;
         latest.current = anchor;
         firstVisible.current ??= anchor;
       },
       onCheckpoint,
     }),
-    [onCheckpoint],
+    [onCheckpoint, readerPath],
   );
 
   useEffect(() => {

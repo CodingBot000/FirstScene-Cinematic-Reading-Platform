@@ -15,7 +15,7 @@ const coverSharing = {
 
 type StoryLinkProps = Pick<
   ComponentProps<typeof Link>,
-  "className" | "aria-label" | "children" | "scroll"
+  "className" | "aria-label" | "children"
 > & { href: string };
 
 export function StoryDetailLink(props: StoryLinkProps) {

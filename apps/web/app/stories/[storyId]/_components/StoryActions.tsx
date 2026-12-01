@@ -19,7 +19,6 @@ export function StoryActions({
       <div className="story-actions">
         <StoryOpenLink
           animate={!hasProgress && animateOpening}
-          scroll={!hasProgress}
           className="fs-button fs-primary fs-lg"
           href={"/read/" + storyId + (hasProgress ? "" : "#" + firstBeatId)}
         >

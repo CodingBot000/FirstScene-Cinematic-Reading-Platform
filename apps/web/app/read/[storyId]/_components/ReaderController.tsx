@@ -77,6 +77,7 @@ export function ReaderController({
   const tocButton = useRef<HTMLButtonElement>(null);
   const settingsOpen = dialog === "settings";
   const position = useReadingPosition({
+    storyId: story.id,
     scenes: story.scenes,
     ready: snapshot.ready,
     hydrated: syncSnapshot.hydrated,
