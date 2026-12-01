@@ -9,7 +9,7 @@ import { spawn, execFileSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { parseEnv } from "node:util";
 import { sourceFingerprint } from "./visual/fingerprint.mjs";
-import { ciSuiteGroups } from "./ci-suite-groups.mjs";
+import { ciSuiteGroups, ciSuiteIds } from "./ci-suite-groups.mjs";
 const flags = process.argv.slice(2).filter((arg) => arg !== "--");
 const groupFlag = flags.find((arg) => arg.startsWith("--group="));
 const group = groupFlag?.slice("--group=".length);
@@ -200,6 +200,12 @@ const allSpecs = [
   ],
   ["ledger", ["check:state"]],
 ];
+if (
+  ci &&
+  (allSpecs.length !== ciSuiteIds.length ||
+    allSpecs.some(([id], index) => id !== ciSuiteIds[index]))
+)
+  throw new Error("CI_SUITE_CATALOG_MISMATCH");
 const specs = group
   ? allSpecs.filter(([id]) => ciSuiteGroups[group].includes(id))
   : allSpecs;
