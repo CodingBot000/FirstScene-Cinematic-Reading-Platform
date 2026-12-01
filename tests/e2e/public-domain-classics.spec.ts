@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { LOCAL_CACHE_KEY } from "../../apps/web/lib/reading-cache";
+import { startReadingSession } from "./reader-fixtures";
 
 test("a classic is a full-length SSR document with author and source attribution", async ({
   page,
@@ -133,6 +135,55 @@ test("a classic card opens the shared story detail and reading screen", async ({
   await expect(
     page.getByRole("button", { name: "설정", exact: true }),
   ).toBeFocused();
+});
+
+test("classics explain their restart point and do not create reading records", async ({
+  page,
+}) => {
+  await startReadingSession(page);
+  const recordRequests: string[] = [];
+  page.on("request", (request) => {
+    const path = new URL(request.url()).pathname;
+    if (/^\/api\/v1\/(progress|bookmarks)\//.test(path)) {
+      recordRequests.push(path);
+    }
+  });
+  await page.goto("/stories/classic-lucky-day");
+  await expect(
+    page.getByText("고전은 다시 열면 첫 문단부터 시작해요.", { exact: true }),
+  ).toBeVisible();
+  const open = page.getByRole("link", { name: "처음부터 읽기", exact: true });
+  await open.click();
+  await expect(page.locator(".reader-page")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
+  );
+  await page.evaluate(() =>
+    window.scrollTo({ top: 1600, behavior: "instant" }),
+  );
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
+  await page.getByRole("link", { name: "작품 소개", exact: true }).click();
+  await open.click();
+  await expect(
+    page.locator("[data-classic-text] > p").first(),
+  ).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  const cache = await page.evaluate((key) => {
+    return JSON.parse(localStorage.getItem(key) ?? "{}");
+  }, LOCAL_CACHE_KEY);
+  expect(cache.anchors?.["classic-lucky-day"]).toBeUndefined();
+
+  await page.goto("/library");
+  await expect(
+    page.getByText(
+      "오리지널 작품의 읽기 위치와 저장한 작품·문장이 여기에 모여요.",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  const me = await page.request.get("/api/v1/me");
+  expect(me.status()).toBe(200);
+  expect(await me.json()).toMatchObject({ progress: [], bookmarks: [] });
+  expect(recordRequests).toEqual([]);
 });
 
 test("classic navigation hydrates existing preferences and releases the shared sync subscription", async ({
