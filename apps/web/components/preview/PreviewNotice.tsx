@@ -37,7 +37,7 @@ export function PreviewNotice({
         {readableCounts.classics}편은 지금 읽을 수 있습니다.
       </p>
       <a className="fs-text-link" href={href} onClick={onDismiss}>
-        {linkLabel} <span aria-hidden="true">↗</span>
+        {linkLabel}
       </a>
     </Dialog>
   ) : null;

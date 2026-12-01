@@ -90,7 +90,7 @@ export function Library({ catalog }: { catalog: readonly LibraryStory[] }) {
       {["expired", "delete-error"].includes(remote.status) ? (
         <p>
           <a href="/settings" className="fs-text-link">
-            설정에서 기록 정리하기 →
+            설정에서 기록 정리하기
           </a>
         </p>
       ) : null}
@@ -100,7 +100,7 @@ export function Library({ catalog }: { catalog: readonly LibraryStory[] }) {
           description="이야기를 읽거나 마음에 남는 문장을 저장하면 여기에 모여요."
           action={
             <a href="/discover" className="fs-text-link">
-              이야기 만나기 →
+              이야기 만나기
             </a>
           }
         />
@@ -146,7 +146,7 @@ export function Library({ catalog }: { catalog: readonly LibraryStory[] }) {
                         최대로 읽은 위치 약 {percent}%
                       </p>
                       <a href={"/read/" + story.id} className="fs-text-link">
-                        이어 읽기 →
+                        이어 읽기
                       </a>
                     </div>
                   </li>
@@ -210,7 +210,7 @@ export function Library({ catalog }: { catalog: readonly LibraryStory[] }) {
                         href={"/stories/" + b.storyId}
                         className="fs-text-link"
                       >
-                        작품 열기 →
+                        작품 열기
                       </StoryDetailLink>
                       <Button
                         variant="ghost"
@@ -276,7 +276,7 @@ export function Library({ catalog }: { catalog: readonly LibraryStory[] }) {
                         }
                         className="fs-text-link"
                       >
-                        {beat ? "문장 열기 →" : "이야기 열기 →"}
+                        {beat ? "문장 열기" : "이야기 열기"}
                       </a>
                       <Button
                         variant="ghost"

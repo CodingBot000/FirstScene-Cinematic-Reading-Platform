@@ -140,7 +140,7 @@ export function ReaderController({
         {syncSnapshot.status === "delete-error" ? (
           <p className="reader-notice">
             <a href="/settings" className="fs-text-link">
-              설정에서 기록 삭제 다시 시도하기 →
+              설정에서 기록 삭제 다시 시도하기
             </a>
           </p>
         ) : null}
@@ -190,7 +190,7 @@ export function ReaderController({
               {syncSnapshot.notice}
             </p>
             <a href="/settings" className="fs-text-link">
-              기록 삭제 상태 확인하기 →
+              기록 삭제 상태 확인하기
             </a>
           </>
         ) : null}

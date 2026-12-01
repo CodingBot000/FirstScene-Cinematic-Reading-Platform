@@ -161,7 +161,7 @@ test("P05 keyboard story and quote bookmarks persist in actual DB, library opens
     fullPage: true,
   });
   const target = page.locator('[data-bookmark="mail-s03-b02"]');
-  await target.getByRole("link", { name: "문장 열기 →", exact: true }).click();
+  await target.getByRole("link", { name: "문장 열기", exact: true }).click();
   await expect(page.locator(".fs-reader")).toHaveAttribute(
     "data-active-beat",
     "mail-s03-b02",

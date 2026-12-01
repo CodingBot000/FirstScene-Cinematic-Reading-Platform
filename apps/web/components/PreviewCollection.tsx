@@ -1,70 +1,37 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { type MouseEvent, useRef, useState } from "react";
 import { PreviewCover } from "./preview/PreviewCover";
 import { usePreviewShelfNavigation } from "./usePreviewShelfNavigation";
 import { PreviewNotice, type ReadableCounts } from "./preview/PreviewNotice";
+import { reducedMotionMedia } from "../lib/motion-policy";
 import {
   previewCount,
   previewShelves,
   type PreviewStory,
 } from "../lib/preview-catalog";
 
-/**
- * A presentation catalog only. Clicking these items never creates a reader
- * session or touches the canonical story, bookmark, or progress APIs.
- */
-/**
- * A compact cover wall directly below the hero. Its ten teaser covers are
- * clickable, but explicitly remain unpublished concepts.
- */
-export function PreviewTeaser({
-  readableCounts,
-}: {
-  readableCounts: ReadableCounts;
-}) {
-  const [selected, setSelected] = useState<PreviewStory | null>(null);
-  const selections = previewShelves.flatMap((shelf) =>
-    shelf.stories.slice(0, 2),
-  );
-  return (
-    <section className="preview-teaser" aria-label="공개 예정 작품 미리보기">
-      <div className="preview-teaser-heading">
-        <span>FIRSTSCENE ARCHIVE</span>
-        <p>
-          읽을 수 있는 이야기{" "}
-          {readableCounts.originals + readableCounts.classics}편 + 공개 예정
-          작품 {previewCount}편
-        </p>
-        <a href="#coming-soon" className="fs-text-link">
-          전체 컬렉션 보기 <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <div className="preview-teaser-strip">
-        {selections.map((story, index) => (
-          <button
-            key={story.id}
-            type="button"
-            className="preview-teaser-item"
-            onClick={() => setSelected(story)}
-            aria-label={`${story.title}, 공개 준비 중 안내 열기`}
-          >
-            <PreviewCover
-              story={story}
-              serial={`NO. ${String(index + 1).padStart(2, "0")}`}
-            />
-          </button>
-        ))}
-      </div>
-      <PreviewNotice
-        readableCounts={readableCounts}
-        story={selected}
-        onDismiss={() => setSelected(null)}
-        href="#read-now"
-        linkLabel="완결작 보기"
-      />
-    </section>
-  );
+function scrollToShelf(event: MouseEvent<HTMLAnchorElement>) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey ||
+    window.matchMedia(reducedMotionMedia).matches
+  ) {
+    return;
+  }
+
+  const { hash } = event.currentTarget;
+  const shelf = document.getElementById(hash.slice(1));
+  if (!shelf) return;
+
+  event.preventDefault();
+  if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+  shelf.focus({ preventScroll: true });
+  shelf.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 export function PreviewCollection({
@@ -111,6 +78,7 @@ export function PreviewCollection({
           <a
             key={shelf.id}
             href={`#preview-${shelf.id}`}
+            onClick={scrollToShelf}
             aria-current={activeShelf === shelf.id ? "location" : undefined}
           >
             {shelf.title}
@@ -125,6 +93,7 @@ export function PreviewCollection({
         <section
           className="preview-shelf"
           id={`preview-${shelf.id}`}
+          tabIndex={-1}
           aria-labelledby={`preview-heading-${shelf.id}`}
           key={shelf.id}
         >
@@ -175,7 +144,7 @@ export function PreviewCollection({
         <p className="preview-outro-kicker">THE NEXT SCENE IS YOURS</p>
         <p>이야기는 아직 끝나지 않았습니다.</p>
         <a href="#read-now" className="fs-text-link">
-          지금 읽을 수 있는 작품으로 돌아가기 <span aria-hidden="true">↗</span>
+          지금 읽을 수 있는 작품으로 돌아가기
         </a>
       </div>
 
