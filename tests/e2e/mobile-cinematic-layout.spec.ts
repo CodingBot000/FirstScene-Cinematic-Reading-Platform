@@ -154,7 +154,7 @@ test.describe("without JavaScript", () => {
       scenes.nth(2).getByRole("link", { name: "전체 컬렉션 탐색" }),
     ).toHaveAttribute("href", "/discover");
     await expect(
-      scenes.nth(1).getByRole("link", { name: /두 번째 이야기 읽기/ }),
+      scenes.nth(1).getByRole("link", { name: "수심 없는 역 읽기" }),
     ).toHaveAttribute("href", "/read/tide-station");
   });
 });

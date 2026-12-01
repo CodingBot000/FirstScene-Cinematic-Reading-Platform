@@ -49,7 +49,7 @@ test("desktop scroll scrubs three scenes and reaches the story collection", asyn
     const root = document.querySelector(".cinematic-prologue")!;
     window.scrollTo(
       0,
-      root.getBoundingClientRect().top + scrollY + innerHeight * 1.4,
+      root.getBoundingClientRect().top + scrollY + innerHeight * 0.9,
     );
   });
   await expect(prologue).toHaveAttribute("data-scene", "1");
@@ -66,7 +66,7 @@ test("desktop scroll scrubs three scenes and reaches the story collection", asyn
     )!.parentElement!;
     window.scrollTo(
       0,
-      spacer.getBoundingClientRect().top + scrollY + innerHeight * 2.1,
+      spacer.getBoundingClientRect().top + scrollY + innerHeight * 1.4,
     );
   });
   await expect(prologue).toHaveAttribute("data-scene", "2");
@@ -74,6 +74,10 @@ test("desktop scroll scrubs three scenes and reaches the story collection", asyn
   const collection = page.getByRole("heading", {
     name: "지금 읽을 수 있는 두 편",
   });
+  const collectionTop = await collection.evaluate(
+    (heading) => heading.getBoundingClientRect().top + scrollY,
+  );
+  expect(collectionTop).toBeLessThan(2.75 * 900);
   await collection.scrollIntoViewIfNeeded();
   await expect(collection).toBeInViewport();
 
@@ -297,7 +301,7 @@ test.describe("without JavaScript", () => {
     );
     await expect(page.locator("[data-cinematic-beat]")).toHaveCount(3);
     await expect(
-      page.getByRole("link", { name: /첫 장면 바로 읽기/ }),
+      page.getByRole("link", { name: "빛을 접어 보내는 우체국 읽기" }),
     ).toHaveAttribute("href", "/read/post-office");
     await expect(
       page.getByRole("heading", { name: /서른네 개의 세계/ }),
