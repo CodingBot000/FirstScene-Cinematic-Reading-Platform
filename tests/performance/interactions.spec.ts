@@ -83,7 +83,9 @@ test("production controls expose lab Event Timing and animation avoids repeated 
       );
   });
   await page.goto("/read/post-office");
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  await expect(
+    page.getByText("이 기기에 임시 저장 중", { exact: true }),
+  ).toBeVisible();
   const samples: unknown[] = [];
   async function measure(label: string, action: () => Promise<void>) {
     const from = await page.evaluate((label) => {
@@ -176,7 +178,12 @@ test("production controls expose lab Event Timing and animation avoids repeated 
   await page.getByRole("radio", { name: "연출 읽기", exact: true }).check();
   await page.keyboard.press("Escape");
   await expect(page.locator(".fs-reader")).toHaveClass(/fs-reader-cinematic/);
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  await expect
+    .poll(async () => {
+      const response = await page.request.get("/api/v1/me");
+      return response.ok() ? (await response.json()).preferences.mode : null;
+    })
+    .toBe("cinematic");
   const animationFrom = await page.evaluate(() => performance.now());
   for (const id of [
     "mail-s02-b02",

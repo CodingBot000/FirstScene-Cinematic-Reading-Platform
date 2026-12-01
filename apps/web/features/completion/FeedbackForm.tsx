@@ -16,9 +16,11 @@ export function FeedbackForm({
   storyId,
   remote,
   onSubmit,
+  prepareSession,
 }: {
   storyId: string;
   remote: Pick<ReadingView, "status" | "paused" | "hydrated" | "epoch">;
+  prepareSession: () => Promise<string | null>;
   onSubmit: (
     input: FeedbackWrite,
     epoch: string,
@@ -42,10 +44,7 @@ export function FeedbackForm({
   }, [retryAt]);
   const offline = remote.status === "offline";
   const unavailable =
-    remote.paused ||
-    !remote.hydrated ||
-    !remote.epoch ||
-    remote.status === "expired";
+    remote.paused || !remote.hydrated || remote.status === "expired";
   const retrying = result?.status === "retryable";
   const message = remote.paused
     ? "기록 삭제 상태를 확인하는 동안 평가는 보내지 않아요."
@@ -58,23 +57,26 @@ export function FeedbackForm({
             ? "저장 상태를 확인한 뒤 평가할 수 있어요."
             : "선택한 항목만 저장해요. 자유 입력이나 개인정보는 받지 않아요."));
   async function send() {
-    if (
-      inFlight.current ||
-      unavailable ||
-      offline ||
-      cooling ||
-      !choice ||
-      !remote.epoch
-    )
+    if (inFlight.current || unavailable || offline || cooling || !choice)
       return;
     inFlight.current = true;
     setBusy(true);
-    const current = attempt.current ?? {
-      input: { storyId, code: choice, operationId: crypto.randomUUID() },
-      epoch: remote.epoch,
-    };
-    attempt.current = current;
     try {
+      const epoch =
+        attempt.current?.epoch ?? remote.epoch ?? (await prepareSession());
+      if (!epoch) {
+        setResult({
+          status: "rejected",
+          message:
+            "저장 연결을 시작하지 못했어요. 연결을 확인한 뒤 다시 보내 주세요.",
+        });
+        return;
+      }
+      const current = attempt.current ?? {
+        input: { storyId, code: choice, operationId: crypto.randomUUID() },
+        epoch,
+      };
+      attempt.current = current;
       const response = await onSubmit(current.input, current.epoch);
       setResult(response);
       setCooling(
@@ -87,9 +89,10 @@ export function FeedbackForm({
       }
     } catch {
       setResult({
-        status: "retryable",
-        message:
-          "전송 결과를 확인하지 못했어요. 같은 평가로 다시 시도해 주세요.",
+        status: attempt.current ? "retryable" : "rejected",
+        message: attempt.current
+          ? "전송 결과를 확인하지 못했어요. 같은 평가로 다시 시도해 주세요."
+          : "저장 연결을 시작하지 못했어요. 연결을 확인한 뒤 다시 보내 주세요.",
       });
     } finally {
       inFlight.current = false;

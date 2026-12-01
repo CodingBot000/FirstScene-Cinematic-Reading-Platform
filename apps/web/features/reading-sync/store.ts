@@ -5,7 +5,6 @@ import type { Me, Progress, FeedbackWrite } from "./transport.generated";
 import { isTransport } from "./validate";
 import {
   feedbackFailure,
-  progressDelay,
   retryDelay,
   syncFailure,
   writeDisposition,
@@ -14,7 +13,6 @@ import {
 import {
   assessSnapshot,
   pendingReset,
-  movedAfterCompletion,
   receivedPreferences,
   reconcileAcknowledgement,
   revisionForWrite,
@@ -39,9 +37,10 @@ import {
   validAnchor,
   validPreferences,
   readCache,
+  sameReadingPosition,
   writeCache,
 } from "../../lib/reading-cache";
-import type { StoragePort } from "../../lib/reading-cache";
+import type { ProgressDeparture, StoragePort } from "../../lib/reading-cache";
 export type SyncSnapshot = {
   paused: boolean;
   canRetry: boolean;
@@ -119,12 +118,8 @@ export function createSyncStore(port: SyncPorts) {
   let flushing: Promise<void> | null = null,
     booting: Promise<void> | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
-  let progressFirstAt = 0;
   let retryAt = 0;
-  const latestAnchors = new Map<
-    string,
-    { anchor: ReadingAnchor; ownerId?: string }
-  >();
+  const volatileDepartures = new Map<string, ProgressDeparture>();
   let resetPhase: ResetPhase = "none";
   let erasing: Promise<boolean> | null = null;
   let deletionConfirmedFor: string | null = null;
@@ -201,6 +196,11 @@ export function createSyncStore(port: SyncPorts) {
       }
     }
     recoverPreference();
+    try {
+      recoverDepartures(readAnchorCache());
+    } catch {
+      publish({ storageError: true });
+    }
     publish({ status: port.online() ? "local" : "offline" });
     if (pendingReset(reset.phase)) {
       stopped = true;
@@ -235,6 +235,37 @@ export function createSyncStore(port: SyncPorts) {
       publish({ storageError: true });
     }
   }
+  function recoverDepartures(cache: ReturnType<typeof readAnchorCache>) {
+    const departures = [
+      ...Object.values(cache?.departures ?? {}),
+      ...volatileDepartures.values(),
+    ];
+    for (const {
+      anchor,
+      changedAt,
+      reset,
+      ownerId,
+      operationId,
+    } of departures) {
+      const key = "progress:" + anchor.storyId;
+      const currentOwner = cache?.anchorOwners[anchor.storyId];
+      if (
+        reset !== data.reset ||
+        (ownerId && currentOwner && ownerId !== currentOwner)
+      )
+        continue;
+      if (changedAt <= (data.settled[key] ?? -1)) {
+        if (volatileDepartures.get(anchor.storyId)?.operationId === operationId)
+          volatileDepartures.delete(anchor.storyId);
+        continue;
+      }
+      data.queue = replacePending(data.queue, {
+        ...progressRequest(anchor, false, ownerId, operationId),
+        changedAt,
+        intentId: operationId,
+      });
+    }
+  }
   function persist(acknowledged?: Pending, rollover?: ResetRecord) {
     const version = generation,
       reset = data.reset;
@@ -257,17 +288,25 @@ export function createSyncStore(port: SyncPorts) {
         }
         if (shared?.epoch && !data.epoch)
           data = { ...data, epoch: shared.epoch, expiresAt: shared.expiresAt };
-        data = mergeDurable(
-          data,
-          shared,
-          acknowledged,
-          readAnchorCache()?.anchorOwners,
-        );
+        const cache = readAnchorCache();
+        data = mergeDurable(data, shared, acknowledged, cache?.anchorOwners);
         recoverPreference();
+        recoverDepartures(cache);
         const raw = encodeDurable(data, rollover?.id);
         if (rollover && !writeReset(rollover))
           throw new Error("RESET_WRITE_FAILED");
         port.storage().setItem(SYNC_KEY, raw);
+        if (acknowledged?.key.startsWith("progress:")) {
+          const storyId = acknowledged.key.slice("progress:".length);
+          if (
+            cache &&
+            (cache.departures[storyId]?.changedAt ?? Infinity) <=
+              (data.settled[acknowledged.key] ?? -1)
+          ) {
+            delete cache.departures[storyId];
+            writeCache(port.storage(), cache);
+          }
+        }
         return true;
       } catch {
         publish({
@@ -287,8 +326,10 @@ export function createSyncStore(port: SyncPorts) {
       const cache = readCache(port.storage()).cache;
       action(cache);
       writeCache(port.storage(), cache);
+      return true;
     } catch {
       publish({ storageError: true });
+      return false;
     }
   }
   function readAnchorCache() {
@@ -483,20 +524,6 @@ export function createSyncStore(port: SyncPorts) {
     retryAt = 0;
     await persist(item);
     if (version !== generation || resetChanged() || stopped) return;
-    if (
-      item.key.startsWith("progress:") &&
-      isTransport("ProgressWrite", item.body) &&
-      item.body.completed
-    ) {
-      const storyId = item.key.slice(9),
-        cache = readAnchorCache();
-      const latest =
-        cache?.anchors[storyId] ?? latestAnchors.get(storyId)?.anchor;
-      const owner =
-        cache?.anchorOwners[storyId] ?? latestAnchors.get(storyId)?.ownerId;
-      if (movedAfterCompletion(latest, item.body))
-        queueAnchor(latest, false, owner);
-    }
     port.changed();
     publish({ status: data.queue.length ? "saving" : "saved", notice: null });
   }
@@ -610,7 +637,6 @@ export function createSyncStore(port: SyncPorts) {
   function flush(keepalive = false): Promise<void> {
     initialize();
     clearTimeout(timer);
-    progressFirstAt = 0;
     if (flushing) return flushing;
     if (stopped) return Promise.resolve();
     if (stopped || blocked || !port.online()) {
@@ -653,10 +679,13 @@ export function createSyncStore(port: SyncPorts) {
       });
     return flushing;
   }
-  function enqueue(item: Pending, progress = false) {
+  function enqueue(item: Pending, departure?: ReadingAnchor) {
     initialize();
     if (resetChanged() || stopped) return;
     let previousTime = Math.max(
+      departure
+        ? (readAnchorCache()?.departures[departure.storyId]?.changedAt ?? 0)
+        : 0,
       data.settled[item.key] ?? 0,
       ...data.queue.filter((i) => i.key === item.key).map((i) => i.changedAt),
     );
@@ -700,6 +729,7 @@ export function createSyncStore(port: SyncPorts) {
         publish({ storageError: true });
       }
     }
+    if (departure) item.intentId = item.body.operationId;
     try {
       data.queue = replacePending(data.queue, item);
     } catch {
@@ -709,21 +739,28 @@ export function createSyncStore(port: SyncPorts) {
       });
       return;
     }
+    if (departure) {
+      const snapshot = {
+        anchor: departure,
+        operationId: item.body.operationId,
+        reset: data.reset,
+        changedAt: item.changedAt,
+        ...(item.ownerId ? { ownerId: item.ownerId } : {}),
+      };
+      // Preserve the exit before the browser can suspend the async outbox.
+      if (
+        cacheWrite((cache) => {
+          cache.departures[departure.storyId] = snapshot;
+        })
+      )
+        volatileDepartures.delete(departure.storyId);
+      else volatileDepartures.set(departure.storyId, snapshot);
+    }
     void persist();
     publish({
       status: blocked ? state.status : port.online() ? "local" : "offline",
     });
-    const pinned = data.queue.find((p) => p.key === item.key);
-    if (
-      pinned &&
-      isTransport("ProgressWrite", pinned.body) &&
-      pinned.body.completed
-    )
-      schedule(0);
-    else if (progress) {
-      progressFirstAt ||= port.now();
-      schedule(progressDelay(progressFirstAt, port.now()));
-    } else schedule(0);
+    schedule(0);
   }
   function sameCacheEpoch() {
     initialize();
@@ -763,61 +800,70 @@ export function createSyncStore(port: SyncPorts) {
       conflicts: 0,
     });
   }
-  function saveAnchor(a: ReadingAnchor, ownerId?: string) {
-    if (
-      !validAnchor(a) ||
-      (!port.foreground() &&
-        (!ownerId || readAnchorCache()?.anchorOwners[a.storyId] !== ownerId))
-    )
-      return;
-    if (!sameCacheEpoch()) return;
-    latestAnchors.set(a.storyId, {
-      anchor: a,
-      ...(ownerId ? { ownerId } : {}),
-    });
-    if (latestAnchors.size > 2)
-      latestAnchors.delete(latestAnchors.keys().next().value!);
-    const old = data.queue.find((i) => i.key === "progress:" + a.storyId);
-    if (
-      old &&
-      "beatId" in old.body &&
-      old.body.beatId === a.beatId &&
-      Math.abs(old.body.fraction - a.fraction) < 0.005
-    )
-      return;
-    const confirmed = data.me?.progress.find((p) => p.storyId === a.storyId);
-    if (
-      !old &&
-      confirmed?.beatId === a.beatId &&
-      confirmed.contentHash === a.contentHash &&
-      Math.abs(confirmed.fraction - a.fraction) < 0.005
-    )
-      return;
-    queueAnchor(a, false, ownerId);
-  }
-  function queueAnchor(a: ReadingAnchor, completed: boolean, ownerId?: string) {
-    const confirmed = data.me?.progress.find((p) => p.storyId === a.storyId);
-    enqueue(
-      {
-        key: "progress:" + a.storyId,
-        method: "PUT",
-        path: "/api/v1/progress/" + a.storyId,
-        body: {
-          operationId: port.uuid(),
-          expectedRevision: confirmed?.revision ?? 0,
-          contentVersion: a.contentVersion,
-          contentHash: a.contentHash,
-          sceneId: a.sceneId,
-          beatId: a.beatId,
-          fraction: a.fraction,
-          completed,
-        },
-        ...(ownerId ? { ownerId } : {}),
-        changedAt: port.now(),
-        conflicts: 0,
+  function progressRequest(
+    anchor: ReadingAnchor,
+    completed: boolean,
+    ownerId?: string,
+    operationId = port.uuid(),
+  ): Pending {
+    const key = "progress:" + anchor.storyId;
+    return {
+      key,
+      method: "PUT",
+      path: "/api/v1/progress/" + anchor.storyId,
+      body: {
+        operationId,
+        expectedRevision: data.me ? revisionForWrite(data.me, key) : 0,
+        contentVersion: anchor.contentVersion,
+        contentHash: anchor.contentHash,
+        sceneId: anchor.sceneId,
+        beatId: anchor.beatId,
+        fraction: anchor.fraction,
+        completed,
       },
-      !completed,
+      ...(ownerId ? { ownerId } : {}),
+      changedAt: port.now(),
+      conflicts: 0,
+    };
+  }
+  function syncAnchorOnExit(anchor: ReadingAnchor, ownerId?: string) {
+    initialize();
+    if (!validAnchor(anchor) || resetChanged() || stopped || !sameCacheEpoch())
+      return;
+    const cache = readAnchorCache();
+    if (
+      !port.foreground() &&
+      (!ownerId || cache?.anchorOwners[anchor.storyId] !== ownerId)
+    )
+      return;
+    const key = "progress:" + anchor.storyId;
+    const previous = data.queue.find((item) => item.key === key);
+    const confirmed = data.me?.progress.find(
+      (item) => item.storyId === anchor.storyId,
     );
+    const staged =
+      cache?.departures[anchor.storyId] ??
+      volatileDepartures.get(anchor.storyId);
+    if (
+      (previous &&
+        isTransport("ProgressWrite", previous.body) &&
+        sameReadingPosition(previous.body, anchor)) ||
+      (staged &&
+        staged.reset === data.reset &&
+        staged.changedAt > (data.settled[key] ?? -1) &&
+        sameReadingPosition(staged.anchor, anchor)) ||
+      (!previous && sameReadingPosition(confirmed, anchor))
+    )
+      return;
+    enqueue(progressRequest(anchor, false, ownerId), anchor);
+    if (flushing) {
+      // The existing flush may have already started a read with an empty queue.
+      void flushing.then(() => {
+        if (data.queue.some((item) => item.key === key)) return flush(true);
+      });
+    } else {
+      void flush(true);
+    }
   }
   function start() {
     initialize();
@@ -915,7 +961,7 @@ export function createSyncStore(port: SyncPorts) {
           queue: [],
           settled: {},
         };
-        latestAnchors.clear();
+        volatileDepartures.clear();
         let cleanupNotice: string | null = null;
         try {
           const storage = port.storage();
@@ -1033,6 +1079,24 @@ export function createSyncStore(port: SyncPorts) {
     });
     return resuming;
   }
+  async function prepareFeedbackSession(): Promise<string | null> {
+    initialize();
+    const version = generation;
+    return port.lock(async () => {
+      if (
+        version !== generation ||
+        resetChanged() ||
+        stopped ||
+        blocked ||
+        !port.online()
+      )
+        return null;
+      if (!data.me && !(await hydrate(true))) return null;
+      if (version !== generation || resetChanged() || stopped) return null;
+      publish({ status: data.queue.length ? "local" : "saved" });
+      return data.epoch;
+    });
+  }
   let feedbackFlight: Promise<FeedbackSendResult> | null = null;
   const feedbackRetryAt = new Map<string, number>();
   function sendFeedback(
@@ -1140,7 +1204,7 @@ export function createSyncStore(port: SyncPorts) {
       return !resetChanged() && !stopped && sameCacheEpoch();
     },
     savePreferences,
-    saveAnchor,
+    syncAnchorOnExit,
     completeAnchor: (a: ReadingAnchor, ownerId?: string) => {
       initialize();
       if (!validAnchor(a) || resetChanged() || stopped || !sameCacheEpoch())
@@ -1157,11 +1221,7 @@ export function createSyncStore(port: SyncPorts) {
         port.changed();
         return true;
       }
-      latestAnchors.set(a.storyId, {
-        anchor: a,
-        ...(ownerId ? { ownerId } : {}),
-      });
-      queueAnchor({ ...a, completed: true }, true, ownerId);
+      enqueue(progressRequest(a, true, ownerId));
       port.changed();
       return true;
     },
@@ -1203,6 +1263,7 @@ export function createSyncStore(port: SyncPorts) {
     onlineChanged,
     erase,
     resumeAfterFailedDeletion,
+    prepareFeedbackSession,
     sendFeedback,
     beginNew: () => {
       if (state.status !== "deleted" || resetChanged()) return;

@@ -370,7 +370,10 @@ it("retains local intent without issuing a new session when Web Locks are unavai
   h.store.savePreferences({ ...defaultPreferences, fontSize: 24 });
   await h.store.flush();
   expect(h.calls.map(({ path }) => path)).toEqual(["/api/v1/me"]);
-  expect(h.store.getSnapshot()).toMatchObject({ status: "error", canRetry: false });
+  expect(h.store.getSnapshot()).toMatchObject({
+    status: "error",
+    canRetry: false,
+  });
   expect(h.store.getSnapshot().queue).toHaveLength(1);
   expect(h.memory.has(SYNC_KEY)).toBe(true);
 });
@@ -442,38 +445,54 @@ it("P05 new-session creation is single-flight; deletion waits for late cookie is
   });
   expect(h.memory.has(SYNC_KEY)).toBe(false);
 });
-it("P05 progress debounce750ms/max5s and offline timer pause preserve latest intent", async () => {
+it("only a departure queues the position and a new document recovers it before the outbox lock runs", async () => {
   vi.useFakeTimers();
-  const h = harness();
-  h.store.start();
-  await vi.advanceTimersByTimeAsync(0);
+  const h = harness(undefined, new Map(), () => new Promise(() => {}));
+  h.online(false);
+  const local = createReaderStore(undefined, () => ({
+    getItem: (key) => h.memory.get(key) ?? null,
+    setItem: (key, value) => {
+      h.memory.set(key, value);
+    },
+    removeItem: (key) => {
+      h.memory.delete(key);
+    },
+  }));
   const anchor = {
     storyId: "post-office",
     contentVersion: 1,
     contentHash: "a".repeat(64),
     sceneId: "mail-s01",
     beatId: "mail-s01-b01",
-    fraction: 0,
+    fraction: 0.9,
     furthestOrdinal: 0,
     completed: false,
   };
-  const started = Date.now();
   for (let i = 0; i < 10; i++) {
-    h.store.saveAnchor({ ...anchor, fraction: i / 20 });
+    local.saveAnchor({ ...anchor, fraction: i / 10 });
     await vi.advanceTimersByTimeAsync(500);
   }
-  expect(Date.now() - started).toBe(5000);
+  expect(h.store.getSnapshot().queue).toEqual([]);
+  expect(h.calls).toEqual([]);
+  h.store.syncAnchorOnExit(anchor, local.owner());
+  expect(h.calls).toEqual([]);
+  expect(h.memory.has(SYNC_KEY)).toBe(false);
+
+  const next = harness(undefined, h.memory);
+  await next.store.flush();
+  const sent = next.calls.filter((call) =>
+    call.path.startsWith("/api/v1/progress/"),
+  );
+  expect(sent).toHaveLength(1);
+  expect(JSON.parse(String(sent[0]!.init.body))).toMatchObject({
+    fraction: 0.9,
+  });
+  expect(next.me.progress[0]?.revision).toBe(1);
+  next.store.syncAnchorOnExit(anchor, local.owner());
+  await vi.runAllTimersAsync();
   expect(
-    h.calls.filter((c) => c.path.startsWith("/api/v1/progress/")),
+    next.calls.filter((call) => call.path.startsWith("/api/v1/progress/")),
   ).toHaveLength(1);
-  h.online(false);
-  h.store.onlineChanged();
-  h.store.saveAnchor({ ...anchor, fraction: 0.9 });
-  await vi.advanceTimersByTimeAsync(60000);
-  expect(
-    h.calls.filter((c) => c.path.startsWith("/api/v1/progress/")),
-  ).toHaveLength(1);
-  h.store.stop();
 });
 it("P05 an old epoch retained only in local cache still blocks silent queue import after cookie expiry", async () => {
   const h = harness(async () => error("SESSION_REQUIRED", 401));
@@ -501,7 +520,7 @@ it("P05 two loaded stores share durable queue keys and acknowledgements prevent 
   next.store.getSnapshot();
   h.store.savePreferences({ ...defaultPreferences, fontSize: 22 });
   const a = JSON.parse(h.memory.get(SYNC_KEY)!);
-  next.store.saveAnchor({
+  next.store.syncAnchorOnExit({
     storyId: "post-office",
     contentVersion: 1,
     contentHash: "a".repeat(64),
@@ -876,7 +895,7 @@ it("P05 a valid new sync snapshot cannot silently absorb a cache belonging to an
   });
   expect(h.calls).toHaveLength(0);
 });
-it("P05 explicit completion remains the single progress intent while a newer reread anchor waits in the existing cache", async () => {
+it("rereading after explicit completion stays local through its acknowledgement until leaving", async () => {
   const me = makeMe();
   const sent: Record<string, unknown>[] = [];
   let revision = 0;
@@ -930,13 +949,15 @@ it("P05 explicit completion remains the single progress intent while a newer rer
   local.saveAnchor(last);
   h.store.completeAnchor(last, local.owner());
   local.saveAnchor(back);
-  h.store.saveAnchor(back, local.owner());
   expect(h.store.getSnapshot().queue).toHaveLength(1);
   expect(h.store.getSnapshot().queue[0]!.body).toMatchObject({
     beatId: last.beatId,
     completed: true,
   });
   h.online(true);
+  await h.store.flush();
+  expect(sent.map((p) => p.beatId)).toEqual([last.beatId]);
+  h.store.syncAnchorOnExit(back, local.owner());
   await h.store.flush();
   expect(sent.map((p) => [p.beatId, p.completed, p.expectedRevision])).toEqual([
     [last.beatId, true, 0],

@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { SYNC_KEY } from "../../apps/web/features/reading-sync/outbox";
 import { LOCAL_CACHE_KEY } from "../../apps/web/lib/reading-cache";
+import { dispatchReaderDeparture } from "./reader-fixtures";
 test("P05 pending or failed deletion never claims erasure in another tab; retry clears actual rows and retained queue", async ({
   page,
   context,
@@ -131,6 +132,7 @@ test("P05 a stale tab with delayed notifications cannot recreate erased cache du
     } as typeof document.addEventListener;
   });
   await page.goto("/read/post-office#mail-s03-b02");
+  await dispatchReaderDeparture(page, "mail-s03-b02");
   await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
   const peer = await context.newPage();
   try {
@@ -146,6 +148,7 @@ test("P05 a stale tab with delayed notifications cannot recreate erased cache du
       peer.getByText("이 브라우저의 독서 기록을 삭제했어요.", { exact: true }),
     ).toBeVisible();
     await peer.goto("/read/tide-station#tide-s02-b03");
+    await dispatchReaderDeparture(peer, "tide-s02-b03");
     await expect(
       peer.getByText("서버에 저장됨", { exact: true }),
     ).toBeVisible();

@@ -45,7 +45,9 @@ test("plain entry loads zero GSAP chunks and cinematic entry requests only the f
     if (gsap.has(file)) plainChunks.push(file);
   });
   await plain.goto("/read/post-office");
-  await expect(plain.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  await expect(
+    plain.getByText("이 기기에 임시 저장 중", { exact: true }),
+  ).toBeVisible();
   await expect(plain.locator(".fs-reader-stage")).toHaveCount(0);
   expect(plainChunks).toEqual([]);
   await plain.close();
@@ -68,7 +70,7 @@ test("plain entry loads zero GSAP chunks and cinematic entry requests only the f
   try {
     await cinematic.goto("/read/post-office");
     await expect(
-      cinematic.getByText("서버에 저장됨", { exact: true }),
+      cinematic.getByText("이 기기에 임시 저장 중", { exact: true }),
     ).toBeVisible();
     await expect(
       cinematic.locator(".fs-reader-stage img").first(),

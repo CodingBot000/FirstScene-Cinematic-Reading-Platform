@@ -49,10 +49,6 @@ export function retryDelay(error: Failure, attempt: number, random: number) {
   return Math.max(backoff, retryAfter);
 }
 
-export function progressDelay(firstQueuedAt: number, now: number) {
-  return Math.min(750, Math.max(0, 5000 - (now - firstQueuedAt)));
-}
-
 export function feedbackFailure(
   error: Failure,
   now: number,

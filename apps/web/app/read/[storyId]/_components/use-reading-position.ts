@@ -2,26 +2,33 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
 import type { ReadingAnchor, Story } from "@firstscene/story-schema";
+import type { ReadingPositionTracking } from "@firstscene/reader-react";
+import { sameReadingPosition } from "../../../../lib/reading-cache";
 
 export function useReadingPosition({
   scenes,
   ready,
   hydrated,
   writesPaused,
+  initialAnchor,
   remoteInitial,
-  saveAnchor,
+  saveLocalAnchor,
+  syncAnchorOnExit,
   settingsOpen,
 }: {
   scenes: Story["scenes"];
   ready: boolean;
   hydrated: boolean;
   writesPaused: boolean;
+  initialAnchor: ReadingAnchor | null;
   remoteInitial: ReadingAnchor | undefined;
-  saveAnchor: (anchor: ReadingAnchor) => void;
+  saveLocalAnchor: (anchor: ReadingAnchor) => boolean;
+  syncAnchorOnExit: (anchor: ReadingAnchor) => void;
   settingsOpen: boolean;
 }) {
   const [sceneIndex, setSceneIndex] = useState(0);
@@ -31,16 +38,88 @@ export function useReadingPosition({
   const [remoteRestored, setRemoteRestored] = useState(false);
   const settingsTarget = useRef<ReadingAnchor | null>(null);
   const latest = useRef<ReadingAnchor | null>(null);
+  const firstVisible = useRef<ReadingAnchor | null>(null);
+  const lastDeparture = useRef<ReadingAnchor | null>(null);
+
+  const initialServerLayout =
+    ready && !initialAnchor && !remoteRestored && !interacted && !location.hash
+      ? remoteInitial
+      : null;
+  const canRecord =
+    ready && (hydrated || interacted) && !writesPaused && !initialServerLayout;
+
+  const record = useCallback(
+    (anchor: ReadingAnchor, leaving = false) => {
+      if (!canRecord) return;
+      const savedPosition = initialAnchor ?? remoteInitial;
+      const first = firstVisible.current;
+      const firstBeatIsStartingPosition = savedPosition
+        ? savedPosition.beatId === first?.beatId
+        : first?.furthestOrdinal === 0;
+      const visibleStart =
+        !location.hash && firstBeatIsStartingPosition ? first : savedPosition;
+      const before = lastDeparture.current ?? visibleStart;
+      const retainedLocalPosition =
+        leaving &&
+        !lastDeparture.current &&
+        initialAnchor &&
+        !sameReadingPosition(initialAnchor, remoteInitial);
+      if (
+        before &&
+        !retainedLocalPosition &&
+        sameReadingPosition(before, anchor) &&
+        before.furthestOrdinal >= anchor.furthestOrdinal
+      )
+        return;
+      if (leaving) {
+        lastDeparture.current = anchor;
+        syncAnchorOnExit(anchor);
+      } else {
+        saveLocalAnchor(anchor);
+      }
+    },
+    [
+      canRecord,
+      initialAnchor,
+      remoteInitial,
+      saveLocalAnchor,
+      syncAnchorOnExit,
+    ],
+  );
+
+  const onCheckpoint: ReadingPositionTracking["onCheckpoint"] = useCallback(
+    (anchor, reason) => {
+      firstVisible.current ??= anchor;
+      if (reason === "beat")
+        setSceneIndex(scenes.findIndex((scene) => scene.id === anchor.sceneId));
+      record(anchor, reason === "pagehide");
+    },
+    [record, scenes],
+  );
+  const tracking = useMemo(
+    () => ({
+      onPosition(anchor: ReadingAnchor) {
+        latest.current = anchor;
+        firstVisible.current ??= anchor;
+      },
+      onCheckpoint,
+    }),
+    [onCheckpoint],
+  );
 
   useEffect(() => {
-    if (
-      hydrated &&
-      !writesPaused &&
-      latest.current &&
-      (!remoteInitial || interacted)
-    )
-      saveAnchor(latest.current);
-  }, [hydrated, remoteInitial, interacted, saveAnchor, writesPaused]);
+    // Apply a beat crossed while the initial server lookup was pending.
+    if (latest.current && firstVisible.current) record(latest.current);
+  }, [record]);
+
+  const leave = useCallback(() => {
+    if (latest.current) record(latest.current, true);
+  }, [record]);
+  const leaveCurrent = useRef(leave);
+  useLayoutEffect(() => {
+    leaveCurrent.current = leave;
+  }, [leave]);
+  useLayoutEffect(() => () => leaveCurrent.current(), []);
 
   useLayoutEffect(() => {
     const previous = history.scrollRestoration;
@@ -71,29 +150,19 @@ export function useReadingPosition({
     };
   }, []);
 
-  const onAnchorChange = useCallback(
-    (anchor: ReadingAnchor) => {
-      latest.current = anchor;
-      if (ready && hydrated && !writesPaused) saveAnchor(anchor);
-      const index = scenes.findIndex((scene) => scene.id === anchor.sceneId);
-      setSceneIndex((old) => (old === index ? old : index));
-    },
-    [scenes, saveAnchor, ready, hydrated, writesPaused],
-  );
   const onLayoutRestored = useCallback(() => {
+    if (initialServerLayout) firstVisible.current = null;
     setRemoteRestored(true);
     if (!settingsOpen) setLayoutAnchor(null);
-  }, [settingsOpen]);
+  }, [initialServerLayout, settingsOpen]);
 
-  const initialServerLayout =
-    ready && !remoteRestored && !interacted && !location.hash
-      ? remoteInitial
-      : null;
   return {
     sceneIndex,
     layoutAnchor: layoutAnchor ?? initialServerLayout ?? null,
-    layoutRevision: layoutRevision + (hydrated && remoteInitial ? 1 : 0),
-    onAnchorChange,
+    layoutRevision:
+      layoutRevision + (hydrated && !initialAnchor && remoteInitial ? 1 : 0),
+    tracking,
+    leave,
     onLayoutRestored,
     rememberSettingsPosition() {
       settingsTarget.current = latest.current;

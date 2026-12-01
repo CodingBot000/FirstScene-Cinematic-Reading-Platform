@@ -28,12 +28,10 @@ export function readingView(
   const confirmed = new Map(
     me?.progress.map((item) => [item.storyId, anchorFromDto(item)]),
   );
-  const pendingProgress = new Set<string>();
   const pendingCompletion = new Set<string>();
   for (const item of queue) {
     if (!item.key.startsWith("progress:")) continue;
     const storyId = item.key.slice("progress:".length);
-    pendingProgress.add(storyId);
     if (isTransport("ProgressWrite", item.body) && item.body.completed)
       pendingCompletion.add(storyId);
   }
@@ -51,11 +49,16 @@ export function readingView(
     pendingCompletion: (storyId: string) => pendingCompletion.has(storyId),
     recentAnchor(storyId: string, local: ReadingAnchor | undefined) {
       const server = confirmed.get(storyId);
-      return pendingProgress.has(storyId) ||
-        !server ||
-        ["offline", "error", "expired"].includes(status)
-        ? (local ?? server)
-        : server;
+      if (!local || !server || local.contentHash !== server.contentHash)
+        return local ?? server;
+      return {
+        ...local,
+        furthestOrdinal: Math.max(
+          local.furthestOrdinal,
+          server.furthestOrdinal,
+        ),
+        completed: local.completed || server.completed,
+      };
     },
   };
 }

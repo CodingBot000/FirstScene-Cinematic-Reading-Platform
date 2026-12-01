@@ -21,6 +21,7 @@ import {
   emptyCache,
   decodeCache,
   readCache,
+  sameReadingPosition,
   writeCache,
 } from "../../lib/reading-cache";
 import type { StoragePort } from "../../lib/reading-cache";
@@ -164,21 +165,37 @@ export function createReaderStore(
         ),
         completed: previous.completed || anchor.completed,
       };
+    if (
+      previous &&
+      sameReadingPosition(previous, anchor) &&
+      previous.furthestOrdinal === anchor.furthestOrdinal &&
+      previous.completed === anchor.completed &&
+      cache.anchorOwners[anchor.storyId] === owner &&
+      !snapshot.storageError
+    )
+      return true;
+    const departures = { ...cache.departures };
+    const pending = departures[anchor.storyId];
+    if (pending?.ownerId && pending.ownerId !== owner)
+      delete departures[anchor.storyId];
     cache = {
       ...cache,
       anchors: { ...cache.anchors, [anchor.storyId]: anchor },
       anchorOwners: { ...cache.anchorOwners, [anchor.storyId]: owner },
+      departures,
     };
     const saved = write();
-    if (!saved && !snapshot.storageError) {
-      snapshot = {
-        ...snapshot,
-        storageError: true,
-        notice:
-          "이 브라우저에 임시 저장을 사용할 수 없어요. 현재 화면의 선택만 유지돼요.",
-      };
-      notify();
-    }
+    snapshot = {
+      ...snapshot,
+      anchors: cache.anchors,
+      storageError: !saved,
+      notice: saved
+        ? snapshot.storageError
+          ? null
+          : snapshot.notice
+        : "이 브라우저에 임시 저장을 사용할 수 없어요. 현재 화면의 선택만 유지돼요.",
+    };
+    notify();
     return true;
   }
   function savePreferences(preferences: ReaderPrefs) {
@@ -207,24 +224,18 @@ export function createReaderStore(
       const next = decodeCache(raw);
       cache = next.cache;
       overlayPreferenceIntent();
-      const incomingAnchor =
-        story && !snapshot.initialAnchor && cache.anchors[story.id]
-          ? restoreAnchor(story, cache.anchors[story.id]!).anchor
-          : snapshot.initialAnchor;
       const preferencesChanged =
         JSON.stringify(snapshot.preferences) !==
         JSON.stringify(cache.preferences);
       if (
         preferencesChanged ||
-        JSON.stringify(snapshot.anchors) !== JSON.stringify(cache.anchors) ||
-        incomingAnchor !== snapshot.initialAnchor
+        JSON.stringify(snapshot.anchors) !== JSON.stringify(cache.anchors)
       ) {
         snapshot = {
           ...snapshot,
           preferences: preferencesChanged
             ? cache.preferences
             : snapshot.preferences,
-          initialAnchor: incomingAnchor,
           anchors: cache.anchors,
           notice: next.notice,
         };

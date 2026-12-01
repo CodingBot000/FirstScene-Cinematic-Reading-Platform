@@ -3,6 +3,10 @@ import type { Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { createPool } from "@firstscene/server-data";
 import { SYNC_KEY } from "../../apps/web/features/reading-sync/outbox";
+import {
+  dispatchReaderDeparture,
+  startReadingSession,
+} from "./reader-fixtures";
 import { verifyActiveTestDatabase } from "../../tools/database/isolated.mjs";
 async function saved(page: Page) {
   await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
@@ -181,6 +185,7 @@ test("P05 offline latest intent is bounded, honestly marked, and converges to Po
   page,
   context,
 }) => {
+  await startReadingSession(page);
   await page.goto("/read/post-office");
   await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
     "data-reader-ready",
@@ -207,8 +212,7 @@ test("P05 offline latest intent is bounded, honestly marked, and converges to Po
     fullPage: false,
   });
   await context.setOffline(false);
-  await saved(page);
-  expect((await me(page)).preferences.fontSize).toBe(24);
+  await expect.poll(async () => (await me(page)).preferences.fontSize).toBe(24);
 });
 test("P05 delayed real server ack never reverses a newer visible preference", async ({
   page,
@@ -399,6 +403,7 @@ test("P05 real server progress restores after local caches are cleared; explicit
     "data-active-beat",
     "mail-s04-b03",
   );
+  await dispatchReaderDeparture(page, "mail-s04-b03");
   await saved(page);
   await expect
     .poll(async () => (await me(page)).progress[0]?.beatId)
@@ -421,6 +426,8 @@ test("P05 real server progress restores after local caches are cleared; explicit
     "data-active-beat",
     "mail-s02-b02",
   );
+  expect((await me(page)).progress[0].beatId).toBe("mail-s04-b03");
+  await dispatchReaderDeparture(page, "mail-s02-b02");
   await saved(page);
   expect((await me(page)).progress[0].furthestOrdinal).toBeGreaterThanOrEqual(
     20,
@@ -430,7 +437,9 @@ test("P05 pagehide flush sends a real keepalive write without claiming unload de
   page,
 }) => {
   await page.goto("/read/post-office");
-  await saved(page);
+  await expect(page.locator(".fs-save-status")).toHaveText(
+    "이 기기에 임시 저장 중",
+  );
   await page.locator("#mail-s03-b02").evaluate((element) => {
     const r = element.getBoundingClientRect();
     scrollTo({
@@ -442,9 +451,8 @@ test("P05 pagehide flush sends a real keepalive write without claiming unload de
     "data-active-beat",
     "mail-s03-b02",
   );
-  await page.evaluate(() =>
-    window.dispatchEvent(new PageTransitionEvent("pagehide")),
-  );
+  await dispatchReaderDeparture(page, "mail-s03-b02");
+  await saved(page);
   await expect
     .poll(async () => (await me(page)).progress[0]?.beatId)
     .toBe("mail-s03-b02");
@@ -460,6 +468,7 @@ test("P05 trusted scroll wins over a delayed initial server-only restoration", a
   page,
 }) => {
   await page.goto("/read/post-office#mail-s04-b03");
+  await dispatchReaderDeparture(page, "mail-s04-b03");
   await saved(page);
   await expect
     .poll(async () => (await me(page)).progress[0]?.beatId)
@@ -499,7 +508,9 @@ test("P05 trusted scroll wins over a delayed initial server-only restoration", a
     .locator(".fs-reader")
     .getAttribute("data-active-beat");
   release();
-  await saved(page);
+  await expect(page.locator(".fs-save-status")).toHaveText(
+    "이 기기에 임시 저장 중",
+  );
   await expect(page.locator(".fs-reader")).toHaveAttribute(
     "data-active-beat",
     before!,

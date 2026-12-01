@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { startReadingSession } from "./reader-fixtures";
 async function ack(page: import("@playwright/test").Page) {
   await expect
     .poll(async () => {
@@ -201,6 +202,7 @@ test("P05 offline bookmark desired state persists until reconnect and then appea
   page,
   context,
 }) => {
+  await startReadingSession(page);
   await page.goto("/read/post-office");
   await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
   await context.setOffline(true);
@@ -247,7 +249,9 @@ test("P05 quota64 rejects a65th UI item with recovery after desired-state deleti
     ).toBe(200);
   const next = targets[64]!;
   await page.goto(`/read/${next.storyId}#${next.target}`);
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  await expect(page.locator(".fs-save-status")).toHaveText(
+    "이 기기에 임시 저장 중",
+  );
   const button = page
     .locator("#" + next.target)
     .locator("..")
@@ -274,8 +278,15 @@ test("P05 quota64 rejects a65th UI item with recovery after desired-state deleti
 test("P05 library keeps local state during a controlled HTTP503 fault and exposes manual retry", async ({
   page,
 }) => {
-  await page.goto("/read/post-office");
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  await startReadingSession(page);
+  await page.goto("/read/post-office#mail-s02-b02");
+  await expect(page.locator(".fs-save-status")).toHaveText(
+    "이 기기에 임시 저장 중",
+  );
+  await expect(page.locator(".fs-reader")).toHaveAttribute(
+    "data-active-beat",
+    "mail-s02-b02",
+  );
   await page.route("**/api/v1/me", async (route) => {
     const response = await route.fetch();
     await route.fulfill({

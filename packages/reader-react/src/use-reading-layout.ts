@@ -20,6 +20,14 @@ import type { BeatRect } from "@firstscene/reader-core";
 
 export const playedByContent = new Map<string, Set<string>>();
 
+export type ReadingPositionTracking = {
+  onPosition: (anchor: ReadingAnchor) => void;
+  onCheckpoint: (
+    anchor: ReadingAnchor,
+    reason: "beat" | "hidden" | "pagehide",
+  ) => void;
+};
+
 type ReadingLayoutOptions = {
   story: Story;
   initialAnchor: ReadingAnchor | null | undefined;
@@ -27,6 +35,7 @@ type ReadingLayoutOptions = {
   layoutRevision: number;
   onLayoutRestored: (() => void) | undefined;
   onAnchorChange: ((anchor: ReadingAnchor) => void) | undefined;
+  positionTracking: ReadingPositionTracking | undefined;
   preferences: ReaderPrefs;
   mobile: boolean;
 };
@@ -38,13 +47,14 @@ export function useReadingLayout({
   layoutRevision,
   onLayoutRestored,
   onAnchorChange,
+  positionTracking,
   preferences,
   mobile,
 }: ReadingLayoutOptions) {
   const root = useRef<HTMLDivElement>(null),
     layout = useRef<BeatRect[]>([]),
     latest = useRef<ReadingAnchor | null>(null),
-    callback = useRef(onAnchorChange),
+    callbacks = useRef({ onAnchorChange, positionTracking }),
     bootDone = useRef(false),
     manualNavigation = useRef(0),
     suppressNextTransition = useRef(true),
@@ -74,6 +84,11 @@ export function useReadingLayout({
       };
     });
   }, []);
+  const trackPosition = useCallback((anchor: ReadingAnchor) => {
+    latest.current = anchor;
+    if (bootDone.current)
+      callbacks.current.positionTracking?.onPosition(anchor);
+  }, []);
   const restore = useCallback(
     (anchor: ReadingAnchor) => {
       suppressNextTransition.current = true;
@@ -90,15 +105,16 @@ export function useReadingLayout({
           ),
           behavior: "instant",
         });
-        latest.current = resolved.anchor;
-        if (bootDone.current) callback.current?.(resolved.anchor);
+        trackPosition(resolved.anchor);
+        if (bootDone.current)
+          callbacks.current.onAnchorChange?.(resolved.anchor);
       }
     },
-    [measure, story],
+    [measure, story, trackPosition],
   );
   useLayoutEffect(() => {
-    callback.current = onAnchorChange;
-  }, [onAnchorChange]);
+    callbacks.current = { onAnchorChange, positionTracking };
+  }, [onAnchorChange, positionTracking]);
   useEffect(() => {
     const all = storyBeats(story);
     let frame = 0,
@@ -115,7 +131,7 @@ export function useReadingLayout({
         latest.current ?? undefined,
       );
       const beatChanged = lastNotifiedBeat !== anchor.beatId;
-      latest.current = anchor;
+      trackPosition(anchor);
       const animateScene = bootDone.current && !suppressNextTransition.current;
       suppressNextTransition.current = false;
       setState((old) =>
@@ -134,13 +150,18 @@ export function useReadingLayout({
                   : animateScene,
             },
       );
+      if (!bootDone.current) return;
+      const { onAnchorChange, positionTracking } = callbacks.current;
+      if (beatChanged) {
+        lastNotifiedBeat = anchor.beatId;
+        positionTracking?.onCheckpoint(anchor, "beat");
+      }
       if (
-        bootDone.current &&
+        onAnchorChange &&
         (beatChanged || performance.now() - lastNotify > 200)
       ) {
         lastNotify = performance.now();
-        lastNotifiedBeat = anchor.beatId;
-        callback.current?.(anchor);
+        onAnchorChange(anchor);
       }
     }
     const schedule = () => {
@@ -150,26 +171,28 @@ export function useReadingLayout({
       measure();
       schedule();
     };
-    const flush = () => {
-      if (bootDone.current) {
-        if (pendingLayoutAnchor.current?.epoch === manualNavigation.current) {
-          latest.current = pendingLayoutAnchor.current.anchor;
-          callback.current?.(pendingLayoutAnchor.current.anchor);
-          return;
-        }
+    const checkpoint = (reason: "hidden" | "pagehide") => {
+      if (!bootDone.current) return;
+      const pending = pendingLayoutAnchor.current;
+      let anchor: ReadingAnchor;
+      if (pending?.epoch === manualNavigation.current) {
+        anchor = pending.anchor;
+      } else {
         measure();
-        const anchor = anchorFromLayout(
+        anchor = anchorFromLayout(
           story,
           layout.current,
           scrollY + innerHeight * 0.42,
           latest.current ?? undefined,
         );
-        latest.current = anchor;
-        callback.current?.(anchor);
       }
+      trackPosition(anchor);
+      callbacks.current.onAnchorChange?.(anchor);
+      callbacks.current.positionTracking?.onCheckpoint(anchor, reason);
     };
+    const onPageHide = () => checkpoint("pagehide");
     const onVisibility = () => {
-      if (document.visibilityState === "hidden") flush();
+      if (document.visibilityState === "hidden") checkpoint("hidden");
     };
     const manual = () => {
       pendingLayoutAnchor.current = null;
@@ -228,7 +251,7 @@ export function useReadingLayout({
       removeEventListener("wheel", manual);
       removeEventListener("touchmove", manual);
       removeEventListener("keydown", key);
-      removeEventListener("pagehide", flush);
+      removeEventListener("pagehide", onPageHide);
       removeEventListener("hashchange", onHashChange);
       document.removeEventListener("visibilitychange", onVisibility);
     };
@@ -238,7 +261,7 @@ export function useReadingLayout({
       addEventListener("wheel", manual, { passive: true });
       addEventListener("touchmove", manual, { passive: true });
       addEventListener("keydown", key);
-      addEventListener("pagehide", flush);
+      addEventListener("pagehide", onPageHide);
       addEventListener("hashchange", onHashChange);
       document.addEventListener("visibilitychange", onVisibility);
       if (root.current) observer.observe(root.current);
@@ -288,7 +311,7 @@ export function useReadingLayout({
           if (manualNavigation.current === epoch && target) restore(target);
           bootDone.current = true;
           if (target && manualNavigation.current === epoch)
-            callback.current?.(target);
+            callbacks.current.onAnchorChange?.(target);
           schedule();
         });
     } catch (error) {
@@ -299,14 +322,14 @@ export function useReadingLayout({
     return () => {
       try {
         if (bootDone.current && latest.current)
-          callback.current?.(latest.current);
+          callbacks.current.onAnchorChange?.(latest.current);
       } finally {
         dispose();
       }
     };
     // A late persistence response must not move an already-active reader.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [story, measure, restore, firstBeat.id]);
+  }, [story, measure, restore, firstBeat.id, trackPosition]);
   useLayoutEffect(() => {
     const anchor = layoutAnchor ?? latest.current;
     if (layoutAnchor && !bootDone.current) {

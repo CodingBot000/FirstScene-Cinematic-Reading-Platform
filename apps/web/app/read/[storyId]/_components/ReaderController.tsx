@@ -2,6 +2,7 @@
 import { useReaderRecords } from "../../../../features/reading-sync/use-reading-records";
 import { Component, memo, useCallback, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { ReadingDocument, StoryReader } from "@firstscene/reader-react";
 import type { AssetMap } from "@firstscene/reader-react";
 import { Button, ErrorState } from "@firstscene/ui/primitives";
@@ -16,6 +17,7 @@ import { useReadingPosition } from "./use-reading-position";
 import type { AssetProps } from "@firstscene/ui/images";
 import { StoryCoverTransition } from "../../../../components/StoryCoverTransition";
 import { saveStatus } from "../../../../features/reading-sync/reading-view";
+import { sameReadingPosition } from "../../../../lib/reading-cache";
 
 const ReaderStage = memo(StoryReader);
 
@@ -53,7 +55,12 @@ export function ReaderController({
   openingCover: AssetProps;
 }) {
   const { store, snapshot, sync, syncSnapshot } = useReaderRecords(story);
+  const router = useRouter();
   const prefs = snapshot.preferences;
+  const localAnchor = snapshot.anchors[story.id];
+  const confirmedAnchor = syncSnapshot.confirmedAnchor(story.id);
+  const hasLocalPosition =
+    localAnchor && !sameReadingPosition(localAnchor, confirmedAnchor);
   const writesPaused = syncSnapshot.paused;
   // The reader uses membership only. Keep identities stable across sync ACKs
   // that replace bookmark DTOs or their timestamps without changing the set.
@@ -76,8 +83,10 @@ export function ReaderController({
     ready: snapshot.ready,
     hydrated: syncSnapshot.hydrated,
     writesPaused,
+    initialAnchor: snapshot.initialAnchor,
     remoteInitial: syncSnapshot.initialAnchor(story.id),
-    saveAnchor: store.saveAnchor,
+    saveLocalAnchor: store.saveLocalAnchor,
+    syncAnchorOnExit: store.syncAnchorOnExit,
     settingsOpen,
   });
   const renderOpeningArtwork = useCallback(
@@ -107,10 +116,15 @@ export function ReaderController({
         saveStatus={
           snapshot.storageError
             ? "임시 저장을 사용할 수 없어요"
-            : saveStatus(syncSnapshot.status)
+            : saveStatus(
+                syncSnapshot.status === "saved" && hasLocalPosition
+                  ? "local"
+                  : syncSnapshot.status,
+              )
         }
         onBack={() => {
-          location.href = "/stories/" + story.id;
+          position.leave();
+          router.push("/stories/" + story.id);
         }}
         onSettings={() => {
           position.rememberSettingsPosition();
@@ -157,7 +171,7 @@ export function ReaderController({
             layoutAnchor={position.layoutAnchor}
             layoutRevision={position.layoutRevision}
             onLayoutRestored={position.onLayoutRestored}
-            onAnchorChange={position.onAnchorChange}
+            {...(snapshot.ready ? { positionTracking: position.tracking } : {})}
             bookmarkedBeatIds={bookmarked}
             bookmarkDisabled={!snapshot.ready || writesPaused}
             onBookmark={onBookmark}
@@ -168,6 +182,7 @@ export function ReaderController({
           nextStory={nextStory}
           local={snapshot}
           remote={syncSnapshot}
+          prepareFeedbackSession={sync.prepareFeedbackSession}
           onFeedback={sync.sendFeedback}
           onComplete={store.completeAnchor}
         />

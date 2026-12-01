@@ -1,6 +1,10 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { SYNC_KEY } from "../../apps/web/features/reading-sync/outbox";
+import {
+  dispatchReaderDeparture,
+  startReadingSession,
+} from "./reader-fixtures";
 async function record(page: import("@playwright/test").Page) {
   const r = await page.request.get("/api/v1/me");
   expect(r.status()).toBe(200);
@@ -20,9 +24,12 @@ async function backToFirst(page: import("@playwright/test").Page) {
 test("P05 completion is an explicit last CTA and a delayed acknowledgement preserves a newer reread anchor", async ({
   page,
 }) => {
+  await startReadingSession(page);
   await page.goto("/read/post-office#mail-s06-b06");
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
-  expect((await record(page)).completed).toBe(false);
+  await expect(page.locator(".fs-save-status")).toHaveText(
+    "이 기기에 임시 저장 중",
+  );
+  expect(await record(page)).toBeUndefined();
   let release!: () => void;
   await page.route("**/api/v1/progress/post-office", async (route) => {
     if (!route.request().postDataJSON().completed) {
@@ -60,7 +67,10 @@ test("P05 completion is an explicit last CTA and a delayed acknowledgement prese
     beatId: "mail-s06-b06",
   });
   release();
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  await expect(page.locator(".fs-save-status")).toHaveText(
+    "이 기기에 임시 저장 중",
+  );
+  expect((await record(page)).beatId).toBe("mail-s06-b06");
   await expect(page.locator("html")).toHaveAttribute(
     "data-completion-stamped",
     "true",
@@ -69,6 +79,7 @@ test("P05 completion is an explicit last CTA and a delayed acknowledgement prese
     "data-stamp-style",
     "postmark",
   );
+  await dispatchReaderDeparture(page, beat!);
   await expect.poll(async () => (await record(page)).beatId).toBe(beat);
   expect(await record(page)).toMatchObject({
     completed: true,
@@ -105,8 +116,11 @@ test("P05 offline completion stays temporary and reconnect confirms completion b
   page,
   context,
 }) => {
+  await startReadingSession(page);
   await page.goto("/read/post-office#mail-s06-b06");
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  await expect(page.locator(".fs-save-status")).toHaveText(
+    "이 기기에 임시 저장 중",
+  );
   await context.setOffline(true);
   await page
     .getByRole("button", { name: "이 이야기를 다 읽었어요", exact: true })
@@ -118,6 +132,7 @@ test("P05 offline completion stays temporary and reconnect confirms completion b
     path: `evidence/ui/current/p05-completion-local-${page.viewportSize()!.width}.png`,
   });
   const beat = await backToFirst(page);
+  await dispatchReaderDeparture(page, beat!);
   await context.setOffline(false);
   await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
   await expect.poll(async () => (await record(page)).beatId).toBe(beat);

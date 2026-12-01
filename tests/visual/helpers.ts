@@ -104,14 +104,22 @@ export async function settlePublicImages(page: Page) {
   await page.evaluate(() => scrollTo(0, 0));
 }
 export async function saved(page: Page) {
-  // Progress debounce is750ms. Require a stable acknowledged state so a later
-  // anchor/layout write cannot turn an online screenshot into a transient frame.
+  // The reader can have an unsent local position after other writes are acknowledged.
+  // Wait for an idle transport before capturing either saved state.
   let stableSince = 0;
   await expect
     .poll(
       async () => {
-        const text = await page.locator(".fs-save-status").textContent();
-        if (text !== "서버에 저장됨") {
+        const idle = await page.locator(".fs-save-status").evaluate((badge) => {
+          const raw = localStorage.getItem("firstscene:sync:v1");
+          return (
+            ["서버에 저장됨", "이 기기에 임시 저장 중"].includes(
+              badge.textContent ?? "",
+            ) &&
+            (!raw || JSON.parse(raw).queue.length === 0)
+          );
+        });
+        if (!idle) {
           stableSince = 0;
           return 0;
         }
@@ -120,7 +128,7 @@ export async function saved(page: Page) {
       },
       { timeout: 10000, intervals: [100] },
     )
-    .toBeGreaterThanOrEqual(800);
+    .toBeGreaterThanOrEqual(300);
 }
 export async function readerReady(page: Page) {
   await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
