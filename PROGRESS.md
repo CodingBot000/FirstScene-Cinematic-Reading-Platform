@@ -62,3 +62,7 @@
 ## 사이트 상단 메뉴 고정
 
 `codex/sticky-site-header`의 `1702268`에서 스크롤할 때 사이트 상단 메뉴를 고정했습니다. 오리지널과 고전 본문 화면은 전용 도구막대를 표시합니다. Chromium 44건과 WebKit 41건을 통과했습니다.
+
+## 뷰어 북마크 툴팁과 이탈 저장
+
+`codex/reader-exit-save`의 `d08ece2`에서 포인터 이동 시 북마크 툴팁이 닫히도록 수정했습니다. 진도는 읽는 동안 브라우저에 기록되고 뷰어를 나갈 때 서버에 전송됩니다. Chromium과 Linux WebKit에서 각각 35건의 읽기·저장 회귀를 확인했습니다. [검증](evidence/qa/reader-exit-save/index.json)

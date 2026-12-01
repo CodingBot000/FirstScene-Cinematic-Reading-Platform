@@ -19,3 +19,7 @@
 ## 사이트 상단 메뉴 고정
 
 `codex/sticky-site-header`의 기능 커밋은 `1702268`입니다. 공통 메뉴, 홈의 고정 프롤로그와 장르 탭, 오리지널·고전 읽기 화면을 검증했습니다. [작업 기록](WORK_LOG.md)
+
+## 뷰어 북마크 툴팁과 이탈 저장
+
+`codex/reader-exit-save`의 기능 커밋은 `d08ece258107faca16329b8c235f621fe2d77b08`입니다. 문단 체크포인트와 이탈 시 진도 전송은 [동기화 결정 기록](docs/adr/0002-reading-state-synchronization.md)에 있습니다. 브라우저·DB 검증은 [검증 기록](evidence/qa/reader-exit-save/index.json)에 보존했습니다. 공개 배포는 대기 상태입니다.
