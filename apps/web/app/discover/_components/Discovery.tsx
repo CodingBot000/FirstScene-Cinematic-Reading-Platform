@@ -295,7 +295,7 @@ export function Discovery({
       ) : (
         <EmptyState
           title="조건에 맞는 이야기가 없어요."
-          description="다른 제목이나 장르를 선택해 보세요."
+          description="다른 검색어를 입력하거나 필터를 바꿔 보세요."
           action={
             <button
               type="button"
