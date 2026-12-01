@@ -12,6 +12,7 @@ export type DialogProps = {
   children: ReactNode;
   trigger?: ReactNode;
   contentClassName?: string;
+  theme?: "light" | "dark";
   onCloseAutoFocus?: (event: Event) => void;
   returnFocusTo?: RefObject<HTMLElement | null>;
 };
@@ -23,6 +24,7 @@ export function Dialog({
   children,
   trigger,
   contentClassName = "",
+  theme,
   onCloseAutoFocus,
   returnFocusTo,
 }: DialogProps) {
@@ -37,6 +39,7 @@ export function Dialog({
         <D.Overlay className="fs-dialog-overlay" />
         <D.Content
           className={`fs-dialog ${contentClassName}`}
+          data-theme={theme}
           onCloseAutoFocus={(event) => {
             onCloseAutoFocus?.(event);
             if (event.defaultPrevented) return;

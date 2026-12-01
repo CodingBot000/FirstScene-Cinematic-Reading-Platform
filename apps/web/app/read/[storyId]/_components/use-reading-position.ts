@@ -8,9 +8,11 @@ import {
 } from "react";
 import type { ReadingAnchor, Story } from "@firstscene/story-schema";
 import type { ReadingPositionTracking } from "@firstscene/reader-react";
+import { readBeatFragment } from "@firstscene/reader-core";
 import { sameReadingPosition } from "../../../../lib/reading-cache";
 
 export function useReadingPosition({
+  storyId,
   scenes,
   ready,
   hydrated,
@@ -21,6 +23,7 @@ export function useReadingPosition({
   syncAnchorOnExit,
   settingsOpen,
 }: {
+  storyId: Story["id"];
   scenes: Story["scenes"];
   ready: boolean;
   hydrated: boolean;
@@ -40,9 +43,14 @@ export function useReadingPosition({
   const latest = useRef<ReadingAnchor | null>(null);
   const firstVisible = useRef<ReadingAnchor | null>(null);
   const lastDeparture = useRef<ReadingAnchor | null>(null);
+  const readerPath = "/read/" + storyId;
 
   const initialServerLayout =
-    ready && !initialAnchor && !remoteRestored && !interacted && !location.hash
+    ready &&
+    !initialAnchor &&
+    !remoteRestored &&
+    !interacted &&
+    readBeatFragment(location.hash) === undefined
       ? remoteInitial
       : null;
   const canRecord =
@@ -50,14 +58,18 @@ export function useReadingPosition({
 
   const record = useCallback(
     (anchor: ReadingAnchor, leaving = false) => {
-      if (!canRecord) return;
+      // The router can change the URL and scroll before the old reader unmounts.
+      if (!canRecord || (!leaving && location.pathname !== readerPath)) return;
       const savedPosition = initialAnchor ?? remoteInitial;
       const first = firstVisible.current;
       const firstBeatIsStartingPosition = savedPosition
         ? savedPosition.beatId === first?.beatId
         : first?.furthestOrdinal === 0;
       const visibleStart =
-        !location.hash && firstBeatIsStartingPosition ? first : savedPosition;
+        readBeatFragment(location.hash) === undefined &&
+        firstBeatIsStartingPosition
+          ? first
+          : savedPosition;
       const before = lastDeparture.current ?? visibleStart;
       const retainedLocalPosition =
         leaving &&
@@ -80,6 +92,7 @@ export function useReadingPosition({
     },
     [
       canRecord,
+      readerPath,
       initialAnchor,
       remoteInitial,
       saveLocalAnchor,
@@ -89,22 +102,24 @@ export function useReadingPosition({
 
   const onCheckpoint: ReadingPositionTracking["onCheckpoint"] = useCallback(
     (anchor, reason) => {
+      if (location.pathname !== readerPath) return;
       firstVisible.current ??= anchor;
       if (reason === "beat")
         setSceneIndex(scenes.findIndex((scene) => scene.id === anchor.sceneId));
       record(anchor, reason === "pagehide");
     },
-    [record, scenes],
+    [readerPath, record, scenes],
   );
   const tracking = useMemo(
     () => ({
       onPosition(anchor: ReadingAnchor) {
+        if (location.pathname !== readerPath) return;
         latest.current = anchor;
         firstVisible.current ??= anchor;
       },
       onCheckpoint,
     }),
-    [onCheckpoint],
+    [onCheckpoint, readerPath],
   );
 
   useEffect(() => {
@@ -164,6 +179,9 @@ export function useReadingPosition({
     tracking,
     leave,
     onLayoutRestored,
+    currentBeatId() {
+      return latest.current?.beatId;
+    },
     rememberSettingsPosition() {
       settingsTarget.current = latest.current;
       setLayoutAnchor(latest.current);

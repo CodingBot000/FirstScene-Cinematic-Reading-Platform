@@ -12,6 +12,8 @@ Since 2026-12-01, the web reader checkpoints the visible position locally when t
 
 The web reader restores the browser's position first. A cache-free cookie visit restores its first server anchor if the reader has not navigated. Explicit URL anchors and user scroll take priority. The library uses the local position and preserves the greater observed progress and completion flag. Server progress records the latest position sent on departure and preserves its previous maximum. Browser termination that omits pagehide can leave the last local checkpoint as the recovery point.
 
+The reader's skip link moves focus to the current paragraph with its scroll position preserved. The structural `#main` fallback also works in the rendered HTML before JavaScript runs. Loose scroll and layout callbacks stop contributing positions when the current pathname leaves the reader, so a destination's automatic scroll cannot replace the last reading position. Departure still flushes the most recent position accepted while the reader route was active.
+
 Outbox retries use a 1/2/4/8/16/30-second backoff with up to 250 ms of jitter and honor Retry-After. The automatic store pauses offline and stops when the session or content changes or a conflict repeats.
 
 Deletion writes a non-secret reset marker before acquiring the session lock, stops retries and ignores old generations. On server failure it does not claim deletion and leaves data for retry. On success it removes cache/outbox and the server expires the cookie/cascades rows. Other tabs see the marker and stop. The marker contains no record or token and is retained solely to suppress stale work. A subsequent explicit route visit can start new reading; a deleted settings screen disables editing until navigation.

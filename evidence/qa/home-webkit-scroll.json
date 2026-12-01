@@ -45,5 +45,13 @@
     },
     "dockerSmokePassed": 13,
     "summarySha256": "0b9e641992ea0cf6332e7bcad54522d0d1b3a12c9aa9d8f8940446a0f828e124"
+  },
+  "integration": {
+    "baseMain": "1d0c35b92dbcbe013d1ba4eb6f6404d4f5a659e9",
+    "supersedingPullRequest": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/45",
+    "supersedingPullRequestCI": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46718523652",
+    "currentHomeBehavior": "Five representative upcoming stories with legacy fragments on their headings.",
+    "oldChapterTabsRetired": true,
+    "applicationDiffAgainstBaseMain": false
   }
 }

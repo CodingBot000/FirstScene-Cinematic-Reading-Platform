@@ -189,7 +189,7 @@ test("WebGL2 unavailable leaves the ordinary covers, reader links and scroll con
     { timeout: 12000 },
   );
   await expect(
-    root.getByRole("link", { name: /첫 장면 바로 읽기/ }),
+    root.getByRole("link", { name: "빛을 접어 보내는 우체국 읽기" }),
   ).toHaveAttribute("href", "/read/post-office");
   await expect(root.locator(".cinematic-scene")).toHaveCount(3);
 });
@@ -216,6 +216,7 @@ test("catalog state changes preserve titles, links and accessibility with Flip e
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/discover");
   await expect(page.locator("[data-flip-id]")).toHaveCount(56);
+  await page.getByRole("radio", { name: /공개 예정 34/ }).check();
   await page.getByRole("radio", { name: "미스터리 · 도시" }).check();
   await expect(page.locator("[data-flip-id]")).toHaveCount(7);
   await expect(page.getByRole("status")).toContainText("7편의 이야기");
@@ -240,9 +241,10 @@ test("Flip cleanup restores responsive grid when viewport or motion settings cha
   await page.goto("/discover");
 
   // The plugin is lazy. Exercise a real filter after the import has settled.
+  await page.getByRole("radio", { name: /공개 예정 34/ }).check();
   await page.getByRole("radio", { name: "미스터리 · 도시" }).check();
   await expect(page.locator("[data-flip-id]")).toHaveCount(7);
-  await page.getByRole("radio", { name: "모든 장르" }).check();
+  await page.getByRole("radio", { name: /전체 56/ }).check();
 
   // Resize while the cards are still returning to their original positions.
   await page.setViewportSize({ width: 390, height: 844 });
@@ -269,6 +271,7 @@ test("Flip cleanup restores responsive grid when viewport or motion settings cha
   // Turning on reduced motion also must leave readable CSS-grid items.
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.getByRole("radio", { name: /공개 예정 34/ }).check();
   await page.getByRole("radio", { name: "미스터리 · 도시" }).check();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect

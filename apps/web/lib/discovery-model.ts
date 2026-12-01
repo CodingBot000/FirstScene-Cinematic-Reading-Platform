@@ -21,18 +21,22 @@ export function canonicalFilters(
 ): DiscoveryFilters {
   const mood =
     value.mood === "calm" || value.mood === "mystery" ? value.mood : "all";
-  const status =
-    value.status === "ready" || value.status === "coming"
-      ? value.status
-      : "all";
   const genre =
     previewShelves.find((shelf) => shelf.id === value.genre)?.id ?? "all";
+  // Older genre links omit status and lead exclusively to upcoming work.
+  const status =
+    value.status === "ready" ||
+    value.status === "coming" ||
+    value.status === "all"
+      ? value.status
+      : genre === "all"
+        ? "all"
+        : "coming";
   return {
     q: (value.q ?? "").normalize("NFC").slice(0, 80),
     mood,
     status,
-    // Genre shelves are previews only. A ready-only URL cannot keep one selected.
-    genre: status === "ready" ? "all" : genre,
+    genre: status === "coming" ? genre : "all",
   };
 }
 
@@ -73,22 +77,13 @@ export function selectAvailability(
   filters: DiscoveryFilters,
   status: Availability,
 ): DiscoveryFilters {
-  return canonicalFilters({
-    ...filters,
-    status,
-    genre: status === "ready" ? "all" : filters.genre,
-  });
+  return canonicalFilters({ ...filters, status });
 }
 export function selectGenre(
   filters: DiscoveryFilters,
   genre: string,
 ): DiscoveryFilters {
-  return canonicalFilters({
-    ...filters,
-    genre,
-    status:
-      filters.status === "ready" && genre !== "all" ? "coming" : filters.status,
-  });
+  return canonicalFilters({ ...filters, genre });
 }
 
 export function filterDiscovery(
@@ -100,7 +95,7 @@ export function filterDiscovery(
   filters: DiscoveryFilters,
 ) {
   const { q, mood, genre, status } = canonicalFilters(filters);
-  const phrase = normalize(q);
+  const phrase = normalize(q.trim());
   const ready =
     status === "coming"
       ? []
@@ -110,15 +105,13 @@ export function filterDiscovery(
               [card.title, card.summary, ...card.tags].join(" "),
             ).includes(phrase) &&
             (mood === "all" ||
-              card.tags.includes(mood === "calm" ? "잔잔함" : "미스터리")) &&
-            genre === "all",
+              card.tags.includes(mood === "calm" ? "잔잔함" : "미스터리")),
         );
   const classics =
     status === "coming"
       ? []
       : catalog.classics.filter(
           (story) =>
-            genre === "all" &&
             mood === "all" &&
             normalize(
               [story.title, story.author, story.summary, "고전"].join(" "),

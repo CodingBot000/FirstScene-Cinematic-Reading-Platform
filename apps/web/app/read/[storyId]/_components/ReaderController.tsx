@@ -16,8 +16,7 @@ import { ReaderSettingsDialog } from "./ReaderSettingsDialog";
 import { useReadingPosition } from "./use-reading-position";
 import type { AssetProps } from "@firstscene/ui/images";
 import { StoryCoverTransition } from "../../../../components/StoryCoverTransition";
-import { saveStatus } from "../../../../features/reading-sync/reading-view";
-import { sameReadingPosition } from "../../../../lib/reading-cache";
+import { readerSaveStatus } from "../../../../features/reading-sync/reading-view";
 
 const ReaderStage = memo(StoryReader);
 
@@ -59,8 +58,6 @@ export function ReaderController({
   const prefs = snapshot.preferences;
   const localAnchor = snapshot.anchors[story.id];
   const confirmedAnchor = syncSnapshot.confirmedAnchor(story.id);
-  const hasLocalPosition =
-    localAnchor && !sameReadingPosition(localAnchor, confirmedAnchor);
   const writesPaused = syncSnapshot.paused;
   // The reader uses membership only. Keep identities stable across sync ACKs
   // that replace bookmark DTOs or their timestamps without changing the set.
@@ -75,10 +72,12 @@ export function ReaderController({
   );
   const [dialog, setDialog] = useState<"settings" | "toc" | null>(null);
   const tocDestination = useRef<string | null>(null);
+  const main = useRef<HTMLElement>(null);
   const settingsButton = useRef<HTMLButtonElement>(null);
   const tocButton = useRef<HTMLButtonElement>(null);
   const settingsOpen = dialog === "settings";
   const position = useReadingPosition({
+    storyId: story.id,
     scenes: story.scenes,
     ready: snapshot.ready,
     hydrated: syncSnapshot.hydrated,
@@ -106,7 +105,24 @@ export function ReaderController({
     [sync, story.id, story.version, bookmarked],
   );
   return (
-    <ReaderFrame theme={prefs.theme} ready={snapshot.ready}>
+    <ReaderFrame
+      theme={prefs.theme}
+      ready={snapshot.ready}
+      onSkipToContent={(event) => {
+        if (
+          !main.current ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        )
+          return;
+        event.preventDefault();
+        const beatId = position.currentBeatId();
+        const beat = beatId ? document.getElementById(beatId) : null;
+        (beat ?? main.current).focus({ preventScroll: true });
+      }}
+    >
       <ReadingToolbar
         settingsButtonRef={settingsButton}
         tocButtonRef={tocButton}
@@ -114,12 +130,12 @@ export function ReaderController({
         sceneIndex={position.sceneIndex + 1}
         sceneCount={story.scenes.length}
         saveStatus={
-          snapshot.storageError
+          snapshot.storageError || syncSnapshot.storageError
             ? "임시 저장을 사용할 수 없어요"
-            : saveStatus(
-                syncSnapshot.status === "saved" && hasLocalPosition
-                  ? "local"
-                  : syncSnapshot.status,
+            : readerSaveStatus(
+                syncSnapshot.status,
+                localAnchor,
+                confirmedAnchor,
               )
         }
         onBack={() => {
@@ -135,7 +151,7 @@ export function ReaderController({
           setDialog("toc");
         }}
       />
-      <main id="main">
+      <main id="main" ref={main} tabIndex={-1}>
         {snapshot.notice ? (
           <p className="reader-notice">{snapshot.notice}</p>
         ) : null}
@@ -216,6 +232,7 @@ export function ReaderController({
         ) : null}
       </ReaderSettingsDialog>
       <Dialog
+        theme={prefs.theme}
         returnFocusTo={tocButton}
         open={dialog === "toc"}
         onOpenChange={(open) => setDialog(open ? "toc" : null)}

@@ -43,6 +43,7 @@ export function ReadingDocument({
                 data-beat={beat.id}
                 data-effect={enhanced ? beat.effect : undefined}
                 className="fs-type-reading"
+                tabIndex={enhanced ? -1 : undefined}
               >
                 {beat.text}
               </p>

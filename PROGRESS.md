@@ -1,8 +1,8 @@
 # PROGRESS
 
 - 제품 상태: **IN_PROGRESS**
-- 제품 작업 완료: **30 / 34**
-- local gate: 30 / 31; public gate: 0 / 3
+- 제품 작업 완료: **32 / 36**
+- local gate: 32 / 33; public gate: 0 / 3
 - 현재: 없음
 - 다음 실행 가능: 
 - 실제 제품 QA·생성 이미지·DB·배포의 완료는 각 작업 증거로만 확인한다.
@@ -38,6 +38,8 @@
 | P07-T01 전체 자동 회귀와 결함 수집 | DONE |
 | P07-T02 전 화면·12씬 실제 시각 검수 | DONE |
 | P07-T03 결함 자동 보완·회귀 재검증 | DONE |
+| P07-T04 읽기 위치 보존과 탐색·독서 UI 수정 | DONE |
+| P07-T05 홈 예정작 대표 5편과 기존 장르 주소 | DONE |
 | P08-T01 제품 README·사례 연구·운영 가이드 | DONE |
 | P08-T02 제품 QA 증거·출시 조건 인계 | DONE |
 | P09-T01 외부 배포 환경·권한·비용 확인 | BLOCKED_EXTERNAL |
@@ -88,6 +90,14 @@
 
 공개 `99c6371`에서 세 필터의 기본값 복귀 중 카드가 검색창을 가리는 현상을 재현했습니다. 로컬 `be04581`의 관련 브라우저 검사 54건이 통과했습니다. 운영 배포를 마쳤고 공개 탐색의 기본값 복귀 36회와 1,765프레임에서 카드 겹침이 없었습니다. [운영 검증](evidence/deploy/discover-filter-card-motion.json) [검증 기록](evidence/qa/discover-filter-card-motion.json)
 
-## 모바일 홈 WebKit 장르 이동
+## UI·UX 수정 — 2026-12-02
 
-`63b5ee6`에서 장르 이동의 스크롤 목표 위치를 보정했습니다. Linux WebKit 모바일 시나리오 8회와 두 브라우저의 홈 회귀 검증이 통과했습니다. 수정 브랜치의 전체 GitHub Actions 19개 검사 그룹과 Docker 스모크 13건이 통과했습니다. [재현과 검증](evidence/qa/home-webkit-scroll.json)
+본문 바로가기·읽기 위치, 탐색·검색, 홈 오프닝, 읽기 도구, 완독과 고전 안내를 소스 `9f092b3`에서 확인했습니다. 홈 예정작 변경은 보류했습니다. [검증 기록](evidence/qa/ux-remediation/index.json)
+
+## 홈 예정작 대표작 배치 — 2026-12-02
+
+홈에 장르별 1편씩 소개하고 전체 보기에서 34편을 열도록 연결했습니다. 기존 주소의 제목 노출과 키보드 초점을 포함해 Linux WebKit 전체 109건과 Chromium 대상 36건을 확인했습니다. [검증 기록](evidence/qa/home-upcoming/index.json)
+
+## 모바일 홈 WebKit 장르 이동 기록
+
+이전 홈의 Linux WebKit 장르 이동을 `63b5ee6`에서 보완했습니다. 해당 소스의 전체 CI 19개 그룹과 Docker 스모크 13건이 통과했습니다. PR #45에서 홈이 대표 예정작 목록으로 개편되면서 기존 장르 탭이 제거됐습니다. 통합 브랜치는 현재 홈과 기존 장르 주소를 보존합니다. [재현 및 검증](evidence/qa/home-webkit-scroll.json)

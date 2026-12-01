@@ -220,6 +220,15 @@ test("P03 QA-R06 explicit hash beats saved anchor; unknown/malformed hash is neu
   page,
 }) => {
   await seed(page, "plain", saved);
+  await page.goto("/read/post-office#main");
+  await ready(page);
+  await expect(page.locator(".fs-reader")).toHaveAttribute(
+    "data-active-beat",
+    saved.beatId,
+  );
+  await expect(
+    page.getByText("이 문장 위치를 찾지 못해 첫 장면을 표시해요."),
+  ).toHaveCount(0);
   await page.goto("/read/post-office#mail-s04-b03");
   await ready(page);
   await expect(page.locator(".fs-reader")).toHaveAttribute(
@@ -237,6 +246,99 @@ test("P03 QA-R06 explicit hash beats saved anchor; unknown/malformed hash is neu
     "data-active-scene",
     "mail-s01",
   );
+});
+
+test.describe("reader without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the skip link moves keyboard focus to the rendered main landmark", async ({
+    page,
+  }) => {
+    await page.goto("/read/post-office");
+    const skip = page.getByRole("link", { name: "본문 바로가기" });
+    await skip.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#main$/);
+    await expect(page.getByRole("main")).toBeFocused();
+    await expect(
+      page.getByRole("main").getByRole("heading", { level: 1 }),
+    ).toHaveText("빛을 접어 보내는 우체국");
+  });
+});
+
+test("reader dialogs stay in the selected reading theme and return focus", async ({
+  page,
+}) => {
+  await seed(page);
+  await page.goto("/read/post-office");
+  await ready(page);
+  const settings = page.getByRole("button", { name: "설정", exact: true });
+  const toc = page.getByRole("button", { name: "목차", exact: true });
+  const dialog = page.getByRole("dialog");
+  await toc.click();
+  await expect(dialog).toHaveAttribute("data-theme", "dark");
+  const darkBackground = await dialog.evaluate(
+    (element) => getComputedStyle(element).backgroundColor,
+  );
+  await page.keyboard.press("Escape");
+  await expect(toc).toBeFocused();
+  await settings.click();
+  await expect(dialog).toHaveCSS("background-color", darkBackground);
+  await dialog.getByRole("radio", { name: "밝게", exact: true }).check();
+  await expect(dialog).toHaveAttribute("data-theme", "light");
+  await expect(dialog).not.toHaveCSS("background-color", darkBackground);
+  await expect(page.locator(".reader-page")).toHaveAttribute(
+    "data-theme",
+    "light",
+  );
+  await dialog.getByRole("button", { name: "닫기", exact: true }).click();
+  await expect(settings).toBeFocused();
+  await toc.click();
+  await expect(dialog).toHaveAttribute("data-theme", "light");
+  await dialog.getByRole("link", { name: /사라진 주소/ }).click();
+  await expect(
+    page.getByRole("heading", { name: /사라진 주소/ }),
+  ).toBeFocused();
+});
+
+test("sentence bookmark targets sit beside text in narrow and wide layouts", async ({
+  page,
+}) => {
+  await seed(page);
+  await page.goto("/read/post-office");
+  await ready(page);
+  for (const font of [18, 24]) {
+    await page.getByRole("button", { name: "설정", exact: true }).click();
+    await page.getByRole("radio", { name: font + "px", exact: true }).check();
+    await page.keyboard.press("Escape");
+    for (const width of [320, 390, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      const paragraph = page.locator("#mail-s01-b04");
+      const bookmark = paragraph
+        .locator("..")
+        .getByRole("button", { name: "이 문장 저장" });
+      await expect(paragraph).toHaveCSS("font-size", font + "px");
+      const dimensions = await paragraph.evaluate((element) => {
+        const text = element.getBoundingClientRect();
+        const control = element
+          .parentElement!.querySelector("button")!
+          .getBoundingClientRect();
+        return {
+          xOverlap: text.right - control.left,
+          yOffset: Math.abs(text.top - control.top),
+          fits:
+            control.right <= innerWidth &&
+            document.documentElement.scrollWidth <= innerWidth,
+        };
+      });
+      expect(dimensions.xOverlap).toBeLessThanOrEqual(0);
+      expect(dimensions.yOffset).toBeLessThan(2);
+      expect(dimensions.fits).toBe(true);
+      const size = await bookmark.boundingBox();
+      expect(size?.width).toBeGreaterThanOrEqual(44);
+      expect(size?.height).toBeGreaterThanOrEqual(44);
+    }
+  }
 });
 test("P03 QA-R07 trusted user scroll wins over delayed font-ready restoration", async ({
   page,
@@ -319,9 +421,7 @@ test("P03 plain entry requests zero actual GSAP-containing chunks", async ({
   await page.goto("/read/post-office");
   await ready(page);
   await jump(page, "mail-s04-b04");
-  await expect(page.locator(".fs-save-status")).toHaveText(
-    "이 기기에 임시 저장 중",
-  );
+  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
   expect(requested).toEqual([]);
   await expect(page.locator(".fs-reader-stage")).toHaveCount(0);
   await expect(page.locator(".fs-effect-clone")).toHaveCount(0);

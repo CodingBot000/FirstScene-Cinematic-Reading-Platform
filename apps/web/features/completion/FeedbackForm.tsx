@@ -6,19 +6,24 @@ import type {
   FeedbackSendResult,
   ReadingView,
 } from "../reading-sync/reading-view";
-const options = [
+
+const comfortable = ["comfortable", "편안하게 읽었어요"] as const;
+const plainOptions = [comfortable] as const;
+const cinematicOptions = [
   ["helpful", "연출이 몰입에 도움이 됐어요"],
-  ["comfortable", "편안하게 읽었어요"],
+  comfortable,
   ["distracting", "연출이 읽기를 방해했어요"],
   ["too_fast", "글자 연출이 너무 빨랐어요"],
 ] as const;
 export function FeedbackForm({
   storyId,
+  cinematic,
   remote,
   onSubmit,
   prepareSession,
 }: {
   storyId: string;
+  cinematic: boolean;
   remote: Pick<ReadingView, "status" | "paused" | "hydrated" | "epoch">;
   prepareSession: () => Promise<string | null>;
   onSubmit: (
@@ -46,6 +51,11 @@ export function FeedbackForm({
   const unavailable =
     remote.paused || !remote.hydrated || remote.status === "expired";
   const retrying = result?.status === "retryable";
+  const visibleOptions = cinematic ? cinematicOptions : plainOptions;
+  const submissionChoice =
+    retrying || visibleOptions.some(([code]) => code === choice)
+      ? choice
+      : null;
   const message = remote.paused
     ? "기록 삭제 상태를 확인하는 동안 평가는 보내지 않아요."
     : offline
@@ -57,7 +67,13 @@ export function FeedbackForm({
             ? "저장 상태를 확인한 뒤 평가할 수 있어요."
             : "선택한 항목만 저장해요. 자유 입력이나 개인정보는 받지 않아요."));
   async function send() {
-    if (inFlight.current || unavailable || offline || cooling || !choice)
+    if (
+      inFlight.current ||
+      unavailable ||
+      offline ||
+      cooling ||
+      !submissionChoice
+    )
       return;
     inFlight.current = true;
     setBusy(true);
@@ -73,7 +89,11 @@ export function FeedbackForm({
         return;
       }
       const current = attempt.current ?? {
-        input: { storyId, code: choice, operationId: crypto.randomUUID() },
+        input: {
+          storyId,
+          code: submissionChoice,
+          operationId: crypto.randomUUID(),
+        },
         epoch,
       };
       attempt.current = current;
@@ -100,11 +120,7 @@ export function FeedbackForm({
     }
   }
   return (
-    <section
-      className="reader-feedback"
-      aria-labelledby={"feedback-title-" + storyId}
-    >
-      <h3 id={"feedback-title-" + storyId}>이번 읽기는 어땠나요?</h3>
+    <>
       <p className="reading-note">
         이 브라우저에서 작품별 하루 5회 · 한국 시간 자정에 초기화돼요.
       </p>
@@ -112,8 +128,8 @@ export function FeedbackForm({
         className="feedback-options"
         disabled={busy || unavailable || retrying || cooling}
       >
-        <legend className="fs-sr-only">연출에 대한 평가 항목</legend>
-        {options.map(([code, label]) => (
+        <legend className="fs-sr-only">읽기 평가 항목</legend>
+        {visibleOptions.map(([code, label]) => (
           <label key={code}>
             <input
               type="radio"
@@ -131,7 +147,9 @@ export function FeedbackForm({
       </fieldset>
       <Button
         variant="secondary"
-        disabled={busy || unavailable || offline || cooling || !choice}
+        disabled={
+          busy || unavailable || offline || cooling || !submissionChoice
+        }
         aria-busy={busy}
         onClick={() => {
           void send();
@@ -146,6 +164,6 @@ export function FeedbackForm({
       <p className="reading-note" role="status">
         {message}
       </p>
-    </section>
+    </>
   );
 }

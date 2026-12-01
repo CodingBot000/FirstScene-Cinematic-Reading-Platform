@@ -30,7 +30,7 @@ test("P03 QA-U02 title/mood search, accurate empty state and reset preserve real
   page,
 }) => {
   await page.goto("/discover");
-  const search = page.getByLabel("작품 제목 검색");
+  const search = page.getByRole("searchbox");
   await search.fill("존재하지않는이야기");
   await expect(page.getByRole("status")).toHaveText("0편의 이야기");
   await expect(search).toBeFocused();

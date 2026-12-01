@@ -26,9 +26,7 @@ test("P05 completion is an explicit last CTA and a delayed acknowledgement prese
 }) => {
   await startReadingSession(page);
   await page.goto("/read/post-office#mail-s06-b06");
-  await expect(page.locator(".fs-save-status")).toHaveText(
-    "이 기기에 임시 저장 중",
-  );
+  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
   expect(await record(page)).toBeUndefined();
   let release!: () => void;
   await page.route("**/api/v1/progress/post-office", async (route) => {
@@ -67,9 +65,7 @@ test("P05 completion is an explicit last CTA and a delayed acknowledgement prese
     beatId: "mail-s06-b06",
   });
   release();
-  await expect(page.locator(".fs-save-status")).toHaveText(
-    "이 기기에 임시 저장 중",
-  );
+  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
   expect((await record(page)).beatId).toBe("mail-s06-b06");
   await expect(page.locator("html")).toHaveAttribute(
     "data-completion-stamped",
@@ -118,9 +114,7 @@ test("P05 offline completion stays temporary and reconnect confirms completion b
 }) => {
   await startReadingSession(page);
   await page.goto("/read/post-office#mail-s06-b06");
-  await expect(page.locator(".fs-save-status")).toHaveText(
-    "이 기기에 임시 저장 중",
-  );
+  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
   await context.setOffline(true);
   await page
     .getByRole("button", { name: "이 이야기를 다 읽었어요", exact: true })

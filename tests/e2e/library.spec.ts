@@ -204,16 +204,20 @@ test("P05 offline bookmark desired state persists until reconnect and then appea
 }) => {
   await startReadingSession(page);
   await page.goto("/read/post-office");
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  await expect(page.locator(".reader-page")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
+  );
+  await expect(page.locator(".fs-save-status")).toHaveCount(0);
   await context.setOffline(true);
   const button = page
     .locator("#mail-s01-b02")
     .locator("..")
     .getByRole("button", { name: "이 문장 저장", exact: true });
   await button.click();
-  await expect(
-    page.getByText("오프라인 · 임시 저장 중", { exact: true }),
-  ).toBeVisible();
+  await expect(page.locator(".fs-save-status")).toHaveText(
+    /^오프라인(?: · 이 기기에 기록됨)?$/,
+  );
   await context.setOffline(false);
   await expect.poll(async () => (await current(page)).bookmarks.length).toBe(1);
   await page.goto("/library");
@@ -249,9 +253,7 @@ test("P05 quota64 rejects a65th UI item with recovery after desired-state deleti
     ).toBe(200);
   const next = targets[64]!;
   await page.goto(`/read/${next.storyId}#${next.target}`);
-  await expect(page.locator(".fs-save-status")).toHaveText(
-    "이 기기에 임시 저장 중",
-  );
+  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
   const button = page
     .locator("#" + next.target)
     .locator("..")
@@ -280,9 +282,7 @@ test("P05 library keeps local state during a controlled HTTP503 fault and expose
 }) => {
   await startReadingSession(page);
   await page.goto("/read/post-office#mail-s02-b02");
-  await expect(page.locator(".fs-save-status")).toHaveText(
-    "이 기기에 임시 저장 중",
-  );
+  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
   await expect(page.locator(".fs-reader")).toHaveAttribute(
     "data-active-beat",
     "mail-s02-b02",

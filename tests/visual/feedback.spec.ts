@@ -9,7 +9,7 @@ test("feedback initial,accepted,offline and Korean-midnight limit states remain 
   await page.goto("/read/post-office#mail-s06-b06");
   await readerReady(page);
   const form = page.locator(".reader-feedback");
-  await form.scrollIntoViewIfNeeded();
+  await form.getByText("읽기 평가 남기기", { exact: true }).click();
   await saved(page);
   await capture(page, "reader-feedback", "cinematic", "initial");
   await form.getByRole("radio", { name: "편안하게 읽었어요" }).check();

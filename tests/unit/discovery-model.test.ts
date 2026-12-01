@@ -84,14 +84,29 @@ describe("discovery model and state boundaries", () => {
     ).toEqual(canonicalFilters({}));
     expect(parseDiscoveryParams({ q: ["", "제목"] }).q).toBe("");
   });
-  it("changes filter choices without silently hiding every readable story", () => {
-    let filters = canonicalFilters({ status: "ready" });
-    filters = selectGenre(filters, "city");
-    expect(filters).toMatchObject({ status: "coming", genre: "city" });
-    expect(filterDiscovery(catalog, filters).coming).toHaveLength(7);
-    filters = selectAvailability(filters, "ready");
-    expect(filters.genre).toBe("all");
-    expect(filterDiscovery(catalog, filters).ready).toHaveLength(2);
+  it("keeps genres within upcoming works without changing an explicit availability choice", () => {
+    const readable = selectGenre(canonicalFilters({ status: "ready" }), "city");
+    expect(readable).toMatchObject({ status: "ready", genre: "all" });
+    expect(filterDiscovery(catalog, readable).count).toBe(22);
+
+    const upcoming = selectGenre(
+      selectAvailability(readable, "coming"),
+      "city",
+    );
+    expect(serializeDiscoverySearch(upcoming)).toBe(
+      "?status=coming&genre=city",
+    );
+    expect(filterDiscovery(catalog, upcoming).coming).toHaveLength(7);
+    expect(
+      filterDiscovery(catalog, selectAvailability(upcoming, "all")).count,
+    ).toBe(56);
+
+    expect(parseDiscoverySearch("?genre=city")).toEqual(upcoming);
+    expect(parseDiscoverySearch("?status=coming&genre=city")).toEqual(upcoming);
+    expect(parseDiscoverySearch("?status=ready&genre=city")).toEqual(readable);
+    expect(parseDiscoverySearch("?status=all&genre=city")).toEqual(
+      canonicalFilters({}),
+    );
   });
   it("filters Korean text and mood with no availability misrepresentation", () => {
     const mystery = filterDiscovery(
@@ -105,5 +120,15 @@ describe("discovery model and state boundaries", () => {
       canonicalFilters({ q: "찾을수없는제목" }),
     );
     expect(none.count).toBe(0);
+  });
+
+  it("matches titles, authors and original tags with surrounding spaces", () => {
+    const find = (q: string) =>
+      filterDiscovery(catalog, canonicalFilters({ q }));
+    expect(find(" 동백꽃 ").classics.map(({ id }) => id)).toEqual([
+      "classic-camellias",
+    ]);
+    expect(find("김유정").classics.length).toBeGreaterThan(1);
+    expect(find("판타지").ready.map(({ id }) => id)).toContain("post-office");
   });
 });
