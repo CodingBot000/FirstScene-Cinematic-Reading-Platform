@@ -13,7 +13,7 @@ it("refuses local readiness when a required decision/task is pending and preserv
   state.tasks.find((task: { id: string }) => task.id === "P04-T04").status =
     "PENDING";
   expect(() => assertDeclaredReadiness(state)).toThrow(/ALL_LOCAL_DONE/);
-  expect(assertDeclaredReadiness(actual).localTotal).toBe(31);
+  expect(assertDeclaredReadiness(actual).localTotal).toBe(32);
 });
 it("refuses public readiness despite all local tasks completing while provider access is blocked", () => {
   const state = structuredClone(actual);
