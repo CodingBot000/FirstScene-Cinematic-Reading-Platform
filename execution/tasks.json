@@ -1233,6 +1233,44 @@
       "actorType": "agent"
     },
     {
+      "id": "P07-T05",
+      "phase": "P07",
+      "title": "홈 예정작 대표 5편과 기존 장르 주소",
+      "dependencies": [
+        "P07-T04"
+      ],
+      "outputs": [
+        "apps/web/components",
+        "tests/e2e",
+        "evidence/qa/home-upcoming"
+      ],
+      "commandIds": [
+        "CMD-E2E",
+        "CMD-A11Y"
+      ],
+      "acceptance": [
+        "홈에 다섯 장르의 첫 작품만 소개하고 전체 보기로 탐색의 예정작 34편을 연다.",
+        "준비된 다섯 장르 주소와 예정작 섹션 주소가 해당 제목을 가리키고 JS 없이도 링크가 작동한다.",
+        "390px 모바일 WebKit에서 고정 헤더가 대상 제목을 가리지 않으며 키보드 초점과 장르 탐색 링크를 검증한다."
+      ],
+      "requirementIds": [
+        "R01",
+        "R12",
+        "R13"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "IN_PROGRESS",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [],
+      "commit": null,
+      "startedAt": "2026-12-01T18:23:24.240Z",
+      "updatedAt": "2026-12-01T18:23:24.240Z",
+      "branch": "codex/ux-remediation",
+      "actorType": "agent"
+    },
+    {
       "id": "P08-T01",
       "phase": "P08",
       "title": "제품 README·사례 연구·운영 가이드",
