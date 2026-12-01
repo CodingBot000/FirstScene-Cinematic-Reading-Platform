@@ -68,3 +68,7 @@
 ## 탐색 집계 문구 정리
 
 `codex/simplify-discovery-summary`의 `3b03315`에서 탐색 결과의 화면용 집계 문구를 제거했습니다. 스크린리더용 결과 수와 필터 사용을 Chromium과 WebKit에서 각 29건 검증했습니다.
+
+## 공개 화면 문구와 예정작 모달 정리
+
+`codex/remove-redundant-site-copy`의 `f488d7a`에서 요청한 설명 문구와 ‘이야기 탐색’ 링크를 제거하고 예정작 모달의 닫기 버튼을 오른쪽 아래에 배치했습니다. Chromium과 WebKit 테스트가 각 46건 통과했습니다.
