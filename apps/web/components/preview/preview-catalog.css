@@ -135,7 +135,7 @@
 
 /* The interlude stays readable without scripts; the mask is GSAP-only. */
 .home-editorial {
-  background: linear-gradient(135deg,rgba(220,209,190,.24),rgba(232,227,215,.10) 55%,rgba(192,204,203,.18));
+  background: var(--fs-background);
   border-radius: 10px;
   border-bottom: 1px solid #b8b3a9;
   overflow: hidden;

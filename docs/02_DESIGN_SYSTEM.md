@@ -1,16 +1,16 @@
 # 02. Design System · Typography · Components
 
 ## 1. 시각 방향: 책의 여백과 영화의 장면
-범용 SaaS 대시보드나 과도한 네온 UI를 만들지 않는다. 홈은 따뜻한 종이색 바탕·큰 명조 제목·넓은 여백과 작품별 아트워크를 사용한다. 리더는 어두운 주변 배경과 **불투명 읽기 면**을 분리한다. 작품 mood가 바뀌어도 본문 가독성은 안정적이다. 장식은 1px 규칙선, 작은 챕터 번호, 절제된 색상으로 통일한다.
+범용 SaaS 대시보드나 과도한 네온 UI를 만들지 않는다. 홈은 흰색 바탕·큰 명조 제목·넓은 여백과 작품별 아트워크를 사용한다. 리더는 어두운 주변 배경과 **불투명 읽기 면**을 분리한다. 작품 mood가 바뀌어도 본문 가독성은 안정적이다. 장식은 1px 규칙선, 작은 챕터 번호, 절제된 색상으로 통일한다.
 
 시각 디자인 대안을 설명만 하고 멈추지 않는다. P01에서 홈/리더 2개 레이아웃을 구현 가능한 내부 와이어로 비교해 **비대칭 표지+편집형 텍스트 홈, 좌측/상단 장면+우측/하단 본문 리더**를 선택한 근거를 남긴다. 사용자 선택 대기 없이 P03에서 실제 화면 검수로 보완한다.
 
 ## 2. 토큰 계층
 `design/tokens.json`이 source of truth다. primitive → semantic → component 토큰을 생성한다. 패키지 `@firstscene/tokens`는 CSS custom properties, TypeScript readonly map, JSON을 export하며 React/Next를 import하지 않는다. story ID와 제품 문구는 토큰에 넣지 않는다. 다크/라이트/reader tone은 semantic map으로 처리한다.
 
-- 색상: paper `#F5F1E8`, ink `#242522`, secondary `#5B5E57`, accent `#8B3F2F`, dark surface `#171C20`, dark text `#F4F0E8`.
+- 색상: paper `#FFFFFF`, ink `#242522`, secondary `#5B5E57`, accent `#8B3F2F`, dark surface `#171C20`, dark text `#F4F0E8`.
 - mood 주변 배경: calm `#16262B`, memory `#3C3029`, tension `#1C2037`, climax `#34212E`, relief `#24372D`.
-- reading surface는 dark `#171C20` 또는 light `#F5F1E8`. 이미지 위 투명 글상자를 본문 기본값으로 쓰지 않는다.
+- reading surface는 dark `#171C20` 또는 light `#FFFFFF`. 이미지 위 투명 글상자를 본문 기본값으로 쓰지 않는다.
 - spacing: 4/8/12/16/24/32/48/64/96px. 컨트롤 radius 8px, 카드 16px, portrait 12px. 모든 요소를 둥근 pill로 만들지 않는다.
 - line width: 본문 `max-inline-size: 34rem`, 한글 약 26~34자 한 줄 목표. `ch`는 한글 글자 수가 아니므로 실제 렌더 검수한다.
 
