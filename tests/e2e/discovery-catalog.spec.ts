@@ -4,7 +4,9 @@ test("discover separates 2 originals, 20 readable classics and 34 unpublished co
   page,
 }) => {
   await page.goto("/discover");
-  await expect(page.getByRole("status")).toContainText("56편의 이야기");
+  const results = page.getByRole("status");
+  await expect(results).toHaveText("56편의 이야기");
+  await expect(results).toHaveCSS("clip-path", "inset(50%)");
   await expect(page.locator(".discovery-finished-card")).toHaveCount(2);
   await expect(page.locator(".discovery-classic-card")).toHaveCount(20);
   await expect(page.locator(".discovery-preview-card")).toHaveCount(34);

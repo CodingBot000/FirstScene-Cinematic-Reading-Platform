@@ -21,21 +21,6 @@
   .discovery-genre-options {
     gap: 8px;
   }
-  .discovery-result-heading {
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0 12px;
-    padding-block: 12px;
-  }
-  .discovery-result-heading .results-count {
-    flex: 1 1 170px;
-    padding-block: 8px;
-  }
-  .discovery-reset {
-    min-height: 44px;
-    padding: 9px 4px;
-  }
-
   .story-detail .story-actions {
     align-items: stretch;
     gap: 12px;

@@ -203,16 +203,10 @@ export function Discovery({
         </fieldset>
       </form>
 
-      <div className="discovery-result-heading">
-        <p className="results-count" role="status">
-          {count}편의 이야기
-          {visibleReady.length + visibleClassics.length > 0
-            ? ` · 읽기 가능 ${visibleReady.length + visibleClassics.length}편`
-            : ""}
-          {visibleComing.length > 0
-            ? ` · 공개 예정 ${visibleComing.length}편`
-            : ""}
-        </p>
+      <p className="fs-sr-only" role="status">
+        {count}편의 이야기
+      </p>
+      <div className="discovery-result-actions">
         <button
           type="button"
           className="fs-text-link discovery-reset"
