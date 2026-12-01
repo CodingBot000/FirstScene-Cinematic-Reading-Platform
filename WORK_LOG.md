@@ -720,3 +720,5 @@ Task/Defect ID:
 - PR #47의 첫 전체 검사에서 WebKit 리더 검사 1건이 실패했습니다. 고정 Linux WebKit으로 같은 검사를 여섯 번 실행해 네 번 재현했습니다. 실패 트레이스에서 서버 응답 전 스크롤 위치가 573px에서 621px로 계속 움직였고 응답 이후 650px에 도달했습니다.
 - 기존 글꼴 준비 검사가 쓰던 스크롤 안정화 대기를 공용 테스트 헬퍼로 옮겼습니다. 서버 응답을 보류한 채 휠 스크롤이 끝나기를 기다리고, 실제 응답이 돌아온 뒤 기존과 같은 활성 문단을 비교합니다. 제품 코드와 원래 위치 검증은 그대로입니다.
 - 두 스크롤 검사의 반복 검증은 Linux WebKit 12건과 Chromium 4건이 통과했습니다. [최초 CI](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46729589725)
+
+- 두 번째 전체 CI에서는 리더가 초기화 중 기존 버튼을 교체할 때 패딩 검사가 데스크톱 기준을 읽었습니다. Linux WebKit 반복 12건 중 2건에서 기준이 NaN으로 기록됐고 모바일 실측은 5px이었습니다. 리더 준비 이후 데스크톱 기준을 읽고 화면 폭 변경 후 기존과 같은 정확한 패딩을 검증하도록 보완했습니다. 반복 검사는 16건 모두 통과했습니다. [두 번째 CI](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46732376195)

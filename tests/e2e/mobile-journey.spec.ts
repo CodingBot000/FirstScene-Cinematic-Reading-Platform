@@ -193,6 +193,13 @@ test("mobile button padding is 65 percent of desktop padding, rounded per side",
   for (const [route, selectors] of controls) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(route);
+    if (route.startsWith("/read/")) {
+      // Hydration replaces the server-rendered reader and its buttons.
+      await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+        "data-reader-ready",
+        "true",
+      );
+    }
     const measure = () =>
       Promise.all(
         selectors.map((selector) =>
@@ -211,12 +218,18 @@ test("mobile button padding is 65 percent of desktop padding, rounded per side",
         ),
       );
     const desktop = await measure();
+    expect(
+      desktop.flat().every(Number.isFinite),
+      `${route} desktop padding`,
+    ).toBe(true);
     const expected = desktop.map((padding) =>
       padding.map((side) => Math.round(side * 0.65)),
     );
     for (const width of [640, 320]) {
       await page.setViewportSize({ width, height: 844 });
-      expect(await measure(), `${route} at ${width}px`).toEqual(expected);
+      await expect
+        .poll(measure, { message: `${route} at ${width}px` })
+        .toEqual(expected);
     }
   }
 });
