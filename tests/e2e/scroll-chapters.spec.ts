@@ -52,12 +52,19 @@ test("desktop scroll scrubs three scenes and reaches the story collection", asyn
   await expect(
     page.getByText("FIRSTSCENE ARCHIVE", { exact: true }),
   ).toHaveCount(0);
-  const returnLink = page.getByRole("link", {
-    name: "지금 읽을 수 있는 작품으로 돌아가기",
-    exact: true,
-  });
-  await expect(returnLink).toHaveText("지금 읽을 수 있는 작품으로 돌아가기");
-  await expect(returnLink).toHaveAttribute("href", "#read-now");
+  await expect(
+    page.getByText("THE NEXT SCENE IS YOURS", { exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByText("이야기는 아직 끝나지 않았습니다.", { exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("link", {
+      name: "지금 읽을 수 있는 작품으로 돌아가기",
+      exact: true,
+      includeHidden: true,
+    }),
+  ).toHaveCount(0);
   await expect(
     page.getByRole("heading", {
       name: "연출은 선택할 수 있어요.",
@@ -191,6 +198,26 @@ test("mobile is a native scroll page with usable chapter links and preview dialo
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page.getByRole("dialog")).toContainText("공개 준비 중");
   await page.getByRole("button", { name: "닫기" }).click();
+
+  const lastChapterLink = page.getByRole("link", {
+    name: "잠들지 않는 장면",
+    exact: true,
+  });
+  await lastChapterLink.click();
+  await expect(page).toHaveURL(/#preview-after-dark$/);
+  await expect(lastChapterLink).toHaveAttribute("aria-current", "location");
+  await expect(
+    page.getByRole("heading", { name: "잠들지 않는 장면", exact: true }),
+  ).toBeInViewport();
+
+  await page.evaluate(() =>
+    window.scrollTo(0, document.documentElement.scrollHeight),
+  );
+  await expect(page.getByRole("contentinfo")).toBeInViewport();
+  await expect(page.locator(".preview-collection")).toHaveCSS(
+    "--preview-scroll-progress",
+    "1",
+  );
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth + 1,
