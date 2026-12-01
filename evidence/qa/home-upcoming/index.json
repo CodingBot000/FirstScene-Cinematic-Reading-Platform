@@ -1,0 +1,181 @@
+{
+  "status": "HOME_UPCOMING_VERIFIED",
+  "sourceCommit": "2574a75f1dad3517dbc0baf520f6f0530819b08b",
+  "baselineCommit": "d58119e2b230bd8cc65fba069ef21c310ebd9360",
+  "reviewer": "agent",
+  "humanReviews": 0,
+  "home": {
+    "featured": [
+      {
+        "genre": "time",
+        "title": "새벽 0시의 복원실",
+        "anchor": "#preview-time"
+      },
+      {
+        "genre": "city",
+        "title": "지하철이 지나지 않는 역",
+        "anchor": "#preview-city"
+      },
+      {
+        "genre": "heart",
+        "title": "여름이 끝난 자리",
+        "anchor": "#preview-heart"
+      },
+      {
+        "genre": "fantasy",
+        "title": "종이로 접은 왕국",
+        "anchor": "#preview-fantasy"
+      },
+      {
+        "genre": "after-dark",
+        "title": "불이 꺼지지 않는 방",
+        "anchor": "#preview-after-dark"
+      }
+    ],
+    "collectionAnchor": "#coming-soon",
+    "collectionLink": {
+      "label": "공개 예정작 34편 모두 보기",
+      "href": "/discover?status=coming",
+      "resultCount": 34
+    },
+    "sourceCatalog": {
+      "path": "apps/web/lib/preview-stories.json",
+      "sha256": "d62bf15209e10cc8bd258874366045e168fa1adffd1a6d0d115d00f33cd02424"
+    },
+    "mobileSectionHeightCssPx": {
+      "viewport": [
+        390,
+        844
+      ],
+      "before": 7415,
+      "after": 1329,
+      "inAppBrowser": true
+    }
+  },
+  "checks": {
+    "build": {
+      "path": "artifacts/private/ux-home-curation/build-verified.log",
+      "sha256": "af0c39ca4bbbb52d1be68c3edfd78f4ae072b7b3cb685018da26b43c0ee84046"
+    },
+    "lint": {
+      "path": "artifacts/private/ux-home-curation/lint-verified.log",
+      "sha256": "ffe71a5d25fd76bae0f178e2cb7fe5c47bddfad2e25cd47792498f840c477498"
+    },
+    "packageBoundaries": "PASS",
+    "unit": {
+      "passed": 186,
+      "log": {
+        "path": "artifacts/private/ux-home-curation/unit-verified.log",
+        "sha256": "d3e9ae6bffb8a8b83bff3eda6c2761609bb9a17e1e1562fbb7728a0a280ac9d1"
+      }
+    },
+    "chromiumHome": {
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "report": {
+        "path": "artifacts/private/ux-home-curation/chromium-home-verified.json",
+        "sha256": "983e40131594066ededf3746ad48c99c1c5861ce74bce9abcd0e07810a24163f"
+      }
+    },
+    "chromiumPublic": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "report": {
+        "path": "artifacts/private/ux-home-curation/chromium-public-verified.json",
+        "sha256": "fdd71c83c40b568defff53ef69661685fd8c8f4a774ce8df77af096be9546d95"
+      }
+    },
+    "webkit": {
+      "passed": 109,
+      "failed": 0,
+      "skipped": 0,
+      "report": {
+        "path": "artifacts/private/home-upcoming-qa/webkit-2574a75-full.json",
+        "sha256": "fec0243bf302885e9be5f47c0dfdc0ffa1bfa2c1cc4c5078b3448a1e48eaf6f4"
+      }
+    },
+    "webkitHome": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "report": {
+        "path": "artifacts/private/home-upcoming-qa/webkit-2574a75-home.json",
+        "sha256": "f0dcdb78b6c65d668b733d6c77e3e4be1244da47d5e5568541247100cd6e8847"
+      }
+    },
+    "webkitGeometry": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "report": {
+        "path": "artifacts/private/home-upcoming-qa/webkit-2574a75-geometry.json",
+        "sha256": "c6a827bfc3f532b1f5426f029bf5f4a28bb0daaeffa0ae0260e055d16effabc8"
+      },
+      "viewportTest": true,
+      "hardwareTouchTested": false,
+      "measurements": [
+        {
+          "label": "mobile-geometry",
+          "data": {
+            "viewport": [
+              390,
+              844
+            ],
+            "hasTouch": false,
+            "cardCount": 5,
+            "sectionTop": 3096.203125,
+            "sectionHeight": 1358.125,
+            "documentHeight": 4547,
+            "titleTop": 64.40625,
+            "titleBottom": 106.40625,
+            "headerBottom": 56,
+            "titleHitTest": true,
+            "cityExploreCount": 7,
+            "allExploreCount": 34
+          }
+        },
+        {
+          "label": "desktop-geometry",
+          "data": {
+            "viewport": [
+              1440,
+              900
+            ],
+            "headerBottom": 64,
+            "titleTop": 245.8125,
+            "titleBottom": 301.8125,
+            "focusId": "preview-city",
+            "titleHitTest": true
+          }
+        }
+      ],
+      "geometryReport": {
+        "path": "artifacts/private/home-upcoming-qa/webkit-2574a75-geometry-summary.json",
+        "sha256": "95975f594f05088f66ead2da0ccbe33083de38e856c8b2dc1422655c32378542"
+      }
+    }
+  },
+  "review": {
+    "initialDesktopPinFailure": {
+      "path": "artifacts/private/ux-home-curation/initial-desktop-failure/trace.zip",
+      "sha256": "de70d58c2b668642ab8c7d289bdc155810eedcb3c0b419f056dd61cac336e0b7"
+    },
+    "finalBehavior": "Direct addresses below the prologue keep native heading geometry and focus by starting in the static prologue. The standard desktop Home entry still pins.",
+    "inspectedCaptures": [
+      {
+        "path": "artifacts/private/home-upcoming-qa/webkit-390-upcoming.png",
+        "sha256": "231a422b1b1e90384facf748da236702bedb57ee65fcfbf65dd0468656310eb2"
+      },
+      {
+        "path": "artifacts/private/home-upcoming-qa/webkit-390-city.png",
+        "sha256": "43f1888c7dbc08a99452dd02cf4f9e216bd2d8c1535166ba73f3381ef2087524"
+      },
+      {
+        "path": "artifacts/private/ux-home-curation/03-desktop-upcoming.jpg",
+        "sha256": "76a32c4948738a65fb6a4e49a7f9bcdf673f002413dbf6ab1b53db948479523a"
+      }
+    ]
+  }
+}

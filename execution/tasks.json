@@ -1260,13 +1260,15 @@
       ],
       "gate": "local",
       "weight": 1,
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "attempts": 1,
       "blockers": [],
-      "evidence": [],
-      "commit": null,
+      "evidence": [
+        "evidence/qa/home-upcoming/index.json"
+      ],
+      "commit": "2574a75f1dad3517dbc0baf520f6f0530819b08b",
       "startedAt": "2026-12-01T18:23:24.240Z",
-      "updatedAt": "2026-12-01T18:23:24.240Z",
+      "updatedAt": "2026-12-01T18:36:01.258Z",
       "branch": "codex/ux-remediation",
       "actorType": "agent"
     },
