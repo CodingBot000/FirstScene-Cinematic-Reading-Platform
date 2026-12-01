@@ -2,7 +2,9 @@
 
 문장 읽기를 중심에 두고, 장면의 분위기를 선택적으로 더하는 반응형 웹 독서 플랫폼입니다. **시네마틱 오리지널 단편 2편**, **원문 읽기 가능한 한국 고전 20편**, **공개 예정 콘셉트 34편**을 구분합니다. 콘셉트 목록은 완결 원고나 제공 중인 읽기 기능을 의미하지 않습니다.
 
-[공개 데모](https://firstscene-one.vercel.app) · [대표 화면](docs/public/images/fs-fse-02-classic-introduction.png) · [읽기 기록·브라우저 성능·빌드 검증 사례](docs/public/case-study.md#2026-11-28-고도화-검증)
+demo link: [https://firstscene-one.vercel.app/](https://firstscene-one.vercel.app/)
+
+[대표 화면](docs/public/images/fs-fse-02-classic-introduction.png) · [읽기 기록·브라우저 성능·빌드 검증 사례](docs/public/case-study.md#2026-11-28-고도화-검증)
 
 ## 제품 사용 흐름
 
