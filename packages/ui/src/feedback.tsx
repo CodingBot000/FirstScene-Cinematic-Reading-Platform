@@ -74,7 +74,7 @@ export function ReadingToolbar({
   title: string;
   sceneIndex?: number;
   sceneCount?: number;
-  saveStatus?: string;
+  saveStatus?: string | undefined;
   onBack?: () => void;
   backHref?: string;
   onSettings: () => void;
