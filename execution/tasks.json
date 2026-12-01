@@ -930,6 +930,7 @@
       "attempts": 1,
       "blockers": [],
       "evidence": [
+        "evidence/qa/mobile-button-padding.json",
         "evidence/qa/mobile-text-sizes.json",
         "evidence/qa/home-webkit-scroll.json",
         "evidence/feedback/verification-index.json",

@@ -1,0 +1,156 @@
+{
+  "task": "P06-T01",
+  "branch": "codex/mobile-text-sizes",
+  "baseCommit": "4c26128",
+  "code": "6025b7311cf3f7d2165ea920e8fdd8e4a18cd7cd",
+  "verifiedAt": "2026-12-02T04:39:45+09:00",
+  "mobileMaxWidthPx": 640,
+  "paddingFactor": 0.65,
+  "desktopToMobileBlockInlinePx": {
+    "medium": [
+      [
+        10,
+        18
+      ],
+      [
+        7,
+        12
+      ]
+    ],
+    "large": [
+      [
+        14,
+        24
+      ],
+      [
+        9,
+        16
+      ]
+    ],
+    "icon": [
+      [
+        8,
+        8
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "tab": [
+      [
+        12,
+        20
+      ],
+      [
+        8,
+        13
+      ]
+    ],
+    "settingChoice": [
+      [
+        11,
+        14
+      ],
+      [
+        7,
+        9
+      ]
+    ],
+    "discoverFilter": [
+      [
+        4,
+        10
+      ],
+      [
+        3,
+        7
+      ]
+    ],
+    "discoverReset": [
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "cinematicAction": [
+      [
+        8,
+        16
+      ],
+      [
+        5,
+        10
+      ]
+    ],
+    "feedbackOption": [
+      [
+        10,
+        12
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "completionDisclosure": [
+      [
+        10,
+        0
+      ],
+      [
+        7,
+        0
+      ]
+    ],
+    "skipLink": [
+      [
+        12,
+        18
+      ],
+      [
+        8,
+        12
+      ]
+    ],
+    "readerReveal": [
+      [
+        8,
+        12
+      ],
+      [
+        5,
+        8
+      ]
+    ]
+  },
+  "applicationRegression": {
+    "chromium": 32,
+    "pinnedLinuxWebkit": 32,
+    "viewportBoundaryChecks": [
+      640,
+      320
+    ]
+  },
+  "sharedCssMeasurements": {
+    "cases": 60,
+    "widths": [
+      1440,
+      641,
+      640,
+      390,
+      320
+    ],
+    "sha256": "14e7c7212df993eb327f8bcc314d2444b4a66c822797b4088b674b3f38263930"
+  },
+  "unitTestsPassed": 187,
+  "proofImages": {
+    "mobile-discover.png": "abf3772db7000910d427a526aef7712214cd7bce8b8832dc921a189bb3ebd3b5",
+    "mobile-reader.png": "4577a289de7fdd8fb107563aabc83ca735b47b46db6181bcd8881681fb052be8"
+  },
+  "initialWebkitIssue": "Native reset button supplied asymmetric default block padding. Both desktop and mobile block padding are now explicit for that button."
+}
