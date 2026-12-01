@@ -1,4 +1,30 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
+
+async function expectShelfBelowNavigation(shelf: Locator) {
+  await expect
+    .poll(() =>
+      shelf.evaluate((element) => {
+        const header = document.querySelector(".site-header")!;
+        const tabs = document.querySelector(".preview-jump-nav")!;
+        const headerBottom = header.getBoundingClientRect().bottom;
+        const tabsRect = tabs.getBoundingClientRect();
+        const shelfTop = element.getBoundingClientRect().top;
+        const shelfMargin = parseFloat(
+          getComputedStyle(element).scrollMarginTop,
+        );
+        return {
+          tabsBelowHeader: Math.abs(tabsRect.top - headerBottom) < 2,
+          shelfBelowTabs: shelfTop >= tabsRect.bottom,
+          shelfAtAnchor: Math.abs(shelfTop - headerBottom - shelfMargin) < 2,
+        };
+      }),
+    )
+    .toEqual({
+      tabsBelowHeader: true,
+      shelfBelowTabs: true,
+      shelfAtAnchor: true,
+    });
+}
 
 test("desktop scroll scrubs three scenes and reaches the story collection", async ({
   page,
@@ -30,7 +56,9 @@ test("desktop scroll scrubs three scenes and reaches the story collection", asyn
   const pinnedTop = await prologue.evaluate(
     (element) => element.getBoundingClientRect().top,
   );
-  expect(Math.abs(pinnedTop)).toBeLessThan(16);
+  const header = await page.getByRole("banner").boundingBox();
+  expect(header?.y).toBe(0);
+  expect(Math.abs(pinnedTop - header!.height)).toBeLessThan(2);
 
   await page.evaluate(() => {
     const spacer = document.querySelector(
@@ -52,12 +80,19 @@ test("desktop scroll scrubs three scenes and reaches the story collection", asyn
   await expect(
     page.getByText("FIRSTSCENE ARCHIVE", { exact: true }),
   ).toHaveCount(0);
-  const returnLink = page.getByRole("link", {
-    name: "지금 읽을 수 있는 작품으로 돌아가기",
-    exact: true,
-  });
-  await expect(returnLink).toHaveText("지금 읽을 수 있는 작품으로 돌아가기");
-  await expect(returnLink).toHaveAttribute("href", "#read-now");
+  await expect(
+    page.getByText("THE NEXT SCENE IS YOURS", { exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByText("이야기는 아직 끝나지 않았습니다.", { exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("link", {
+      name: "지금 읽을 수 있는 작품으로 돌아가기",
+      exact: true,
+      includeHidden: true,
+    }),
+  ).toHaveCount(0);
   await expect(
     page.getByRole("heading", {
       name: "연출은 선택할 수 있어요.",
@@ -176,14 +211,12 @@ test("mobile is a native scroll page with usable chapter links and preview dialo
   });
   await cityLink.click();
   await expect(page).toHaveURL(/#preview-city$/);
-  await expect(page.locator("#preview-city")).toHaveAttribute(
-    "data-testid-scroll-behavior",
-    "smooth",
-  );
-  await expect(page.locator("#preview-city")).toBeFocused();
+  const city = page.locator("#preview-city");
+  await expect(city).toHaveAttribute("data-testid-scroll-behavior", "smooth");
+  await expect(city).toBeFocused();
   await expect(cityLink).toHaveAttribute("aria-current", "location");
-  await page
-    .locator("#preview-city")
+  await expectShelfBelowNavigation(city);
+  await city
     .getByRole("button", {
       name: /지하철이 지나지 않는 역, 공개 준비 중 안내 열기/,
     })
@@ -191,6 +224,26 @@ test("mobile is a native scroll page with usable chapter links and preview dialo
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page.getByRole("dialog")).toContainText("공개 준비 중");
   await page.getByRole("button", { name: "닫기" }).click();
+
+  const lastChapterLink = page.getByRole("link", {
+    name: "잠들지 않는 장면",
+    exact: true,
+  });
+  await lastChapterLink.click();
+  await expect(page).toHaveURL(/#preview-after-dark$/);
+  await expect(lastChapterLink).toHaveAttribute("aria-current", "location");
+  await expect(
+    page.getByRole("heading", { name: "잠들지 않는 장면", exact: true }),
+  ).toBeInViewport();
+
+  await page.evaluate(() =>
+    window.scrollTo(0, document.documentElement.scrollHeight),
+  );
+  await expect(page.getByRole("contentinfo")).toBeInViewport();
+  await expect(page.locator(".preview-collection")).toHaveCSS(
+    "--preview-scroll-progress",
+    "1",
+  );
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth + 1,
@@ -216,5 +269,8 @@ test.describe("without JavaScript", () => {
     await expect(
       page.getByRole("heading", { name: /서른네 개의 세계/ }),
     ).toBeVisible();
+    await page.getByRole("link", { name: "도시의 다른 얼굴" }).click();
+    await expect(page).toHaveURL(/#preview-city$/);
+    await expectShelfBelowNavigation(page.locator("#preview-city"));
   });
 });
