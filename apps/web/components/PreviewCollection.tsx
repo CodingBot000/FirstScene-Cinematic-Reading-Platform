@@ -5,14 +5,11 @@ const upcomingHref = "/discover?status=coming";
 
 export function PreviewCollection() {
   return (
-    <section
-      className="preview-collection"
-      id="coming-soon"
-      aria-labelledby="preview-heading"
-      tabIndex={-1}
-    >
+    <section className="preview-collection" aria-labelledby="coming-soon">
       <div className="preview-collection-heading">
-        <h2 id="preview-heading">공개 예정작</h2>
+        <h2 id="coming-soon" tabIndex={-1}>
+          공개 예정작
+        </h2>
         <a className="fs-text-link" href={upcomingHref}>
           공개 예정작 {previewCount}편 모두 보기
         </a>

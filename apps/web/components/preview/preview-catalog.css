@@ -56,13 +56,13 @@
 ) {
   display: none;
 }
-.preview-collection,
+.preview-collection-heading h2,
 .preview-featured-card h3,
 .preview-collection .fs-text-link {
   scroll-margin-top: 8px;
 }
 .preview-featured-card h3:focus-visible,
-.preview-collection:focus-visible {
+.preview-collection-heading h2:focus-visible {
   outline: 2px solid var(--fs-focus);
   outline-offset: 3px;
 }

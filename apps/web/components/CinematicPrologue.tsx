@@ -155,7 +155,27 @@ export function CinematicPrologue({
       void import("../lib/cinematic-scroll")
         .then(({ mountCinematicScroll }) => {
           if (disposed || current !== generation || !eligible()) return;
+          const focused = document.activeElement;
+          const fragment =
+            focused instanceof HTMLElement &&
+            focused.id &&
+            window.location.hash === "#" + focused.id
+              ? focused
+              : null;
+          const position = fragment?.getBoundingClientRect();
           cleanup = mountCinematicScroll(root);
+          // The pin spacer shifts a visible title after native fragment navigation.
+          if (
+            fragment &&
+            position &&
+            position.top >= 0 &&
+            position.bottom <= window.innerHeight
+          ) {
+            window.scrollBy({
+              top: fragment.getBoundingClientRect().top - position.top,
+              behavior: "instant",
+            });
+          }
         })
         .catch(() => {
           // Animation failures never hide the readable SSR scene layout.
