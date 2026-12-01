@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("desktop scroll scrubs three scenes and allows skipping to finished work", async ({
+test("desktop scroll scrubs three scenes and reaches the story collection", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -12,6 +12,12 @@ test("desktop scroll scrubs three scenes and allows skipping to finished work", 
     timeout: 12000,
   });
   await expect(prologue).toHaveAttribute("data-scene", "0");
+  await expect(
+    prologue.getByRole("link", { name: /연출 건너뛰기/, includeHidden: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "본문 바로가기" }),
+  ).toHaveAttribute("href", "#main");
 
   await page.evaluate(() => {
     const root = document.querySelector(".cinematic-prologue")!;
@@ -37,11 +43,27 @@ test("desktop scroll scrubs three scenes and allows skipping to finished work", 
   });
   await expect(prologue).toHaveAttribute("data-scene", "2");
 
-  await page.getByRole("link", { name: /연출 건너뛰기/ }).click();
-  await expect(page).toHaveURL(/#read-now$/);
+  const collection = page.getByRole("heading", {
+    name: "지금 읽을 수 있는 두 편",
+  });
+  await collection.scrollIntoViewIfNeeded();
+  await expect(collection).toBeInViewport();
+
   await expect(
-    page.getByRole("heading", { name: "지금 읽을 수 있는 두 편" }),
-  ).toBeVisible();
+    page.getByText("FIRSTSCENE ARCHIVE", { exact: true }),
+  ).toHaveCount(0);
+  const returnLink = page.getByRole("link", {
+    name: "지금 읽을 수 있는 작품으로 돌아가기",
+    exact: true,
+  });
+  await expect(returnLink).toHaveText("지금 읽을 수 있는 작품으로 돌아가기");
+  await expect(returnLink).toHaveAttribute("href", "#read-now");
+  await expect(
+    page.getByRole("heading", {
+      name: "연출은 선택할 수 있어요.",
+      exact: true,
+    }),
+  ).toHaveCount(0);
 });
 
 test("editorial text stays revealed after the first pass and can reveal again after reload", async ({
@@ -133,10 +155,33 @@ test("mobile is a native scroll page with usable chapter links and preview dialo
   );
   await expect(page.locator(".cinematic-prologue h1")).toBeVisible();
   await expect(page.locator(".cinematic-prologue h2")).toHaveCount(2);
-  await page.locator("#preview-city").scrollIntoViewIfNeeded();
-  await expect(
-    page.locator('.preview-jump-nav a[href="#preview-city"]'),
-  ).toHaveAttribute("aria-current", "location");
+  await page.evaluate(() => {
+    const scrollIntoView = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (options) {
+      if (this.id === "preview-city" && typeof options === "object") {
+        this.setAttribute(
+          "data-testid-scroll-behavior",
+          options.behavior ?? "",
+        );
+      }
+      return scrollIntoView.call(this, options);
+    };
+  });
+  await expect(page.locator(".preview-collection")).toHaveClass(
+    /preview-motion-ready/,
+  );
+  const cityLink = page.getByRole("link", {
+    name: "도시의 다른 얼굴",
+    exact: true,
+  });
+  await cityLink.click();
+  await expect(page).toHaveURL(/#preview-city$/);
+  await expect(page.locator("#preview-city")).toHaveAttribute(
+    "data-testid-scroll-behavior",
+    "smooth",
+  );
+  await expect(page.locator("#preview-city")).toBeFocused();
+  await expect(cityLink).toHaveAttribute("aria-current", "location");
   await page
     .locator("#preview-city")
     .getByRole("button", {

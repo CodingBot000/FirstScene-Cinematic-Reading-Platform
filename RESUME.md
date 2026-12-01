@@ -7,3 +7,7 @@
 ## 홈 소개 문구 연출
 
 `codex/editorial-reveal-once`의 기능 커밋은 `e16d77a`입니다. 역스크롤과 새로고침을 포함한 로컬 검증 결과는 [작업 기록](WORK_LOG.md)에 있습니다.
+
+## 홈 탐색과 안내 문구 정리
+
+`codex/remove-home-skip-link`의 기능 커밋은 `36da78f`입니다. 홈, 장르 이동, 안내 페이지와 리더의 로컬 검증 결과는 [작업 기록](WORK_LOG.md)에 있습니다.

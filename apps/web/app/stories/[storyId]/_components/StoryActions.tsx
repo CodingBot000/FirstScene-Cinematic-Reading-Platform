@@ -22,8 +22,7 @@ export function StoryActions({
           className="fs-button fs-primary fs-lg"
           href={"/read/" + storyId + (hasProgress ? "" : "#" + firstBeatId)}
         >
-          {hasProgress ? "이어 읽기" : "첫 장면 읽기"}{" "}
-          <span aria-hidden="true">→</span>
+          {hasProgress ? "이어 읽기" : "첫 장면 읽기"}
         </StoryOpenLink>
         <Button
           variant="secondary"

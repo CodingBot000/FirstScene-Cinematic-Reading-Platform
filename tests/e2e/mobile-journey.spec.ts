@@ -67,6 +67,9 @@ test("390px touch journey: discover → introduction → reader → toolbar dial
   await page.getByRole("link", { name: "첫 장면 읽기" }).click();
   await expect(page).toHaveURL(/\/read\/post-office/);
   await expect(page.locator(".fs-reader")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "작품 소개", exact: true }),
+  ).toHaveText("작품 소개");
 
   await page.getByRole("button", { name: "설정", exact: true }).click();
   const dialog = page.getByRole("dialog");

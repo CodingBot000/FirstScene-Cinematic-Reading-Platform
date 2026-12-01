@@ -103,7 +103,7 @@ function CinematicScene({
         </p>
         <p className="cinematic-beat-number">{scene.chapter}</p>
         <Link className="cinematic-scene-action" href={scene.href}>
-          {scene.action} <span aria-hidden="true">↗</span>
+          {scene.action}
         </Link>
       </div>
       <SceneArtwork
@@ -208,12 +208,6 @@ export function CinematicPrologue({
               tideCover={tideCover}
             />
           ))}
-        </div>
-
-        <div className="cinematic-controls">
-          <a className="cinematic-skip-link" href="#read-now">
-            연출 건너뛰기 <span aria-hidden="true">↓</span>
-          </a>
         </div>
 
         <div className="cinematic-rail" aria-hidden="true">

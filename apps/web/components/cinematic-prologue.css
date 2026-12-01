@@ -166,7 +166,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
   min-height: 44px;
   margin-top: 22px;
   padding: 8px 16px;
@@ -183,7 +182,7 @@
   background: #fff0d2;
   border-color: #fff0d2;
 }
-.cinematic-scene-action:focus-visible, .cinematic-skip-link:focus-visible {
+.cinematic-scene-action:focus-visible {
   outline: 3px solid #fff3c8;
   outline-offset: 4px;
 }
@@ -240,30 +239,6 @@
   top: 12%;
   left: 34%;
   transform: rotate(8deg);
-}
-.cinematic-controls {
-  position: relative;
-  z-index: 6;
-  display: flex;
-  margin-top: 16px;
-  width: fit-content;
-}
-.cinematic-skip-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  padding: 11px 18px;
-  color: #f6ece0;
-  border: 1px solid rgba(255,255,255,.58);
-  border-radius: 4px;
-  background: rgba(15,23,35,.24);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.cinematic-skip-link:hover {
-  background: rgba(255,255,255,.14);
 }
 .cinematic-rail {
   position: absolute;
@@ -421,9 +396,6 @@
   .cinematic-visual figcaption {
     display: none;
   }
-  .cinematic-controls {
-    margin-top: 4px;
-  }
 }
 @media (max-width: 640px) {
   .cinematic-stage {
@@ -451,7 +423,6 @@
   }
   .cinematic-scene-action {
     font-size: 11px;
-    gap: 6px;
     min-height: 44px;
     margin-top: 12px;
     padding: 9px 12px;
@@ -463,10 +434,6 @@
   .cinematic-archive-art img {
     box-shadow: 0 12px 26px rgba(2,8,17,.25);
   }
-  .cinematic-controls {
-    display: none;
-  }
-
 }
 /* On very narrow phones, do not squeeze Korean headings into a tiny
    side column. Keep each cover and its prose together as one stacked scene. */

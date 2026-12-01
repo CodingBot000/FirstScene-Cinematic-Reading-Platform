@@ -40,7 +40,7 @@ export function SettingsPanel() {
       ) : null}
       {records.status === "deleted" ? (
         <a href="/discover" className="fs-text-link">
-          새 이야기 만나기 →
+          새 이야기 만나기
         </a>
       ) : null}
       <h2>기록의 범위</h2>

@@ -82,19 +82,11 @@ export function ReadingToolbar({
   settingsButtonRef?: Ref<HTMLButtonElement>;
   tocButtonRef?: Ref<HTMLButtonElement>;
 }) {
-  const backLabel = (
-    <>
-      ← <span className="fs-back-label">작품 소개</span>
-    </>
-  );
+  const backLabel = "작품 소개";
   return (
     <header className="fs-reading-toolbar">
       {backHref ? (
-        <a
-          className="fs-button fs-ghost"
-          aria-label="작품 소개"
-          href={backHref}
-        >
+        <a className="fs-button fs-ghost" href={backHref}>
           {backLabel}
         </a>
       ) : (

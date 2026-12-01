@@ -54,7 +54,7 @@ export function StoryCard({
           <Progress value={progress} label="최대로 읽은 진도" />
         ) : null}
         <Link className="fs-text-link" href={href}>
-          이야기 만나기 <span aria-hidden="true">↗</span>
+          이야기 만나기
         </Link>
         {action}
       </div>

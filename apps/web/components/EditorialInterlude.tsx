@@ -145,7 +145,7 @@ export function EditorialInterlude() {
       </p>
       <span className="editorial-rule" aria-hidden="true" />
       <a href="#coming-soon" className="home-editorial-continue">
-        새로운 장면을 만나러 가기 <span aria-hidden="true">↓</span>
+        새로운 장면을 만나러 가기
       </a>
     </section>
   );

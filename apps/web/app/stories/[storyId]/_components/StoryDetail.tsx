@@ -27,7 +27,7 @@ export function StoryDetail({
   return (
     <SiteShell>
       <Link href="/discover" className="fs-text-link">
-        ← 이야기 탐색
+        이야기 탐색
       </Link>
       <section className="story-detail">
         <StoryCoverTransition storyId={storyId}>

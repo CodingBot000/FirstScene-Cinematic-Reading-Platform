@@ -12,7 +12,7 @@ export function ClassicOpenAction({ storyId }: { storyId: string }) {
         href={"/read/" + storyId}
         animate={animate}
       >
-        처음부터 읽기 <span aria-hidden="true">→</span>
+        처음부터 읽기
       </StoryOpenLink>
     </div>
   );

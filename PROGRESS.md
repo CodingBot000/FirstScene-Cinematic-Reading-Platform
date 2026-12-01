@@ -50,3 +50,7 @@
 ## 홈 소개 문구 연출
 
 `codex/editorial-reveal-once`의 `e16d77a`에서 첫 공개를 마친 문구를 역스크롤해도 읽을 수 있게 수정했습니다. 새로고침 후 다시 재생되는 흐름을 Chromium과 Linux WebKit에서 확인했습니다.
+
+## 홈 탐색과 안내 문구 정리
+
+`codex/remove-home-skip-link`의 `36da78f`에서 홈 구역과 링크 표기를 정리하고, 장르 탭의 부드러운 이동과 안내 문구를 반영했습니다. Chromium과 Linux WebKit 관련 검사 각 23건을 통과했습니다.
