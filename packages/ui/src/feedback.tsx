@@ -94,7 +94,14 @@ export function ReadingToolbar({
           {backLabel}
         </Button>
       )}
-      <span className="fs-toolbar-title">{title}</span>
+      <span className="fs-toolbar-reading">
+        <span className="fs-toolbar-title">{title}</span>
+        {saveStatus ? (
+          <small className="fs-save-status" title={saveStatus}>
+            {saveStatus}
+          </small>
+        ) : null}
+      </span>
       {sceneIndex !== undefined && sceneCount !== undefined ? (
         <span className="fs-scene-count">
           {sceneIndex}/{sceneCount}
@@ -108,9 +115,6 @@ export function ReadingToolbar({
       <Button variant="ghost" ref={settingsButtonRef} onClick={onSettings}>
         설정
       </Button>
-      {saveStatus ? (
-        <small className="fs-save-status">{saveStatus}</small>
-      ) : null}
     </header>
   );
 }

@@ -75,7 +75,12 @@ test("scroll checkpoints stay local until leaving and bookmark saves remain imme
   });
 
   await page.goto("/read/post-office");
-  await expect(page.locator(".fs-save-status")).toHaveText("서버에 저장됨");
+  await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
+  );
+  expect(await progressFor(page)).toEqual([]);
+  await expect(page.locator(".fs-save-status")).toHaveCount(0);
   const id = "mail-s02-b02";
   await positionAt(page, id, 0.3);
   await expect
@@ -116,9 +121,7 @@ test("scroll checkpoints stay local until leaving and bookmark saves remain imme
     .toBeGreaterThan(0.69);
   expect(requests).toEqual([]);
   expect(await progressFor(page)).toEqual([]);
-  await expect(page.locator(".fs-save-status")).toHaveText(
-    "이 기기에 임시 저장 중",
-  );
+  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
 
   await Promise.all([
     page.waitForURL("**/stories/post-office"),
@@ -135,9 +138,11 @@ test("native reload preserves and transmits the exit position once", async ({
   page,
 }) => {
   await page.goto("/read/post-office");
-  await expect(page.locator(".fs-save-status")).toHaveText(
-    "이 기기에 임시 저장 중",
+  await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
   );
+  await expect(page.locator(".fs-save-status")).toHaveCount(0);
   const id = "mail-s03-b02";
   await positionAt(page, id, 0.27);
   await expect
@@ -165,9 +170,7 @@ test("browser Back from an internal reader route saves exactly one progress revi
 }) => {
   await page.goto("/stories/post-office");
   await page.getByRole("link", { name: /첫 장면 읽기/ }).click();
-  await expect(page.locator(".fs-save-status")).toHaveText(
-    "이 기기에 임시 저장 중",
-  );
+  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
   const id = "mail-s03-b03";
   await positionAt(page, id, 0.52);
   await expect

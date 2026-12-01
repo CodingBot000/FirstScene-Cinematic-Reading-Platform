@@ -110,12 +110,14 @@ export async function saved(page: Page) {
   await expect
     .poll(
       async () => {
-        const idle = await page.locator(".fs-save-status").evaluate((badge) => {
+        const idle = await page.evaluate(() => {
+          const badge = document.querySelector(".fs-save-status");
           const raw = localStorage.getItem("firstscene:sync:v1");
           return (
-            ["서버에 저장됨", "이 기기에 임시 저장 중"].includes(
-              badge.textContent ?? "",
-            ) &&
+            (!badge ||
+              ["서버에 저장됨", "이 기기에 기록됨"].includes(
+                badge.textContent ?? "",
+              )) &&
             (!raw || JSON.parse(raw).queue.length === 0)
           );
         });
