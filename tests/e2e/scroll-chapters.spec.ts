@@ -1,29 +1,25 @@
 import { expect, test, type Locator } from "@playwright/test";
 
-async function expectShelfBelowNavigation(shelf: Locator) {
+async function expectHeadingBelowHeader(heading: Locator) {
+  await expect(heading).toBeInViewport({ ratio: 1 });
   await expect
     .poll(() =>
-      shelf.evaluate((element) => {
+      heading.evaluate((element) => {
         const header = document.querySelector(".site-header")!;
-        const tabs = document.querySelector(".preview-jump-nav")!;
-        const headerBottom = header.getBoundingClientRect().bottom;
-        const tabsRect = tabs.getBoundingClientRect();
-        const shelfTop = element.getBoundingClientRect().top;
-        const shelfMargin = parseFloat(
-          getComputedStyle(element).scrollMarginTop,
+        const title = element.getBoundingClientRect();
+        return (
+          title.top >= header.getBoundingClientRect().bottom &&
+          title.bottom <= innerHeight &&
+          element.contains(
+            document.elementFromPoint(
+              title.left + title.width / 2,
+              title.top + title.height / 2,
+            ),
+          )
         );
-        return {
-          tabsBelowHeader: Math.abs(tabsRect.top - headerBottom) < 2,
-          shelfBelowTabs: shelfTop >= tabsRect.bottom,
-          shelfAtAnchor: Math.abs(shelfTop - headerBottom - shelfMargin) < 2,
-        };
       }),
     )
-    .toEqual({
-      tabsBelowHeader: true,
-      shelfBelowTabs: true,
-      shelfAtAnchor: true,
-    });
+    .toBe(true);
 }
 
 test("desktop scroll scrubs three scenes and reaches the story collection", async ({
@@ -104,7 +100,10 @@ test("desktop scroll scrubs three scenes and reaches the story collection", asyn
     }),
   ).toHaveCount(0);
 
-  const previews = page.getByRole("region", { name: /아직 열리지 않은/ });
+  const previews = page.getByRole("region", {
+    name: "공개 예정작",
+    exact: true,
+  });
   for (const copy of [
     "EXPLORE WHAT IS NEXT",
     "SCROLL TO DISCOVER",
@@ -114,9 +113,7 @@ test("desktop scroll scrubs three scenes and reaches the story collection", asyn
   ]) {
     await expect(previews.getByText(copy, { exact: true })).toHaveCount(0);
   }
-  await expect(previews.getByRole("navigation").getByRole("link")).toHaveCount(
-    5,
-  );
+  await expect(previews.getByRole("article")).toHaveCount(5);
 });
 
 test("editorial text stays revealed after the first pass and can reveal again after reload", async ({
@@ -196,96 +193,99 @@ test("reduced motion keeps all text visible and releases pinned layout", async (
   await expect(page.locator("[data-cinematic-beat='2']")).toBeVisible();
 });
 
-test("mobile is a native scroll page with usable chapter links and preview dialog", async ({
+const featured = [
+  ["time", "새벽 0시의 복원실"],
+  ["city", "지하철이 지나지 않는 역"],
+  ["heart", "여름이 끝난 자리"],
+  ["fantasy", "종이로 접은 왕국"],
+  ["after-dark", "불이 꺼지지 않는 방"],
+] as const;
+
+test("390px home presents one upcoming story per genre and opens all 34", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await expect(page.locator(".cinematic-prologue")).toHaveAttribute(
     "data-scroll-mode",
     "static",
   );
-  await expect(page.locator(".cinematic-prologue h1")).toBeVisible();
-  await expect(page.locator(".cinematic-prologue h2")).toHaveCount(2);
-  await page.evaluate(() => {
-    const scrollIntoView = Element.prototype.scrollIntoView;
-    Element.prototype.scrollIntoView = function (options) {
-      if (this.id === "preview-city" && typeof options === "object") {
-        this.setAttribute(
-          "data-testid-scroll-behavior",
-          options.behavior ?? "",
-        );
-      }
-      return scrollIntoView.call(this, options);
-    };
-  });
-  await expect(page.locator(".preview-collection")).toHaveClass(
-    /preview-motion-ready/,
-  );
-  const cityLink = page.getByRole("link", {
-    name: "도시의 다른 얼굴",
+  const section = page.getByRole("region", {
+    name: "공개 예정작",
     exact: true,
   });
-  await cityLink.click();
-  await expect(page).toHaveURL(/#preview-city$/);
-  const city = page.locator("#preview-city");
-  await expect(city).toHaveAttribute("data-testid-scroll-behavior", "smooth");
+  await expect(section.getByRole("article")).toHaveCount(5);
+  await expect(section.getByRole("heading", { level: 3 })).toHaveText(
+    featured.map(([, title]) => title),
+  );
+  const all = section.getByRole("link", {
+    name: "공개 예정작 34편 모두 보기",
+    exact: true,
+  });
+  await expect(all).toHaveAttribute("href", "/discover?status=coming");
+  await all.click();
+  await expect(page).toHaveURL(/\/discover\?status=coming$/);
+  await expect(page.locator(".discovery-preview-card")).toHaveCount(34);
+});
+
+test("390px legacy genre links reveal every featured title and begin keyboard navigation at its card", async ({
+  page,
+  browserName,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [id, title] of featured) {
+    await page.goto("/#preview-" + id);
+    const heading = page.locator("#preview-" + id);
+    await expect(heading).toHaveText(title);
+    await expectHeadingBelowHeader(heading);
+    await expect(heading).toBeFocused();
+  }
+
+  await page.goto("/#preview-city");
+  const city = page.getByRole("heading", {
+    name: "지하철이 지나지 않는 역",
+    exact: true,
+  });
+  await expectHeadingBelowHeader(city);
   await expect(city).toBeFocused();
-  await expect(cityLink).toHaveAttribute("aria-current", "location");
-  await expectShelfBelowNavigation(city);
-  await city
-    .getByRole("button", {
-      name: /지하철이 지나지 않는 역, 공개 준비 중 안내 열기/,
-    })
-    .click();
+  const cityGenre = page.getByRole("link", {
+    name: "미스터리 · 도시 예정작 보기",
+    exact: true,
+  });
+  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+  await expect(cityGenre).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/discover\?status=coming&genre=city$/);
+  await expect(page.locator(".discovery-preview-card")).toHaveCount(7);
+
+  const card = page.getByRole("button", {
+    name: /지하철이 지나지 않는 역, 공개 준비 중 안내 열기/,
+  });
+  await card.press("Enter");
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("공개 준비 중");
-  await expect(
-    dialog.getByRole("link", { name: "읽을 수 있는 작품 둘러보기" }),
-  ).toHaveAttribute("href", "/discover?status=ready");
-  const layout = await dialog.evaluate((element) => {
-    const modal = element.getBoundingClientRect();
-    const link = element.querySelector("a")!.getBoundingClientRect();
-    const close = element.querySelector("button")!.getBoundingClientRect();
-    return {
-      gap: close.top - link.bottom,
-      leftGutter: link.left - modal.left,
-      rightGutter: modal.right - close.right,
-      bottomGutter: modal.bottom - close.bottom,
-    };
-  });
-  expect(layout.gap).toBeGreaterThanOrEqual(16);
-  expect(layout.rightGutter).toBeCloseTo(layout.leftGutter, 0);
-  expect(layout.bottomGutter).toBeCloseTo(layout.leftGutter, 0);
-  await dialog.getByRole("button", { name: "닫기" }).click();
+  await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
+  await expect(card).toBeFocused();
 
-  const lastChapterLink = page.getByRole("link", {
-    name: "잠들지 않는 장면",
-    exact: true,
-  });
-  await lastChapterLink.click();
-  await expect(page).toHaveURL(/#preview-after-dark$/);
-  await expect(lastChapterLink).toHaveAttribute("aria-current", "location");
-  await expect(
-    page.getByRole("heading", { name: "잠들지 않는 장면", exact: true }),
-  ).toBeInViewport();
+  await page.goBack();
+  await expect(page).toHaveURL(/#preview-city$/);
+  await expectHeadingBelowHeader(city);
+  await page.goForward();
+  await expect(page).toHaveURL(/\/discover\?status=coming&genre=city$/);
+  await expect(page.locator(".discovery-preview-card")).toHaveCount(7);
+});
 
-  await page.evaluate(() =>
-    window.scrollTo(0, document.documentElement.scrollHeight),
+test("desktop legacy genre position remains visible after the prologue pins", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#preview-city");
+  await expect(page.locator(".cinematic-prologue")).toHaveAttribute(
+    "data-scroll-mode",
+    "pinned",
   );
-  await expect(page.getByRole("contentinfo")).toBeInViewport();
-  await expect(page.locator(".preview-collection")).toHaveCSS(
-    "--preview-scroll-progress",
-    "1",
-  );
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth + 1,
-    ),
-  ).toBe(true);
+  await expectHeadingBelowHeader(page.locator("#preview-city"));
 });
 
 test.describe("without JavaScript", () => {
@@ -306,8 +306,16 @@ test.describe("without JavaScript", () => {
     await expect(
       page.getByRole("heading", { name: /서른네 개의 세계/ }),
     ).toBeVisible();
-    await page.getByRole("link", { name: "도시의 다른 얼굴" }).click();
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto("/#preview-city");
     await expect(page).toHaveURL(/#preview-city$/);
-    await expectShelfBelowNavigation(page.locator("#preview-city"));
+    const city = page.locator("#preview-city");
+    await expectHeadingBelowHeader(city);
+    await expect(city).toBeFocused();
+    await page
+      .getByRole("link", { name: "공개 예정작 34편 모두 보기" })
+      .click();
+    await expect(page).toHaveURL(/\/discover\?status=coming$/);
+    await expect(page.locator(".discovery-preview-card")).toHaveCount(34);
   });
 });
