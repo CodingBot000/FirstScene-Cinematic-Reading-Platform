@@ -34,7 +34,15 @@ test("genre and title filtering preserve query URL and remain keyboard operable"
   page,
 }) => {
   await page.goto("/discover");
-  await page.getByRole("radio", { name: "미스터리 · 도시" }).check();
+  const genres = page.getByRole("group", { name: "장르 컬렉션" });
+  await genres.getByRole("radio", { name: "모든 장르" }).focus();
+  await page.keyboard.press("ArrowRight");
+  const sciFi = genres.getByRole("radio", { name: "SF · 시간" });
+  await expect(sciFi).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(
+    genres.getByRole("radio", { name: "미스터리 · 도시" }),
+  ).toBeChecked();
   await expect(page.locator(".discovery-preview-card")).toHaveCount(7);
   await expect(page).toHaveURL(/genre=city/);
 
@@ -49,15 +57,50 @@ test("genre and title filtering preserve query URL and remain keyboard operable"
   await expect(page.getByRole("status")).toContainText("56편의 이야기");
 });
 
-test("mobile discovery is not horizontally clipped", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/discover");
-  await expect(page.locator(".discovery-preview-card")).toHaveCount(34);
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth + 1,
-    ),
-  ).toBe(true);
+test("discovery fits its filters beside their titles and brings results into view", async ({
+  page,
+}) => {
+  for (const viewport of [
+    { width: 320, height: 740 },
+    { width: 390, height: 844 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/discover");
+    await expect(page.getByText("THE FIRSTSCENE COLLECTION")).toHaveCount(0);
+    await expect(page.getByText("작품 제목 검색", { exact: true })).toHaveCount(
+      0,
+    );
+    await expect(
+      page.getByRole("searchbox", { name: "작품 제목 검색" }),
+    ).toBeVisible();
+    await expect(page.locator(".discovery-preview-card")).toHaveCount(34);
+    await expect(
+      page.locator(".discovery-finished-card").first(),
+    ).toBeInViewport({
+      ratio: 0.25,
+    });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth + 1,
+      ),
+    ).toBe(true);
+
+    for (const name of ["공개 상태", "분위기", "장르 컬렉션"]) {
+      const group = page.getByRole("group", { name, exact: true });
+      const title = await group
+        .locator(".discovery-filter-title")
+        .boundingBox();
+      const firstOption = await group.getByRole("radio").first().boundingBox();
+      expect(
+        title &&
+          firstOption &&
+          firstOption.x >= title.x + title.width &&
+          Math.abs(firstOption.y - title.y) < 1,
+        name + " options start beside the title",
+      ).toBe(true);
+    }
+  }
 });
 
 test("mobile catalog keeps input entered before hydration and restores search history", async ({
@@ -126,6 +169,15 @@ test.describe("discover works without JavaScript", () => {
     await expect(page.locator(".discovery-classic-card")).toHaveCount(20);
     await expect(page.locator(".discovery-preview-card")).toHaveCount(0);
     await expect(page.getByRole("status")).toContainText("22편의 이야기");
+    await page.getByRole("searchbox").fill("동백꽃");
+    await page.getByRole("button", { name: "검색", exact: true }).click();
+    await expect(page).toHaveURL(
+      (url) =>
+        url.searchParams.get("q") === "동백꽃" &&
+        url.searchParams.get("status") === "ready",
+    );
+    await expect(page.getByRole("status")).toContainText("1편의 이야기");
+
     const query = new URLSearchParams();
     query.append("q", "동백꽃".normalize("NFD"));
     query.append("q", "수심 없는 역");
