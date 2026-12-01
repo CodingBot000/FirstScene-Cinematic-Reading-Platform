@@ -31,7 +31,22 @@ function scrollToShelf(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault();
   if (window.location.hash !== hash) window.history.pushState(null, "", hash);
   shelf.focus({ preventScroll: true });
-  shelf.scrollIntoView({ behavior: "smooth", block: "start" });
+  // Set the viewport destination explicitly so smooth scrolling lands below
+  // both sticky navigation rows in WebKit.
+  const headerOffset =
+    Number.parseFloat(
+      getComputedStyle(document.documentElement).scrollPaddingTop,
+    ) || 0;
+  const shelfOffset =
+    Number.parseFloat(getComputedStyle(shelf).scrollMarginTop) || 0;
+  window.scrollTo({
+    top:
+      window.scrollY +
+      shelf.getBoundingClientRect().top -
+      headerOffset -
+      shelfOffset,
+    behavior: "smooth",
+  });
 }
 
 export function PreviewCollection() {

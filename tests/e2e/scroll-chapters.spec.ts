@@ -205,16 +205,16 @@ test("mobile is a native scroll page with usable chapter links and preview dialo
   await expect(page.locator(".cinematic-prologue h1")).toBeVisible();
   await expect(page.locator(".cinematic-prologue h2")).toHaveCount(2);
   await page.evaluate(() => {
-    const scrollIntoView = Element.prototype.scrollIntoView;
-    Element.prototype.scrollIntoView = function (options) {
-      if (this.id === "preview-city" && typeof options === "object") {
-        this.setAttribute(
-          "data-testid-scroll-behavior",
-          options.behavior ?? "",
-        );
-      }
-      return scrollIntoView.call(this, options);
-    };
+    window.scrollTo = new Proxy(window.scrollTo, {
+      apply(scrollTo, receiver, args) {
+        const [options] = args;
+        const shelf = document.activeElement;
+        if (shelf?.id === "preview-city" && typeof options === "object") {
+          shelf.setAttribute("data-testid-scroll-behavior", options.behavior);
+        }
+        return Reflect.apply(scrollTo, receiver, args);
+      },
+    });
   });
   await expect(page.locator(".preview-collection")).toHaveClass(
     /preview-motion-ready/,
@@ -268,6 +268,7 @@ test("mobile is a native scroll page with usable chapter links and preview dialo
   await expect(
     page.getByRole("heading", { name: "잠들지 않는 장면", exact: true }),
   ).toBeInViewport();
+  await expectShelfBelowNavigation(page.locator("#preview-after-dark"));
 
   await page.evaluate(() =>
     window.scrollTo(0, document.documentElement.scrollHeight),
