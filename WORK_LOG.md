@@ -592,3 +592,10 @@ Task/Defect ID:
 - 예정작 목록의 `THE NEXT SCENE IS YOURS`는 소스에서 마무리 카피와 홈의 `#read-now` 링크로 확인했습니다. 작업계획서와 설계 기록에는 이 블록을 대상으로 한 별도 요구사항이 기재돼 있지 않았습니다.
 - 코드 커밋 `36da78fa06443fe0f5361ff509e3f4c7083c518c`의 빌드, Storybook 빌드, lint, 경계 검사와 Chromium·Linux WebKit 관련 각 23건이 통과했습니다. Chrome에서 장르 탭의 실제 스크롤 위치, 안내 문구와 320px 리더를 확인했습니다.
 - 서버 패키지 빌드 뒤 소유한 임시 PostgreSQL 서비스를 다시 준비했으며, 검증 종료 후 정리했습니다. 로컬 증거는 `artifacts/private/home-skip-removal/verification.json`에 있고 SHA-256은 `c446acbaca06f76139c5de134225793c5676dc3e049bab3dd4cef2f720afb633`입니다.
+
+## 2026-12-01T19:16:39+09:00 — 홈 예정작 마무리 블록 제거
+
+- Codex가 2026-12-01 19:10:25 KST에 공개 `main`의 `85cd847`에서 `codex/remove-home-outro` 작업을 시작했습니다. 예정작 마지막 장르 다음에 있던 안내 문구와 되돌아가기 링크, 전용 스타일을 삭제했습니다.
+- 기능 커밋 `a03ca457c8abccbfa45eadab3c494a4d2bca9979`에서 운영 빌드, Storybook 빌드, lint, 패키지 경계 검사와 Chromium·WebKit 홈 검사 각 5건이 통과했습니다. 1440×900과 390×844 화면에서 마지막 장르 탭으로 이동해 푸터까지 스크롤했고, 스크롤 진행값 100%와 섹션·푸터 사이 간격을 확인했습니다.
+- 첫 시각 검사는 Chromium의 WebGL 드라이버 경고를 감지했습니다. 기존 운영 화면에서 동일한 경고 4건을 재현했고, 재검사에서 앱 오류 0건과 페이지 동작을 확인했습니다. 임시 PostgreSQL을 정리했습니다.
+- 로컬 검증 기록은 `artifacts/private/home-outro-removal/verification.json`에 있으며 SHA-256은 `7b6787a1e98b9c3cbf95da823d808b935883a6aafbb99c48bad554ebb9db9bf0`입니다.

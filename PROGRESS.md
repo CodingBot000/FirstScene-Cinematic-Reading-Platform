@@ -54,3 +54,7 @@
 ## 홈 탐색과 안내 문구 정리
 
 `codex/remove-home-skip-link`의 `36da78f`에서 홈 구역과 링크 표기를 정리하고, 장르 탭의 부드러운 이동과 안내 문구를 반영했습니다. Chromium과 Linux WebKit 관련 검사 각 23건을 통과했습니다.
+
+## 홈 예정작 마무리 블록 제거
+
+`codex/remove-home-outro`의 `a03ca45`에서 홈 마지막 안내 문구와 되돌아가기 링크를 제거했습니다. Chromium과 WebKit에서 홈 검사 각 5건을 통과했습니다.
