@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { StoryBrowseCard } from "../components/StoryCoverTransition";
 import { CinematicPrologue } from "../components/CinematicPrologue";
-import { EditorialInterlude } from "../components/EditorialInterlude";
 import { SiteShell } from "../components/SiteShell";
 import { PreviewCollection } from "../components/PreviewCollection";
 import { catalog, asset } from "../lib/catalog";
@@ -56,7 +55,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <EditorialInterlude />
       <PreviewCollection />
     </SiteShell>
   );

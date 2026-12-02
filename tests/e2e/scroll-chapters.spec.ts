@@ -116,60 +116,6 @@ test("desktop scroll scrubs three scenes and reaches the story collection", asyn
   await expect(previews.getByRole("article")).toHaveCount(5);
 });
 
-test("editorial text stays revealed after the first pass and can reveal again after reload", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1000, height: 900 });
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-
-  const interlude = page.getByRole("region", { name: "컬렉션 소개" });
-  const lines = interlude.locator(".editorial-line");
-  await expect(lines).toHaveCount(2);
-  const clipPaths = () =>
-    lines.evaluateAll((elements) =>
-      elements.map((line) => getComputedStyle(line).clipPath),
-    );
-  const fullyRevealed = async () =>
-    (await clipPaths()).every(
-      (clip) => clip === "none" || /^inset\((?:0(?:px|%)?\s*)+\)$/.test(clip),
-    );
-  const partlyRevealed = () =>
-    lines.first().evaluate((line) => {
-      const clip = getComputedStyle(line).clipPath;
-      const masked = Number(clip.match(/^inset\(\S+ ([\d.]+)%/)?.[1]);
-      return masked > 0 && masked < 100;
-    });
-  const scrollToProgress = (progress: number) =>
-    interlude.evaluate((element, value) => {
-      const bounds = element.getBoundingClientRect();
-      const start = scrollY + bounds.top - innerHeight * 0.88;
-      const distance = bounds.height + innerHeight * 0.5;
-      window.scrollTo({ top: start + distance * value, behavior: "instant" });
-    }, progress);
-
-  await expect(interlude).toHaveAttribute("data-editorial-motion", "scrub");
-  await scrollToProgress(0.45);
-  await expect.poll(partlyRevealed).toBe(true);
-  await scrollToProgress(1.05);
-  await expect.poll(fullyRevealed).toBe(true);
-
-  await scrollToProgress(0.45);
-  await expect(interlude).toHaveAttribute("data-editorial-motion", "static");
-  await expect.poll(fullyRevealed).toBe(true);
-  await scrollToProgress(1.05);
-  await expect(interlude).toHaveAttribute("data-editorial-motion", "static");
-  await expect.poll(fullyRevealed).toBe(true);
-
-  await page.reload();
-  await expect(interlude).toHaveAttribute("data-editorial-motion", "scrub");
-  await scrollToProgress(0.45);
-  await expect.poll(partlyRevealed).toBe(true);
-  await scrollToProgress(1.05);
-  await expect(interlude).toHaveAttribute("data-editorial-motion", "static");
-  await expect.poll(fullyRevealed).toBe(true);
-});
-
 test("reduced motion keeps all text visible and releases pinned layout", async ({
   page,
 }) => {
@@ -223,7 +169,7 @@ test("390px home presents one upcoming story per genre and opens all 34", async 
     exact: true,
   });
   await expect(all).toHaveAttribute("href", "/discover?status=coming");
-  await page.getByRole("link", { name: "새로운 장면을 만나러 가기" }).click();
+  await page.goto("/#coming-soon");
   await expect(page).toHaveURL(/#coming-soon$/);
   const upcomingHeading = section.getByRole("heading", { level: 2 });
   await expectHeadingBelowHeader(upcomingHeading);
