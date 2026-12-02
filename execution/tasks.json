@@ -1737,6 +1737,56 @@
       "updatedAt": "2026-12-02T10:23:05.744Z",
       "branch": "codex/firstscene-session-integration",
       "actorType": "agent"
+    },
+    {
+      "id": "P12-T08",
+      "phase": "P12",
+      "title": "읽기 도구와 사이트 메뉴의 아이콘 탐색",
+      "dependencies": [
+        "P04-T03",
+        "P07-T04",
+        "P12-T05"
+      ],
+      "outputs": [
+        "apps/web/components/NavigationLink.tsx",
+        "apps/web/app/read/[storyId]/_components/ReaderToolbar.tsx",
+        "packages/ui/src/navigation-icon.tsx"
+      ],
+      "commandIds": [
+        "CMD-BUILD",
+        "CMD-LINT",
+        "CMD-UNIT",
+        "CMD-E2E",
+        "CMD-WEBKIT",
+        "CMD-A11Y"
+      ],
+      "acceptance": [
+        "오리지널과 고전 리더에 랜딩, 탐색, 내 서재 링크와 읽기 설정 아이콘을 제공한다.",
+        "사이트 메뉴에도 같은 아이콘을 쓰며 이름, 키보드 초점, 44px 터치 영역을 보장한다.",
+        "오리지널에서 리더를 나갈 때 실제 진도가 저장되고 다시 열 때 복원된다."
+      ],
+      "requirementIds": [
+        "R01",
+        "R06",
+        "R07",
+        "R12"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "docs/02_DESIGN_SYSTEM.md",
+        "tests/e2e/mobile-journey.spec.ts",
+        "tests/e2e/reader-exit-save.spec.ts",
+        "WORK_LOG.md"
+      ],
+      "commit": "75dc04203a81e5b1736e4187039c8ccf321f3866",
+      "startedAt": "2026-12-02T16:53:41.268Z",
+      "updatedAt": "2026-12-02T16:56:12.248Z",
+      "branch": "codex/reader-navigation-icons",
+      "actorType": "agent"
     }
   ]
 }

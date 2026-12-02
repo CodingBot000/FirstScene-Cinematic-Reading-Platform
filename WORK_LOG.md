@@ -766,3 +766,7 @@ Task/Defect ID:
 PR #51의 첫 원격 CI에서 Chromium과 Linux WebKit에 같은 삭제 회귀 검사 한 건이 실패했다. 기존 통합 범위에서 제거한 저장 안내 대신 실제 서버의 문단 ID와 빈 저장 대기열을 양쪽 세션에서 확인하도록 바꿨다. 기존 삭제 결과 및 오래된 탭의 캐시 복구 방지 검사를 유지했다. 격리 PostgreSQL로 수정한 파일의 Chromium 세 건과 WebKit 세 건을 통과했다. [첫 PR 검사](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46860667528)
 
 PR #51의 두 번째 원격 실행은 개발 검사 19개를 모두 통과했다. 컨테이너 스모크에 남아 있던 지역 저장 안내 문구 단언을 브라우저 캐시의 실제 문단 ID 확인으로 바꿨다. 서버 전송 전 미인증 상태, 이탈 저장, 두 브라우저 격리와 프로세스 재시작 검증을 같은 시나리오에서 유지했다. 현재 소스로 빌드한 Docker 이미지와 격리 PostgreSQL에서 스모크 13개가 통과했다. [두 번째 PR 검사](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46863212418)
+
+## 읽기 도구와 사이트 메뉴 아이콘 — 2026-12-03
+
+`75dc042`에서 오리지널·고전 리더의 홈, 탐색, 내 서재 링크와 읽기 설정을 아이콘으로 제공했다. 사이트 메뉴도 같은 아이콘을 사용한다. 오리지널의 읽기 위치 전송을 Next 경로 이동 전에 시작한다. 320px·390px·1440px 화면과 44px 터치 영역을 확인했다. 단위 193건, 실제 PostgreSQL을 쓰는 Chromium 및 WebKit 리더·사이트·접근성 66건, Chromium 이탈 저장·복원 5건, 빌드와 Storybook이 통과했다.
