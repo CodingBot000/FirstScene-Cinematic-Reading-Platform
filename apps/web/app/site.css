@@ -91,3 +91,17 @@ html{scroll-behavior:auto}#main:not(.site-main){scroll-margin-top:96px}body{marg
     font-size: 11px;
   }
 }
+
+.prose-page.settings-page {
+  padding-block-start: 32px;
+}
+
+.settings-page .settings-fieldset {
+  margin-block-start: 0;
+}
+
+@media (max-width: 640px) {
+  .prose-page.settings-page {
+    padding-block-start: 24px;
+  }
+}

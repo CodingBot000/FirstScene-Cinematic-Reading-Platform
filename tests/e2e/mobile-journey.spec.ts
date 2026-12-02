@@ -287,6 +287,16 @@ test("shared reading options center their labels at desktop and mobile widths", 
       page.getByText("연출과 읽기 환경을 고르고", { exact: false }),
     ).toHaveCount(0);
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const gap = await page
+      .getByText("읽기 모드", { exact: true })
+      .evaluate((legend) => {
+        const header = document.querySelector(".site-header")!;
+        return (
+          legend.getBoundingClientRect().top -
+          header.getBoundingClientRect().bottom
+        );
+      });
+    expect(gap).toBeCloseTo(width <= 640 ? 24 : 32, 0);
     const options = await measureOptions();
     expect(options).toHaveLength(11);
     for (const option of options) {
