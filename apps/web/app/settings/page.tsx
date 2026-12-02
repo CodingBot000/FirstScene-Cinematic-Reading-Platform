@@ -5,12 +5,7 @@ export default function Settings() {
   return (
     <SiteShell>
       <article className="prose-page">
-        <h1>
-          나의 속도로,
-          <br />
-          편안하게 읽기.
-        </h1>
-        <p>연출과 읽기 환경을 고르고, 이 브라우저에 임시 저장하세요.</p>
+        <h1 className="fs-sr-only">읽기 설정</h1>
         <SettingsPanel />
         <p>
           <a href="/about" className="fs-text-link">
