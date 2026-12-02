@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "task": "P12-T03",
+  "branch": "codex/firstscene-session-integration",
+  "sourceCommit": "0f93988ecfab9aeb331754b0d9bee5f00cba3b20",
+  "mergeCommit": "0e4a7d574255dc788d87a1e8252f2010fc66b0cf",
+  "parentCommits": [
+    "edcf960d0cd953db4291b8b7c3047dd555b3ec4a",
+    "22a7dd9568338df7f02df7b7b301eea6cd8afaa9"
+  ],
+  "standaloneEvidence": "evidence/qa/illustration-effects/index.json",
+  "recordedAt": "2026-12-02T10:02:38.494Z",
+  "placement": {
+    "sceneId": "mail-s02",
+    "desktopBeatId": "mail-s02-b01"
+  },
+  "checks": {
+    "unit": {
+      "passed": 193
+    },
+    "productionBuild": "PASS",
+    "lint": "PASS",
+    "packageBoundaries": "PASS",
+    "browser": {
+      "isolatedPostgreSQL": true,
+      "chromium": {
+        "passed": 23
+      },
+      "webkit": {
+        "passed": 23,
+        "runtime": "macOS"
+      },
+      "specifications": [
+        "tests/e2e/illustration-effects.spec.ts",
+        "tests/e2e/renderer.spec.ts",
+        "tests/e2e/story-motion.spec.ts",
+        "tests/e2e/a11y.spec.ts"
+      ]
+    }
+  }
+}

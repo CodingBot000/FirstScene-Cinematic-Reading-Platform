@@ -85,3 +85,7 @@
 `codex/firstscene-session-integration`의 `711cbc0`에 공용 효과 7종과 [두 작품 배치안](docs/story-text-effects-plan.md)을 추가했다. UI Lab과 두 브라우저에서 재생을 확인했다. 원고에 배치안을 적용할 때는 문단을 유지하고 컴파일 산출물 및 진도 해시 호환을 함께 갱신한다. 원격 PR과 병합은 전 단계 상태를 유지한다.
 
 `codex/firstscene-session-integration`의 `2ed2029`에 두 소설의 7종·16문단 효과 배치를 반영했다. [적용 위치](docs/story-text-effects-plan.md)와 [컴파일 해시](evidence/content/compiler.json)를 참고한다. 빌드, 단위 193건, 격리 DB 26건, Chromium·WebKit 관련 26건을 확인했다. 로컬 통합 상태이며 원격 CI와 병합은 아직 수행하지 않았다.
+
+## 오리지널 삽화 연출 통합 — 2026-12-02
+
+`codex/firstscene-session-integration`의 삽화 연출 통합 코드 커밋은 `0f93988`다. 두 작품과 일반 읽기·효과 줄이기, 텍스트 7종과 기존 그림 전환을 로컬에서 확인했다. 공개 배포는 대기 상태다. [통합 검증](evidence/qa/illustration-effects/integration.json)

@@ -1602,7 +1602,8 @@
       "outputs": [
         "apps/web/app/read/[storyId]/_components/illustration-effects.ts",
         "packages/reader-react",
-        "evidence/qa/illustration-effects/index.json"
+        "evidence/qa/illustration-effects/index.json",
+        "evidence/qa/illustration-effects/integration.json"
       ],
       "commandIds": [
         "CMD-LINT",
@@ -1625,14 +1626,17 @@
       ],
       "gate": "local",
       "weight": 1,
-      "status": "VERIFYING",
+      "status": "DONE",
       "attempts": 1,
       "blockers": [],
-      "evidence": [],
-      "commit": null,
+      "evidence": [
+        "evidence/qa/illustration-effects/index.json",
+        "evidence/qa/illustration-effects/integration.json"
+      ],
+      "commit": "0f93988ecfab9aeb331754b0d9bee5f00cba3b20",
       "startedAt": "2026-12-02T09:37:24.472Z",
-      "updatedAt": "2026-12-02T09:59:29.946Z",
-      "branch": "codex/reader-illustration-effects",
+      "updatedAt": "2026-12-02T10:02:38.494Z",
+      "branch": "codex/firstscene-session-integration",
       "actorType": "agent"
     }
   ]
