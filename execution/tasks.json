@@ -1724,13 +1724,17 @@
       ],
       "gate": "local",
       "weight": 1,
-      "status": "VERIFYING",
+      "status": "DONE",
       "attempts": 1,
       "blockers": [],
-      "evidence": [],
-      "commit": null,
+      "evidence": [
+        "evidence/qa/reader-effect-parity.json",
+        "tests/e2e/illustration-effects.spec.ts",
+        "tests/e2e/story-motion.spec.ts"
+      ],
+      "commit": "cafe132ef3554e8bc53da4ef1cd09b9154126d05",
       "startedAt": "2026-12-02T10:18:13.810Z",
-      "updatedAt": "2026-12-02T10:22:35.442Z",
+      "updatedAt": "2026-12-02T10:23:05.744Z",
       "branch": "codex/firstscene-session-integration",
       "actorType": "agent"
     }
