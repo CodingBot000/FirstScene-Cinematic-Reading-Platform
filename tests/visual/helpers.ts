@@ -142,10 +142,10 @@ export async function readerReady(page: Page) {
 }
 export async function toolbar(page: Page) {
   const controls = await page
-    .locator(".fs-reading-toolbar button")
-    .evaluateAll((buttons) =>
-      buttons.map((button) => {
-        const r = button.getBoundingClientRect();
+    .locator(".fs-reading-toolbar :is(a[href], button)")
+    .evaluateAll((elements) =>
+      elements.map((element) => {
+        const r = element.getBoundingClientRect();
         return {
           width: r.width,
           height: r.height,
@@ -156,7 +156,7 @@ export async function toolbar(page: Page) {
         };
       }),
     );
-  expect(controls.length).toBe(3);
+  expect(controls).toHaveLength(5);
   for (const r of controls) {
     expect(r.width).toBeGreaterThanOrEqual(44);
     expect(r.height).toBeGreaterThanOrEqual(44);

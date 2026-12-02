@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { NavigationIcon } from "@firstscene/ui/primitives";
 import type { NavigationIconName } from "@firstscene/ui/primitives";
@@ -22,6 +20,7 @@ export function NavigationLink({
   return (
     <Link
       href={href}
+      prefetch={false}
       className="fs-navigation-icon"
       aria-label={label}
       title={label}
