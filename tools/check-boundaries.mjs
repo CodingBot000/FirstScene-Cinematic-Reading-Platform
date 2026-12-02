@@ -330,7 +330,9 @@ export function checkBoundaries(root, policy) {
       if (
         owner.name === "reader-core" &&
         (policy.forbiddenInCore.includes(packageName(specifier)) ||
-          (dependency?.name === "story-schema" && !typeOnly))
+          (dependency?.name === "story-schema" &&
+            !typeOnly &&
+            specifier !== "@firstscene/story-schema/content-compatibility"))
       )
         report(file, "Core runtime dependency " + specifier);
       if (

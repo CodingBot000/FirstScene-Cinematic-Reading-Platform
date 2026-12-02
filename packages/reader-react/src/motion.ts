@@ -33,7 +33,8 @@ export function animateText(
   onFinish: () => void,
 ) {
   const spans = Array.from(clone.children);
-  const duration = plan.kind === "reveal" ? 0.25 : 0.001;
+  const textColor = getComputedStyle(clone).color;
+  const duration = plan.kind === "reveal" ? 0.325 : 0.001;
   const stagger =
     spans.length > 1
       ? Math.max(0, (plan.durationMs / 1000 - duration) / (spans.length - 1))
@@ -43,8 +44,13 @@ export function animateText(
       gsap.fromTo(
         clone,
         { y: plan.translatePx },
-        { y: 0, duration: Math.min(0.3, plan.durationMs / 1000) },
+        { y: 0, duration: Math.min(0.39, plan.durationMs / 1000) },
       );
+    gsap.fromTo(
+      clone,
+      { textShadow: `0 0 12px ${textColor}` },
+      { textShadow: `0 0 0px ${textColor}`, duration: plan.durationMs / 1000 },
+    );
     gsap.fromTo(
       spans,
       { opacity: 0 },

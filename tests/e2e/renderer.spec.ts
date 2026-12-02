@@ -47,6 +47,13 @@ test("P03 QA-R03/U05 decorative text clone is hidden from accessibility and neve
   await jump(page, "mail-s01-b04");
   const paragraph = page.locator("#mail-s01-b04");
   await expect(paragraph.locator('[aria-hidden="true"]')).toBeVisible();
+  await expect
+    .poll(() =>
+      paragraph
+        .locator(".fs-effect-clone")
+        .evaluate((el) => getComputedStyle(el).textShadow),
+    )
+    .toMatch(/^rgb\(/);
   const snapshot = await paragraph.ariaSnapshot();
   expect(
     snapshot.split("보낸 사람 칸에는 아무 이름도 없었다.").length - 1,
@@ -78,6 +85,27 @@ test("P03 QA-R09 typewriter supports immediate show and Escape without leaving h
   await expect(page.locator("#tide-s04-b04")).toHaveText(
     "“소음이 아니라, 누군가 살던 자리야.”",
   );
+});
+test("newly selected passages animate in both stories and remain readable", async ({
+  page,
+}) => {
+  for (const [story, beat, kind] of [
+    ["post-office", "mail-s02-b03", "typewriter"],
+    ["post-office", "mail-s05-b01", "reveal"],
+    ["tide-station", "tide-s02-b04", "typewriter"],
+    ["tide-station", "tide-s05-b04", "reveal"],
+  ] as const) {
+    await page.goto(`/read/${story}`);
+    await jump(page, beat);
+    const paragraph = page.locator(`#${beat}`);
+    await expect(paragraph.locator(".fs-effect-clone")).toBeVisible();
+    if (kind === "typewriter")
+      await page
+        .getByRole("button", { name: "즉시 표시", exact: true })
+        .click();
+    await expect(paragraph.locator(".fs-effect-clone")).toHaveCount(0);
+    await expect(paragraph).not.toBeEmpty();
+  }
 });
 test("P03 QA-R10 missing Segmenter retains full original text without effects", async ({
   page,

@@ -76,21 +76,50 @@ describe("P02 canonical safe compiler", () => {
     expect(() => verifyStory(story, assets)).toThrow(/HASH/);
     expect(contentHash(story)).not.toBe(story.contentHash);
   });
-  it("accepts four emphasis beats and rejects a fifth even when every emphasized sentence is short", () => {
+  it("accepts eight emphasis beats and rejects a ninth even when every emphasized sentence is short", () => {
     const story = compileStory(source, assets);
     expect(
       story.scenes
         .flatMap((scene) => scene.beats)
         .filter((beat) => beat.effect !== "none"),
-    ).toHaveLength(4);
-    const fifth = source
+    ).toHaveLength(8);
+    const ninth = source
       .replace(
         'id="mail-s01-b01" kind="narration"',
         'id="mail-s01-b01" kind="narration" effect="reveal"',
       )
       .replace(story.scenes[0]!.beats[0]!.text, "빛이 도착했다.");
-    expect(() => compileStory(fifth, assets)).toThrow(/EFFECT_COUNT/);
+    expect(() => compileStory(ninth, assets)).toThrow(/EFFECT_COUNT/);
   });
+  it.each([
+    [
+      "post-office",
+      "f60bc06871513809ccb302d950cf98faf59ec7f3a671a5f2c1b0fc2756648d65",
+      ["mail-s02-b03", "mail-s03-b02", "mail-s05-b01", "mail-s06-b03"],
+    ],
+    [
+      "tide-station",
+      "cabf9b98c0def39935378bea4dd467b34c93bf73b17796e6d9a68475c0b04e62",
+      ["tide-s01-b02", "tide-s02-b04", "tide-s05-b04", "tide-s06-b05"],
+    ],
+  ])(
+    "retains the complete old content when removing only added effects for %s",
+    (id, oldHash, additions) => {
+      const story = JSON.parse(
+        readFileSync(`content/generated/stories/${id}.json`, "utf8"),
+      );
+      const beats = story.scenes.flatMap(
+        (scene: { beats: Array<{ id: string; effect: string }> }) =>
+          scene.beats,
+      );
+      expect(
+        beats.filter((beat: { effect: string }) => beat.effect !== "none"),
+      ).toHaveLength(8);
+      for (const beat of beats)
+        if (additions.includes(beat.id)) beat.effect = "none";
+      expect(contentHash(story)).toBe(oldHash);
+    },
+  );
   it("rejects oversized emphasis and nonexistent speakers/assets", () => {
     expect(() =>
       compileStory(

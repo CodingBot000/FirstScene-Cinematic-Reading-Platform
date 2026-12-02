@@ -1,3 +1,4 @@
+import { compatibleContentHashes } from "@firstscene/story-schema/content-compatibility";
 import type {
   Story,
   ReadingAnchor,
@@ -99,7 +100,13 @@ export function createReaderStore(
     if (anchor && story) {
       const resolved = restoreAnchor(story, anchor);
       if (
-        anchor.contentHash !== story.contentHash ||
+        !compatibleContentHashes(
+          story.id,
+          story.version,
+          anchor.contentHash,
+          story.contentHash,
+        ) ||
+        anchor.contentVersion !== story.version ||
         resolved.reason !== "exact"
       )
         notice = "이야기가 갱신되어 가까운 위치에서 이어 읽어요.";
@@ -160,7 +167,16 @@ export function createReaderStore(
     )
       return false;
     const previous = cache.anchors[anchor.storyId];
-    if (previous?.contentHash === anchor.contentHash)
+    if (
+      previous &&
+      previous.contentVersion === anchor.contentVersion &&
+      compatibleContentHashes(
+        anchor.storyId,
+        anchor.contentVersion,
+        previous.contentHash,
+        anchor.contentHash,
+      )
+    )
       anchor = {
         ...anchor,
         furthestOrdinal: Math.max(

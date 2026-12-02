@@ -48,7 +48,7 @@ characters:
 :::beat{id="mail-s02-b02" kind="narration"}
 그해 겨울 엄마는 늦은 저녁마다 창가에 컵 두 개를 놓았다. 윤서가 학교에서 돌아오면 하나를 밀어 주었고, 돌아오지 않는 날에는 식은 컵을 혼자 치웠다. 윤서는 그 풍경을 기다림이라고만 기억했다. 기다리게 한 사람은 늘 자신이었다.
 :::
-:::beat{id="mail-s02-b03" kind="dialogue" speaker="mother"}
+:::beat{id="mail-s02-b03" kind="dialogue" speaker="mother" effect="typewriter"}
 “식으면 다시 데우면 되지.” 빛 속에서 엄마의 목소리가 났다. 누구를 부르는 말은 아니었다. 식탁 맞은편에는 이웃집 아주머니의 목도리가 걸려 있었고, 두 사람은 윤서가 모르는 이야기로 웃고 있었다.
 :::
 :::beat{id="mail-s02-b04" kind="narration"}
@@ -66,7 +66,7 @@ characters:
 :::beat{id="mail-s03-b01" kind="narration"}
 윤서는 봉투를 들고 옛집이 있던 골목으로 내려갔다. 류는 말리지 않았다. 다만 새벽이 오면 우편물의 빛은 모두 희미해지며, 이름 없는 편지는 서랍과 함께 사라질 거라고 알려 주었다. 그녀는 그 말을 서둘러야 한다는 뜻으로 받아들였다.
 :::
-:::beat{id="mail-s03-b02" kind="narration"}
+:::beat{id="mail-s03-b02" kind="narration" effect="reveal"}
 옛집 자리에는 흰 담장이 서 있었다. 우편함이 박혀 있던 흔적만 네모나게 남아 있었다. 윤서는 봉투를 그 자리에 대 보았다. 종이 가장자리가 잠깐 밝아졌다가 다시 어두워졌다. 담장은 문도 창문도 내어 주지 않았다.
 :::
 :::beat{id="mail-s03-b03" kind="dialogue" speaker="yunseo"}
@@ -105,7 +105,7 @@ characters:
 ::::
 
 ::::scene{id="mail-s05" title="새벽의 배달" background="mail-bg-05" mood="relief"}
-:::beat{id="mail-s05-b01" kind="narration"}
+:::beat{id="mail-s05-b01" kind="narration" effect="reveal"}
 류는 편지를 배달 가방에 넣지 않았다. 창문을 조금 열고 카드의 모서리를 바깥으로 내밀었다. 종이는 아주 느리게 얇아지더니 새벽빛과 같은 두께가 되었다. 윤서는 빛이 어디로 날아가는지 끝까지 따라보지 못했다.
 :::
 :::beat{id="mail-s05-b02" kind="dialogue" speaker="yunseo"}
@@ -132,7 +132,7 @@ characters:
 :::beat{id="mail-s06-b02" kind="narration"}
 두 개의 컵을 보며 누군가가 돌아오기를 기다려야 한다는 생각은 들지 않았다. 친구가 올 수도 있고, 한동안 아무도 오지 않을 수도 있었다. 어느 쪽이든 이 집의 저녁은 윤서의 것이었다. 그녀는 휴대전화를 꺼내 친구에게 주소를 보냈다.
 :::
-:::beat{id="mail-s06-b03" kind="dialogue" speaker="yunseo"}
+:::beat{id="mail-s06-b03" kind="dialogue" speaker="yunseo" effect="typewriter"}
 “시간 될 때 와. 늦어도 괜찮아. 식으면 다시 데우면 되니까.” 문장을 보내고 나서 윤서는 웃었다. 그것이 빌린 말이라는 사실보다, 이제 자기 목소리로 말할 수 있다는 사실이 더 크게 느껴졌다.
 :::
 :::beat{id="mail-s06-b04" kind="narration" mood="relief" effect="reveal"}

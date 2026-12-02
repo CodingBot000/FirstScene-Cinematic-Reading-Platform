@@ -1,3 +1,4 @@
+import { compatibleContentHashes } from "@firstscene/story-schema/content-compatibility";
 import type {
   Story,
   Scene,
@@ -125,6 +126,15 @@ export function restoreAnchor(
     reason = "first-beat";
     resolved = all[0]!;
   }
+  const compatible =
+    saved.storyId === story.id &&
+    saved.contentVersion === story.version &&
+    compatibleContentHashes(
+      story.id,
+      story.version,
+      saved.contentHash,
+      story.contentHash,
+    );
   return {
     ordinal: resolved.ordinal,
     reason,
@@ -138,14 +148,12 @@ export function restoreAnchor(
       furthestOrdinal: Math.max(
         resolved.ordinal,
         clamp(
-          saved.contentHash === story.contentHash
-            ? saved.furthestOrdinal
-            : resolved.ordinal,
+          compatible ? saved.furthestOrdinal : resolved.ordinal,
           0,
           all.length - 1,
         ),
       ),
-      completed: saved.contentHash === story.contentHash && saved.completed,
+      completed: compatible && saved.completed,
     },
   };
 }
@@ -214,10 +222,11 @@ export function planTextEffect(
   return {
     kind: effect,
     graphemes,
-    durationMs:
-      effect === "reveal"
+    durationMs: Math.round(
+      (effect === "reveal"
         ? Math.min(700, 300 + graphemes.length * 12)
-        : Math.min(1000, Math.max(200, graphemes.length * 30)),
-    translatePx: effect === "reveal" ? 6 : 0,
+        : Math.min(1000, Math.max(200, graphemes.length * 30))) * 1.3,
+    ),
+    translatePx: effect === "reveal" ? 12 : 0,
   };
 }

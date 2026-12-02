@@ -96,6 +96,27 @@ describe("P03 QA-R01/R04 stateless reader core", () => {
       restoreAnchor(story, { ...saved, storyId: "other" }).anchor.beatId,
     ).toBe("mail-s01-b01");
   });
+  it("preserves existing progress across the presentation-only revision", () => {
+    const old = {
+      ...saved,
+      contentHash:
+        "f60bc06871513809ccb302d950cf98faf59ec7f3a671a5f2c1b0fc2756648d65",
+      completed: true,
+    };
+    expect(restoreAnchor(story, old).anchor).toMatchObject({
+      contentHash: story.contentHash,
+      completed: true,
+      furthestOrdinal: 30,
+      fraction: 0.5,
+    });
+    expect(
+      restoreAnchor(story, { ...old, contentHash: "a".repeat(64) }).anchor
+        .completed,
+    ).toBe(false);
+    expect(
+      restoreAnchor(story, { ...old, contentVersion: 2 }).anchor.completed,
+    ).toBe(false);
+  });
   it("stores beat-local fractions and never reduces furthest while reversing", () => {
     expect(anchorFromLayout(story, layout, 320, saved)).toMatchObject({
       beatId: "mail-s01-b02",
@@ -112,13 +133,30 @@ describe("P03 QA-R01/R04 stateless reader core", () => {
     });
     expect(p.graphemes).toContain("👨‍👩‍👧‍👦");
     expect(p.graphemes).toContain("e\u0301");
-    expect(p.durationMs).toBeLessThanOrEqual(1000);
+    expect(p.durationMs).toBe(
+      Math.round(Math.min(1000, Math.max(200, p.graphemes.length * 30)) * 1.3),
+    );
     expect(
       planTextEffect("가".repeat(120), "reveal", {
         mode: "cinematic",
         reduced: false,
       }).durationMs,
-    ).toBeLessThanOrEqual(700);
+    ).toBe(910);
+  });
+  it("scales reveal and typewriter timing by 30 percent", () => {
+    const policy = { mode: "cinematic", reduced: false } as const;
+    expect(
+      planTextEffect("가나다라마바사아자차", "reveal", policy),
+    ).toMatchObject({
+      durationMs: 546,
+      translatePx: 12,
+    });
+    expect(
+      planTextEffect("가나다라마바사아자차", "typewriter", policy).durationMs,
+    ).toBe(390);
+    expect(
+      planTextEffect("가".repeat(120), "typewriter", policy).durationMs,
+    ).toBe(1300);
   });
   it.each([
     { mode: "plain", reduced: false },

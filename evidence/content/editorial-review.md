@@ -12,3 +12,7 @@ The72beats form complete narrative arcs. Dialogue speakers resolve to the corres
 Both stories contain exactly4emphasis beats, each <=120graphemes, one typewriter and three reveals. Mood overrides are local to one beat, not sticky. The final beat follows the epilogue; explicit completion CTA belongs after it. No fake reading-duration estimate is added.
 
 Compiler verification: `pnpm content:check` checks full JSON equality and hashes against provided fixtures, asset roles,6x6shape, speaker references and emphasis limits; generated output at content/generated/stories. This is an AI-assisted content review, not a real-person reading study or evidence of comprehension/retention improvement.
+
+## 2026-12-02 presentation update
+
+For the portfolio, each original now has eight effect beats: five reveals and three typewriter beats. The four additions per story are listed in the storyboards. The source text and beat order remain unchanged. This is an editorial choice, not a human reader study.

@@ -94,7 +94,7 @@ export function assertStory(
       }
     }
   }
-  if (effects > 4) throw new Error("EFFECT_COUNT");
+  if (effects > 8) throw new Error("EFFECT_COUNT");
 }
 export function canonicalJson(value: unknown): string {
   if (Array.isArray(value))

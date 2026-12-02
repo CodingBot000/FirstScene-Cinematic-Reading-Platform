@@ -22,7 +22,7 @@ characters:
 :::beat{id="tide-s01-b01" kind="narration"}
 폐역의 수위 경보는 매일 새벽 네 시 십이 분에 울렸다. 정하는 세 번째 경보가 울리던 날 계단을 내려갔다. 안전등은 켜져 있었고 공기는 건조했다. 승강장 바닥에는 물자국 하나 없었다. 도시 시설 점검표에는 그 역이 십이 년 전에 폐쇄되었다고 적혀 있었다.
 :::
-:::beat{id="tide-s01-b02" kind="dialogue" speaker="byeol"}
+:::beat{id="tide-s01-b02" kind="dialogue" speaker="byeol" effect="typewriter"}
 “전원은 분명 남아 있어. 오래된 기록 설비에 연결된 회선이야.” 지상에 있는 별이 무전으로 말했다. 정하는 수위계를 확인했다. 바늘은 영에 멈춰 있었다. 그 아래 작은 주황색 등이 규칙적으로 깜빡이고 있었다.
 :::
 :::beat{id="tide-s01-b03" kind="narration"}
@@ -49,7 +49,7 @@ characters:
 :::beat{id="tide-s02-b03" kind="narration"}
 매표창구 아래에서 얇은 서랍이 열렸다. 안에는 손으로 그린 역의 단면도가 있었다. 승강장 밑 공간은 저수조처럼 그려져 있었지만 수도관은 한 개도 연결되어 있지 않았다. 대신 여러 골목과 시장, 학교를 가리키는 가는 선들이 그곳으로 모였다.
 :::
-:::beat{id="tide-s02-b04" kind="dialogue" speaker="byeol"}
+:::beat{id="tide-s02-b04" kind="dialogue" speaker="byeol" effect="typewriter"}
 “이 역은 교통 시설만이 아니었어. 재개발 전에 동네 소리를 보관하던 시범 설비가 있었대. 이름이 수조였고, 깊이는 저장량 표시였어. 배수 기록으로 잘못 옮겨진 것 같아.”
 :::
 :::beat{id="tide-s02-b05" kind="narration"}
@@ -112,7 +112,7 @@ characters:
 :::beat{id="tide-s05-b03" kind="narration"}
 계단을 올라오자 매표창구의 주황색 등이 켜져 있었다. 더는 깜빡이지 않았다. 표는 반환구에 놓여 있었는데 이번에는 차갑고 평범한 종이였다. 정하는 그것을 개인 기념품으로 가져가지 않고 시설 기록 봉투에 넣었다.
 :::
-:::beat{id="tide-s05-b04" kind="narration"}
+:::beat{id="tide-s05-b04" kind="narration" effect="reveal"}
 승강장은 처음 내려왔을 때와 똑같았다. 마른 바닥, 짙은 타일, 빈 선로. 그런데 조용함의 성격이 달라져 있었다. 누군가 말하려고 숨을 들이마신 듯한 침묵이 아니라, 말을 마친 뒤 편히 쉬는 장소의 침묵이었다.
 :::
 :::beat{id="tide-s05-b05" kind="dialogue" speaker="jeongha"}
@@ -136,7 +136,7 @@ characters:
 :::beat{id="tide-s06-b04" kind="narration" mood="relief" effect="reveal"}
 도시는 사라진 소리보다, 이제 들을 수 있는 소리만큼 넓어졌다.
 :::
-:::beat{id="tide-s06-b05" kind="narration"}
+:::beat{id="tide-s06-b05" kind="narration" effect="reveal"}
 청취대 옆의 어린 나무에서 잎이 부딪혔다. 그 소리는 아직 어느 보관소에도 없을 것이었다. 정하는 녹음기를 꺼내지 않았다. 모든 순간을 저장할 수 없다는 사실이 더는 불안하게 느껴지지 않았다.
 :::
 :::beat{id="tide-s06-b06" kind="narration"}

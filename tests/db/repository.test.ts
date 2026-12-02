@@ -123,3 +123,25 @@ it("P04 staleauthenticatedcontext cannotrecreateprogress aftersessiondeletion", 
     ).rowCount,
   ).toBe(0);
 });
+
+it("accepts queued progress from the presentation-only revision and stores the current hash", async () => {
+  const { ctx, repo } = await setup();
+  const old = {
+    ...input(),
+    contentHash:
+      "f60bc06871513809ccb302d950cf98faf59ec7f3a671a5f2c1b0fc2756648d65",
+  };
+  const result = await repo.putProgress(ctx, story.id, old);
+  expect(result.body).toMatchObject({
+    contentHash: story.contentHash,
+    beatId: old.beatId,
+  });
+  await expect(
+    repo.putProgress(ctx, story.id, {
+      ...old,
+      operationId: randomUUID(),
+      contentHash: "a".repeat(64),
+      expectedRevision: 1,
+    }),
+  ).rejects.toMatchObject({ code: "CONTENT_CHANGED" });
+});

@@ -112,7 +112,7 @@
           "speaker": "mother",
           "text": "“식으면 다시 데우면 되지.” 빛 속에서 엄마의 목소리가 났다. 누구를 부르는 말은 아니었다. 식탁 맞은편에는 이웃집 아주머니의 목도리가 걸려 있었고, 두 사람은 윤서가 모르는 이야기로 웃고 있었다.",
           "mood": "memory",
-          "effect": "none"
+          "effect": "typewriter"
         },
         {
           "id": "mail-s02-b04",
@@ -161,7 +161,7 @@
           "speaker": null,
           "text": "옛집 자리에는 흰 담장이 서 있었다. 우편함이 박혀 있던 흔적만 네모나게 남아 있었다. 윤서는 봉투를 그 자리에 대 보았다. 종이 가장자리가 잠깐 밝아졌다가 다시 어두워졌다. 담장은 문도 창문도 내어 주지 않았다.",
           "mood": "tension",
-          "effect": "none"
+          "effect": "reveal"
         },
         {
           "id": "mail-s03-b03",
@@ -267,7 +267,7 @@
           "speaker": null,
           "text": "류는 편지를 배달 가방에 넣지 않았다. 창문을 조금 열고 카드의 모서리를 바깥으로 내밀었다. 종이는 아주 느리게 얇아지더니 새벽빛과 같은 두께가 되었다. 윤서는 빛이 어디로 날아가는지 끝까지 따라보지 못했다.",
           "mood": "relief",
-          "effect": "none"
+          "effect": "reveal"
         },
         {
           "id": "mail-s05-b02",
@@ -340,7 +340,7 @@
           "speaker": "yunseo",
           "text": "“시간 될 때 와. 늦어도 괜찮아. 식으면 다시 데우면 되니까.” 문장을 보내고 나서 윤서는 웃었다. 그것이 빌린 말이라는 사실보다, 이제 자기 목소리로 말할 수 있다는 사실이 더 크게 느껴졌다.",
           "mood": "calm",
-          "effect": "none"
+          "effect": "typewriter"
         },
         {
           "id": "mail-s06-b04",
@@ -369,5 +369,5 @@
       ]
     }
   ],
-  "contentHash": "f60bc06871513809ccb302d950cf98faf59ec7f3a671a5f2c1b0fc2756648d65"
+  "contentHash": "70561a6a020083d4dcc4fe271619893d94a5d65c4c4da85916c4cb6aae67ccdd"
 }

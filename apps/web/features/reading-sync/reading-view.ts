@@ -1,3 +1,4 @@
+import { compatibleContentHashes } from "@firstscene/story-schema/content-compatibility";
 import type { ReadingAnchor } from "@firstscene/story-schema";
 import { anchorFromDto, desiredBookmarks } from "./selectors";
 import type { SyncSnapshot } from "./store";
@@ -49,7 +50,17 @@ export function readingView(
     pendingCompletion: (storyId: string) => pendingCompletion.has(storyId),
     recentAnchor(storyId: string, local: ReadingAnchor | undefined) {
       const server = confirmed.get(storyId);
-      if (!local || !server || local.contentHash !== server.contentHash)
+      if (
+        !local ||
+        !server ||
+        local.contentVersion !== server.contentVersion ||
+        !compatibleContentHashes(
+          storyId,
+          local.contentVersion,
+          local.contentHash,
+          server.contentHash,
+        )
+      )
         return local ?? server;
       return {
         ...local,

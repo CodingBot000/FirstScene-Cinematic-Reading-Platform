@@ -10,6 +10,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./content-compatibility": {
+      "types": "./dist/content-compatibility.d.ts",
+      "import": "./dist/content-compatibility.js"
     }
   },
   "types": "./dist/index.d.ts",
