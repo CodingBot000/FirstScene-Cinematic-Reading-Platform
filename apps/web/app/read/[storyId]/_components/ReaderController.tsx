@@ -2,12 +2,11 @@
 import { useReaderRecords } from "../../../../features/reading-sync/use-reading-records";
 import { Component, memo, useCallback, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { useRouter } from "next/navigation";
 import { ReadingDocument, StoryReader } from "@firstscene/reader-react";
 import type { AssetMap } from "@firstscene/reader-react";
 import { Button, ErrorState } from "@firstscene/ui/primitives";
 import { Dialog } from "@firstscene/ui/overlays";
-import { ReadingToolbar } from "@firstscene/ui/reader-controls";
+import { ReaderToolbar } from "./ReaderToolbar";
 import type { Story } from "@firstscene/story-schema";
 import type { StoryCardProps } from "@firstscene/ui/cards";
 import { CompletionPanel } from "../../../../features/completion/CompletionPanel";
@@ -55,7 +54,6 @@ export function ReaderController({
   openingCover: AssetProps;
 }) {
   const { store, snapshot, sync, syncSnapshot } = useReaderRecords(story);
-  const router = useRouter();
   const prefs = snapshot.preferences;
   const writesPaused = syncSnapshot.paused;
   // The reader uses membership only. Keep identities stable across sync ACKs
@@ -123,16 +121,13 @@ export function ReaderController({
         (beat ?? main.current).focus({ preventScroll: true });
       }}
     >
-      <ReadingToolbar
+      <ReaderToolbar
         settingsButtonRef={settingsButton}
         tocButtonRef={tocButton}
         title={story.title}
         sceneIndex={position.sceneIndex + 1}
         sceneCount={story.scenes.length}
-        onBack={() => {
-          position.leave();
-          router.push("/stories/" + story.id);
-        }}
+        onLeave={position.leave}
         onSettings={() => {
           position.rememberSettingsPosition();
           setDialog("settings");

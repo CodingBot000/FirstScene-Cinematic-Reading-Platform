@@ -89,9 +89,18 @@ test("390px touch journey: discover → introduction → reader → toolbar dial
   await page.getByRole("link", { name: "첫 장면 읽기" }).click();
   await expect(page).toHaveURL(/\/read\/post-office/);
   await expect(page.locator(".fs-reader")).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "작품 소개", exact: true }),
-  ).toHaveText("작품 소개");
+  const toolbar = page.locator(".fs-reading-toolbar");
+  for (const [name, href] of [
+    ["홈", "/"],
+    ["탐색", "/discover"],
+    ["내 서재", "/library"],
+  ]) {
+    const link = toolbar.getByRole("link", { name, exact: true });
+    await expect(link).toHaveAttribute("href", href);
+    await expect(link).toHaveText("");
+    await expect(link.locator("svg")).toBeVisible();
+  }
+  await expect(toolbar.getByRole("button", { name: "설정" })).toHaveText("");
 
   await page.getByRole("button", { name: "설정", exact: true }).click();
   const dialog = page.getByRole("dialog");
@@ -106,6 +115,35 @@ test("390px touch journey: discover → introduction → reader → toolbar dial
   await expect(page.getByRole("dialog")).toContainText("여섯 장면");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("reader navigation icons open the landing, discovery and library pages", async ({
+  page,
+}) => {
+  for (const [name, href] of [
+    ["홈", "/"],
+    ["탐색", "/discover"],
+    ["내 서재", "/library"],
+  ]) {
+    await page.goto("/read/post-office");
+    const link = page
+      .locator(".fs-reading-toolbar")
+      .getByRole("link", { name, exact: true });
+    await link.focus();
+    await expect(link).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect.poll(() => new URL(page.url()).pathname).toBe(href);
+  }
+
+  const menu = page.getByRole("navigation", { name: "주 메뉴" });
+  for (const name of ["탐색", "내 서재", "설정"]) {
+    await expect(menu.getByRole("link", { name, exact: true })).toHaveText("");
+    await expect(
+      menu.getByRole("link", { name, exact: true }).locator("svg"),
+    ).toBeVisible();
+  }
+  await menu.getByRole("link", { name: "설정" }).click();
+  await expect(page).toHaveURL(/\/settings$/);
 });
 
 test("mobile discover keeps availability selected until the reader changes it", async ({
@@ -189,7 +227,14 @@ test("mobile button padding is 65 percent of desktop padding, rounded per side",
       ],
     ],
     ["/design-system", [".button-examples .fs-button"]],
-    ["/read/post-office", [".fs-reading-toolbar button", ".fs-beat-bookmark"]],
+    [
+      "/read/post-office",
+      [
+        ".fs-reading-toolbar button",
+        ".fs-reading-toolbar a",
+        ".fs-beat-bookmark",
+      ],
+    ],
     ["/settings", [".fs-toggle-group .fs-radio span"]],
   ] as const;
 

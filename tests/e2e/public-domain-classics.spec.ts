@@ -91,8 +91,8 @@ test("the classic reader works without JavaScript and fits mobile screens", asyn
       () => document.documentElement.scrollWidth <= innerWidth + 1,
     ),
   ).toBe(true);
-  await page.getByRole("link", { name: "작품 소개" }).click();
-  await expect(page).toHaveURL(/\/stories\/classic-camellias$/);
+  await page.getByRole("link", { name: "홈", exact: true }).click();
+  await expect.poll(() => new URL(page.url()).pathname).toBe("/");
   await context.close();
 });
 
@@ -162,7 +162,9 @@ test("classics explain their restart point and do not create reading records", a
     window.scrollTo({ top: 1600, behavior: "instant" }),
   );
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
-  await page.getByRole("link", { name: "작품 소개", exact: true }).click();
+  await page.getByRole("link", { name: "내 서재", exact: true }).click();
+  await expect(page).toHaveURL(/\/library$/);
+  await page.goto("/stories/classic-lucky-day");
   await open.click();
   await expect(
     page.locator("[data-classic-text] > p").first(),
