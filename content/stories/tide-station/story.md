@@ -22,13 +22,13 @@ characters:
 :::beat{id="tide-s01-b01" kind="narration"}
 폐역의 수위 경보는 매일 새벽 네 시 십이 분에 울렸다. 정하는 세 번째 경보가 울리던 날 계단을 내려갔다. 안전등은 켜져 있었고 공기는 건조했다. 승강장 바닥에는 물자국 하나 없었다. 도시 시설 점검표에는 그 역이 십이 년 전에 폐쇄되었다고 적혀 있었다.
 :::
-:::beat{id="tide-s01-b02" kind="dialogue" speaker="byeol"}
+:::beat{id="tide-s01-b02" kind="dialogue" speaker="byeol" effect="typewriter"}
 “전원은 분명 남아 있어. 오래된 기록 설비에 연결된 회선이야.” 지상에 있는 별이 무전으로 말했다. 정하는 수위계를 확인했다. 바늘은 영에 멈춰 있었다. 그 아래 작은 주황색 등이 규칙적으로 깜빡이고 있었다.
 :::
 :::beat{id="tide-s01-b03" kind="narration"}
 경보음 사이로 물방울 소리가 들렸다. 하지만 소리가 나는 곳에 손전등을 비추면 마른 타일뿐이었다. 정하는 지붕에서 새는 물이라고 결론짓지 않고 녹음기를 켰다. 세 번의 물방울 뒤에는 짧은 침묵, 그리고 바퀴가 레일을 지나는 듯한 낮은 진동이 이어졌다.
 :::
-:::beat{id="tide-s01-b04" kind="narration" effect="reveal"}
+:::beat{id="tide-s01-b04" kind="narration" effect="shake"}
 물은 없는데, 역은 계속 잠기고 있었다.
 :::
 :::beat{id="tide-s01-b05" kind="narration"}
@@ -49,7 +49,7 @@ characters:
 :::beat{id="tide-s02-b03" kind="narration"}
 매표창구 아래에서 얇은 서랍이 열렸다. 안에는 손으로 그린 역의 단면도가 있었다. 승강장 밑 공간은 저수조처럼 그려져 있었지만 수도관은 한 개도 연결되어 있지 않았다. 대신 여러 골목과 시장, 학교를 가리키는 가는 선들이 그곳으로 모였다.
 :::
-:::beat{id="tide-s02-b04" kind="dialogue" speaker="byeol"}
+:::beat{id="tide-s02-b04" kind="dialogue" speaker="byeol" effect="sentence-reveal"}
 “이 역은 교통 시설만이 아니었어. 재개발 전에 동네 소리를 보관하던 시범 설비가 있었대. 이름이 수조였고, 깊이는 저장량 표시였어. 배수 기록으로 잘못 옮겨진 것 같아.”
 :::
 :::beat{id="tide-s02-b05" kind="narration"}
@@ -70,7 +70,7 @@ characters:
 :::beat{id="tide-s03-b03" kind="dialogue" speaker="byeol"}
 “네 시 십이 분은 마지막 기록이 들어온 시각이야. 그런데 수신 확인 항목 하나가 비어 있어. 설비가 하루에 한 번 인계 요청을 다시 보내는 거였네.” 정하는 고개를 끄덕였다. 고장처럼 들리던 반복에 이제 이유가 생겼다.
 :::
-:::beat{id="tide-s03-b04" kind="narration" mood="memory" effect="reveal"}
+:::beat{id="tide-s03-b04" kind="narration" mood="memory" effect="emphasis" effectTarget="인사"}
 경보는 구조 요청이 아니라, 아직 끝나지 않은 인사였다.
 :::
 :::beat{id="tide-s03-b05" kind="narration"}
@@ -91,7 +91,7 @@ characters:
 :::beat{id="tide-s04-b03" kind="dialogue" speaker="byeol"}
 “출처 찾았어. 철거된 시장 입구의 빗물받이래. 소음이라 분류돼서 다른 기록은 전시관으로 갔는데 이것만 인계 대상에서 빠졌어.” 별의 말이 끝나자 방 안은 다시 조용해졌다. 비 소리가 사라진 자리에 경보가 들어오려 했다.
 :::
-:::beat{id="tide-s04-b04" kind="dialogue" speaker="jeongha" effect="typewriter"}
+:::beat{id="tide-s04-b04" kind="dialogue" speaker="jeongha" effect="reveal"}
 “소음이 아니라, 누군가 살던 자리야.”
 :::
 :::beat{id="tide-s04-b05" kind="narration"}
@@ -112,7 +112,7 @@ characters:
 :::beat{id="tide-s05-b03" kind="narration"}
 계단을 올라오자 매표창구의 주황색 등이 켜져 있었다. 더는 깜빡이지 않았다. 표는 반환구에 놓여 있었는데 이번에는 차갑고 평범한 종이였다. 정하는 그것을 개인 기념품으로 가져가지 않고 시설 기록 봉투에 넣었다.
 :::
-:::beat{id="tide-s05-b04" kind="narration"}
+:::beat{id="tide-s05-b04" kind="narration" effect="focus"}
 승강장은 처음 내려왔을 때와 똑같았다. 마른 바닥, 짙은 타일, 빈 선로. 그런데 조용함의 성격이 달라져 있었다. 누군가 말하려고 숨을 들이마신 듯한 침묵이 아니라, 말을 마친 뒤 편히 쉬는 장소의 침묵이었다.
 :::
 :::beat{id="tide-s05-b05" kind="dialogue" speaker="jeongha"}
@@ -139,7 +139,7 @@ characters:
 :::beat{id="tide-s06-b05" kind="narration"}
 청취대 옆의 어린 나무에서 잎이 부딪혔다. 그 소리는 아직 어느 보관소에도 없을 것이었다. 정하는 녹음기를 꺼내지 않았다. 모든 순간을 저장할 수 없다는 사실이 더는 불안하게 느껴지지 않았다.
 :::
-:::beat{id="tide-s06-b06" kind="narration"}
+:::beat{id="tide-s06-b06" kind="narration" effect="word-wave"}
 다음 날 네 시 십이 분, 정하의 전화는 울리지 않았다. 그녀는 충분히 잔 뒤 창문을 열었다. 밖에서는 하루가 시작되고 있었다. 그날의 소리는 어제와 조금 달랐고, 정하는 그 차이를 들으며 천천히 아침을 준비했다.
 :::
 ::::

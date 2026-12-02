@@ -15,8 +15,9 @@ import { ReaderFrame } from "./ReaderFrame";
 import { ReaderSettingsDialog } from "./ReaderSettingsDialog";
 import { useReadingPosition } from "./use-reading-position";
 import type { AssetProps } from "@firstscene/ui/images";
+import { illustrationEffects } from "./illustration-effects";
+import { readerBackgroundEffects } from "./reader-background-effects";
 import { StoryCoverTransition } from "../../../../components/StoryCoverTransition";
-import { readerSaveStatus } from "../../../../features/reading-sync/reading-view";
 
 const ReaderStage = memo(StoryReader);
 
@@ -56,8 +57,6 @@ export function ReaderController({
   const { store, snapshot, sync, syncSnapshot } = useReaderRecords(story);
   const router = useRouter();
   const prefs = snapshot.preferences;
-  const localAnchor = snapshot.anchors[story.id];
-  const confirmedAnchor = syncSnapshot.confirmedAnchor(story.id);
   const writesPaused = syncSnapshot.paused;
   // The reader uses membership only. Keep identities stable across sync ACKs
   // that replace bookmark DTOs or their timestamps without changing the set.
@@ -130,15 +129,6 @@ export function ReaderController({
         title={story.title}
         sceneIndex={position.sceneIndex + 1}
         sceneCount={story.scenes.length}
-        saveStatus={
-          snapshot.storageError || syncSnapshot.storageError
-            ? "임시 저장을 사용할 수 없어요"
-            : readerSaveStatus(
-                syncSnapshot.status,
-                localAnchor,
-                confirmedAnchor,
-              )
-        }
         onBack={() => {
           position.leave();
           router.push("/stories/" + story.id);
@@ -153,6 +143,11 @@ export function ReaderController({
         }}
       />
       <main id="main" ref={main} tabIndex={-1}>
+        {snapshot.storageError || syncSnapshot.storageError ? (
+          <p className="reader-notice" role="status">
+            임시 저장을 사용할 수 없어요
+          </p>
+        ) : null}
         {snapshot.notice ? (
           <p className="reader-notice">{snapshot.notice}</p>
         ) : null}
@@ -181,6 +176,8 @@ export function ReaderController({
             story={story}
             assets={assets}
             sceneTransition="slide"
+            illustrationEffects={illustrationEffects}
+            backgroundEffect={readerBackgroundEffects[story.id]}
             openingCover={openingCover}
             renderOpeningArtwork={renderOpeningArtwork}
             preferences={prefs}
@@ -247,7 +244,25 @@ export function ReaderController({
           tocDestination.current = null;
           const target = document.getElementById(id);
           target?.focus({ preventScroll: true });
-          target?.scrollIntoView({ behavior: "instant", block: "start" });
+          const lead = target?.previousElementSibling;
+          const firstBeat = target?.parentElement?.querySelector("[data-beat]");
+          if (
+            lead?.classList.contains("fs-reader-mobile-image") &&
+            lead.getClientRects().length &&
+            firstBeat
+          ) {
+            // Keep the artwork above the caption visible and activate the scene
+            // at the same reading line as a normal scroll.
+            const artTop = lead.getBoundingClientRect().top - 88;
+            const beatTop =
+              firstBeat.getBoundingClientRect().top - innerHeight * 0.42 + 1;
+            scrollTo({
+              top: scrollY + Math.max(artTop, beatTop),
+              behavior: "instant",
+            });
+          } else {
+            target?.scrollIntoView({ behavior: "instant", block: "start" });
+          }
         }}
       >
         <ol className="reader-toc-list">

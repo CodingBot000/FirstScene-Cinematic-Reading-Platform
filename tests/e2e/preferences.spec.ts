@@ -445,7 +445,11 @@ test("P03 plain entry requests zero actual GSAP-containing chunks", async ({
   await page.goto("/read/post-office");
   await ready(page);
   await jump(page, "mail-s04-b04");
-  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
+  await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
+  );
+  await expect(page.locator(".fs-save-status")).toHaveCount(0);
   expect(requested).toEqual([]);
   await expect(page.locator(".fs-reader-stage")).toHaveCount(0);
   await expect(page.locator(".fs-effect-clone")).toHaveCount(0);

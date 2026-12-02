@@ -77,3 +77,23 @@
 ## 설정 옵션 중앙 정렬
 
 설정 소개 문구 삭제와 공통 읽기 옵션 중앙 정렬은 `be8d797`에 있다. 1440px·390px·320px 설정 화면과 리더 설정의 회귀를 확인했다. 운영 배포는 후속 단계다.
+
+`codex/hide-reader-sync-status`의 제품 커밋은 `aee69fa`다. 공개 main `0231516` 기준이며 운영에는 반영되지 않았다. 기존 홈 소개 삭제 브랜치 `codex/remove-redundant-home-intro`와 별도이므로 통합 시 두 변경을 모두 보존한다.
+
+`codex/firstscene-session-integration`의 통합 제품 코드는 `bf8c292`다. 공개 main `0231516`에서 시작해 이 세션의 홈 소개 삭제, 읽기 상태 숨김, 홈 제목, 텍스트 효과 변경을 포함한다. 통합 빌드와 Chromium 22건, 효과 변경 단위 191건 및 격리 DB 4건을 확인했다. PR·원격 CI·main 병합·운영 배포는 아직 하지 않았다. 기존 GitHub Actions는 PR과 main push를 각각 검사한다.
+
+`codex/firstscene-session-integration`의 `711cbc0`에 공용 효과 7종과 [두 작품 배치안](docs/story-text-effects-plan.md)을 추가했다. UI Lab과 두 브라우저에서 재생을 확인했다. 원고에 배치안을 적용할 때는 문단을 유지하고 컴파일 산출물 및 진도 해시 호환을 함께 갱신한다. 원격 PR과 병합은 전 단계 상태를 유지한다.
+
+`codex/firstscene-session-integration`의 `2ed2029`에 두 소설의 7종·16문단 효과 배치를 반영했다. [적용 위치](docs/story-text-effects-plan.md)와 [컴파일 해시](evidence/content/compiler.json)를 참고한다. 빌드, 단위 193건, 격리 DB 26건, Chromium·WebKit 관련 26건을 확인했다. 로컬 통합 상태이며 원격 CI와 병합은 아직 수행하지 않았다.
+
+## 오리지널 삽화 연출 통합 — 2026-12-02
+
+`codex/firstscene-session-integration`의 삽화 연출 통합 코드 커밋은 `0f93988`다. 두 작품과 일반 읽기·효과 줄이기, 텍스트 7종과 기존 그림 전환을 로컬에서 확인했다. 공개 배포는 대기 상태다. [통합 검증](evidence/qa/illustration-effects/integration.json)
+
+## 원고별 스크롤 배경 — 2026-12-02
+
+제품 커밋 `30273d2`에 배경 모듈과 두 오리지널 설정을 추가했다. 배경·삽화·텍스트·장면 전환·접근성 브라우저 검사 Chromium과 WebKit 각 26건 및 1440px·390px 검증 화면은 [검증 기록](evidence/qa/reader-background-effects/index.json)에 있다. 로컬 통합 브랜치에 기록했다.
+
+## 화면 크기별 오리지널 연출 — 2026-12-02
+
+효과 대조 수정 소스는 `cafe132`다. 검증 기록의 두 화면, 순·역방향 및 목차 시나리오를 기준으로 통합 브랜치의 PR과 운영 배포를 확인한다. [검증 기록](evidence/qa/reader-effect-parity.json)

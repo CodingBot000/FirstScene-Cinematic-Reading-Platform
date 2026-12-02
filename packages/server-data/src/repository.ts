@@ -1,3 +1,4 @@
+import { compatibleContentHashes } from "@firstscene/story-schema/content-compatibility";
 import { createHash } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import type { Story } from "@firstscene/story-schema";
@@ -249,7 +250,12 @@ export function createStateRepository(
     const info = storyFor(storyId);
     if (
       input.contentVersion !== info.story.version ||
-      input.contentHash !== info.story.contentHash
+      !compatibleContentHashes(
+        storyId,
+        info.story.version,
+        input.contentHash,
+        info.story.contentHash,
+      )
     )
       throw new ApiError(
         409,
@@ -298,7 +304,7 @@ export function createStateRepository(
               context.id,
               storyId,
               input.contentVersion,
-              input.contentHash,
+              info.story.contentHash,
               input.sceneId,
               input.beatId,
               input.fraction,

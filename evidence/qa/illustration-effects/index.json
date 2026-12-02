@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "task": "P12-T01",
+  "sourceCommit": "5c557756c359ad0709bb21c0644042dada2dcccd",
+  "recordedAt": "2026-12-02T09:48:14.450Z",
+  "scope": {
+    "stories": {
+      "tide-station": [
+        "tide-s01",
+        "tide-s03",
+        "tide-s04",
+        "tide-s06"
+      ],
+      "post-office": [
+        "mail-s01",
+        "mail-s02",
+        "mail-s05",
+        "mail-s06"
+      ]
+    },
+    "effectDurationMs": 680,
+    "desktopTrigger": "Active passage",
+    "mobileTrigger": "At least 55% of the illustration is visible below the fixed reader toolbar margin",
+    "imagesAdded": 0,
+    "overlaysPerIllustration": 1
+  },
+  "verification": {
+    "productionBuild": "PASS",
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "boundaries": "PASS",
+    "storybookBuild": "PASS",
+    "unit": {
+      "passed": 191
+    },
+    "browser": {
+      "runner": "Playwright 1.65.1 with production build and owned isolated PostgreSQL",
+      "chromium": {
+        "passed": 41,
+        "failed": 0
+      },
+      "linuxWebkit": {
+        "passed": 41,
+        "failed": 0,
+        "imageId": "sha256:58d16c2ba354b0cbb99179c9841055a4628ad7441b442c8895cd88613f25c2f7"
+      },
+      "macOSWebkit": {
+        "passed": 39,
+        "failed": 2,
+        "reproducedOnBase": "bc7979a",
+        "failures": [
+          "Tab did not focus the bookmark after pointer use",
+          "Progress read after leaving did not include the expected paragraph"
+        ]
+      },
+      "cases": [
+        "Eight desktop cues and at-most-once playback across reverse navigation",
+        "Mobile viewport entry and stable reading width",
+        "System and app reduced motion and plain mode",
+        "Existing scene and cover transitions, image fallback, preferences, progress, and axe reader checks"
+      ]
+    },
+    "composition": [
+      {
+        "scene": "tide-s01",
+        "beat": "tide-s01-b03",
+        "opacity": 0.926118,
+        "width": 1440,
+        "height": 940
+      },
+      {
+        "scene": "tide-s03",
+        "beat": "tide-s03-b05",
+        "opacity": 0.957602,
+        "width": 1440,
+        "height": 940
+      },
+      {
+        "scene": "tide-s04",
+        "beat": "tide-s04-b02",
+        "opacity": 0.957602,
+        "width": 1440,
+        "height": 940
+      },
+      {
+        "scene": "tide-s06",
+        "beat": "tide-s06-b02",
+        "opacity": 0.719497,
+        "width": 1440,
+        "height": 940
+      },
+      {
+        "scene": "mail-s01",
+        "beat": "mail-s01-b06",
+        "opacity": 0.926118,
+        "width": 1440,
+        "height": 940
+      },
+      {
+        "scene": "mail-s02",
+        "beat": "mail-s02-b01",
+        "opacity": 0.857764,
+        "width": 1440,
+        "height": 940
+      },
+      {
+        "scene": "mail-s05",
+        "beat": "mail-s05-b02",
+        "opacity": 0.719497,
+        "width": 1440,
+        "height": 940
+      },
+      {
+        "scene": "mail-s06",
+        "beat": "mail-s06-b01",
+        "opacity": 0.926118,
+        "width": 1440,
+        "height": 940
+      },
+      {
+        "scene": "tide-s04",
+        "width": 320,
+        "height": 844,
+        "frameMs": 230
+      },
+      {
+        "scene": "mail-s02",
+        "width": 390,
+        "height": 844,
+        "frameMs": 230
+      }
+    ],
+    "inAppBrowser": {
+      "viewport": [
+        355,
+        711
+      ],
+      "story": "tide-station",
+      "scene": "tide-s04",
+      "effect": "ripple"
+    },
+    "visuals": [
+      {
+        "path": "evidence/qa/illustration-effects/frames.jpg",
+        "sha256": "fb64d00ec5890fff7b803f79dc1925b9654e649272d06fb0afd4df57e9e7951c"
+      },
+      {
+        "path": "evidence/qa/illustration-effects/desktop.jpg",
+        "sha256": "3dfe4924412e3c252519926ac30aa89d3859433a1569f9f76d6829b2b7934375"
+      },
+      {
+        "path": "evidence/qa/illustration-effects/mobile.jpg",
+        "sha256": "0a52ec6f3df60a5b882f66b3c2aa81f649eca910e5b8f37cc9c4fd1b59a201d5"
+      }
+    ]
+  },
+  "release": "LOCAL_FEATURE_VERIFIED"
+}

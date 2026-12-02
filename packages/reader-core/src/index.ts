@@ -1,10 +1,10 @@
+import { compatibleContentHashes } from "@firstscene/story-schema/content-compatibility";
 import type {
   Story,
   Scene,
   Beat,
   ReadingAnchor,
   ReaderPrefs,
-  Effect,
   Mood,
 } from "@firstscene/story-schema";
 export type { ReadingAnchor, ReaderPrefs } from "@firstscene/story-schema";
@@ -21,17 +21,12 @@ export type Presentation = {
   portraitAssetId: string | null;
   effectEligible: boolean;
 };
-export type MotionPolicy = {
-  mode: "plain" | "cinematic";
-  reduced: boolean;
-  segmenterAvailable?: boolean;
-};
-export type EffectPlan = {
-  kind: Effect;
-  graphemes: string[];
-  durationMs: number;
-  translatePx: number;
-};
+export { planTextEffect } from "./text-effects.js";
+export type {
+  ActiveTextEffectPlan,
+  EffectPlan,
+  MotionPolicy,
+} from "./text-effects.js";
 export type AnchorResolution = {
   anchor: ReadingAnchor;
   ordinal: number;
@@ -125,6 +120,15 @@ export function restoreAnchor(
     reason = "first-beat";
     resolved = all[0]!;
   }
+  const compatible =
+    saved.storyId === story.id &&
+    saved.contentVersion === story.version &&
+    compatibleContentHashes(
+      story.id,
+      story.version,
+      saved.contentHash,
+      story.contentHash,
+    );
   return {
     ordinal: resolved.ordinal,
     reason,
@@ -138,14 +142,12 @@ export function restoreAnchor(
       furthestOrdinal: Math.max(
         resolved.ordinal,
         clamp(
-          saved.contentHash === story.contentHash
-            ? saved.furthestOrdinal
-            : resolved.ordinal,
+          compatible ? saved.furthestOrdinal : resolved.ordinal,
           0,
           all.length - 1,
         ),
       ),
-      completed: saved.contentHash === story.contentHash && saved.completed,
+      completed: compatible && saved.completed,
     },
   };
 }
@@ -191,33 +193,4 @@ export function scrollTopForAnchor(
     0,
     Math.max(0, documentHeight - viewportHeight),
   );
-}
-export function planTextEffect(
-  text: string,
-  effect: Effect,
-  policy: MotionPolicy,
-): EffectPlan {
-  if (
-    policy.mode === "plain" ||
-    policy.reduced ||
-    policy.segmenterAvailable === false ||
-    typeof Intl.Segmenter !== "function" ||
-    effect === "none"
-  )
-    return { kind: "none", graphemes: [text], durationMs: 0, translatePx: 0 };
-  const graphemes = Array.from(
-    new Intl.Segmenter("ko", { granularity: "grapheme" }).segment(text),
-    (part) => part.segment,
-  );
-  if (graphemes.length > 120 || !graphemes.length)
-    return { kind: "none", graphemes: [text], durationMs: 0, translatePx: 0 };
-  return {
-    kind: effect,
-    graphemes,
-    durationMs:
-      effect === "reveal"
-        ? Math.min(700, 300 + graphemes.length * 12)
-        : Math.min(1000, Math.max(200, graphemes.length * 30)),
-    translatePx: effect === "reveal" ? 6 : 0,
-  };
 }

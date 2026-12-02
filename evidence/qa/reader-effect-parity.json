@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "task": "P12-T05",
+  "sourceCommit": "cafe132ef3554e8bc53da4ef1cd09b9154126d05",
+  "recordedAt": "2026-12-02T10:23:05.744Z",
+  "checks": {
+    "productionBuild": "PASS",
+    "storybookBuild": "PASS",
+    "lint": "PASS",
+    "types": "PASS",
+    "packageBoundaries": "PASS",
+    "unitPassed": 193,
+    "browser": {
+      "isolatedPostgreSQL": true,
+      "postgresVersion": "17.12 (Debian 17.12-1.pgdg13+1)",
+      "chromiumFinalPassed": 15,
+      "webkitFinalPassed": 15,
+      "expandedRunBeforeRestartGuard": 76
+    }
+  },
+  "covered": [
+    "Seven text effects at sixteen passages",
+    "Eight illustration cues in both layouts",
+    "Forward and backward scene slides at every boundary",
+    "Mobile contents jump with visible illustration and focused heading",
+    "Computed mood color and reversible background geometry",
+    "Plain reading, reduced motion and accessible original text"
+  ],
+  "visualReview": {
+    "openedRenderedPages": true,
+    "viewports": [
+      "390x844",
+      "1440x900"
+    ],
+    "physicalMobileDevice": false,
+    "humanEvaluation": false
+  },
+  "reproduction": "The first full illustration audit reproduced the missing tide-s04 mobile cue in Chromium and WebKit. Viewport-triggered artwork remains mounted after it has been seen. The complete mobile cue sequence passed in both engines after the fix."
+}

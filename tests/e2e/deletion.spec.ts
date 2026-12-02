@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import { SYNC_KEY } from "../../apps/web/features/reading-sync/outbox";
 import { LOCAL_CACHE_KEY } from "../../apps/web/lib/reading-cache";
 import {
@@ -118,6 +119,29 @@ test("P05 pending or failed deletion never claims erasure in another tab; retry 
     await peer.close();
   }
 });
+async function waitForProgressSaved(
+  page: Page,
+  storyId: string,
+  beatId: string,
+) {
+  await expect
+    .poll(async () => {
+      const response = await page.request.get("/api/v1/me");
+      if (!response.ok()) return null;
+      const { progress } = await response.json();
+      const saved = progress.find(
+        (entry: { storyId: string }) => entry.storyId === storyId,
+      );
+      const pending = await page.evaluate(
+        (key) =>
+          JSON.parse(localStorage.getItem(key) ?? "{}").queue?.length ?? 0,
+        SYNC_KEY,
+      );
+      return { beatId: saved?.beatId, pending };
+    })
+    .toEqual({ beatId, pending: 0 });
+}
+
 test("P05 a stale tab with delayed notifications cannot recreate erased cache during pagehide after a new session begins", async ({
   page,
   context,
@@ -136,7 +160,7 @@ test("P05 a stale tab with delayed notifications cannot recreate erased cache du
   });
   await page.goto("/read/post-office#mail-s03-b02");
   await dispatchReaderDeparture(page, "mail-s03-b02");
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  await waitForProgressSaved(page, "post-office", "mail-s03-b02");
   const peer = await context.newPage();
   try {
     await peer.goto("/settings");
@@ -152,9 +176,7 @@ test("P05 a stale tab with delayed notifications cannot recreate erased cache du
     ).toBeVisible();
     await peer.goto("/read/tide-station#tide-s02-b03");
     await dispatchReaderDeparture(peer, "tide-s02-b03");
-    await expect(
-      peer.getByText("서버에 저장됨", { exact: true }),
-    ).toBeVisible();
+    await waitForProgressSaved(peer, "tide-station", "tide-s02-b03");
     await page.evaluate(() =>
       window.dispatchEvent(new PageTransitionEvent("pagehide")),
     );

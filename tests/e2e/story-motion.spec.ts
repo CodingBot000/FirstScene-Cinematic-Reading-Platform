@@ -237,7 +237,7 @@ async function observeSceneMovement(
           ? title
           : reader?.querySelector(".fs-reader-stage-caption");
         if (
-          reader?.getAttribute("data-active-scene") !== sceneId ||
+          (!mobile && reader?.getAttribute("data-active-scene") !== sceneId) ||
           !image ||
           !caption
         ) {
@@ -266,7 +266,9 @@ async function observeSceneMovement(
           pictureTime < 400 &&
           Math.abs(pictureTime - captionTime) <= 17
         ) {
-          const number = document.querySelector(".fs-scene-count")?.textContent;
+          const number = mobile
+            ? caption.querySelector("span")?.textContent
+            : document.querySelector(".fs-scene-count")?.textContent;
           const bounds = image.getBoundingClientRect();
           const toolbarBottom = document
             .querySelector(".fs-reading-toolbar")!
@@ -313,19 +315,6 @@ for (const story of stories) {
         page,
         (forward ? from.beats.at(-1) : from.beats[0])!.id,
       );
-      if (compact && !forward) {
-        await scrollToBeat(page, to.beats.at(-1)!.id);
-        await expect(page.locator(".fs-scene-count")).toHaveText(
-          toIndex + 1 + "/6",
-        );
-        const artwork = page.locator(
-          `[aria-labelledby="${to.id}"] .fs-reader-mobile-image > picture`,
-        );
-        expect(
-          await artwork.evaluate((element) => element.getAnimations().length),
-        ).toBe(0);
-        return;
-      }
       if (compact) {
         await page
           .locator(
@@ -334,10 +323,23 @@ for (const story of stories) {
           .evaluate((image) => (image as HTMLImageElement).decode());
       }
       await observeSceneMovement(page, to.id, forward ? "forward" : "backward");
-      await scrollToBeat(page, (forward ? to.beats[0] : to.beats.at(-1))!.id);
+      if (compact) {
+        await page.locator("#" + to.id).evaluate((heading) => {
+          scrollTo({
+            top:
+              scrollY + heading.getBoundingClientRect().top - innerHeight * 0.4,
+            behavior: "instant",
+          });
+        });
+      } else {
+        await scrollToBeat(page, (forward ? to.beats[0] : to.beats.at(-1))!.id);
+      }
+      const number = compact
+        ? String(toIndex + 1).padStart(2, "0")
+        : toIndex + 1 + "/6";
       await expect(page.locator("html")).toHaveAttribute(
         "data-checked-scene-motion",
-        toIndex + 1 + "/6 " + String(toIndex + 1).padStart(2, "0") + to.title,
+        number + " " + String(toIndex + 1).padStart(2, "0") + to.title,
       );
       expect(
         Number(
@@ -398,4 +400,30 @@ test("reduced motion keeps cover navigation and the next scene immediate", async
     ),
   ).toBe(0);
   await expect(page.locator("#tide-s02-b01")).toBeVisible();
+});
+
+test("a mobile contents jump keeps the illustration in view and plays the entry slide", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/read/tide-station");
+  await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
+  );
+  await page.getByRole("button", { name: "목차", exact: true }).click();
+  await observeSceneMovement(page, "tide-s04", "forward");
+  await page.getByRole("link", { name: "04 비가 내리지 않는 방" }).click();
+  await expect(page.locator("#tide-s04")).toBeFocused();
+  await expect(page.locator(".fs-reader")).toHaveAttribute(
+    "data-active-scene",
+    "tide-s04",
+  );
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-checked-scene-motion",
+    "04 04비가 내리지 않는 방",
+  );
+  expect(
+    Number(await page.locator("html").getAttribute("data-visible-slide-art")),
+  ).toBeGreaterThan(50);
 });

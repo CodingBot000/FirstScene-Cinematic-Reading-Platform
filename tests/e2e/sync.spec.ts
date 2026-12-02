@@ -10,13 +10,17 @@ import {
   waitForSettingsSaved,
 } from "./reader-fixtures";
 import { verifyActiveTestDatabase } from "../../tools/database/isolated.mjs";
-async function saved(page: Page) {
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
-}
 async function me(page: Page) {
   const response = await page.request.get("/api/v1/me");
   expect(response.status()).toBe(200);
   return response.json();
+}
+
+async function progressBeat(page: Page) {
+  const response = await page.request.get("/api/v1/me");
+  if (response.status() === 401) return undefined;
+  expect(response.status()).toBe(200);
+  return (await response.json()).progress[0]?.beatId;
 }
 
 test("SY-01 a browser setting becomes saved only after the committed request is replayed", async ({
@@ -201,7 +205,7 @@ test("P05 offline latest intent is bounded, honestly marked, and converges to Po
   for (const size of [22, 24, 18, 24])
     await page.getByRole("radio", { name: `${size}px`, exact: true }).check();
   await page.keyboard.press("Escape");
-  await expect(page.locator(".fs-save-status")).toHaveText("오프라인");
+  await expect(page.locator(".fs-save-status")).toHaveCount(0);
   const queued = await page.evaluate(
     (key) => JSON.parse(localStorage.getItem(key)!).queue,
     SYNC_KEY,
@@ -406,10 +410,7 @@ test("P05 real server progress restores after local caches are cleared; explicit
     "mail-s04-b03",
   );
   await dispatchReaderDeparture(page, "mail-s04-b03");
-  await saved(page);
-  await expect
-    .poll(async () => (await me(page)).progress[0]?.beatId)
-    .toBe("mail-s04-b03");
+  await expect.poll(async () => await progressBeat(page)).toBe("mail-s04-b03");
   await page.evaluate(() => {
     localStorage.removeItem("firstscene:cache:v1");
     localStorage.removeItem("firstscene:sync:v1");
@@ -421,7 +422,6 @@ test("P05 real server progress restores after local caches are cleared; explicit
     "data-active-beat",
     "mail-s04-b03",
   );
-  await saved(page);
   expect((await me(page)).progress[0].beatId).toBe("mail-s04-b03");
   await page.goto("/read/post-office#mail-s02-b02");
   await expect(page.locator(".fs-reader")).toHaveAttribute(
@@ -430,7 +430,7 @@ test("P05 real server progress restores after local caches are cleared; explicit
   );
   expect((await me(page)).progress[0].beatId).toBe("mail-s04-b03");
   await dispatchReaderDeparture(page, "mail-s02-b02");
-  await saved(page);
+  await expect.poll(async () => await progressBeat(page)).toBe("mail-s02-b02");
   expect((await me(page)).progress[0].furthestOrdinal).toBeGreaterThanOrEqual(
     20,
   );
@@ -456,10 +456,7 @@ test("P05 pagehide flush sends a real keepalive write without claiming unload de
     "mail-s03-b02",
   );
   await dispatchReaderDeparture(page, "mail-s03-b02");
-  await saved(page);
-  await expect
-    .poll(async () => (await me(page)).progress[0]?.beatId)
-    .toBe("mail-s03-b02");
+  await expect.poll(async () => await progressBeat(page)).toBe("mail-s03-b02");
   const local = await page.evaluate(
     () =>
       JSON.parse(localStorage.getItem("firstscene:cache:v1")!).anchors[
@@ -473,10 +470,7 @@ test("P05 trusted scroll wins over a delayed initial server-only restoration", a
 }) => {
   await page.goto("/read/post-office#mail-s04-b03");
   await dispatchReaderDeparture(page, "mail-s04-b03");
-  await saved(page);
-  await expect
-    .poll(async () => (await me(page)).progress[0]?.beatId)
-    .toBe("mail-s04-b03");
+  await expect.poll(async () => await progressBeat(page)).toBe("mail-s04-b03");
   await page.evaluate(() => {
     localStorage.removeItem("firstscene:cache:v1");
     localStorage.removeItem("firstscene:sync:v1");
@@ -518,7 +512,11 @@ test("P05 trusted scroll wins over a delayed initial server-only restoration", a
   );
   release();
   await received;
-  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
+  await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
+  );
+  await expect(page.locator(".fs-save-status")).toHaveCount(0);
   await expect(page.locator(".fs-reader")).toHaveAttribute(
     "data-active-beat",
     before!,

@@ -43,7 +43,7 @@
           "speaker": "byeol",
           "text": "“전원은 분명 남아 있어. 오래된 기록 설비에 연결된 회선이야.” 지상에 있는 별이 무전으로 말했다. 정하는 수위계를 확인했다. 바늘은 영에 멈춰 있었다. 그 아래 작은 주황색 등이 규칙적으로 깜빡이고 있었다.",
           "mood": "tension",
-          "effect": "none"
+          "effect": "typewriter"
         },
         {
           "id": "tide-s01-b03",
@@ -59,7 +59,7 @@
           "speaker": null,
           "text": "물은 없는데, 역은 계속 잠기고 있었다.",
           "mood": "tension",
-          "effect": "reveal"
+          "effect": "shake"
         },
         {
           "id": "tide-s01-b05",
@@ -116,7 +116,7 @@
           "speaker": "byeol",
           "text": "“이 역은 교통 시설만이 아니었어. 재개발 전에 동네 소리를 보관하던 시범 설비가 있었대. 이름이 수조였고, 깊이는 저장량 표시였어. 배수 기록으로 잘못 옮겨진 것 같아.”",
           "mood": "memory",
-          "effect": "none"
+          "effect": "sentence-reveal"
         },
         {
           "id": "tide-s02-b05",
@@ -173,7 +173,8 @@
           "speaker": null,
           "text": "경보는 구조 요청이 아니라, 아직 끝나지 않은 인사였다.",
           "mood": "memory",
-          "effect": "reveal"
+          "effect": "emphasis",
+          "effectTarget": "인사"
         },
         {
           "id": "tide-s03-b05",
@@ -230,7 +231,7 @@
           "speaker": "jeongha",
           "text": "“소음이 아니라, 누군가 살던 자리야.”",
           "mood": "climax",
-          "effect": "typewriter"
+          "effect": "reveal"
         },
         {
           "id": "tide-s04-b05",
@@ -287,7 +288,7 @@
           "speaker": null,
           "text": "승강장은 처음 내려왔을 때와 똑같았다. 마른 바닥, 짙은 타일, 빈 선로. 그런데 조용함의 성격이 달라져 있었다. 누군가 말하려고 숨을 들이마신 듯한 침묵이 아니라, 말을 마친 뒤 편히 쉬는 장소의 침묵이었다.",
           "mood": "relief",
-          "effect": "none"
+          "effect": "focus"
         },
         {
           "id": "tide-s05-b05",
@@ -360,10 +361,10 @@
           "speaker": null,
           "text": "다음 날 네 시 십이 분, 정하의 전화는 울리지 않았다. 그녀는 충분히 잔 뒤 창문을 열었다. 밖에서는 하루가 시작되고 있었다. 그날의 소리는 어제와 조금 달랐고, 정하는 그 차이를 들으며 천천히 아침을 준비했다.",
           "mood": "calm",
-          "effect": "none"
+          "effect": "word-wave"
         }
       ]
     }
   ],
-  "contentHash": "cabf9b98c0def39935378bea4dd467b34c93bf73b17796e6d9a68475c0b04e62"
+  "contentHash": "4e033c72c7516ed16d7b49829a324cdae09bacb8701625320271b68be8249b8d"
 }

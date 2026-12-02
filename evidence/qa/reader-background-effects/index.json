@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "task": "P12-T04",
+  "branch": "codex/firstscene-session-integration",
+  "sourceCommit": "30273d2de48f6b782c62266b9f74062ef59f8758",
+  "recordedAt": "2026-12-02T10:12:01.699Z",
+  "checks": {
+    "productionBuild": "PASS",
+    "storybookBuild": "PASS",
+    "lint": "PASS",
+    "workspaceTypecheck": "PASS",
+    "packageBoundaries": "PASS",
+    "unit": {
+      "passed": 193
+    },
+    "browser": {
+      "origin": "http://127.0.0.1:6390",
+      "isolatedPostgreSQL": true,
+      "postgresVersion": "17.12 (Debian 17.12-1.pgdg13+1)",
+      "chromium": {
+        "passed": 26,
+        "newBackgroundTests": 3
+      },
+      "webkit": {
+        "passed": 26,
+        "newBackgroundTests": 3,
+        "runtime": "macOS",
+        "workers": 1
+      },
+      "specifications": [
+        "tests/e2e/reader-background-effects.spec.ts",
+        "tests/e2e/illustration-effects.spec.ts",
+        "tests/e2e/renderer.spec.ts",
+        "tests/e2e/story-motion.spec.ts",
+        "tests/e2e/a11y.spec.ts"
+      ]
+    }
+  },
+  "visualReview": {
+    "origin": "http://127.0.0.1:6389",
+    "viewedByAgent": true,
+    "physicalMobileDevice": false,
+    "humanEvaluation": false,
+    "capture": "evidence/qa/reader-background-effects/reading-backgrounds.jpg",
+    "sha256": "d90494b502df10ba50aaa2cdce6ea36209adb9abf4642312754e70fe7f6e2fa0",
+    "views": [
+      {
+        "route": "/read/tide-station",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scene": "tide-s04",
+        "overlayOpacity": 0.37,
+        "readingSurface": "rgb(23, 28, 32)",
+        "horizontalOverflow": false,
+        "paragraphs": 36
+      },
+      {
+        "route": "/read/post-office",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scene": "mail-s02",
+        "overlayOpacity": 0.34,
+        "readingSurface": "rgb(23, 28, 32)",
+        "horizontalOverflow": false,
+        "paragraphs": 36
+      },
+      {
+        "route": "/read/tide-station",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scene": "tide-s04",
+        "overlayOpacity": 0.37,
+        "readingSurface": "rgb(23, 28, 32)",
+        "horizontalOverflow": false,
+        "paragraphs": 36
+      },
+      {
+        "route": "/read/post-office",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scene": "mail-s02",
+        "overlayOpacity": 0.34,
+        "readingSurface": "rgb(23, 28, 32)",
+        "horizontalOverflow": false,
+        "paragraphs": 36
+      }
+    ],
+    "console": "Two routes returned 200 with no page errors. A separate response trace attributed the anonymous 401 to the /api/v1/me probe."
+  },
+  "rechecks": [
+    "The initial parallel browser batch passed all Chromium cases and 24 WebKit cases. Two pre-existing text effect tests missed a short-lived DOM overlay after its initial assertion. The same 26 WebKit cases passed with one worker and unchanged assertions.",
+    "The release evidence unit test exceeded its timeout while the browser batch was running. The unchanged unit suite passed before the batch and again on its own."
+  ]
+}

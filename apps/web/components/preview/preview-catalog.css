@@ -6,10 +6,6 @@
   .home-hero:hover .hero-art{transform:translateY(-5px) rotate(.4deg);filter:saturate(1.08)}
 }
 .home-collection{padding-block:40px 64px}
-.home-editorial{position:relative;min-height:330px;padding:74px 24px 64px;margin:0 0 12px;border-top:1px solid #b8b3a9;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.home-editorial-overline{font:600 11px/1.5 var(--fs-typography-ui-family);letter-spacing:.22em;color:var(--fs-action)}
-.home-editorial-statement{font-family:var(--fs-typography-display-family);font-size:clamp(29px,4.7vw,58px);line-height:1.52;letter-spacing:-.045em;margin:24px 0 25px}
-.home-editorial-continue{font-size:13px;text-underline-offset:5px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:6px}
 .preview-collection {
   border-top: 1px solid #b8b3a9;
   padding-block: clamp(32px, 5vw, 64px);
@@ -112,8 +108,6 @@
 @media (max-width:640px){
   .home-hero{min-height:0;padding-block:24px 30px}
   .home-hero-kicker{margin-bottom:12px!important}
-  .home-editorial{min-height:220px;padding:55px 10px}
-  .home-editorial-statement{font-size:clamp(26px,7vw,38px)}
   .preview-cover{padding:10px}
   .preview-cover-title{font-size:16px}
   .preview-cover-art{font-size:clamp(70px,23vw,110px)}
@@ -132,35 +126,6 @@
   .preview-cover,.preview-cover-art,.preview-cover:before,.hero-art{transition:none!important;transform:none!important}
 }
 
-
-/* The interlude stays readable without scripts; the mask is GSAP-only. */
-.home-editorial {
-  background: var(--fs-background);
-  border-radius: 10px;
-  border-bottom: 1px solid #b8b3a9;
-  overflow: hidden;
-  min-height: 395px;
-  margin-block: 14px 48px;
-}
-.home-editorial-statement { display: block; }
-.editorial-line { display: block; padding-inline: 4px; }
-.editorial-rule {
-  display: block;
-  width: clamp(55px,8vw,104px);
-  height: 2px;
-  margin: 0 auto 26px;
-  background: var(--fs-action);
-  transform-origin: 0 50%;
-}
-@media (max-width:640px) {
-  .home-editorial { min-height: 270px; margin-bottom: 34px; border-radius: 8px; }
-  .editorial-line { padding: 0; }
-  .editorial-rule { margin-bottom: 18px; }
-}
-@media (prefers-reduced-motion:reduce) {
-  .editorial-line { clip-path: none!important; transform: none!important; }
-  .editorial-rule { transform: none!important; }
-}
 
 /* Eight art-directed SVG covers; existing 26 symbolic previews stay intact. */
 .preview-cover[data-illustrated="true"]{

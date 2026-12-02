@@ -42,13 +42,13 @@ characters:
 ::::
 
 ::::scene{id="mail-s02" title="접힌 저녁" background="mail-bg-02" mood="memory" portrait="mail-portrait"}
-:::beat{id="mail-s02-b01" kind="narration"}
+:::beat{id="mail-s02-b01" kind="narration" effect="focus"}
 봉투는 두 번 접혀 있었다. 첫 번째 주름을 펴자 창구 위에 부엌 창문의 사각형이 생겼다. 실제 창문은 아니었다. 손을 넣으면 통과할 만큼 얇았지만, 윤서는 그 빛이 어느 집의 어느 벽에 놓였는지 알아볼 수 있었다.
 :::
 :::beat{id="mail-s02-b02" kind="narration"}
 그해 겨울 엄마는 늦은 저녁마다 창가에 컵 두 개를 놓았다. 윤서가 학교에서 돌아오면 하나를 밀어 주었고, 돌아오지 않는 날에는 식은 컵을 혼자 치웠다. 윤서는 그 풍경을 기다림이라고만 기억했다. 기다리게 한 사람은 늘 자신이었다.
 :::
-:::beat{id="mail-s02-b03" kind="dialogue" speaker="mother"}
+:::beat{id="mail-s02-b03" kind="dialogue" speaker="mother" effect="typewriter"}
 “식으면 다시 데우면 되지.” 빛 속에서 엄마의 목소리가 났다. 누구를 부르는 말은 아니었다. 식탁 맞은편에는 이웃집 아주머니의 목도리가 걸려 있었고, 두 사람은 윤서가 모르는 이야기로 웃고 있었다.
 :::
 :::beat{id="mail-s02-b04" kind="narration"}
@@ -66,13 +66,13 @@ characters:
 :::beat{id="mail-s03-b01" kind="narration"}
 윤서는 봉투를 들고 옛집이 있던 골목으로 내려갔다. 류는 말리지 않았다. 다만 새벽이 오면 우편물의 빛은 모두 희미해지며, 이름 없는 편지는 서랍과 함께 사라질 거라고 알려 주었다. 그녀는 그 말을 서둘러야 한다는 뜻으로 받아들였다.
 :::
-:::beat{id="mail-s03-b02" kind="narration"}
+:::beat{id="mail-s03-b02" kind="narration" effect="sentence-reveal"}
 옛집 자리에는 흰 담장이 서 있었다. 우편함이 박혀 있던 흔적만 네모나게 남아 있었다. 윤서는 봉투를 그 자리에 대 보았다. 종이 가장자리가 잠깐 밝아졌다가 다시 어두워졌다. 담장은 문도 창문도 내어 주지 않았다.
 :::
 :::beat{id="mail-s03-b03" kind="dialogue" speaker="yunseo"}
 “여기가 맞는데.” 윤서는 오래전 주소를 작은 소리로 읽었다. 한 번 더, 이번에는 번지를 또렷하게 불렀다. 그러나 봉투는 움직이지 않았다. 돌아오지 않는 것은 엄마만이 아니라 이 집과, 이 집에 돌아오던 자신의 시간이었다.
 :::
-:::beat{id="mail-s03-b04" kind="narration" mood="climax" effect="reveal"}
+:::beat{id="mail-s03-b04" kind="narration" mood="climax" effect="shake"}
 편지는 과거로 배달되지 않았다.
 :::
 :::beat{id="mail-s03-b05" kind="narration"}
@@ -105,7 +105,7 @@ characters:
 ::::
 
 ::::scene{id="mail-s05" title="새벽의 배달" background="mail-bg-05" mood="relief"}
-:::beat{id="mail-s05-b01" kind="narration"}
+:::beat{id="mail-s05-b01" kind="narration" effect="word-wave"}
 류는 편지를 배달 가방에 넣지 않았다. 창문을 조금 열고 카드의 모서리를 바깥으로 내밀었다. 종이는 아주 느리게 얇아지더니 새벽빛과 같은 두께가 되었다. 윤서는 빛이 어디로 날아가는지 끝까지 따라보지 못했다.
 :::
 :::beat{id="mail-s05-b02" kind="dialogue" speaker="yunseo"}
@@ -135,7 +135,7 @@ characters:
 :::beat{id="mail-s06-b03" kind="dialogue" speaker="yunseo"}
 “시간 될 때 와. 늦어도 괜찮아. 식으면 다시 데우면 되니까.” 문장을 보내고 나서 윤서는 웃었다. 그것이 빌린 말이라는 사실보다, 이제 자기 목소리로 말할 수 있다는 사실이 더 크게 느껴졌다.
 :::
-:::beat{id="mail-s06-b04" kind="narration" mood="relief" effect="reveal"}
+:::beat{id="mail-s06-b04" kind="narration" mood="relief" effect="emphasis" effectTarget="아침처럼"}
 빛은 편지처럼 도착하지 않고, 아침처럼 와 있었다.
 :::
 :::beat{id="mail-s06-b05" kind="narration"}

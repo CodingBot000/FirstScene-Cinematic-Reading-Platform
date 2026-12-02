@@ -1484,6 +1484,259 @@
       "updatedAt": null,
       "branch": null,
       "actorType": null
+    },
+    {
+      "id": "P12-T01",
+      "phase": "P12",
+      "title": "공용 텍스트 효과 7종과 두 작품 배치안",
+      "dependencies": [
+        "P02-T01",
+        "P03-T03"
+      ],
+      "outputs": [
+        "packages/reader-core",
+        "packages/reader-react",
+        "apps/ui-lab",
+        "docs/story-text-effects-plan.md"
+      ],
+      "commandIds": [
+        "CMD-CONTENT",
+        "CMD-UNIT",
+        "CMD-BOUNDARY",
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-STORYBOOK",
+        "CMD-LINT"
+      ],
+      "acceptance": [
+        "일곱 효과를 원고 데이터와 독립된 공용 유틸로 처리한다.",
+        "기존 원고와 기록 호환성을 보존하고 일반·감소 모드와 즉시 표시를 검증한다.",
+        "두 소설의 실제 문단별 연출 후보와 배치 이유를 문서로 제공한다."
+      ],
+      "requirementIds": [
+        "R03",
+        "R05",
+        "R06",
+        "R11",
+        "R13"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "docs/story-text-effects-plan.md",
+        "apps/ui-lab/src/TextEffects.stories.tsx",
+        "tests/unit/compiler.test.ts",
+        "tests/e2e/renderer.spec.ts",
+        "WORK_LOG.md"
+      ],
+      "commit": "711cbc0ef012ce560fdd18b24b8651bbc9b9e65f",
+      "startedAt": "2026-12-02T09:37:06.301Z",
+      "updatedAt": "2026-12-02T09:45:57.016Z",
+      "branch": "codex/firstscene-session-integration",
+      "actorType": "agent"
+    },
+    {
+      "id": "P12-T02",
+      "phase": "P12",
+      "title": "두 오리지널의 텍스트 효과 7종 배치",
+      "dependencies": [
+        "P12-T01"
+      ],
+      "outputs": [
+        "content/stories",
+        "content/generated/stories",
+        "examples/compiled",
+        "packages/story-schema/src/content-compatibility.ts"
+      ],
+      "commandIds": [
+        "CMD-CONTENT",
+        "CMD-BUILD",
+        "CMD-UNIT",
+        "CMD-DB-TEST",
+        "CMD-E2E",
+        "CMD-WEBKIT"
+      ],
+      "acceptance": [
+        "승인된 배치안대로 두 작품 각각 8문단에 일곱 효과를 적용한다.",
+        "원문·문단 식별자·순서를 보존하고 이전 진도 및 완독을 이어받는다.",
+        "실제 웹 리더에서 배치한 효과와 본문 복귀를 검증한다."
+      ],
+      "requirementIds": [
+        "R02",
+        "R05",
+        "R06",
+        "R07",
+        "R13"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "docs/story-text-effects-plan.md",
+        "evidence/content/compiler.json",
+        "tests/e2e/renderer.spec.ts",
+        "tests/db/repository.test.ts",
+        "WORK_LOG.md"
+      ],
+      "commit": "2ed202951112a6ec3c0cdf865b0c0638eb28aaae",
+      "startedAt": "2026-12-02T09:51:21.200Z",
+      "updatedAt": "2026-12-02T09:54:45.570Z",
+      "branch": "codex/firstscene-session-integration",
+      "actorType": "agent"
+    },
+    {
+      "id": "P12-T03",
+      "phase": "P12",
+      "title": "오리지널 삽화의 스크롤 연출",
+      "dependencies": [
+        "P02-T05",
+        "P03-T03",
+        "P03-T04",
+        "P12-T02"
+      ],
+      "outputs": [
+        "apps/web/app/read/[storyId]/_components/illustration-effects.ts",
+        "packages/reader-react",
+        "evidence/qa/illustration-effects/index.json",
+        "evidence/qa/illustration-effects/integration.json"
+      ],
+      "commandIds": [
+        "CMD-LINT",
+        "CMD-TYPE",
+        "CMD-UNIT",
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-VISUAL"
+      ],
+      "acceptance": [
+        "두 오리지널에서 작품당 네 삽화에 원고와 맞는 연출을 적용한다. 정적 삽화 위에 한 번 겹치며 본문과 읽기 위치를 바꾸지 않는다.",
+        "데스크톱은 지정 문단, 모바일은 해당 그림이 화면에 들어올 때 재생한다. 재방문 중 중복 재생하지 않으며 일반 모드와 움직임 줄이기를 확인한다.",
+        "실제 프로덕션 브라우저에서 두 작품의 효과, 모바일, 기존 장면 전환과 접근성 회귀를 확인하고 정적·연출 프레임을 검수한다."
+      ],
+      "requirementIds": [
+        "R04",
+        "R06",
+        "R10",
+        "R12"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "evidence/qa/illustration-effects/index.json",
+        "evidence/qa/illustration-effects/integration.json"
+      ],
+      "commit": "0f93988ecfab9aeb331754b0d9bee5f00cba3b20",
+      "startedAt": "2026-12-02T09:37:24.472Z",
+      "updatedAt": "2026-12-02T10:02:38.494Z",
+      "branch": "codex/firstscene-session-integration",
+      "actorType": "agent"
+    },
+    {
+      "id": "P12-T04",
+      "phase": "P12",
+      "title": "오리지널 두 편의 스크롤 배경 효과",
+      "dependencies": [
+        "P03-T03",
+        "P03-T04",
+        "P12-T02"
+      ],
+      "outputs": [
+        "packages/reader-react/src/reader-background.tsx",
+        "apps/web/app/read/[storyId]/_components/reader-background-effects.ts",
+        "evidence/qa/reader-background-effects/index.json"
+      ],
+      "commandIds": [
+        "CMD-LINT",
+        "CMD-TYPE",
+        "CMD-UNIT",
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-WEBKIT"
+      ],
+      "acceptance": [
+        "두 오리지널의 작품별 기하 패턴을 삽화·본문과 독립된 배경 레이어에서 렌더링한다.",
+        "한 번 뽑은 시드로 스크롤에 따라 정방향과 역방향에서 같은 위치를 그리고 스크롤이 멈추면 형태도 멈춘다.",
+        "데스크톱과 모바일에서 본문을 가리지 않고, 일반 읽기 및 효과 줄이기에서 배경 레이어를 제거한다."
+      ],
+      "requirementIds": [
+        "R04",
+        "R06",
+        "R11",
+        "R12",
+        "R13"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "evidence/qa/reader-background-effects/index.json",
+        "evidence/qa/reader-background-effects/reading-backgrounds.jpg",
+        "tests/e2e/reader-background-effects.spec.ts"
+      ],
+      "commit": "30273d2de48f6b782c62266b9f74062ef59f8758",
+      "startedAt": "2026-12-02T10:03:10.008Z",
+      "updatedAt": "2026-12-02T10:12:01.699Z",
+      "branch": "codex/reader-background-effects",
+      "actorType": "agent"
+    },
+    {
+      "id": "P12-T05",
+      "phase": "P12",
+      "title": "데스크톱·모바일 오리지널 효과 대조",
+      "dependencies": [
+        "P12-T02",
+        "P12-T03",
+        "P12-T04"
+      ],
+      "outputs": [
+        "packages/reader-react/src/inline-scene-motion.ts",
+        "evidence/qa/reader-effect-parity.json"
+      ],
+      "commandIds": [
+        "CMD-LINT",
+        "CMD-TYPE",
+        "CMD-UNIT",
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-WEBKIT"
+      ],
+      "acceptance": [
+        "두 작품의 텍스트 7종, 삽화 효과, 무드·기하 배경을 양쪽 화면에서 검증한다.",
+        "모바일에서도 순방향·역방향으로 그림과 제목이 뷰포트에 돌아올 때 전환을 재생한다.",
+        "목차에서 초점, 삽화 가시성, 읽기 위치를 유지하고 일반 읽기와 움직임 줄이기를 확인한다."
+      ],
+      "requirementIds": [
+        "R04",
+        "R05",
+        "R06",
+        "R11",
+        "R12"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "evidence/qa/reader-effect-parity.json",
+        "tests/e2e/illustration-effects.spec.ts",
+        "tests/e2e/story-motion.spec.ts"
+      ],
+      "commit": "cafe132ef3554e8bc53da4ef1cd09b9154126d05",
+      "startedAt": "2026-12-02T10:18:13.810Z",
+      "updatedAt": "2026-12-02T10:23:05.744Z",
+      "branch": "codex/firstscene-session-integration",
+      "actorType": "agent"
     }
   ]
 }

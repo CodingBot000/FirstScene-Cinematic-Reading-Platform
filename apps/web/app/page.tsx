@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { StoryBrowseCard } from "../components/StoryCoverTransition";
 import { CinematicPrologue } from "../components/CinematicPrologue";
-import { EditorialInterlude } from "../components/EditorialInterlude";
 import { SiteShell } from "../components/SiteShell";
 import { PreviewCollection } from "../components/PreviewCollection";
 import { catalog, asset } from "../lib/catalog";
@@ -18,7 +17,7 @@ export default function Home() {
       />
       <section className="home-collection" id="read-now">
         <div className="section-heading">
-          <h2>지금 읽을 수 있는 두 편</h2>
+          <h2>인터랙티브 소설 두 편</h2>
           <Link href="/discover" className="fs-text-link">
             완결작 모두 보기
           </Link>
@@ -56,7 +55,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <EditorialInterlude />
       <PreviewCollection />
     </SiteShell>
   );

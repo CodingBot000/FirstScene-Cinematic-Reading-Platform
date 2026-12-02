@@ -11,6 +11,13 @@ import { useReadingLayout } from "./use-reading-layout.js";
 import type { ReadingPositionTracking } from "./use-reading-layout.js";
 export type { ReadingPositionTracking } from "./use-reading-layout.js";
 import { useReaderMotion } from "./use-reader-motion.js";
+import { useInlineSceneMotion } from "./inline-scene-motion.js";
+import { ReaderBackground, useReaderBackground } from "./reader-background.js";
+import type { ReaderBackgroundEffect } from "./reader-background.js";
+export type { ReaderBackgroundEffect } from "./reader-background.js";
+import { SceneIllustration } from "./scene-illustration.js";
+import type { IllustrationEffect } from "./scene-illustration.js";
+export type { IllustrationEffect } from "./scene-illustration.js";
 import { ReadingDocument } from "./reading-document.js";
 export { ReadingDocument } from "./reading-document.js";
 import { Button, IconButton } from "@firstscene/ui/primitives";
@@ -34,6 +41,8 @@ export type StoryReaderProps = {
   onComplete?: () => void;
   sceneTransition?: "fade" | "slide";
   openingCover?: AssetProps;
+  backgroundEffect?: ReaderBackgroundEffect | undefined;
+  illustrationEffects?: Readonly<Partial<Record<string, IllustrationEffect>>>;
   renderOpeningArtwork?: (artwork: ReactNode) => ReactNode;
 };
 const subscribeReduced = (notify: () => void) => {
@@ -72,10 +81,12 @@ export function StoryReader({
   onComplete,
   sceneTransition = "fade",
   openingCover,
+  backgroundEffect,
+  illustrationEffects,
   renderOpeningArtwork,
 }: StoryReaderProps) {
   const stage = useRef<HTMLDivElement>(null);
-  const mobileSlide = useRef<HTMLDivElement>(null);
+  const playedIllustrations = useRef(new Set<string>());
   const osReduced = useSyncExternalStore(
       subscribeReduced,
       reducedSnapshot,
@@ -84,6 +95,9 @@ export function StoryReader({
     mobile = useSyncExternalStore(subscribeMobile, mobileSnapshot, serverTrue),
     hidden = useSyncExternalStore(subscribeHidden, hiddenSnapshot, serverTrue);
   const reduced = preferences.reduceMotion || osReduced || hidden;
+  const backdrop =
+    preferences.mode === "cinematic" && !reduced ? backgroundEffect : undefined;
+  const background = useReaderBackground(story, backdrop);
   const { root, state, firstScene, bootDone } = useReadingLayout({
     story,
     initialAnchor,
@@ -94,6 +108,7 @@ export function StoryReader({
     positionTracking,
     preferences,
     mobile,
+    onReadingFrame: background.onReadingFrame,
   });
   const presentation = resolvePresentation(story, state.beatId, {
     ...preferences,
@@ -123,12 +138,25 @@ export function StoryReader({
     reduced,
     root,
     stage,
-    mobileSlide,
     mobile,
     slideDirection,
     bootDone,
   });
+  useInlineSceneMotion(
+    root,
+    mobile &&
+      sceneTransition === "slide" &&
+      preferences.mode === "cinematic" &&
+      !reduced,
+  );
   const currentScene = story.scenes[sceneIndex]!;
+  const currentIllustration = illustrationEffects?.[currentScene.id];
+  const illustrationBeatIndex = currentScene.beats.findIndex(
+    ({ id }) => id === currentIllustration?.beatId,
+  );
+  const currentBeatIndex = currentScene.beats.findIndex(
+    ({ id }) => id === state.beatId,
+  );
   useEffect(() => {
     if (preferences.mode === "plain" || mobile) return;
     const nextScene = story.scenes[sceneIndex + 1];
@@ -188,12 +216,23 @@ export function StoryReader({
         />
       </div>
       <div data-scene-layer="current">
-        <ResponsiveAsset
-          {...getAsset(currentScene.backgroundAssetId)}
-          decorative
-          alt=""
-          priority={sceneIndex === 0}
-          aspectRatio="16 / 10"
+        <SceneIllustration
+          asset={{
+            ...getAsset(currentScene.backgroundAssetId),
+            decorative: true,
+            alt: "",
+            priority: sceneIndex === 0,
+            aspectRatio: "16 / 10",
+          }}
+          effect={currentIllustration}
+          enabled={
+            !mobile &&
+            (reduced ||
+              (illustrationBeatIndex >= 0 &&
+                currentBeatIndex >= illustrationBeatIndex))
+          }
+          reduced={reduced}
+          played={playedIllustrations}
         />
       </div>
     </div>
@@ -211,6 +250,9 @@ export function StoryReader({
         { "--fs-reading-size": preferences.fontSize + "px" } as CSSProperties
       }
     >
+      {backdrop ? (
+        <ReaderBackground attach={background.attach} motif={backdrop.motif} />
+      ) : null}
       {preferences.mode === "cinematic" ? (
         <aside className="fs-reader-stage" aria-label="현재 장면">
           {!mobile && renderOpeningArtwork
@@ -228,14 +270,22 @@ export function StoryReader({
         enhanced
         renderSceneLead={(scene, index) => {
           if (preferences.mode !== "cinematic") return null;
-          const visible = mobile && Math.abs(index - sceneIndex) <= 1;
+          const nearby = Math.abs(index - sceneIndex) <= 1;
           const artwork = (
-            <ResponsiveAsset
-              {...(visible ? getAsset(scene.backgroundAssetId) : fallback)}
-              decorative
-              alt=""
-              priority={index === 0}
-              aspectRatio="16 / 10"
+            <SceneIllustration
+              asset={{
+                ...(mobile ? getAsset(scene.backgroundAssetId) : fallback),
+                decorative: true,
+                alt: "",
+                priority: index === 0,
+                aspectRatio: "16 / 10",
+              }}
+              effect={illustrationEffects?.[scene.id]}
+              enabled={mobile}
+              nearby={nearby}
+              mobile
+              reduced={reduced}
+              played={playedIllustrations}
             />
           );
           return (
@@ -246,16 +296,11 @@ export function StoryReader({
                 (index === 0 && coverStyle !== undefined) || undefined
               }
               style={index === 0 ? coverStyle : undefined}
-              ref={
-                sceneTransition === "slide" && index === sceneIndex
-                  ? mobileSlide
-                  : undefined
-              }
             >
               {mobile && index === 0 && renderOpeningArtwork
                 ? renderOpeningArtwork(artwork)
                 : artwork}
-              {portrait(scene.portraitAssetId, visible)}
+              {portrait(scene.portraitAssetId, mobile && nearby)}
             </div>
           );
         }}
