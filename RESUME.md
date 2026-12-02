@@ -81,3 +81,7 @@
 `codex/hide-reader-sync-status`의 제품 커밋은 `aee69fa`다. 공개 main `0231516` 기준이며 운영에는 반영되지 않았다. 기존 홈 소개 삭제 브랜치 `codex/remove-redundant-home-intro`와 별도이므로 통합 시 두 변경을 모두 보존한다.
 
 `codex/firstscene-session-integration`의 통합 제품 코드는 `bf8c292`다. 공개 main `0231516`에서 시작해 이 세션의 홈 소개 삭제, 읽기 상태 숨김, 홈 제목, 텍스트 효과 변경을 포함한다. 통합 빌드와 Chromium 22건, 효과 변경 단위 191건 및 격리 DB 4건을 확인했다. PR·원격 CI·main 병합·운영 배포는 아직 하지 않았다. 기존 GitHub Actions는 PR과 main push를 각각 검사한다.
+
+## 오리지널 삽화 연출 — 2026-12-02
+
+`codex/reader-illustration-effects`의 코드 커밋은 `5c55775`다. 두 오리지널의 삽화 여덟 장이 로컬 프로덕션 빌드에서 동작한다. 미리보기는 로컬 3123번 포트에서 독립 테스트 DB로 실행 중이다. 공개 배포는 대기 상태다. [검증 및 시각 증거](evidence/qa/illustration-effects/index.json)

@@ -1520,13 +1520,15 @@
       ],
       "gate": "local",
       "weight": 1,
-      "status": "VERIFYING",
+      "status": "DONE",
       "attempts": 1,
       "blockers": [],
-      "evidence": [],
-      "commit": null,
+      "evidence": [
+        "evidence/qa/illustration-effects/index.json"
+      ],
+      "commit": "5c557756c359ad0709bb21c0644042dada2dcccd",
       "startedAt": "2026-12-02T09:37:24.472Z",
-      "updatedAt": "2026-12-02T09:46:25.222Z",
+      "updatedAt": "2026-12-02T09:48:14.450Z",
       "branch": "codex/reader-illustration-effects",
       "actorType": "agent"
     }

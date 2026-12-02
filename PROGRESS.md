@@ -1,9 +1,9 @@
 # PROGRESS
 
 - 제품 상태: **IN_PROGRESS**
-- 제품 작업 완료: **32 / 37**
-- local gate: 32 / 34; public gate: 0 / 3
-- 현재: P12-T01 오리지널 삽화의 스크롤 연출
+- 제품 작업 완료: **33 / 37**
+- local gate: 33 / 34; public gate: 0 / 3
+- 현재: 없음
 - 다음 실행 가능: 
 - 실제 제품 QA·생성 이미지·DB·배포의 완료는 각 작업 증거로만 확인한다.
 
@@ -45,7 +45,7 @@
 | P09-T01 외부 배포 환경·권한·비용 확인 | BLOCKED_EXTERNAL |
 | P09-T02 대상 DB·앱 실제 배포 | PENDING |
 | P09-T03 공개 smoke·rollback·최종 인계 | PENDING |
-| P12-T01 오리지널 삽화의 스크롤 연출 | VERIFYING |
+| P12-T01 오리지널 삽화의 스크롤 연출 | DONE |
 
 ## 아키텍처 리팩토링
 
@@ -122,3 +122,7 @@
 읽기 동기화 상태 표시와 홈 제목을 `aee69fa`에서 수정했다. 격리 DB 기반 Chromium 검사 41건이 통과했고 운영 배포는 수행하지 않았다. 앞선 홈 소개 삭제는 별도 브랜치에 있다.
 
 두 오리지널의 텍스트 효과를 각각 8곳으로 늘리고 30% 느리게 강화했다. 세션의 홈·리더 변경은 `codex/firstscene-session-integration`에서 통합했으며 통합 브라우저 검사 22건이 통과했다. 원격 반영은 아직 수행하지 않았다.
+
+## 오리지널 삽화 연출 — 2026-12-02
+
+`5c55775`에서 두 작품의 삽화 여덟 장에 각각의 빛과 파문을 연결했다. Chromium과 Linux WebKit에서 관련 검사 각 41건을 통과했다. 320px·390px 모바일과 데스크톱의 연출 프레임을 확인했다. macOS WebKit의 두 실패는 변경 전 버전에서도 재현했다. [검증 기록](evidence/qa/illustration-effects/index.json)
