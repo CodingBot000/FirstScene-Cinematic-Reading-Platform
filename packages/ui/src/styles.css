@@ -142,3 +142,75 @@
   outline: 2px solid var(--fs-focus);
   outline-offset: 3px;
 }
+
+/* Scene highlights are clipped to the existing picture and never enter the text column. */
+.fs-asset[data-illustration-effect]::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: var(--fs-art-x);
+  inset-block-start: var(--fs-art-y);
+  width: var(--fs-art-width);
+  height: var(--fs-art-height);
+  translate: -50% -50%;
+  pointer-events: none;
+  opacity: 0;
+  --fs-art-color: 155 236 249;
+  --fs-art-animation: fs-illustration-light;
+  background: radial-gradient(ellipse at center, rgb(var(--fs-art-color) / .52), transparent 69%);
+}
+.fs-asset[data-illustration-effect]:has(> img[data-failed])::after {
+  display: none;
+}
+.fs-asset[data-illustration-tone="warm"]::after {
+  --fs-art-color: 255 206 125;
+}
+.fs-asset[data-illustration-effect="ripple"]::after {
+  --fs-art-animation: fs-illustration-ripple;
+  background: radial-gradient(ellipse at center,
+    transparent 28%, rgb(var(--fs-art-color) / .22) 36%, transparent 43%,
+    transparent 47%, rgb(var(--fs-art-color) / .70) 53%,
+    rgb(var(--fs-art-color) / .2) 57%, transparent 66%);
+}
+.fs-asset[data-illustration-effect="wash"]::after {
+  --fs-art-animation: fs-illustration-wash;
+}
+.fs-asset[data-illustration-effect="fold"]::after {
+  --fs-art-animation: fs-illustration-fold;
+  transform-origin: left center;
+  clip-path: polygon(0 40%, 70% 12%, 100% 38%, 98% 85%, 25% 86%);
+  background: linear-gradient(104deg,
+    transparent 13%, rgb(var(--fs-art-color) / .7) 40%,
+    rgb(var(--fs-art-color) / .35) 69%, transparent 94%);
+}
+.fs-asset[data-illustration-motion="play"]::after {
+  animation: var(--fs-art-animation) 680ms cubic-bezier(.22,.61,.36,1) both;
+}
+.fs-asset[data-illustration-motion="still"]::after {
+  opacity: .37;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs-asset[data-illustration-motion="play"]::after {
+    animation: none;
+    opacity: .37;
+  }
+}
+@keyframes fs-illustration-light {
+  0% { opacity: 0; transform: translateX(-5px); }
+  38% { opacity: .93; }
+  100% { opacity: 0; transform: translateX(6px); }
+}
+@keyframes fs-illustration-wash {
+  0% { opacity: 0; transform: scale(.98); }
+  46% { opacity: .74; }
+  100% { opacity: 0; transform: scale(1.02); }
+}
+@keyframes fs-illustration-ripple {
+  0% { opacity: 0; transform: scale(.72); }
+  37% { opacity: .96; }
+  100% { opacity: 0; transform: scale(1.14); }
+}
+@keyframes fs-illustration-fold {
+  0% { opacity: 0; transform: scaleX(.24); }
+  42% { opacity: .87; }
+  100% { opacity: 0; transform: scaleX(1); }
+}

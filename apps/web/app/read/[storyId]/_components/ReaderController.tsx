@@ -15,6 +15,7 @@ import { ReaderFrame } from "./ReaderFrame";
 import { ReaderSettingsDialog } from "./ReaderSettingsDialog";
 import { useReadingPosition } from "./use-reading-position";
 import type { AssetProps } from "@firstscene/ui/images";
+import { illustrationEffects } from "./illustration-effects";
 import { StoryCoverTransition } from "../../../../components/StoryCoverTransition";
 
 const ReaderStage = memo(StoryReader);
@@ -174,6 +175,7 @@ export function ReaderController({
             story={story}
             assets={assets}
             sceneTransition="slide"
+            illustrationEffects={illustrationEffects}
             openingCover={openingCover}
             renderOpeningArtwork={renderOpeningArtwork}
             preferences={prefs}
