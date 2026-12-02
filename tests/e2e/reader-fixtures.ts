@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { SYNC_KEY } from "../../apps/web/features/reading-sync/outbox";
 
 export async function startReadingSession(page: Page) {
   const origin = new URL(test.info().project.use.baseURL!).origin;
@@ -51,4 +52,20 @@ export async function waitForReaderScrollToSettle(page: Page) {
     }
     throw new Error("TRUSTED_SCROLL_DID_NOT_SETTLE");
   });
+}
+
+export async function waitForSettingsSaved(page: Page, fontSize: number) {
+  await expect
+    .poll(async () => {
+      const result = await page.request.get("/api/v1/me");
+      if (!result.ok()) return null;
+      const { preferences } = await result.json();
+      const pending = await page.evaluate(
+        (key) =>
+          JSON.parse(localStorage.getItem(key) ?? "{}").queue?.length ?? 0,
+        SYNC_KEY,
+      );
+      return { fontSize: preferences.fontSize, pending };
+    })
+    .toEqual({ fontSize, pending: 0 });
 }

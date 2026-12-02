@@ -12,6 +12,8 @@ import { join } from "node:path";
 import { SYNC_KEY } from "../../apps/web/features/reading-sync/outbox";
 import { verifyActiveTestDatabase } from "../../tools/database/isolated.mjs";
 
+import { waitForSettingsSaved } from "./reader-fixtures";
+
 test.use({ channel: "chromium" });
 
 type SettingsSnapshot = {
@@ -22,7 +24,7 @@ type SettingsSnapshot = {
 async function openSettings(page: Page) {
   await page.goto("/settings");
   await page.getByRole("radio", { name: "18px", exact: true }).check();
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  await waitForSettingsSaved(page, 18);
   return settingsSnapshot(page);
 }
 
@@ -54,7 +56,6 @@ async function receiptCount(
 
 async function queueSetting(page: Page) {
   await page.getByRole("radio", { name: "24px", exact: true }).check();
-  await expect(page.getByText("오프라인 · 임시 저장 중")).toBeVisible();
   await expect
     .poll(async () => Boolean(await pendingOperation(page)))
     .toBe(true);
@@ -70,7 +71,7 @@ async function confirmRecovery(
   await expect(
     page.getByRole("radio", { name: "24px", exact: true }),
   ).toBeChecked();
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  await waitForSettingsSaved(page, 24);
   const after = await settingsSnapshot(page);
   expect(after.session.epoch === before.session.epoch).toBe(true);
   expect(after.preferences).toMatchObject({
@@ -262,9 +263,7 @@ test("SY-08 Chromium reopens a killed browser profile and commits the same durab
     context = await launch();
     const page = await context.newPage();
     await page.goto("/settings");
-    await expect(
-      page.getByText("서버에 저장됨", { exact: true }),
-    ).toBeVisible();
+    await waitForSettingsSaved(page, 18);
     expect(
       (await settingsSnapshot(page)).session.epoch === before.session.epoch,
     ).toBe(true);

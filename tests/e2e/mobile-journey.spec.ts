@@ -296,7 +296,26 @@ test("shared reading options center their labels at desktop and mobile widths", 
           header.getBoundingClientRect().bottom
         );
       });
-    expect(gap).toBeCloseTo(width <= 640 ? 24 : 32, 0);
+    expect(gap).toBeCloseTo(width <= 640 ? 12 : 20, 0);
+    await expect(
+      page.getByText("기기의 움직임 줄이기 설정을 우선해요.", { exact: false }),
+    ).toHaveCount(0);
+    await expect(page.getByRole("status")).toHaveCount(0);
+    const gaps = await page.locator(".settings-fieldset").evaluate((form) => {
+      const groups = [...form.querySelectorAll(".fs-fieldset")];
+      const previous = groups.at(-2)!.querySelector(".fs-toggle-group")!;
+      const last = groups.at(-1)!;
+      return {
+        betweenOptions:
+          last.querySelector("legend")!.getBoundingClientRect().top -
+          previous.getBoundingClientRect().bottom,
+        beforeRecords:
+          form.nextElementSibling!.getBoundingClientRect().top -
+          last.querySelector(".fs-toggle-group")!.getBoundingClientRect()
+            .bottom,
+      };
+    });
+    expect(gaps.beforeRecords).toBeCloseTo(gaps.betweenOptions, 0);
     const options = await measureOptions();
     expect(options).toHaveLength(11);
     for (const option of options) {

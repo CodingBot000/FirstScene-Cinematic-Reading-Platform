@@ -60,7 +60,7 @@ export function PreferenceControls({
         ]}
       />
       <ToggleGroup
-        label="읽기 면"
+        label="읽는화면 배경"
         value={prefs.theme}
         onValueChange={(theme) =>
           onChange({ ...prefs, theme: theme as ReaderPrefs["theme"] })
@@ -70,10 +70,6 @@ export function PreferenceControls({
           { value: "light", label: "밝게" },
         ]}
       />
-      <p className="reading-note">
-        {showPresentation ? "기기의 움직임 줄이기 설정을 우선해요. " : ""}이
-        브라우저의 임시 설정이며 다른 기기에 자동 동기화되지 않아요.
-      </p>
     </>
   );
 }

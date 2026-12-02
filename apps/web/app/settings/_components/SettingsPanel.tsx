@@ -10,6 +10,15 @@ export function SettingsPanel() {
   const [deleting, setDeleting] = useState(false);
   const status = useRef<HTMLParagraphElement>(null);
   const deleteButton = useRef<HTMLButtonElement>(null);
+  const showStatus =
+    (records.status === "error" && !records.autoRetryPending) ||
+    records.status === "expired" ||
+    records.status === "deleting" ||
+    records.status === "delete-error" ||
+    records.status === "deleted";
+  const statusMessage =
+    records.localNotice ??
+    (showStatus ? (records.notice ?? saveStatus(records.status)) : null);
   return (
     <>
       <fieldset
@@ -23,10 +32,12 @@ export function SettingsPanel() {
           onChange={records.savePreferences}
         />
       </fieldset>
-      <p className="reading-note" role="status" ref={status} tabIndex={-1}>
-        {records.notice ?? saveStatus(records.status)}
-      </p>
-      {records.canRetry ? (
+      {statusMessage ? (
+        <p className="reading-note" role="status" ref={status} tabIndex={-1}>
+          {statusMessage}
+        </p>
+      ) : null}
+      {records.canRetry && !records.autoRetryPending ? (
         <Button variant="secondary" onClick={records.retry}>
           저장 상태 다시 확인
         </Button>
@@ -48,7 +59,7 @@ export function SettingsPanel() {
       <p>
         회원 계정 없이 이 브라우저에서 기록을 보관하며 다른 기기에 동기화하지
         않습니다. 세션은 발급 후 30일 동안 사용할 수 있어요. 만료 기록은 정리
-        작업에서 삭제하며, 서버 저장이 확인되기 전에는 임시 저장으로 표시합니다.
+        작업에서 삭제합니다.
       </p>
       <h2>독서 기록 삭제</h2>
       <p>
