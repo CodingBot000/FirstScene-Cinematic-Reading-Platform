@@ -268,6 +268,7 @@ export function StoryReader({
       <ReadingDocument
         story={story}
         enhanced
+        activeBeatId={state.beatId}
         renderSceneLead={(scene, index) => {
           if (preferences.mode !== "cinematic") return null;
           const nearby = Math.abs(index - sceneIndex) <= 1;

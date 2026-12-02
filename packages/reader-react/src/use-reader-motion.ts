@@ -1,9 +1,10 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import type { Story, ReaderPrefs } from "@firstscene/story-schema";
+import type { ActiveTextEffectPlan } from "@firstscene/reader-core";
 import { storyBeats, planTextEffect } from "@firstscene/reader-core";
 import { slideScene, type SlideDirection } from "./scene-slide.js";
-import { playTextEffect } from "./text-effects.js";
+import { loadTextEffectPlayer } from "./text-effects.js";
 import { playedByContent } from "./use-reading-layout.js";
 
 type MotionOptions = {
@@ -89,36 +90,88 @@ export function useReaderMotion({
     slideDirection,
     stage,
   ]);
-  useEffect(() => {
-    const beat = storyBeats(story).find(
-      (entry) => entry.beat.id === state.beatId,
-    )?.beat;
-    if (!beat || !bootDone.current || !effectEligible) return;
-    const played = playedByContent.get(story.contentHash);
-    if (played?.has(beat.id)) return;
-    const plan = planTextEffect(
-      beat.text,
-      beat.effect,
-      { mode: preferences.mode, reduced },
-      beat.effectTarget,
-    );
-    if (plan.kind === "none") return;
+  const enabled = preferences.mode === "cinematic" && !reduced;
+  const [play, setPlay] = useState<Awaited<
+    ReturnType<typeof loadTextEffectPlayer>
+  > | null>(null);
+  const cues = useRef(
+    new Map<
+      string,
+      {
+        paragraph: HTMLElement;
+        plan: ActiveTextEffectPlan;
+      }
+    >(),
+  );
+  const running = useRef(new Map<string, () => void>());
 
-    const paragraph = root.current?.querySelector<HTMLElement>(
-      "#" + CSS.escape(beat.id),
-    );
-    if (!paragraph) return;
-    played?.add(beat.id);
-    return playTextEffect(paragraph, plan);
+  useEffect(() => {
+    if (!enabled || play || typeof Intl.Segmenter !== "function") return;
+    let disposed = false;
+    void loadTextEffectPlayer()
+      .then((player) => {
+        if (!disposed) setPlay(() => player);
+      })
+      .catch(() => {});
+    return () => {
+      disposed = true;
+    };
+  }, [enabled, play]);
+
+  // A valid plan and a loaded player are required before we visually conceal text.
+  // Playback cleanup belongs to the reader lifecycle, not the scroll position.
+  useLayoutEffect(() => {
+    const element = root.current;
+    if (!element || !enabled || !play) return;
+    const prepared = cues.current;
+    const active = running.current;
+    const seen = playedByContent.get(story.contentHash);
+    for (const { beat } of storyBeats(story)) {
+      if (beat.effect === "none") continue;
+      const paragraph = element.querySelector<HTMLElement>(
+        "#" + CSS.escape(beat.id),
+      );
+      if (!paragraph) continue;
+      const plan = planTextEffect(
+        beat.text,
+        beat.effect,
+        { mode: "cinematic", reduced: false },
+        beat.effectTarget,
+      );
+      if (plan.kind === "none") continue;
+      prepared.set(beat.id, { paragraph, plan });
+      if (!seen?.has(beat.id))
+        paragraph.setAttribute("data-text-effect-pending", "");
+    }
+    return () => {
+      for (const stop of active.values()) stop();
+      active.clear();
+      for (const { paragraph } of prepared.values())
+        paragraph.removeAttribute("data-text-effect-pending");
+      prepared.clear();
+    };
+  }, [root, story, enabled, play, preferences.fontSize, preferences.theme]);
+
+  useEffect(() => {
+    const id = state.beatId;
+    const cue = cues.current.get(id);
+    if (!cue || !play || !bootDone.current || !effectEligible) return;
+    const played = playedByContent.get(story.contentHash);
+    if (!played?.has(id)) {
+      const stop = play(cue.paragraph, cue.plan, () =>
+        running.current.delete(id),
+      );
+      if (stop) running.current.set(id, stop);
+      played?.add(id);
+    }
+    cue.paragraph.removeAttribute("data-text-effect-pending");
   }, [
     state.beatId,
     story,
-    preferences.mode,
     effectEligible,
+    play,
     preferences.fontSize,
     preferences.theme,
-    reduced,
-    root,
     bootDone,
   ]);
 }

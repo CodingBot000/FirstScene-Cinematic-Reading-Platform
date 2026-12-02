@@ -65,6 +65,70 @@ test("P03 QA-R03/U05 decorative text clone is hidden from accessibility and neve
   await jump(page, "mail-s01-b04");
   await expect(paragraph.locator('[aria-hidden="true"]')).toHaveCount(0);
 });
+test("scrolling away from a running text effect preserves its timeline", async ({
+  page,
+}) => {
+  await page.goto("/read/tide-station");
+  const first = page.locator("#tide-s02-b04");
+  const overlay = first.locator(".fs-effect-clone");
+  const skip = page.getByRole("button", { name: "즉시 표시", exact: true });
+  await jump(page, "tide-s02-b04");
+  await expect(overlay).toHaveAttribute("data-text-effect", "sentence-reveal");
+  const originalOverlay = await overlay.elementHandle();
+
+  await jump(page, "tide-s01-b05");
+  await expect(overlay).toHaveCount(1);
+  await expect(skip).toHaveCount(0);
+
+  await jump(page, "tide-s01-b04");
+  await expect(page.locator("#tide-s01-b04 .fs-effect-clone")).toBeAttached();
+  await expect(overlay).toHaveCount(1);
+  await expect(skip).toHaveCount(1);
+
+  await jump(page, "tide-s02-b04");
+  expect(await originalOverlay!.evaluate((node) => node.isConnected)).toBe(
+    true,
+  );
+  await expect(skip).toHaveCount(1);
+  await expect(overlay).toHaveCount(0);
+  await expect(first.locator('[aria-hidden="true"]')).toHaveCount(0);
+});
+test("unread effect text is concealed until arrival and revealed when effects are turned off", async ({
+  page,
+}) => {
+  await page.goto("/read/post-office");
+  const marked = page.locator("#mail-s01-b04");
+  const later = page.locator("#mail-s03-b02");
+  await expect(marked).toHaveCSS("opacity", "0");
+  await expect(later).toHaveCSS("opacity", "0");
+  await expect(page.locator("#mail-s01-b05")).toHaveCSS("opacity", "1");
+  const before = await marked.boundingBox();
+
+  await jump(page, "mail-s01-b04");
+  await expect(marked.locator(".fs-effect-clone")).toBeAttached();
+  await expect(marked).toHaveCSS("opacity", "1");
+  expect((await marked.boundingBox())?.height).toBe(before?.height);
+  await expect(marked.locator(".fs-effect-clone")).toHaveCount(0);
+  await expect(marked).toHaveText("보낸 사람 칸에는 아무 이름도 없었다.");
+  await jump(page, "mail-s01-b02");
+  await expect(marked).toHaveCSS("opacity", "1");
+
+  await jump(page, "mail-s02-b01");
+  const running = page.locator("#mail-s02-b01 .fs-effect-clone");
+  await expect(running).toBeAttached();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(running).toHaveCount(0);
+  await expect(later).toHaveCSS("opacity", "1");
+  await expect(page.locator("[data-text-effect-pending]")).toHaveCount(0);
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(later).toHaveCSS("opacity", "0");
+  await page.getByRole("button", { name: "설정", exact: true }).click();
+  await page.getByRole("radio", { name: "효과 줄이기", exact: true }).check();
+  await expect(later).toHaveCSS("opacity", "1");
+  await expect(marked).toHaveCSS("opacity", "1");
+  await expect(page.locator(".fs-effect-clone")).toHaveCount(0);
+});
 test("P03 QA-R09 typewriter supports immediate show and Escape without leaving hidden text", async ({
   page,
 }) => {
@@ -171,6 +235,7 @@ test("P03 QA-R11 GSAP chunk failure leaves original paragraph available", async 
     "보낸 사람 칸에는 아무 이름도 없었다.",
   );
   await expect(page.locator(".fs-effect-clone")).toHaveCount(0);
+  await expect(page.locator("[data-text-effect-pending]")).toHaveCount(0);
 });
 test("P03 OS reduced motion changes stop effects immediately and settings keep text readable", async ({
   page,
