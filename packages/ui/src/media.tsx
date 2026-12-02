@@ -1,5 +1,6 @@
 "use client";
 import { useRef } from "react";
+import type { Ref } from "react";
 
 import { isAssetVariant } from "./asset-variants.js";
 import type { AssetProps } from "./asset-variants.js";
@@ -15,7 +16,8 @@ export function ResponsiveAsset({
   focalPoint = { x: 0.5, y: 0.5 },
   sizes = "(max-width:640px) 100vw, 50vw",
   className = "",
-}: AssetProps) {
+  pictureRef,
+}: AssetProps & { pictureRef?: Ref<HTMLPictureElement> }) {
   const safe = variants.filter(isAssetVariant);
   const fallback = safe
     .filter((v) => v.format === "webp")
@@ -27,6 +29,7 @@ export function ResponsiveAsset({
   };
   return (
     <picture
+      ref={pictureRef}
       className={`fs-asset ${className}`}
       style={{ aspectRatio }}
       aria-hidden={decorative || undefined}

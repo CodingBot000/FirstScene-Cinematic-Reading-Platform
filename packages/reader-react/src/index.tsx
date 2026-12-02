@@ -11,6 +11,9 @@ import { useReadingLayout } from "./use-reading-layout.js";
 import type { ReadingPositionTracking } from "./use-reading-layout.js";
 export type { ReadingPositionTracking } from "./use-reading-layout.js";
 import { useReaderMotion } from "./use-reader-motion.js";
+import { SceneIllustration } from "./scene-illustration.js";
+import type { IllustrationEffect } from "./scene-illustration.js";
+export type { IllustrationEffect } from "./scene-illustration.js";
 import { ReadingDocument } from "./reading-document.js";
 export { ReadingDocument } from "./reading-document.js";
 import { Button, IconButton } from "@firstscene/ui/primitives";
@@ -34,6 +37,7 @@ export type StoryReaderProps = {
   onComplete?: () => void;
   sceneTransition?: "fade" | "slide";
   openingCover?: AssetProps;
+  illustrationEffects?: Readonly<Partial<Record<string, IllustrationEffect>>>;
   renderOpeningArtwork?: (artwork: ReactNode) => ReactNode;
 };
 const subscribeReduced = (notify: () => void) => {
@@ -72,10 +76,12 @@ export function StoryReader({
   onComplete,
   sceneTransition = "fade",
   openingCover,
+  illustrationEffects,
   renderOpeningArtwork,
 }: StoryReaderProps) {
   const stage = useRef<HTMLDivElement>(null);
   const mobileSlide = useRef<HTMLDivElement>(null);
+  const playedIllustrations = useRef(new Set<string>());
   const osReduced = useSyncExternalStore(
       subscribeReduced,
       reducedSnapshot,
@@ -129,6 +135,7 @@ export function StoryReader({
     bootDone,
   });
   const currentScene = story.scenes[sceneIndex]!;
+  const currentIllustration = illustrationEffects?.[currentScene.id];
   useEffect(() => {
     if (preferences.mode === "plain" || mobile) return;
     const nextScene = story.scenes[sceneIndex + 1];
@@ -188,12 +195,20 @@ export function StoryReader({
         />
       </div>
       <div data-scene-layer="current">
-        <ResponsiveAsset
-          {...getAsset(currentScene.backgroundAssetId)}
-          decorative
-          alt=""
-          priority={sceneIndex === 0}
-          aspectRatio="16 / 10"
+        <SceneIllustration
+          asset={{
+            ...getAsset(currentScene.backgroundAssetId),
+            decorative: true,
+            alt: "",
+            priority: sceneIndex === 0,
+            aspectRatio: "16 / 10",
+          }}
+          effect={currentIllustration}
+          enabled={
+            !mobile && (reduced || state.beatId === currentIllustration?.beatId)
+          }
+          reduced={reduced}
+          played={playedIllustrations}
         />
       </div>
     </div>
@@ -230,12 +245,19 @@ export function StoryReader({
           if (preferences.mode !== "cinematic") return null;
           const visible = mobile && Math.abs(index - sceneIndex) <= 1;
           const artwork = (
-            <ResponsiveAsset
-              {...(visible ? getAsset(scene.backgroundAssetId) : fallback)}
-              decorative
-              alt=""
-              priority={index === 0}
-              aspectRatio="16 / 10"
+            <SceneIllustration
+              asset={{
+                ...(visible ? getAsset(scene.backgroundAssetId) : fallback),
+                decorative: true,
+                alt: "",
+                priority: index === 0,
+                aspectRatio: "16 / 10",
+              }}
+              effect={illustrationEffects?.[scene.id]}
+              enabled={visible}
+              mobile
+              reduced={reduced}
+              played={playedIllustrations}
             />
           );
           return (

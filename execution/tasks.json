@@ -1484,6 +1484,51 @@
       "updatedAt": null,
       "branch": null,
       "actorType": null
+    },
+    {
+      "id": "P12-T01",
+      "phase": "P12",
+      "title": "오리지널 삽화의 스크롤 연출",
+      "dependencies": [
+        "P02-T05",
+        "P03-T03",
+        "P03-T04"
+      ],
+      "outputs": [
+        "apps/web/app/read/[storyId]/_components/illustration-effects.ts",
+        "packages/reader-react",
+        "evidence/qa/illustration-effects/index.json"
+      ],
+      "commandIds": [
+        "CMD-LINT",
+        "CMD-TYPE",
+        "CMD-UNIT",
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-VISUAL"
+      ],
+      "acceptance": [
+        "두 오리지널에서 작품당 네 삽화에 원고와 맞는 연출을 적용한다. 정적 삽화 위에 한 번 겹치며 본문과 읽기 위치를 바꾸지 않는다.",
+        "데스크톱은 지정 문단, 모바일은 해당 그림이 화면에 들어올 때 재생한다. 재방문 중 중복 재생하지 않으며 일반 모드와 움직임 줄이기를 확인한다.",
+        "실제 프로덕션 브라우저에서 두 작품의 효과, 모바일, 기존 장면 전환과 접근성 회귀를 확인하고 정적·연출 프레임을 검수한다."
+      ],
+      "requirementIds": [
+        "R04",
+        "R06",
+        "R10",
+        "R12"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "VERIFYING",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [],
+      "commit": null,
+      "startedAt": "2026-12-02T09:37:24.472Z",
+      "updatedAt": "2026-12-02T09:46:25.222Z",
+      "branch": "codex/reader-illustration-effects",
+      "actorType": "agent"
     }
   ]
 }

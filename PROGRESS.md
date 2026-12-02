@@ -1,9 +1,9 @@
 # PROGRESS
 
 - 제품 상태: **IN_PROGRESS**
-- 제품 작업 완료: **32 / 36**
-- local gate: 32 / 33; public gate: 0 / 3
-- 현재: 없음
+- 제품 작업 완료: **32 / 37**
+- local gate: 32 / 34; public gate: 0 / 3
+- 현재: P12-T01 오리지널 삽화의 스크롤 연출
 - 다음 실행 가능: 
 - 실제 제품 QA·생성 이미지·DB·배포의 완료는 각 작업 증거로만 확인한다.
 
@@ -45,6 +45,7 @@
 | P09-T01 외부 배포 환경·권한·비용 확인 | BLOCKED_EXTERNAL |
 | P09-T02 대상 DB·앱 실제 배포 | PENDING |
 | P09-T03 공개 smoke·rollback·최종 인계 | PENDING |
+| P12-T01 오리지널 삽화의 스크롤 연출 | VERIFYING |
 
 ## 아키텍처 리팩토링
 
