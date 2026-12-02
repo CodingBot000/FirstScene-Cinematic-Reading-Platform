@@ -35,7 +35,7 @@ export const illustrationEffects: Readonly<
     area: [52, 73, 31, 19],
   },
   "mail-s02": {
-    beatId: "mail-s02-b02",
+    beatId: "mail-s02-b01",
     kind: "fold",
     tone: "warm",
     area: [44, 69, 42, 22],

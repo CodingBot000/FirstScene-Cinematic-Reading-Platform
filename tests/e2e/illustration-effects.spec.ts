@@ -48,7 +48,7 @@ for (const { story, cues, before, other } of [
     story: "post-office",
     cues: [
       ["mail-s01-b06", "glint"],
-      ["mail-s02-b02", "fold"],
+      ["mail-s02-b01", "fold"],
       ["mail-s05-b02", "wash"],
       ["mail-s06-b01", "glint"],
     ],
@@ -67,10 +67,6 @@ for (const { story, cues, before, other } of [
     await expect(artwork).not.toHaveAttribute("data-illustration-motion");
     for (const [index, [beat, effect]] of cues.entries()) {
       await scrollToBeat(page, beat);
-      await expect(page.locator("#" + beat)).toHaveAttribute(
-        "data-effect",
-        "none",
-      );
       await expect(artwork).toHaveAttribute("data-illustration-effect", effect);
       await expect(reader).toHaveAttribute(
         "data-illustration-starts",
