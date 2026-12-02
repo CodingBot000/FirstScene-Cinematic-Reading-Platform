@@ -86,6 +86,11 @@
     padding: 8px 13px;
   }
 
+  .fs-radio,
+  .fs-radio span {
+    min-height: 38px;
+  }
+
   .fs-radio span {
     min-inline-size: 44px;
     padding: 7px 9px;

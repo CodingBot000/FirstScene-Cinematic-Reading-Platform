@@ -29,9 +29,6 @@
   .library-section .library-actions .fs-button {
     min-height: 44px;
   }
-  .settings-fieldset .fs-toggle-group label {
-    min-height: 44px;
-  }
 }
 @media (max-width: 359px) {
   .story-detail .story-actions .fs-button {
