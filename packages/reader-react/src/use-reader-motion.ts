@@ -3,6 +3,7 @@ import type { RefObject } from "react";
 import type { Story, ReaderPrefs } from "@firstscene/story-schema";
 import { storyBeats, planTextEffect } from "@firstscene/reader-core";
 import { slideScene, type SlideDirection } from "./scene-slide.js";
+import { playTextEffect } from "./text-effects.js";
 import { playedByContent } from "./use-reading-layout.js";
 
 type MotionOptions = {
@@ -117,71 +118,20 @@ export function useReaderMotion({
     if (!beat || !bootDone.current || !effectEligible) return;
     const played = playedByContent.get(story.contentHash);
     if (played?.has(beat.id)) return;
-    played?.add(beat.id);
-    const plan = planTextEffect(beat.text, beat.effect, {
-      mode: preferences.mode,
-      reduced,
-    });
+    const plan = planTextEffect(
+      beat.text,
+      beat.effect,
+      { mode: preferences.mode, reduced },
+      beat.effectTarget,
+    );
     if (plan.kind === "none") return;
-    let disposed = false;
-    let restoreText = () => {};
-    import("./motion.js")
-      .then((adapter) => {
-        if (disposed || !root.current) return;
-        const paragraph = root.current.querySelector<HTMLElement>(
-          "#" + beat.id,
-        );
-        if (!paragraph) return;
-        const color = getComputedStyle(paragraph).color,
-          original = document.createElement("span"),
-          clone = document.createElement("span");
-        original.textContent = beat.text;
-        original.style.opacity = "0";
-        clone.setAttribute("aria-hidden", "true");
-        clone.className = "fs-effect-clone";
-        clone.style.color = color;
-        for (const grapheme of plan.graphemes) {
-          const span = document.createElement("span");
-          span.textContent = grapheme;
-          clone.append(span);
-        }
-        let stop = () => {};
-        let finished = false;
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "fs-show-immediately";
-        button.textContent = "즉시 표시";
-        const finish = () => {
-          if (finished) return;
-          finished = true;
-          stop();
-          paragraph.replaceChildren(document.createTextNode(beat.text));
-          button.remove();
-          paragraph.removeEventListener("pointerdown", finish);
-          document.removeEventListener("keydown", escape);
-        };
-        const escape = (event: KeyboardEvent) => {
-          if (event.key === "Escape") finish();
-        };
-        restoreText = finish;
-        paragraph.replaceChildren(original, clone);
-        paragraph.addEventListener("pointerdown", finish, { once: true });
-        document.addEventListener("keydown", escape);
-        if (plan.kind === "typewriter") {
-          button.onclick = finish;
-          paragraph.parentElement?.append(button);
-        }
-        try {
-          stop = adapter.animateText(root.current, clone, plan, finish);
-        } catch {
-          finish();
-        }
-      })
-      .catch(() => {});
-    return () => {
-      disposed = true;
-      restoreText();
-    };
+
+    const paragraph = root.current?.querySelector<HTMLElement>(
+      "#" + CSS.escape(beat.id),
+    );
+    if (!paragraph) return;
+    played?.add(beat.id);
+    return playTextEffect(paragraph, plan);
   }, [
     state.beatId,
     story,

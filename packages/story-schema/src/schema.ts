@@ -128,7 +128,21 @@ export const storySchema = {
           enum: ["calm", "memory", "tension", "climax", "relief"],
         },
         effect: {
-          enum: ["none", "reveal", "typewriter"],
+          enum: [
+            "none",
+            "reveal",
+            "typewriter",
+            "focus",
+            "emphasis",
+            "shake",
+            "word-wave",
+            "sentence-reveal",
+          ],
+        },
+        effectTarget: {
+          type: "string",
+          minLength: 1,
+          maxLength: 120,
         },
       },
       allOf: [
@@ -146,6 +160,23 @@ export const storySchema = {
                 type: "string",
                 pattern: "^[a-z][a-z0-9-]{1,63}$",
               },
+            },
+          },
+        },
+        {
+          if: {
+            properties: {
+              effect: {
+                const: "emphasis",
+              },
+            },
+          },
+          then: {
+            required: ["effectTarget"],
+          },
+          else: {
+            not: {
+              required: ["effectTarget"],
             },
           },
         },

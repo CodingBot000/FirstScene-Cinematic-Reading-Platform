@@ -57,6 +57,7 @@ default/hover/focus-visible/active/disabled/loading/error를 Storybook에 작성
 ## 6. 인터랙션 어휘
 - 작은 UI 상태 변화 120~180ms, dialog 180ms, 장면 crossfade 480ms, mood 600ms.
 - text reveal은 기존 재생 시간의 1.3배(최대 910ms), typewriter는 1.3배(최대 1300ms)로 재생한다. 일시적인 빛 번짐과 reveal의 12px 이동으로 강조한다. 강조 한 beat 최대 120 grapheme; 작품당 최대 8개.
+- 공용 텍스트 효과는 `reveal`, `typewriter`, `focus`, `emphasis`, `shake`, `word-wave`, `sentence-reveal`이다. 각 재생은 최대 1.3초로 한 번 실행하며 즉시 표시·본문 누르기·Esc로 중단할 수 있다. 일반 읽기와 움직임 줄이기에서는 정적인 본문을 표시한다. 두 오리지널의 후보 배치는 [텍스트 효과 배치안](story-text-effects-plan.md)에 있다.
 - 이동 6~12px 이하, scale 최대 1.02, 본문 회전/흔들림/점멸/커서 추적 없음.
 - 스크롤은 사용자 소유. pin/snap/스크롤 가로채기/과도한 parallax는 v1 금지.
 - `prefers-reduced-motion: reduce` 또는 앱 “효과 줄이기”에서는 위치/크기/글자 애니메이션 0ms, 정적 배경 변경만 수행한다. WCAG 2.3.3은 AAA 조항이며 프로젝트가 자발적으로 채택한 규칙이다 [S10].

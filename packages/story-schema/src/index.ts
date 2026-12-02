@@ -83,14 +83,34 @@ export function assertStory(
         throw new Error("UNKNOWN_SPEAKER: " + beat.id);
       if (beat.effect !== "none") {
         effects++;
+        const graphemes = new Intl.Segmenter("ko", {
+          granularity: "grapheme",
+        }).segment(beat.text);
+        if (Array.from(graphemes).length > 120)
+          throw new Error("EFFECT_LENGTH: " + beat.id);
+        if (beat.effect === "emphasis") {
+          const target = beat.effectTarget ?? "";
+          const start = beat.text.indexOf(target);
+          const end = start + target.length;
+          if (
+            !target.trim() ||
+            target.trim() !== target ||
+            start < 0 ||
+            start !== beat.text.lastIndexOf(target) ||
+            graphemes.containing(start)?.index !== start ||
+            (end < beat.text.length && graphemes.containing(end)?.index !== end)
+          )
+            throw new Error("EFFECT_TARGET: " + beat.id);
+        }
         if (
+          beat.effect === "sentence-reveal" &&
           Array.from(
-            new Intl.Segmenter("ko", { granularity: "grapheme" }).segment(
+            new Intl.Segmenter("ko", { granularity: "sentence" }).segment(
               beat.text,
             ),
-          ).length > 120
+          ).filter(({ segment }) => segment.trim()).length < 2
         )
-          throw new Error("EFFECT_LENGTH: " + beat.id);
+          throw new Error("EFFECT_SENTENCES: " + beat.id);
       }
     }
   }

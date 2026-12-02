@@ -10,6 +10,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./text-effects": {
+      "types": "./dist/text-effects.d.ts",
+      "import": "./dist/text-effects.js"
     }
   },
   "types": "./dist/index.d.ts",

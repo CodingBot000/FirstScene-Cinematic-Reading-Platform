@@ -1,1 +1,13 @@
 body{margin:0;background:var(--fs-background);color:var(--fs-text);font:15px/1.6 var(--fs-typography-ui-family)}.lab{max-width:960px;margin:auto;padding:32px}.lab h1{font-family:serif;font-size:44px;font-weight:500}.lab-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.lab-example{padding-block:24px;border-bottom:1px solid #b7b1a6}.lab-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.lab .fs-story-card{max-width:600px}
+
+.lab-text-effects {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: var(--fs-background);
+  color: var(--fs-text);
+}
+
+.lab-text-effects .fs-type-reading {
+  line-height: 1.7;
+  margin: 0 0 24px;
+}

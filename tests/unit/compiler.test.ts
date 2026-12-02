@@ -120,6 +120,38 @@ describe("P02 canonical safe compiler", () => {
       expect(contentHash(story)).toBe(oldHash);
     },
   );
+  it("compiles an exact emphasis target and rejects missing, ambiguous, and misplaced targets", () => {
+    const mark = (effect: string, target = "") =>
+      source.replace(
+        'mood="tension" effect="reveal"',
+        `mood="tension" effect="${effect}"${target}`,
+      );
+    expect(
+      compileStory(mark("emphasis", ' effectTarget="이름"'), assets).scenes[0]!
+        .beats[3],
+    ).toMatchObject({ effect: "emphasis", effectTarget: "이름" });
+    expect(() => compileStory(mark("emphasis"), assets)).toThrow(
+      /STORY_SCHEMA/,
+    );
+    expect(() =>
+      compileStory(mark("emphasis", ' effectTarget="찾지 못할 단어"'), assets),
+    ).toThrow(/EFFECT_TARGET/);
+    expect(() =>
+      compileStory(
+        mark("emphasis", ' effectTarget="이름"').replace(
+          "아무 이름도",
+          "이름이나 이름도",
+        ),
+        assets,
+      ),
+    ).toThrow(/EFFECT_TARGET/);
+    expect(() =>
+      compileStory(mark("shake", ' effectTarget="이름"'), assets),
+    ).toThrow(/STORY_SCHEMA/);
+    expect(() => compileStory(mark("sentence-reveal"), assets)).toThrow(
+      /EFFECT_SENTENCES/,
+    );
+  });
   it("rejects oversized emphasis and nonexistent speakers/assets", () => {
     expect(() =>
       compileStory(

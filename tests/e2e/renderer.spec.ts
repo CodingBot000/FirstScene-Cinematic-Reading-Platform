@@ -151,7 +151,7 @@ test("P03 QA-R11 GSAP chunk failure leaves original paragraph available", async 
   page,
 }) => {
   let aborted = 0;
-  await page.route(/\/assets\/motion-[^/]+\.js$/, (route) => {
+  await page.route(/\/assets\/text-effect-motion-[^/]+\.js$/, (route) => {
     aborted++;
     return route.abort("failed");
   });
@@ -221,4 +221,48 @@ test("P10-T05 reader error fallback releases resources after each failed retry",
   await expect(page.locator(".fs-reader")).toBeVisible();
   await expect(page.locator(".fs-reader [data-beat]")).toHaveCount(36);
   await expect(fallback).toHaveCount(0);
+});
+
+test("shared text effects play seven variants, skip cleanly, and respect reduced motion", async ({
+  page,
+}) => {
+  await page.goto(
+    "http://127.0.0.1:6006/iframe.html?id=firstscene-text-effects--preview&viewMode=story",
+  );
+  const paragraph = page.locator("main p.fs-type-reading");
+  const original = await paragraph.innerText();
+  const overlay = paragraph.locator(".fs-effect-clone");
+  const skip = page.getByRole("button", { name: "즉시 표시", exact: true });
+
+  for (const [name, kind] of [
+    ["서서히 나타나기", "reveal"],
+    ["타이핑", "typewriter"],
+    ["흐림에서 선명하게", "focus"],
+    ["핵심 단어 강조", "emphasis"],
+    ["가벼운 흔들림", "shake"],
+    ["단어 파문", "word-wave"],
+    ["문장별 등장", "sentence-reveal"],
+  ] as const) {
+    await page.getByRole("button", { name, exact: true }).click();
+    await expect(overlay).toHaveAttribute("data-text-effect", kind);
+    await expect(overlay).toHaveAttribute("aria-hidden", "true");
+    if (kind === "emphasis")
+      await expect(overlay.locator(".fs-effect-part")).toHaveText("작은 빛");
+    if (kind === "sentence-reveal")
+      await expect(overlay.locator(".fs-effect-part")).toHaveCount(2);
+    await skip.focus();
+    await page.keyboard.press("Enter");
+    await expect(paragraph).toBeFocused();
+    await expect(paragraph).toHaveText(original);
+    await expect(overlay).toHaveCount(0);
+    await expect(skip).toHaveCount(0);
+  }
+
+  await page.getByRole("button", { name: "단어 파문" }).click();
+  await expect(overlay).toHaveAttribute("data-text-effect", "word-wave");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(overlay).toHaveCount(0);
+  await page.getByRole("button", { name: "흐림에서 선명하게" }).click();
+  await expect(overlay).toHaveCount(0);
+  await expect(paragraph).toHaveText(original);
 });

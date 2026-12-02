@@ -126,7 +126,7 @@ export function compileStory(
       requireClose(beat, ":::");
       const b = attrs(
         beat,
-        ["id", "kind", "speaker", "mood", "effect"],
+        ["id", "kind", "speaker", "mood", "effect", "effectTarget"],
         ["id"],
       );
       const nodes = beat.children ?? [];
@@ -145,6 +145,9 @@ export function compileStory(
         text: body,
         mood: (b.mood ?? a.mood) as Beat["mood"],
         effect: (b.effect ?? "none") as Beat["effect"],
+        ...(b.effectTarget !== undefined
+          ? { effectTarget: b.effectTarget }
+          : {}),
       });
     }
     scenes.push({
