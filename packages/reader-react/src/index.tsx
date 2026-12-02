@@ -11,6 +11,9 @@ import { useReadingLayout } from "./use-reading-layout.js";
 import type { ReadingPositionTracking } from "./use-reading-layout.js";
 export type { ReadingPositionTracking } from "./use-reading-layout.js";
 import { useReaderMotion } from "./use-reader-motion.js";
+import { ReaderBackground, useReaderBackground } from "./reader-background.js";
+import type { ReaderBackgroundEffect } from "./reader-background.js";
+export type { ReaderBackgroundEffect } from "./reader-background.js";
 import { SceneIllustration } from "./scene-illustration.js";
 import type { IllustrationEffect } from "./scene-illustration.js";
 export type { IllustrationEffect } from "./scene-illustration.js";
@@ -37,6 +40,7 @@ export type StoryReaderProps = {
   onComplete?: () => void;
   sceneTransition?: "fade" | "slide";
   openingCover?: AssetProps;
+  backgroundEffect?: ReaderBackgroundEffect | undefined;
   illustrationEffects?: Readonly<Partial<Record<string, IllustrationEffect>>>;
   renderOpeningArtwork?: (artwork: ReactNode) => ReactNode;
 };
@@ -76,6 +80,7 @@ export function StoryReader({
   onComplete,
   sceneTransition = "fade",
   openingCover,
+  backgroundEffect,
   illustrationEffects,
   renderOpeningArtwork,
 }: StoryReaderProps) {
@@ -90,6 +95,9 @@ export function StoryReader({
     mobile = useSyncExternalStore(subscribeMobile, mobileSnapshot, serverTrue),
     hidden = useSyncExternalStore(subscribeHidden, hiddenSnapshot, serverTrue);
   const reduced = preferences.reduceMotion || osReduced || hidden;
+  const backdrop =
+    preferences.mode === "cinematic" && !reduced ? backgroundEffect : undefined;
+  const background = useReaderBackground(story, backdrop);
   const { root, state, firstScene, bootDone } = useReadingLayout({
     story,
     initialAnchor,
@@ -100,6 +108,7 @@ export function StoryReader({
     positionTracking,
     preferences,
     mobile,
+    onReadingFrame: background.onReadingFrame,
   });
   const presentation = resolvePresentation(story, state.beatId, {
     ...preferences,
@@ -226,6 +235,9 @@ export function StoryReader({
         { "--fs-reading-size": preferences.fontSize + "px" } as CSSProperties
       }
     >
+      {backdrop ? (
+        <ReaderBackground attach={background.attach} motif={backdrop.motif} />
+      ) : null}
       {preferences.mode === "cinematic" ? (
         <aside className="fs-reader-stage" aria-label="현재 장면">
           {!mobile && renderOpeningArtwork

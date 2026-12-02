@@ -1638,6 +1638,52 @@
       "updatedAt": "2026-12-02T10:02:38.494Z",
       "branch": "codex/firstscene-session-integration",
       "actorType": "agent"
+    },
+    {
+      "id": "P12-T04",
+      "phase": "P12",
+      "title": "오리지널 두 편의 스크롤 배경 효과",
+      "dependencies": [
+        "P03-T03",
+        "P03-T04",
+        "P12-T02"
+      ],
+      "outputs": [
+        "packages/reader-react/src/reader-background.tsx",
+        "apps/web/app/read/[storyId]/_components/reader-background-effects.ts",
+        "evidence/qa/reader-background-effects/index.json"
+      ],
+      "commandIds": [
+        "CMD-LINT",
+        "CMD-TYPE",
+        "CMD-UNIT",
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-WEBKIT"
+      ],
+      "acceptance": [
+        "두 오리지널의 작품별 기하 패턴을 삽화·본문과 독립된 배경 레이어에서 렌더링한다.",
+        "한 번 뽑은 시드로 스크롤에 따라 정방향과 역방향에서 같은 위치를 그리고 스크롤이 멈추면 형태도 멈춘다.",
+        "데스크톱과 모바일에서 본문을 가리지 않고, 일반 읽기 및 효과 줄이기에서 배경 레이어를 제거한다."
+      ],
+      "requirementIds": [
+        "R04",
+        "R06",
+        "R11",
+        "R12",
+        "R13"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "VERIFYING",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [],
+      "commit": null,
+      "startedAt": "2026-12-02T10:03:10.008Z",
+      "updatedAt": "2026-12-02T10:11:11.871Z",
+      "branch": "codex/reader-background-effects",
+      "actorType": "agent"
     }
   ]
 }

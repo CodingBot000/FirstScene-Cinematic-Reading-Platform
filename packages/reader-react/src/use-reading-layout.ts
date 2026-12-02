@@ -39,6 +39,13 @@ type ReadingLayoutOptions = {
   positionTracking: ReadingPositionTracking | undefined;
   preferences: ReaderPrefs;
   mobile: boolean;
+  onReadingFrame:
+    | ((
+        anchor: ReadingAnchor,
+        anchorY: number,
+        layout: readonly BeatRect[],
+      ) => void)
+    | undefined;
 };
 
 export function useReadingLayout({
@@ -51,11 +58,12 @@ export function useReadingLayout({
   positionTracking,
   preferences,
   mobile,
+  onReadingFrame,
 }: ReadingLayoutOptions) {
   const root = useRef<HTMLDivElement>(null),
     layout = useRef<BeatRect[]>([]),
     latest = useRef<ReadingAnchor | null>(null),
-    callbacks = useRef({ onAnchorChange, positionTracking }),
+    callbacks = useRef({ onAnchorChange, positionTracking, onReadingFrame }),
     bootDone = useRef(false),
     manualNavigation = useRef(0),
     suppressNextTransition = useRef(true),
@@ -114,8 +122,17 @@ export function useReadingLayout({
     [measure, story, trackPosition],
   );
   useLayoutEffect(() => {
-    callbacks.current = { onAnchorChange, positionTracking };
-  }, [onAnchorChange, positionTracking]);
+    callbacks.current = { onAnchorChange, positionTracking, onReadingFrame };
+  }, [onAnchorChange, positionTracking, onReadingFrame]);
+  // Repaint a re-enabled effect at the restored position before the next scroll.
+  useLayoutEffect(() => {
+    if (latest.current)
+      onReadingFrame?.(
+        latest.current,
+        scrollY + innerHeight * 0.42,
+        layout.current,
+      );
+  }, [onReadingFrame]);
   useEffect(() => {
     const all = storyBeats(story);
     let frame = 0,
@@ -125,10 +142,11 @@ export function useReadingLayout({
     function update() {
       frame = 0;
       if (!layout.current.length) measure();
+      const anchorY = scrollY + innerHeight * 0.42;
       const anchor = anchorFromLayout(
         story,
         layout.current,
-        scrollY + innerHeight * 0.42,
+        anchorY,
         latest.current ?? undefined,
       );
       const beatChanged = lastNotifiedBeat !== anchor.beatId;
@@ -152,7 +170,9 @@ export function useReadingLayout({
             },
       );
       if (!bootDone.current) return;
-      const { onAnchorChange, positionTracking } = callbacks.current;
+      const { onAnchorChange, positionTracking, onReadingFrame } =
+        callbacks.current;
+      onReadingFrame?.(anchor, anchorY, layout.current);
       if (beatChanged) {
         lastNotifiedBeat = anchor.beatId;
         positionTracking?.onCheckpoint(anchor, "beat");

@@ -214,3 +214,86 @@
   42% { opacity: .87; }
   100% { opacity: 0; transform: scaleX(1); }
 }
+
+/* The sticky viewport is paint-only. The article surface covers the decoration. */
+.fs-reader:has(> .fs-reader-background) {
+  position: relative;
+  isolation: isolate;
+}
+.fs-reader-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.fs-reader-background-viewport {
+  position: sticky;
+  inset-block-start: 0;
+  height: 100svh;
+  overflow: hidden;
+  opacity: var(--fs-background-opacity, 0);
+}
+.fs-reader:has(.fs-effect-clone, [data-illustration-motion="play"])
+  .fs-reader-background-shape {
+  opacity: 0.62;
+}
+.fs-reader-background-shape {
+  position: absolute;
+  inset: 10% 0 0;
+  transform-origin: 0 var(--fs-background-origin);
+  transition: opacity 180ms ease-out;
+  transform: translateY(calc(var(--fs-background-travel) * -12px))
+    rotate(calc(var(--fs-background-angle) + var(--fs-background-opening) * 14deg))
+    scaleX(calc(1 + var(--fs-background-opening) * 0.2));
+}
+[data-background-motif="contours"] .fs-reader-background-shape {
+  --fs-contour: #21819a;
+  --fs-contour-secondary: #407d92;
+  background:
+    repeating-radial-gradient(
+      ellipse 70% 95% at 3% var(--fs-background-origin),
+      transparent 0 10px,
+      var(--fs-contour-secondary) 11px 12px,
+      transparent 13px var(--fs-background-spacing)
+    ),
+    repeating-radial-gradient(
+      ellipse 52% 72% at 1% var(--fs-background-origin),
+      transparent 0 24px,
+      var(--fs-contour) 25px 27px,
+      transparent 28px calc(var(--fs-background-spacing) + 18px)
+    ),
+    radial-gradient(ellipse at left center, #64bcc9 0%, transparent 62%);
+  mask-image: radial-gradient(ellipse at 5% 55%, black 10%, transparent 73%);
+}
+[data-background-motif="folded-light"] .fs-reader-background-shape {
+  background:
+    linear-gradient(114deg, transparent 24%, #ffd191 24% 49%, #bd711f 49% 50%, transparent 50%),
+    linear-gradient(72deg, transparent 23%, #e2a654 23% 44%, #b77231 44% 45%, transparent 45%);
+  clip-path: polygon(
+    0 calc(var(--fs-background-origin) - 33%),
+    calc(19% + 64% * var(--fs-background-opening)) 14%,
+    calc(28% + 84% * var(--fs-background-opening)) calc(40% + 33% * var(--fs-background-opening)),
+    9% 84%,
+    0 72%
+  );
+  mask-image: radial-gradient(ellipse at 7% 54%, black 17%, transparent 72%);
+}
+@media (max-width: 1024px) {
+  .fs-reader-background-viewport {
+    width: 20px;
+    mask-image: linear-gradient(to right, black 35%, transparent);
+  }
+  .fs-reader:has(.fs-effect-clone, [data-illustration-motion="play"])
+    .fs-reader-background-shape {
+    opacity: 0.48;
+  }
+  .fs-reader-background-shape {
+    width: 310px;
+    opacity: 0.82;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs-reader-background {
+    display: none;
+  }
+}

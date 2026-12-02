@@ -1,0 +1,113 @@
+import { expect, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+
+const motifs = [
+  ["tide-station", "contours", "tide-s04-b03"],
+  ["post-office", "folded-light", "mail-s02-b03"],
+] as const;
+
+async function scrollToPassage(page: Page, id: string, offset: number) {
+  return page.locator("#" + id).evaluate((element, offset) => {
+    const top =
+      scrollY + element.getBoundingClientRect().top - innerHeight * 0.42;
+    scrollTo({ top: top + offset, behavior: "instant" });
+    return scrollY;
+  }, offset);
+}
+
+for (const [story, motif, passage] of motifs) {
+  test(`${story} tracks the scroll position with reversible background geometry`, async ({
+    page,
+  }) => {
+    await page.goto(`/read/${story}`);
+    await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+      "data-reader-ready",
+      "true",
+    );
+    const layer = page.locator("[data-background-motif]");
+    const shape = layer.locator(".fs-reader-background-shape");
+    const geometry = () =>
+      shape.evaluate((element) => getComputedStyle(element).transform);
+    await expect(layer).toHaveAttribute("data-background-motif", motif);
+    await expect(layer).toHaveAttribute("aria-hidden", "true");
+    await expect(layer).toHaveCSS("pointer-events", "none");
+    const seedOrigin = await layer.evaluate((element) =>
+      element.style.getPropertyValue("--fs-background-origin"),
+    );
+    expect(seedOrigin).toMatch(/%$/);
+
+    const start = await geometry();
+    const at = await scrollToPassage(page, passage, 3);
+    await expect(page.locator(".fs-reader")).toHaveAttribute(
+      "data-active-beat",
+      passage,
+    );
+    await expect.poll(geometry).not.toBe(start);
+    const first = await geometry();
+    expect(first).toMatch(/^matrix/);
+
+    const ahead = await scrollToPassage(page, passage, 33);
+    expect(ahead).toBeGreaterThan(at);
+    await expect.poll(geometry).not.toBe(first);
+    await scrollToPassage(page, passage, 3);
+    await expect.poll(geometry).toBe(first);
+
+    // A continuous animation would drift while the reader holds position.
+    await expect
+      .poll(async () => {
+        await page.evaluate(
+          () =>
+            new Promise<void>((resolve) =>
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() => resolve()),
+              ),
+            ),
+        );
+        return geometry();
+      })
+      .toBe(first);
+    await expect(layer).toHaveCSS("--fs-background-origin", seedOrigin);
+    await expect(page.locator(".fs-reader-main")).not.toHaveCSS(
+      "background-color",
+      "rgba(0, 0, 0, 0)",
+    );
+    const horizontalOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > innerWidth,
+    );
+    expect(horizontalOverflow).toBe(false);
+    await expect(page.locator("[data-beat]")).toHaveCount(36);
+  });
+}
+
+test("OS motion, reader motion and plain mode remove the overlay", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/read/tide-station");
+  const layer = page.locator("[data-background-motif]");
+  await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
+  );
+  await expect(layer).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(layer).toBeVisible();
+  await scrollToPassage(page, "tide-s04-b03", 3);
+  const origin = await layer.evaluate((element) =>
+    element.style.getPropertyValue("--fs-background-origin"),
+  );
+  await page.getByRole("button", { name: "설정", exact: true }).click();
+  await page.getByRole("radio", { name: "효과 줄이기", exact: true }).check();
+  await expect(layer).toHaveCount(0);
+  await page.getByRole("radio", { name: "기본 효과", exact: true }).check();
+  await expect(layer).toBeVisible();
+  await expect(layer).toHaveCSS("--fs-background-origin", origin);
+  await expect(layer.locator(".fs-reader-background-shape")).not.toHaveCSS(
+    "transform",
+    "none",
+  );
+  await page.getByRole("radio", { name: "일반 읽기", exact: true }).check();
+  await expect(layer).toHaveCount(0);
+  await expect(page.locator(".fs-reader-plain")).toBeVisible();
+  await expect(page.locator("[data-beat]")).toHaveCount(36);
+});
