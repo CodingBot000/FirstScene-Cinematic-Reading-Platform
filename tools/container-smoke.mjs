@@ -263,7 +263,14 @@ try {
   );
   await pageB.goto("/settings");
   await pageB.getByRole("radio", { name: "18px", exact: true }).check();
-  await expect(pageB.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  await expect
+    .poll(async () => {
+      const response = await pageB.request.get("/api/v1/me");
+      return response.ok()
+        ? (await response.json()).preferences.fontSize
+        : null;
+    })
+    .toBe(18);
   const meB = await (await pageB.request.get("/api/v1/me")).json();
   check(
     "browserB has a distinct real anonymous session",

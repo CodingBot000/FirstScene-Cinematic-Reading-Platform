@@ -42,6 +42,7 @@ import {
 } from "../../lib/reading-cache";
 import type { ProgressDeparture, StoragePort } from "../../lib/reading-cache";
 export type SyncSnapshot = {
+  autoRetryPending: boolean;
   paused: boolean;
   canRetry: boolean;
   canResumeDeletion: boolean;
@@ -65,6 +66,7 @@ export type SyncSnapshot = {
   storageError: boolean;
 };
 export const syncServerSnapshot: SyncSnapshot = {
+  autoRetryPending: false,
   paused: false,
   canRetry: false,
   canResumeDeletion: false,
@@ -134,6 +136,7 @@ export function createSyncStore(port: SyncPorts) {
       ...patch,
     };
     state.canRetry = !blocked && state.status === "error";
+    state.autoRetryPending = state.canRetry && retryAt > 0;
     state.canResumeDeletion =
       state.status === "delete-error" &&
       data.epoch !== null &&

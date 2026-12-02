@@ -1,14 +1,17 @@
 import { test, expect } from "@playwright/test";
 import { SYNC_KEY } from "../../apps/web/features/reading-sync/outbox";
 import { LOCAL_CACHE_KEY } from "../../apps/web/lib/reading-cache";
-import { dispatchReaderDeparture } from "./reader-fixtures";
+import {
+  dispatchReaderDeparture,
+  waitForSettingsSaved,
+} from "./reader-fixtures";
 test("P05 pending or failed deletion never claims erasure in another tab; retry clears actual rows and retained queue", async ({
   page,
   context,
 }) => {
   await page.goto("/settings");
   await page.getByRole("radio", { name: "22px", exact: true }).check();
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  await waitForSettingsSaved(page, 22);
   const before = await (await page.request.get("/api/v1/me")).json();
   const peer = await context.newPage();
   let release: (() => void) | undefined;
@@ -174,7 +177,7 @@ test("P05 failed deletion can be cancelled explicitly without discarding real re
 }) => {
   await page.goto("/settings");
   await page.getByRole("radio", { name: "22px", exact: true }).check();
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  await waitForSettingsSaved(page, 22);
   const before = await (await page.request.get("/api/v1/me")).json();
   await context.route("**/api/v1/preferences", (route) =>
     route.abort("failed"),
@@ -205,7 +208,7 @@ test("P05 failed deletion can be cancelled explicitly without discarding real re
     .getByRole("button", { name: "기존 기록 계속 사용", exact: true })
     .click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
+  await waitForSettingsSaved(page, 24);
   await expect(
     page.getByRole("radio", { name: "24px", exact: true }),
   ).toBeChecked();

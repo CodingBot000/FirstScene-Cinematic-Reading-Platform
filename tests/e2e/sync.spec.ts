@@ -7,6 +7,7 @@ import {
   dispatchReaderDeparture,
   startReadingSession,
   waitForReaderScrollToSettle,
+  waitForSettingsSaved,
 } from "./reader-fixtures";
 import { verifyActiveTestDatabase } from "../../tools/database/isolated.mjs";
 async function saved(page: Page) {
@@ -40,7 +41,7 @@ test("SY-01 a browser setting becomes saved only after the committed request is 
     await verifyActiveTestDatabase(owner);
     await page.goto("/settings");
     await page.getByRole("radio", { name: "18px", exact: true }).check();
-    await saved(page);
+    await waitForSettingsSaved(page, 18);
     const originalRevision = (await me(page)).preferences.revision;
     const requests: { operationId: string; body: string }[] = [];
     let commitRequestId: string | undefined;
@@ -66,9 +67,10 @@ test("SY-01 a browser setting becomes saved only after the committed request is 
       await expect.poll(() => outcome(commitRequestId!)).toBe("committed");
       await expect.poll(() => requests.length).toBe(2);
       expect(requests[1]!.body === requests[0]!.body).toBe(true);
+      await expect(page.getByRole("status")).toHaveCount(0);
       await expect(
-        page.getByText("서버에 저장됨", { exact: true }),
-      ).not.toBeVisible();
+        page.getByRole("button", { name: "저장 상태 다시 확인" }),
+      ).toHaveCount(0);
       expect((await me(page)).preferences).toMatchObject({
         fontSize: 24,
         revision: originalRevision + 1,
@@ -87,7 +89,7 @@ test("SY-01 a browser setting becomes saved only after the committed request is 
       Boolean(replayRequestId) && replayRequestId !== commitRequestId,
     ).toBe(true);
     await expect.poll(() => outcome(replayRequestId)).toBe("replayed");
-    await saved(page);
+    await waitForSettingsSaved(page, 24);
     const receipts = await owner.query(
       `SELECT p.font_size, p.revision::int, count(r.operation_id)::int AS receipts
        FROM firstscene.mutation_receipts r
@@ -111,7 +113,7 @@ test("SY-01 a browser setting becomes saved only after the committed request is 
         secondRequest: "replayed",
         databaseReceipts: 1,
         revisionDelta: 1,
-        uiConfirmed: true,
+        outboxDrained: true,
       }),
       contentType: "application/json",
     });
@@ -124,7 +126,7 @@ test("P05 actual DB settings ack persists across reload with safe browser-only q
 }) => {
   await page.goto("/settings");
   await page.getByRole("radio", { name: "24px", exact: true }).check();
-  await saved(page);
+  await waitForSettingsSaved(page, 24);
   expect((await me(page)).preferences.fontSize).toBe(24);
   await page.screenshot({
     path: "evidence/ui/p05-settings-server-ack.png",
@@ -150,7 +152,7 @@ test("P05 navigation preserves the latest setting while another document holds t
 }) => {
   await page.goto("/settings");
   await page.getByRole("radio", { name: "24px", exact: true }).check();
-  await saved(page);
+  await waitForSettingsSaved(page, 24);
   const holder = await context.newPage();
   await holder.goto("/about");
   await holder.evaluate(() => {
@@ -234,7 +236,7 @@ test("P05 delayed real server ack never reverses a newer visible preference", as
   await expect.poll(() => Boolean(release)).toBe(true);
   await page.getByRole("radio", { name: "24px", exact: true }).check();
   release();
-  await saved(page);
+  await waitForSettingsSaved(page, 24);
   await expect(
     page.getByRole("radio", { name: "24px", exact: true }),
   ).toBeChecked();
@@ -249,7 +251,7 @@ test("P05 two actual tabs converge through storage events without BroadcastChann
   });
   await page.goto("/settings");
   await page.getByRole("radio", { name: "22px", exact: true }).check();
-  await saved(page);
+  await waitForSettingsSaved(page, 22);
   const other = await context.newPage();
   try {
     await other.goto("/settings");
@@ -257,12 +259,12 @@ test("P05 two actual tabs converge through storage events without BroadcastChann
       other.getByRole("radio", { name: "22px", exact: true }),
     ).toBeChecked();
     await page.getByRole("radio", { name: "24px", exact: true }).check();
-    await saved(page);
+    await waitForSettingsSaved(page, 24);
     await expect(
       other.getByRole("radio", { name: "24px", exact: true }),
     ).toBeChecked();
     await other.getByRole("radio", { name: "18px", exact: true }).check();
-    await saved(other);
+    await waitForSettingsSaved(other, 18);
     await expect(
       page.getByRole("radio", { name: "18px", exact: true }),
     ).toBeChecked();
@@ -277,7 +279,7 @@ test("P05 expired cookie blocks old epoch queue without silently creating anothe
 }) => {
   await page.goto("/settings");
   await page.getByRole("radio", { name: "22px", exact: true }).check();
-  await saved(page);
+  await waitForSettingsSaved(page, 22);
   const before = await me(page);
   await context.setOffline(true);
   await page.getByRole("radio", { name: "24px", exact: true }).check();

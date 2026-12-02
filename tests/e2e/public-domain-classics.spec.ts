@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { LOCAL_CACHE_KEY } from "../../apps/web/lib/reading-cache";
-import { startReadingSession } from "./reader-fixtures";
+import { startReadingSession, waitForSettingsSaved } from "./reader-fixtures";
 
 test("a classic is a full-length SSR document with author and source attribution", async ({
   page,
@@ -208,9 +208,7 @@ test("classic navigation hydrates existing preferences and releases the shared s
   });
   await page.goto("/settings");
   await page.getByRole("radio", { name: "24px", exact: true }).check();
-  await expect(page.locator('.reading-note[role="status"]')).toHaveText(
-    "서버에 저장됨",
-  );
+  await waitForSettingsSaved(page, 24);
   await page.evaluate(() => {
     localStorage.removeItem("firstscene:cache:v1");
     localStorage.removeItem("firstscene:sync:v1");
