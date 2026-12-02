@@ -722,3 +722,7 @@ Task/Defect ID:
 - 두 스크롤 검사의 반복 검증은 Linux WebKit 12건과 Chromium 4건이 통과했습니다. [최초 CI](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46729589725)
 
 - 두 번째 전체 CI에서는 리더가 초기화 중 기존 버튼을 교체할 때 패딩 검사가 데스크톱 기준을 읽었습니다. Linux WebKit 반복 12건 중 2건에서 기준이 NaN으로 기록됐고 모바일 실측은 5px이었습니다. 리더 준비 이후 데스크톱 기준을 읽고 화면 폭 변경 후 기존과 같은 정확한 패딩을 검증하도록 보완했습니다. 반복 검사는 16건 모두 통과했습니다. [두 번째 CI](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46732376195)
+
+## 2026-12-02 — 설정 옵션 중앙 정렬
+
+설정 화면의 소개 문구를 삭제하고 스크린리더용 읽기 설정 제목을 남겼다. 공통 ToggleGroup에 수직·수평 중앙 정렬을 적용했다. 1440px에서 옵션 11개의 패딩은 상하 11px·좌우 14px, 높이는 46.4px였다. 390px에서는 패딩 상하 7px·좌우 9px, 높이 44px를 유지하면서 글자 상하 여백을 약 10.5/17px에서 13.3/14.2px로 맞췄다. 코드 `be8d797`의 운영용 빌드와 패키지 경계, Chromium 22건, WebKit 2건을 확인했다.

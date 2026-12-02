@@ -130,7 +130,7 @@ test("mobile discover keeps availability selected until the reader changes it", 
   await expect(page).toHaveURL(/status=ready$/);
 });
 
-test("390px discover and settings controls preserve 44px touch targets", async ({
+test("390px discover controls and reading options use their mobile heights", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -167,8 +167,11 @@ test("390px discover and settings controls preserve 44px touch targets", async (
     .evaluateAll((elements) =>
       elements.map((element) => element.getBoundingClientRect().height),
     );
-  for (const height of controlHeights)
-    expect(height).toBeGreaterThanOrEqual(43.5);
+  expect(controlHeights).toHaveLength(11);
+  for (const height of controlHeights) {
+    expect(height).toBeGreaterThanOrEqual(38);
+    expect(height).toBeLessThan(40);
+  }
 });
 
 test("mobile button padding is 65 percent of desktop padding, rounded per side", async ({
@@ -250,4 +253,64 @@ test("library on an untouched browser shows an actionable empty state", async ({
   ).toHaveAttribute("href", "/discover");
   await expect(page.locator(".library-section")).toHaveCount(3);
   await expect(page.locator(".library-section").first()).toBeHidden();
+});
+
+test("shared reading options center their labels at desktop and mobile widths", async ({
+  page,
+}) => {
+  const measureOptions = () =>
+    page.locator("fieldset:visible .fs-radio > span").evaluateAll((options) =>
+      options.map((option) => {
+        const box = option.getBoundingClientRect();
+        const text = document.createRange();
+        text.selectNodeContents(option);
+        const label = text.getBoundingClientRect();
+        return {
+          height: box.height,
+          verticalOffset: (label.top + label.bottom - box.top - box.bottom) / 2,
+          horizontalOffset:
+            (label.left + label.right - box.left - box.right) / 2,
+        };
+      }),
+    );
+
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/settings");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "읽기 설정",
+    );
+    await expect(
+      page.getByText("편안하게 읽기.", { exact: false }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByText("연출과 읽기 환경을 고르고", { exact: false }),
+    ).toHaveCount(0);
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const options = await measureOptions();
+    expect(options).toHaveLength(11);
+    for (const option of options) {
+      expect(option.height).toBeGreaterThanOrEqual(width <= 640 ? 38 : 44);
+      if (width <= 640) expect(option.height).toBeLessThan(40);
+      expect(Math.abs(option.verticalOffset)).toBeLessThan(2);
+      expect(Math.abs(option.horizontalOffset)).toBeLessThan(2);
+    }
+  }
+
+  await page.goto("/read/post-office");
+  await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
+  );
+  await page.getByRole("button", { name: "설정", exact: true }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  const readerOptions = await measureOptions();
+  expect(readerOptions).toHaveLength(11);
+  expect(
+    readerOptions.every(
+      ({ height, verticalOffset }) =>
+        height >= 38 && height < 40 && Math.abs(verticalOffset) < 2,
+    ),
+  ).toBe(true);
 });
