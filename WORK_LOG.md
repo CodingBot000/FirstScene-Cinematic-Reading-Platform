@@ -762,3 +762,5 @@ Task/Defect ID:
 ## 화면 크기별 오리지널 연출 — 2026-12-02
 
 `cafe132`에서 모바일 삽화와 제목이 함께 보일 때 순·역방향 슬라이드를 재생하고, 목차가 그림과 제목을 함께 남기도록 조정했다. 「수심 없는 역」 4장의 파문이 활성 문단이 바뀔 때 빠지는 문제를 두 브라우저에서 재현했다. 보이는 삽화의 수명 주기를 활성 문단에서 분리했다. 모바일 무드 색은 본문 바깥에 표시한다. 최종 빌드의 브라우저 검사 30건과 앞선 확장 회귀 76건이 통과했다. [검증 기록](evidence/qa/reader-effect-parity.json)
+
+PR #51의 첫 원격 CI에서 Chromium과 Linux WebKit에 같은 삭제 회귀 검사 한 건이 실패했다. 기존 통합 범위에서 제거한 저장 안내 대신 실제 서버의 문단 ID와 빈 저장 대기열을 양쪽 세션에서 확인하도록 바꿨다. 기존 삭제 결과 및 오래된 탭의 캐시 복구 방지 검사를 유지했다. 격리 PostgreSQL로 수정한 파일의 Chromium 세 건과 WebKit 세 건을 통과했다. [첫 PR 검사](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46860667528)
