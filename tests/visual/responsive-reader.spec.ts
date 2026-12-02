@@ -56,9 +56,7 @@ test("reader and dialog keep text,44px controls and keyboard focus visible at th
     page.getByRole("button", { name: "설정", exact: true }),
   ).toBeFocused();
   if (page.viewportSize()!.width <= 640) {
-    await expect(page.locator(".fs-save-status")).toHaveText(
-      "이 기기에 기록됨",
-    );
+    await expect(page.locator(".fs-save-status")).toHaveCount(0);
     const focusGeometry = await page.evaluate(() => {
       const active = document.activeElement as HTMLElement;
       const rect = active.getBoundingClientRect();
@@ -70,12 +68,12 @@ test("reader and dialog keep text,44px controls and keyboard focus visible at th
       );
       return {
         focusLeft: rect.left - outward,
-        statusRight: document
-          .querySelector(".fs-save-status")!
+        titleRight: document
+          .querySelector(".fs-toolbar-title")!
           .getBoundingClientRect().right,
       };
     });
-    expect(focusGeometry.statusRight).toBeLessThanOrEqual(
+    expect(focusGeometry.titleRight).toBeLessThanOrEqual(
       focusGeometry.focusLeft,
     );
   }

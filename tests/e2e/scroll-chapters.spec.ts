@@ -68,7 +68,7 @@ test("desktop scroll scrubs three scenes and reaches the story collection", asyn
   await expect(prologue).toHaveAttribute("data-scene", "2");
 
   const collection = page.getByRole("heading", {
-    name: "지금 읽을 수 있는 두 편",
+    name: "인터랙티브 소설 두 편",
   });
   const collectionTop = await collection.evaluate(
     (heading) => heading.getBoundingClientRect().top + scrollY,

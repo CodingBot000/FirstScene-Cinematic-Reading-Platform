@@ -121,7 +121,11 @@ test("scroll checkpoints stay local until leaving and bookmark saves remain imme
     .toBeGreaterThan(0.69);
   expect(requests).toEqual([]);
   expect(await progressFor(page)).toEqual([]);
-  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
+  await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
+  );
+  await expect(page.locator(".fs-save-status")).toHaveCount(0);
 
   await Promise.all([
     page.waitForURL("**/stories/post-office"),
@@ -170,7 +174,11 @@ test("browser Back from an internal reader route saves exactly one progress revi
 }) => {
   await page.goto("/stories/post-office");
   await page.getByRole("link", { name: /첫 장면 읽기/ }).click();
-  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
+  await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
+  );
+  await expect(page.locator(".fs-save-status")).toHaveCount(0);
   const id = "mail-s03-b03";
   await positionAt(page, id, 0.52);
   await expect

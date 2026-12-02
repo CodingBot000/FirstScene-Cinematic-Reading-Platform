@@ -16,7 +16,6 @@ import { ReaderSettingsDialog } from "./ReaderSettingsDialog";
 import { useReadingPosition } from "./use-reading-position";
 import type { AssetProps } from "@firstscene/ui/images";
 import { StoryCoverTransition } from "../../../../components/StoryCoverTransition";
-import { readerSaveStatus } from "../../../../features/reading-sync/reading-view";
 
 const ReaderStage = memo(StoryReader);
 
@@ -56,8 +55,6 @@ export function ReaderController({
   const { store, snapshot, sync, syncSnapshot } = useReaderRecords(story);
   const router = useRouter();
   const prefs = snapshot.preferences;
-  const localAnchor = snapshot.anchors[story.id];
-  const confirmedAnchor = syncSnapshot.confirmedAnchor(story.id);
   const writesPaused = syncSnapshot.paused;
   // The reader uses membership only. Keep identities stable across sync ACKs
   // that replace bookmark DTOs or their timestamps without changing the set.
@@ -130,15 +127,6 @@ export function ReaderController({
         title={story.title}
         sceneIndex={position.sceneIndex + 1}
         sceneCount={story.scenes.length}
-        saveStatus={
-          snapshot.storageError || syncSnapshot.storageError
-            ? "임시 저장을 사용할 수 없어요"
-            : readerSaveStatus(
-                syncSnapshot.status,
-                localAnchor,
-                confirmedAnchor,
-              )
-        }
         onBack={() => {
           position.leave();
           router.push("/stories/" + story.id);
@@ -153,6 +141,11 @@ export function ReaderController({
         }}
       />
       <main id="main" ref={main} tabIndex={-1}>
+        {snapshot.storageError || syncSnapshot.storageError ? (
+          <p className="reader-notice" role="status">
+            임시 저장을 사용할 수 없어요
+          </p>
+        ) : null}
         {snapshot.notice ? (
           <p className="reader-notice">{snapshot.notice}</p>
         ) : null}

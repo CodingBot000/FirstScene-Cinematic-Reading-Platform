@@ -26,7 +26,11 @@ test("P05 completion is an explicit last CTA and a delayed acknowledgement prese
 }) => {
   await startReadingSession(page);
   await page.goto("/read/post-office#mail-s06-b06");
-  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
+  await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
+  );
+  await expect(page.locator(".fs-save-status")).toHaveCount(0);
   expect(await record(page)).toBeUndefined();
   let release!: () => void;
   await page.route("**/api/v1/progress/post-office", async (route) => {
@@ -65,8 +69,14 @@ test("P05 completion is an explicit last CTA and a delayed acknowledgement prese
     beatId: "mail-s06-b06",
   });
   release();
-  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
-  expect((await record(page)).beatId).toBe("mail-s06-b06");
+  await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
+  );
+  await expect(page.locator(".fs-save-status")).toHaveCount(0);
+  await expect
+    .poll(async () => (await record(page))?.beatId)
+    .toBe("mail-s06-b06");
   await expect(page.locator("html")).toHaveAttribute(
     "data-completion-stamped",
     "true",
@@ -114,7 +124,11 @@ test("P05 offline completion stays temporary and reconnect confirms completion b
 }) => {
   await startReadingSession(page);
   await page.goto("/read/post-office#mail-s06-b06");
-  await expect(page.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
+  await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+    "data-reader-ready",
+    "true",
+  );
+  await expect(page.locator(".fs-save-status")).toHaveCount(0);
   await context.setOffline(true);
   await page
     .getByRole("button", { name: "이 이야기를 다 읽었어요", exact: true })
@@ -128,8 +142,7 @@ test("P05 offline completion stays temporary and reconnect confirms completion b
   const beat = await backToFirst(page);
   await dispatchReaderDeparture(page, beat!);
   await context.setOffline(false);
-  await expect(page.getByText("서버에 저장됨", { exact: true })).toBeVisible();
-  await expect.poll(async () => (await record(page)).beatId).toBe(beat);
+  await expect.poll(async () => (await record(page))?.beatId).toBe(beat);
   expect(await record(page)).toMatchObject({
     completed: true,
     furthestOrdinal: 35,
