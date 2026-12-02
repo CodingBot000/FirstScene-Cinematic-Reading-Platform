@@ -89,3 +89,7 @@
 ## 오리지널 삽화 연출 통합 — 2026-12-02
 
 `codex/firstscene-session-integration`의 삽화 연출 통합 코드 커밋은 `0f93988`다. 두 작품과 일반 읽기·효과 줄이기, 텍스트 7종과 기존 그림 전환을 로컬에서 확인했다. 공개 배포는 대기 상태다. [통합 검증](evidence/qa/illustration-effects/integration.json)
+
+## 원고별 스크롤 배경 — 2026-12-02
+
+제품 커밋 `30273d2`에 배경 모듈과 두 오리지널 설정을 추가했다. 배경·삽화·텍스트·장면 전환·접근성 브라우저 검사 Chromium과 WebKit 각 26건 및 1440px·390px 검증 화면은 [검증 기록](evidence/qa/reader-background-effects/index.json)에 있다. 로컬 통합 브랜치에 기록했다.

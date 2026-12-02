@@ -1675,13 +1675,17 @@
       ],
       "gate": "local",
       "weight": 1,
-      "status": "VERIFYING",
+      "status": "DONE",
       "attempts": 1,
       "blockers": [],
-      "evidence": [],
-      "commit": null,
+      "evidence": [
+        "evidence/qa/reader-background-effects/index.json",
+        "evidence/qa/reader-background-effects/reading-backgrounds.jpg",
+        "tests/e2e/reader-background-effects.spec.ts"
+      ],
+      "commit": "30273d2de48f6b782c62266b9f74062ef59f8758",
       "startedAt": "2026-12-02T10:03:10.008Z",
-      "updatedAt": "2026-12-02T10:11:11.871Z",
+      "updatedAt": "2026-12-02T10:12:01.699Z",
       "branch": "codex/reader-background-effects",
       "actorType": "agent"
     }
