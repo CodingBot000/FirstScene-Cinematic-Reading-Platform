@@ -81,3 +81,5 @@
 `codex/hide-reader-sync-status`의 제품 커밋은 `aee69fa`다. 공개 main `0231516` 기준이며 운영에는 반영되지 않았다. 기존 홈 소개 삭제 브랜치 `codex/remove-redundant-home-intro`와 별도이므로 통합 시 두 변경을 모두 보존한다.
 
 `codex/firstscene-session-integration`의 통합 제품 코드는 `bf8c292`다. 공개 main `0231516`에서 시작해 이 세션의 홈 소개 삭제, 읽기 상태 숨김, 홈 제목, 텍스트 효과 변경을 포함한다. 통합 빌드와 Chromium 22건, 효과 변경 단위 191건 및 격리 DB 4건을 확인했다. PR·원격 CI·main 병합·운영 배포는 아직 하지 않았다. 기존 GitHub Actions는 PR과 main push를 각각 검사한다.
+
+`codex/firstscene-session-integration`의 `711cbc0`에 공용 효과 7종과 [두 작품 배치안](docs/story-text-effects-plan.md)을 추가했다. UI Lab과 두 브라우저에서 재생을 확인했다. 원고에 배치안을 적용할 때는 문단을 유지하고 컴파일 산출물 및 진도 해시 호환을 함께 갱신한다. 원격 PR과 병합은 전 단계 상태를 유지한다.

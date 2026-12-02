@@ -1484,6 +1484,59 @@
       "updatedAt": null,
       "branch": null,
       "actorType": null
+    },
+    {
+      "id": "P12-T01",
+      "phase": "P12",
+      "title": "공용 텍스트 효과 7종과 두 작품 배치안",
+      "dependencies": [
+        "P02-T01",
+        "P03-T03"
+      ],
+      "outputs": [
+        "packages/reader-core",
+        "packages/reader-react",
+        "apps/ui-lab",
+        "docs/story-text-effects-plan.md"
+      ],
+      "commandIds": [
+        "CMD-CONTENT",
+        "CMD-UNIT",
+        "CMD-BOUNDARY",
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-STORYBOOK",
+        "CMD-LINT"
+      ],
+      "acceptance": [
+        "일곱 효과를 원고 데이터와 독립된 공용 유틸로 처리한다.",
+        "기존 원고와 기록 호환성을 보존하고 일반·감소 모드와 즉시 표시를 검증한다.",
+        "두 소설의 실제 문단별 연출 후보와 배치 이유를 문서로 제공한다."
+      ],
+      "requirementIds": [
+        "R03",
+        "R05",
+        "R06",
+        "R11",
+        "R13"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "docs/story-text-effects-plan.md",
+        "apps/ui-lab/src/TextEffects.stories.tsx",
+        "tests/unit/compiler.test.ts",
+        "tests/e2e/renderer.spec.ts",
+        "WORK_LOG.md"
+      ],
+      "commit": "711cbc0ef012ce560fdd18b24b8651bbc9b9e65f",
+      "startedAt": "2026-12-02T09:37:06.301Z",
+      "updatedAt": "2026-12-02T09:45:57.016Z",
+      "branch": "codex/firstscene-session-integration",
+      "actorType": "agent"
     }
   ]
 }
