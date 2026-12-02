@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { NavigationLink } from "./NavigationLink";
 export function SiteHeader() {
   return (
     <>
@@ -12,9 +13,9 @@ export function SiteHeader() {
             FirstScene<span aria-hidden="true">.</span>
           </Link>
           <nav aria-label="주 메뉴">
-            <Link href="/discover">탐색</Link>
-            <Link href="/library">내 서재</Link>
-            <Link href="/settings">설정</Link>
+            <NavigationLink to="discover" />
+            <NavigationLink to="library" />
+            <NavigationLink to="settings" />
           </nav>
         </div>
       </header>

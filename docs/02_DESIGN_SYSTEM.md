@@ -43,6 +43,8 @@ Button은 native button, LinkButton은 `asChild` 또는 표준 anchor를 사용�
 | `@firstscene/ui/reader-controls` | `ReadingToolbar`는 `title`과 `onSettings`를 받는다. `backHref`, 설정·목차 버튼 ref, 장면 표시와 저장 상태를 조합할 수 있다. |
 | `@firstscene/ui/primitives`, `@firstscene/ui/fields` | 공용 표시와 버튼, 폼 입력을 제공한다. |
 
+오리지널과 고전의 읽기 도구에서 홈·탐색·내 서재는 링크 아이콘, 설정은 대화상자를 여는 버튼 아이콘으로 제공한다. 각 아이콘에는 접근 가능한 이름과 44px 터치 영역을 둔다. 오리지널 리더의 화면 이동은 페이지 전환 전에 읽기 위치 저장을 시작한다.
+
 앱이 라우팅과 표지 전환을 합성하고 패키지는 표준 링크와 UI 계약을 제공한다. 기존 root, 컴포넌트별 subpath 및 CSS 진입점도 계속 지원한다. UI Lab과 외부 React/Vite tarball 소비로 공개 진입점을 검증한다.
 
 ## 5. 컴포넌트 공통 상태

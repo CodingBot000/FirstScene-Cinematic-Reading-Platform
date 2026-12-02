@@ -2,17 +2,15 @@
 
 import { useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { ReadingToolbar } from "@firstscene/ui/reader-controls";
+import { ReaderToolbar } from "./ReaderToolbar";
 import { useReaderPreferences } from "../../../../features/reading-sync/use-reading-records";
 import { ReaderFrame } from "./ReaderFrame";
 import { ReaderSettingsDialog } from "./ReaderSettingsDialog";
 
 export function ClassicReader({
-  storyId,
   title,
   children,
 }: {
-  storyId: string;
   title: string;
   children: ReactNode;
 }) {
@@ -33,9 +31,8 @@ export function ClassicReader({
       ready={ready}
       usesDefaultFontSize={usesDefaultFontSize}
     >
-      <ReadingToolbar
+      <ReaderToolbar
         title={title}
-        backHref={"/stories/" + storyId}
         settingsButtonRef={settingsButton}
         onSettings={() => setSettingsOpen(true)}
       />

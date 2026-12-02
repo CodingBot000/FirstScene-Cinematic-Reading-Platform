@@ -42,7 +42,7 @@ export default async function Read({
     const manuscript = await loadClassicManuscript(entry.id);
     if (!classic || !manuscript) notFound();
     return (
-      <ClassicReader storyId={classic.id} title={classic.title}>
+      <ClassicReader title={classic.title}>
         <ClassicDocument story={classic} text={manuscript.text} />
       </ClassicReader>
     );

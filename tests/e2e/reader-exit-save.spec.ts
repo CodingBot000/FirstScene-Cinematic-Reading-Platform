@@ -128,8 +128,8 @@ test("scroll checkpoints stay local until leaving and bookmark saves remain imme
   await expect(page.locator(".fs-save-status")).toHaveCount(0);
 
   await Promise.all([
-    page.waitForURL("**/stories/post-office"),
-    page.getByRole("button", { name: "작품 소개", exact: true }).click(),
+    page.waitForURL(new URL("/", baseURL).href),
+    page.getByRole("link", { name: "홈", exact: true }).click(),
   ]);
   await expect.poll(async () => (await progressFor(page))[0]?.beatId).toBe(id);
   const [saved] = await progressFor(page);
@@ -209,8 +209,9 @@ test("keyboard skip to the body preserves the resumed paragraph and fraction", a
   await expect
     .poll(async () => (await readLocalPosition(page))?.beatId)
     .toBe(beat);
-  const intro = page.getByRole("button", { name: "작품 소개", exact: true });
-  await intro.click();
+  const library = page.getByRole("link", { name: "내 서재", exact: true });
+  await library.click();
+  await expect(page).toHaveURL(/\/library$/);
   await expect
     .poll(async () => {
       const response = await page.request.get("/api/v1/me");
@@ -249,7 +250,7 @@ test("keyboard skip to the body preserves the resumed paragraph and fraction", a
     paragraph.locator("..").getByRole("button", { name: "이 문장 저장" }),
   ).toBeFocused();
   await expect(reader).toHaveAttribute("data-active-beat", beat);
-  await intro.click();
+  await library.click();
   await continueReading.click();
   await expect(reader).toHaveAttribute("data-active-beat", beat);
   const [after] = await progressFor(page);

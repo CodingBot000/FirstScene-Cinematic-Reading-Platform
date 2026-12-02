@@ -1,5 +1,6 @@
 import type { ReactNode, Ref } from "react";
 import { Button } from "./controls.js";
+import { NavigationIcon } from "./navigation-icon.js";
 
 export function Toast({
   message,
@@ -66,6 +67,8 @@ export function ReadingToolbar({
   saveStatus,
   onBack,
   backHref,
+  homeLink,
+  destinationLinks,
   onSettings,
   onToc,
   settingsButtonRef,
@@ -77,6 +80,8 @@ export function ReadingToolbar({
   saveStatus?: string | undefined;
   onBack?: () => void;
   backHref?: string;
+  homeLink?: ReactNode;
+  destinationLinks?: ReactNode;
   onSettings: () => void;
   onToc?: () => void;
   settingsButtonRef?: Ref<HTMLButtonElement>;
@@ -85,17 +90,20 @@ export function ReadingToolbar({
   const backLabel = "작품 소개";
   return (
     <header className="fs-reading-toolbar">
-      {backHref ? (
-        <a className="fs-button fs-ghost" href={backHref}>
-          {backLabel}
-        </a>
-      ) : (
-        <Button variant="ghost" onClick={onBack}>
-          {backLabel}
-        </Button>
-      )}
+      {homeLink ??
+        (backHref ? (
+          <a className="fs-button fs-ghost" href={backHref}>
+            {backLabel}
+          </a>
+        ) : (
+          <Button variant="ghost" onClick={onBack}>
+            {backLabel}
+          </Button>
+        ))}
       <span className="fs-toolbar-reading">
-        <span className="fs-toolbar-title">{title}</span>
+        <span className="fs-toolbar-title" title={title}>
+          {title}
+        </span>
         {saveStatus ? (
           <small className="fs-save-status" title={saveStatus}>
             {saveStatus}
@@ -112,8 +120,16 @@ export function ReadingToolbar({
           목차
         </Button>
       ) : null}
-      <Button variant="ghost" ref={settingsButtonRef} onClick={onSettings}>
-        설정
+      {destinationLinks}
+      <Button
+        variant="ghost"
+        className="fs-navigation-icon"
+        aria-label="설정"
+        title="설정"
+        ref={settingsButtonRef}
+        onClick={onSettings}
+      >
+        <NavigationIcon name="settings" />
       </Button>
     </header>
   );

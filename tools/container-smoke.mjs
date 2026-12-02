@@ -249,8 +249,8 @@ try {
     .poll(async () => (await readBrowserA())?.preferences.fontSize)
     .toBe(24);
   expect((await readBrowserA()).progress).toEqual([]);
-  await pageA.getByRole("button", { name: "작품 소개", exact: true }).click();
-  await expect(pageA).toHaveURL(/\/stories\/post-office$/);
+  await pageA.getByRole("link", { name: "홈", exact: true }).click();
+  await expect.poll(() => new URL(pageA.url()).pathname).toBe("/");
   await expect
     .poll(async () => (await readBrowserA())?.progress[0])
     .toMatchObject({
