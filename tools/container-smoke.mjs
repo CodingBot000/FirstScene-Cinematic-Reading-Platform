@@ -219,7 +219,17 @@ try {
     pageB = await b.newPage();
   const targetBeat = "mail-s03-b02";
   await pageA.goto("/read/post-office#" + targetBeat);
-  await expect(pageA.locator(".fs-save-status")).toHaveText("이 기기에 기록됨");
+  await expect(pageA.locator(".fs-save-status")).toHaveCount(0);
+  await expect
+    .poll(() =>
+      pageA.evaluate(() => {
+        const cache = JSON.parse(
+          globalThis.localStorage.getItem("firstscene:cache:v1") ?? "{}",
+        );
+        return cache.anchors?.["post-office"]?.beatId;
+      }),
+    )
+    .toBe(targetBeat);
   await expect(pageA.locator(".fs-reader-main p.fs-type-reading")).toHaveCount(
     36,
   );
