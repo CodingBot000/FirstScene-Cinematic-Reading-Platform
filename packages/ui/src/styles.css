@@ -233,7 +233,7 @@
   overflow: hidden;
   opacity: var(--fs-background-opacity, 0);
 }
-.fs-reader:has(.fs-effect-clone, [data-illustration-motion="play"])
+.fs-reader:has(.fs-effect-clone, [data-illustration-running])
   .fs-reader-background-shape {
   opacity: 0.62;
 }
@@ -279,11 +279,14 @@
   mask-image: radial-gradient(ellipse at 7% 54%, black 17%, transparent 72%);
 }
 @media (max-width: 1024px) {
+  .fs-reader-cinematic {
+    background: color-mix(in srgb, var(--fs-mood, var(--fs-surface)) 38%, var(--fs-surface));
+  }
   .fs-reader-background-viewport {
     width: 20px;
     mask-image: linear-gradient(to right, black 35%, transparent);
   }
-  .fs-reader:has(.fs-effect-clone, [data-illustration-motion="play"])
+  .fs-reader:has(.fs-effect-clone, [data-illustration-running])
     .fs-reader-background-shape {
     opacity: 0.48;
   }

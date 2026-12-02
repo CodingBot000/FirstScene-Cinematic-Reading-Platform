@@ -36,6 +36,10 @@ for (const [story, motif, passage] of motifs) {
     );
     expect(seedOrigin).toMatch(/%$/);
 
+    const reader = page.locator(".fs-reader");
+    const initialMoodColor = await reader.evaluate(
+      (element) => getComputedStyle(element).backgroundColor,
+    );
     const start = await geometry();
     const at = await scrollToPassage(page, passage, 3);
     await expect(page.locator(".fs-reader")).toHaveAttribute(
@@ -43,6 +47,7 @@ for (const [story, motif, passage] of motifs) {
       passage,
     );
     await expect.poll(geometry).not.toBe(start);
+    await expect(reader).not.toHaveCSS("background-color", initialMoodColor);
     const first = await geometry();
     expect(first).toMatch(/^matrix/);
 

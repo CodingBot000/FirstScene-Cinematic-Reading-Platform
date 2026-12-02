@@ -11,6 +11,7 @@ import { useReadingLayout } from "./use-reading-layout.js";
 import type { ReadingPositionTracking } from "./use-reading-layout.js";
 export type { ReadingPositionTracking } from "./use-reading-layout.js";
 import { useReaderMotion } from "./use-reader-motion.js";
+import { useInlineSceneMotion } from "./inline-scene-motion.js";
 import { ReaderBackground, useReaderBackground } from "./reader-background.js";
 import type { ReaderBackgroundEffect } from "./reader-background.js";
 export type { ReaderBackgroundEffect } from "./reader-background.js";
@@ -85,7 +86,6 @@ export function StoryReader({
   renderOpeningArtwork,
 }: StoryReaderProps) {
   const stage = useRef<HTMLDivElement>(null);
-  const mobileSlide = useRef<HTMLDivElement>(null);
   const playedIllustrations = useRef(new Set<string>());
   const osReduced = useSyncExternalStore(
       subscribeReduced,
@@ -138,13 +138,25 @@ export function StoryReader({
     reduced,
     root,
     stage,
-    mobileSlide,
     mobile,
     slideDirection,
     bootDone,
   });
+  useInlineSceneMotion(
+    root,
+    mobile &&
+      sceneTransition === "slide" &&
+      preferences.mode === "cinematic" &&
+      !reduced,
+  );
   const currentScene = story.scenes[sceneIndex]!;
   const currentIllustration = illustrationEffects?.[currentScene.id];
+  const illustrationBeatIndex = currentScene.beats.findIndex(
+    ({ id }) => id === currentIllustration?.beatId,
+  );
+  const currentBeatIndex = currentScene.beats.findIndex(
+    ({ id }) => id === state.beatId,
+  );
   useEffect(() => {
     if (preferences.mode === "plain" || mobile) return;
     const nextScene = story.scenes[sceneIndex + 1];
@@ -214,7 +226,10 @@ export function StoryReader({
           }}
           effect={currentIllustration}
           enabled={
-            !mobile && (reduced || state.beatId === currentIllustration?.beatId)
+            !mobile &&
+            (reduced ||
+              (illustrationBeatIndex >= 0 &&
+                currentBeatIndex >= illustrationBeatIndex))
           }
           reduced={reduced}
           played={playedIllustrations}
@@ -255,18 +270,19 @@ export function StoryReader({
         enhanced
         renderSceneLead={(scene, index) => {
           if (preferences.mode !== "cinematic") return null;
-          const visible = mobile && Math.abs(index - sceneIndex) <= 1;
+          const nearby = Math.abs(index - sceneIndex) <= 1;
           const artwork = (
             <SceneIllustration
               asset={{
-                ...(visible ? getAsset(scene.backgroundAssetId) : fallback),
+                ...(mobile ? getAsset(scene.backgroundAssetId) : fallback),
                 decorative: true,
                 alt: "",
                 priority: index === 0,
                 aspectRatio: "16 / 10",
               }}
               effect={illustrationEffects?.[scene.id]}
-              enabled={visible}
+              enabled={mobile}
+              nearby={nearby}
               mobile
               reduced={reduced}
               played={playedIllustrations}
@@ -280,16 +296,11 @@ export function StoryReader({
                 (index === 0 && coverStyle !== undefined) || undefined
               }
               style={index === 0 ? coverStyle : undefined}
-              ref={
-                sceneTransition === "slide" && index === sceneIndex
-                  ? mobileSlide
-                  : undefined
-              }
             >
               {mobile && index === 0 && renderOpeningArtwork
                 ? renderOpeningArtwork(artwork)
                 : artwork}
-              {portrait(scene.portraitAssetId, visible)}
+              {portrait(scene.portraitAssetId, mobile && nearby)}
             </div>
           );
         }}

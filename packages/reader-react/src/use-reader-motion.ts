@@ -15,7 +15,6 @@ type MotionOptions = {
   reduced: boolean;
   root: RefObject<HTMLDivElement | null>;
   stage: RefObject<HTMLDivElement | null>;
-  mobileSlide: RefObject<HTMLDivElement | null>;
   mobile: boolean;
   slideDirection: SlideDirection | null;
   bootDone: RefObject<boolean>;
@@ -30,7 +29,6 @@ export function useReaderMotion({
   reduced,
   root,
   stage,
-  mobileSlide,
   mobile,
   slideDirection,
   bootDone,
@@ -41,24 +39,12 @@ export function useReaderMotion({
     lastScene.current = sceneId;
     if (
       !sceneChanged ||
+      mobile ||
       !slideDirection ||
       reduced ||
       preferences.mode === "plain"
     )
       return;
-
-    if (mobile) {
-      const lead = mobileSlide.current;
-      const picture = lead?.querySelector<HTMLElement>(".fs-asset");
-      const caption = lead?.parentElement?.querySelector<HTMLElement>("h2");
-      if (!picture || !caption) return;
-      const art = picture.getBoundingClientRect();
-      const title = caption.getBoundingClientRect();
-      // In the inline reader, backward scrolling can land below the artwork.
-      if (art.bottom <= 0 || title.bottom <= 0 || title.top >= innerHeight)
-        return;
-      return slideScene(picture, caption, slideDirection);
-    }
 
     const frame = stage.current;
     const current = frame?.querySelector<HTMLElement>(
@@ -72,15 +58,7 @@ export function useReaderMotion({
     );
     if (current && caption)
       return slideScene(current, caption, slideDirection, previous);
-  }, [
-    sceneId,
-    slideDirection,
-    reduced,
-    preferences.mode,
-    mobile,
-    mobileSlide,
-    stage,
-  ]);
+  }, [sceneId, slideDirection, reduced, preferences.mode, mobile, stage]);
 
   useEffect(() => {
     if (

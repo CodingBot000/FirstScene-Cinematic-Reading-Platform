@@ -244,7 +244,25 @@ export function ReaderController({
           tocDestination.current = null;
           const target = document.getElementById(id);
           target?.focus({ preventScroll: true });
-          target?.scrollIntoView({ behavior: "instant", block: "start" });
+          const lead = target?.previousElementSibling;
+          const firstBeat = target?.parentElement?.querySelector("[data-beat]");
+          if (
+            lead?.classList.contains("fs-reader-mobile-image") &&
+            lead.getClientRects().length &&
+            firstBeat
+          ) {
+            // Keep the artwork above the caption visible and activate the scene
+            // at the same reading line as a normal scroll.
+            const artTop = lead.getBoundingClientRect().top - 88;
+            const beatTop =
+              firstBeat.getBoundingClientRect().top - innerHeight * 0.42 + 1;
+            scrollTo({
+              top: scrollY + Math.max(artTop, beatTop),
+              behavior: "instant",
+            });
+          } else {
+            target?.scrollIntoView({ behavior: "instant", block: "start" });
+          }
         }}
       >
         <ol className="reader-toc-list">

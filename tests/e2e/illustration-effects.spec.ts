@@ -81,30 +81,32 @@ for (const { story, cues, before, other } of [
     await expect(reader).toHaveAttribute("data-illustration-starts", "4");
     await expect(page.locator("[data-beat]")).toHaveCount(36);
   });
+  test(`${story} shows all four illustration cues on a compact viewport`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openStory(page, story);
+    for (const [beat, effect] of cues) {
+      const scene = beat.slice(0, beat.lastIndexOf("-"));
+      const artwork = page.locator(
+        `[aria-labelledby="${scene}"] .fs-reader-mobile-image > picture`,
+      );
+      await scrollToBeat(page, beat);
+      await artwork.evaluate((element) =>
+        element.scrollIntoView({ block: "center", behavior: "instant" }),
+      );
+      await expect(artwork).toHaveAttribute("data-illustration-effect", effect);
+      await expect(artwork).toHaveAttribute("aria-hidden", "true");
+    }
+    await expect(page.locator(".fs-reader")).toHaveAttribute(
+      "data-illustration-starts",
+      "4",
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(390);
+  });
 }
-
-test("inline artwork plays on viewport entry and keeps the reading layout stable", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await openStory(page, "post-office");
-  const artwork = page.locator(
-    '[aria-labelledby="mail-s02"] .fs-reader-mobile-image > picture',
-  );
-  await expect(artwork).not.toHaveAttribute("data-illustration-motion");
-  await artwork.evaluate((element) =>
-    element.scrollIntoView({ block: "center", behavior: "instant" }),
-  );
-  await expect(artwork).toHaveAttribute("data-illustration-effect", "fold");
-  await expect(artwork).toHaveAttribute("data-illustration-motion", "play");
-  await expect(artwork).toHaveAttribute("aria-hidden", "true");
-  expect(await artwork.evaluate((el) => el.getBoundingClientRect().width)).toBe(
-    350,
-  );
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
-    390,
-  );
-});
 
 test("reduced motion presents a still effect and plain mode keeps the text", async ({
   page,

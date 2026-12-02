@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import { ResponsiveAsset } from "@firstscene/ui/images";
 import type { AssetProps } from "@firstscene/ui/images";
@@ -16,6 +16,7 @@ export function SceneIllustration({
   effect,
   enabled,
   mobile = false,
+  nearby = true,
   reduced,
   played,
 }: {
@@ -23,26 +24,23 @@ export function SceneIllustration({
   effect: IllustrationEffect | undefined;
   enabled: boolean;
   mobile?: boolean;
+  nearby?: boolean;
   reduced: boolean;
   played: RefObject<Set<string>>;
 }) {
   const frame = useRef<HTMLPictureElement>(null);
+  const [visited, setVisited] = useState(false);
   useEffect(() => {
     const picture = frame.current;
     const playedBeats = played.current;
-    if (
-      !picture ||
-      !effect ||
-      !enabled ||
-      (!reduced && playedBeats.has(effect.beatId))
-    )
-      return;
-
-    const [x, y, width, height] = effect.area;
-    picture.style.setProperty("--fs-art-x", x + "%");
-    picture.style.setProperty("--fs-art-y", y + "%");
-    picture.style.setProperty("--fs-art-width", width + "%");
-    picture.style.setProperty("--fs-art-height", height + "%");
+    if (!picture || !enabled) return;
+    if (effect) {
+      const [x, y, width, height] = effect.area;
+      picture.style.setProperty("--fs-art-x", x + "%");
+      picture.style.setProperty("--fs-art-y", y + "%");
+      picture.style.setProperty("--fs-art-width", width + "%");
+      picture.style.setProperty("--fs-art-height", height + "%");
+    }
 
     let visible = !mobile;
     let disposed = false;
@@ -52,6 +50,7 @@ export function SceneIllustration({
     const show = () => {
       const image = picture.querySelector("img");
       if (
+        !effect ||
         disposed ||
         !visible ||
         waiting ||
@@ -84,17 +83,25 @@ export function SceneIllustration({
       }
 
       observer?.disconnect();
+      if (!reduced) picture.dataset.illustrationRunning = "";
       picture.dataset.illustrationTone = effect.tone;
       picture.dataset.illustrationMotion = reduced ? "still" : "play";
       picture.dataset.illustrationEffect = effect.kind;
     };
 
+    const finish = (event: AnimationEvent) => {
+      if (event.animationName.startsWith("fs-illustration-"))
+        delete picture.dataset.illustrationRunning;
+    };
     picture.addEventListener("load", show, true);
+    picture.addEventListener("animationend", finish);
+    picture.addEventListener("animationcancel", finish);
     if (mobile) {
       if (typeof IntersectionObserver !== "undefined") {
         observer = new IntersectionObserver(
           ([entry]) => {
             visible = (entry?.intersectionRatio ?? 0) >= 0.55;
+            if (visible) setVisited(true);
             show();
           },
           { rootMargin: "-72px 0px 0px 0px", threshold: 0.55 },
@@ -109,11 +116,20 @@ export function SceneIllustration({
       disposed = true;
       observer?.disconnect();
       picture.removeEventListener("load", show, true);
+      picture.removeEventListener("animationend", finish);
+      picture.removeEventListener("animationcancel", finish);
+      delete picture.dataset.illustrationRunning;
       delete picture.dataset.illustrationEffect;
       delete picture.dataset.illustrationTone;
       delete picture.dataset.illustrationMotion;
     };
   }, [effect, enabled, mobile, reduced, played]);
 
-  return <ResponsiveAsset {...asset} pictureRef={frame} />;
+  return (
+    <ResponsiveAsset
+      {...asset}
+      variants={mobile && !nearby && !visited ? [] : asset.variants}
+      pictureRef={frame}
+    />
+  );
 }

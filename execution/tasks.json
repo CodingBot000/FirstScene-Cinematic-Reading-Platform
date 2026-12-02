@@ -1688,6 +1688,51 @@
       "updatedAt": "2026-12-02T10:12:01.699Z",
       "branch": "codex/reader-background-effects",
       "actorType": "agent"
+    },
+    {
+      "id": "P12-T05",
+      "phase": "P12",
+      "title": "데스크톱·모바일 오리지널 효과 대조",
+      "dependencies": [
+        "P12-T02",
+        "P12-T03",
+        "P12-T04"
+      ],
+      "outputs": [
+        "packages/reader-react/src/inline-scene-motion.ts",
+        "evidence/qa/reader-effect-parity.json"
+      ],
+      "commandIds": [
+        "CMD-LINT",
+        "CMD-TYPE",
+        "CMD-UNIT",
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-WEBKIT"
+      ],
+      "acceptance": [
+        "두 작품의 텍스트 7종, 삽화 효과, 무드·기하 배경을 양쪽 화면에서 검증한다.",
+        "모바일에서도 순방향·역방향으로 그림과 제목이 뷰포트에 돌아올 때 전환을 재생한다.",
+        "목차에서 초점, 삽화 가시성, 읽기 위치를 유지하고 일반 읽기와 움직임 줄이기를 확인한다."
+      ],
+      "requirementIds": [
+        "R04",
+        "R05",
+        "R06",
+        "R11",
+        "R12"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "VERIFYING",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [],
+      "commit": null,
+      "startedAt": "2026-12-02T10:18:13.810Z",
+      "updatedAt": "2026-12-02T10:22:35.442Z",
+      "branch": "codex/firstscene-session-integration",
+      "actorType": "agent"
     }
   ]
 }
