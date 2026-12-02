@@ -1,8 +1,8 @@
 # PROGRESS
 
 - 제품 상태: **IN_PROGRESS**
-- 제품 작업 완료: **33 / 37**
-- local gate: 33 / 34; public gate: 0 / 3
+- 제품 작업 완료: **34 / 38**
+- local gate: 34 / 35; public gate: 0 / 3
 - 현재: 없음
 - 다음 실행 가능: 
 - 실제 제품 QA·생성 이미지·DB·배포의 완료는 각 작업 증거로만 확인한다.
@@ -46,6 +46,7 @@
 | P09-T02 대상 DB·앱 실제 배포 | PENDING |
 | P09-T03 공개 smoke·rollback·최종 인계 | PENDING |
 | P12-T01 공용 텍스트 효과 7종과 두 작품 배치안 | DONE |
+| P12-T02 두 오리지널의 텍스트 효과 7종 배치 | DONE |
 
 ## 아키텍처 리팩토링
 

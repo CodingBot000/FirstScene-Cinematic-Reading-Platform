@@ -1537,6 +1537,57 @@
       "updatedAt": "2026-12-02T09:45:57.016Z",
       "branch": "codex/firstscene-session-integration",
       "actorType": "agent"
+    },
+    {
+      "id": "P12-T02",
+      "phase": "P12",
+      "title": "두 오리지널의 텍스트 효과 7종 배치",
+      "dependencies": [
+        "P12-T01"
+      ],
+      "outputs": [
+        "content/stories",
+        "content/generated/stories",
+        "examples/compiled",
+        "packages/story-schema/src/content-compatibility.ts"
+      ],
+      "commandIds": [
+        "CMD-CONTENT",
+        "CMD-BUILD",
+        "CMD-UNIT",
+        "CMD-DB-TEST",
+        "CMD-E2E",
+        "CMD-WEBKIT"
+      ],
+      "acceptance": [
+        "승인된 배치안대로 두 작품 각각 8문단에 일곱 효과를 적용한다.",
+        "원문·문단 식별자·순서를 보존하고 이전 진도 및 완독을 이어받는다.",
+        "실제 웹 리더에서 배치한 효과와 본문 복귀를 검증한다."
+      ],
+      "requirementIds": [
+        "R02",
+        "R05",
+        "R06",
+        "R07",
+        "R13"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "docs/story-text-effects-plan.md",
+        "evidence/content/compiler.json",
+        "tests/e2e/renderer.spec.ts",
+        "tests/db/repository.test.ts",
+        "WORK_LOG.md"
+      ],
+      "commit": "2ed202951112a6ec3c0cdf865b0c0638eb28aaae",
+      "startedAt": "2026-12-02T09:51:21.200Z",
+      "updatedAt": "2026-12-02T09:54:45.570Z",
+      "branch": "codex/firstscene-session-integration",
+      "actorType": "agent"
     }
   ]
 }
