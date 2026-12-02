@@ -1,15 +1,15 @@
 {
-  "executedAt": "2026-12-02T09:22:14.724Z",
+  "executedAt": "2026-12-02T09:52:18.526Z",
   "stories": [
     {
       "id": "post-office",
-      "contentHash": "70561a6a020083d4dcc4fe271619893d94a5d65c4c4da85916c4cb6aae67ccdd",
+      "contentHash": "8debd5ee622cea0a56fdedad0dca58650f8ed6ae21a46c20bf968caf257b3e6d",
       "scenes": 6,
       "beats": 36
     },
     {
       "id": "tide-station",
-      "contentHash": "161073320d3c32c85c558ed961c1a4cbd72f086e96013493544c3754d5e6401b",
+      "contentHash": "4e033c72c7516ed16d7b49829a324cdae09bacb8701625320271b68be8249b8d",
       "scenes": 6,
       "beats": 36
     }
@@ -17,7 +17,7 @@
   "negativeFixtures": [
     {
       "file": "unknown-effect.json",
-      "error": "STORY_SCHEMA: data/scenes/0/beats/0/effect must be equal to one of the allowed values"
+      "error": "EFFECT_LENGTH: mail-s01-b01"
     },
     {
       "file": "duplicate-beat.json",

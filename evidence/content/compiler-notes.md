@@ -7,3 +7,5 @@ Production compiler uses remark-parse + remark-directive + frontmatter AST, stri
 Initial compiler typecheck failed on Node type visibility and YAML visitor narrowing; added Node-only package types and object narrowing, then repeated same compiler/type suites successfully. No checks were skipped or weakened. Official remark-directive/YAML/Ajv APIs checked against primary docs and installed declarations. This proves content compilation, not product UI or human editorial review.
 
 2026-12-02: The effect limit is now eight beats per story, with the same 120-grapheme per-beat limit. Tests reconstruct the previous content hashes by removing only the added effects.
+
+The expanded text effects are now placed in both manuscripts. Tests recreate both previous hashes by restoring only the prior effect fields and confirm that both earlier revisions can still supply reading progress.

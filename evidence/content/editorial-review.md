@@ -16,3 +16,5 @@ Compiler verification: `pnpm content:check` checks full JSON equality and hashes
 ## 2026-12-02 presentation update
 
 For the portfolio, each original now has eight effect beats: five reveals and three typewriter beats. The four additions per story are listed in the storyboards. The source text and beat order remain unchanged. This is an editorial choice, not a human reader study.
+
+The approved placement now assigns eight effect beats and all seven effect types to each story. The [placement table](../../docs/story-text-effects-plan.md) records the exact beats and rationale. The prose, beat order, and identifiers match the previous version.

@@ -96,27 +96,32 @@ describe("P03 QA-R01/R04 stateless reader core", () => {
       restoreAnchor(story, { ...saved, storyId: "other" }).anchor.beatId,
     ).toBe("mail-s01-b01");
   });
-  it("preserves existing progress across the presentation-only revision", () => {
-    const old = {
-      ...saved,
-      contentHash:
-        "f60bc06871513809ccb302d950cf98faf59ec7f3a671a5f2c1b0fc2756648d65",
-      completed: true,
-    };
-    expect(restoreAnchor(story, old).anchor).toMatchObject({
-      contentHash: story.contentHash,
-      completed: true,
-      furthestOrdinal: 30,
-      fraction: 0.5,
-    });
-    expect(
-      restoreAnchor(story, { ...old, contentHash: "a".repeat(64) }).anchor
-        .completed,
-    ).toBe(false);
-    expect(
-      restoreAnchor(story, { ...old, contentVersion: 2 }).anchor.completed,
-    ).toBe(false);
-  });
+  it.each([
+    "f60bc06871513809ccb302d950cf98faf59ec7f3a671a5f2c1b0fc2756648d65",
+    "70561a6a020083d4dcc4fe271619893d94a5d65c4c4da85916c4cb6aae67ccdd",
+  ])(
+    "preserves existing progress across presentation-only revision %s",
+    (contentHash) => {
+      const old = {
+        ...saved,
+        contentHash,
+        completed: true,
+      };
+      expect(restoreAnchor(story, old).anchor).toMatchObject({
+        contentHash: story.contentHash,
+        completed: true,
+        furthestOrdinal: 30,
+        fraction: 0.5,
+      });
+      expect(
+        restoreAnchor(story, { ...old, contentHash: "a".repeat(64) }).anchor
+          .completed,
+      ).toBe(false);
+      expect(
+        restoreAnchor(story, { ...old, contentVersion: 2 }).anchor.completed,
+      ).toBe(false);
+    },
+  );
   it("stores beat-local fractions and never reduces furthest while reversing", () => {
     expect(anchorFromLayout(story, layout, 320, saved)).toMatchObject({
       beatId: "mail-s01-b02",

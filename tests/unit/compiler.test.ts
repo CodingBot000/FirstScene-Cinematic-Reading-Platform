@@ -5,6 +5,7 @@ import {
   verifyStory,
   contentHash,
 } from "@firstscene/content-compiler";
+import type { Effect, Story } from "@firstscene/story-schema";
 const assets = JSON.parse(
   readFileSync("content/asset-plan.json", "utf8"),
 ).assets;
@@ -92,32 +93,74 @@ describe("P02 canonical safe compiler", () => {
     expect(() => compileStory(ninth, assets)).toThrow(/EFFECT_COUNT/);
   });
   it.each([
-    [
-      "post-office",
-      "f60bc06871513809ccb302d950cf98faf59ec7f3a671a5f2c1b0fc2756648d65",
-      ["mail-s02-b03", "mail-s03-b02", "mail-s05-b01", "mail-s06-b03"],
-    ],
-    [
-      "tide-station",
-      "cabf9b98c0def39935378bea4dd467b34c93bf73b17796e6d9a68475c0b04e62",
-      ["tide-s01-b02", "tide-s02-b04", "tide-s05-b04", "tide-s06-b05"],
-    ],
-  ])(
-    "retains the complete old content when removing only added effects for %s",
-    (id, oldHash, additions) => {
+    {
+      id: "post-office",
+      firstHash:
+        "f60bc06871513809ccb302d950cf98faf59ec7f3a671a5f2c1b0fc2756648d65",
+      expandedHash:
+        "70561a6a020083d4dcc4fe271619893d94a5d65c4c4da85916c4cb6aae67ccdd",
+      firstEffects: {
+        "mail-s01-b04": "reveal",
+        "mail-s03-b04": "reveal",
+        "mail-s04-b04": "typewriter",
+        "mail-s06-b04": "reveal",
+      },
+      addedEffects: {
+        "mail-s02-b03": "typewriter",
+        "mail-s03-b02": "reveal",
+        "mail-s05-b01": "reveal",
+        "mail-s06-b03": "typewriter",
+      },
+    },
+    {
+      id: "tide-station",
+      firstHash:
+        "cabf9b98c0def39935378bea4dd467b34c93bf73b17796e6d9a68475c0b04e62",
+      expandedHash:
+        "161073320d3c32c85c558ed961c1a4cbd72f086e96013493544c3754d5e6401b",
+      firstEffects: {
+        "tide-s01-b04": "reveal",
+        "tide-s03-b04": "reveal",
+        "tide-s04-b04": "typewriter",
+        "tide-s06-b04": "reveal",
+      },
+      addedEffects: {
+        "tide-s01-b02": "typewriter",
+        "tide-s02-b04": "typewriter",
+        "tide-s05-b04": "reveal",
+        "tide-s06-b05": "reveal",
+      },
+    },
+  ] satisfies {
+    id: string;
+    firstHash: string;
+    expandedHash: string;
+    firstEffects: Record<string, Effect>;
+    addedEffects: Record<string, Effect>;
+  }[])(
+    "retains text and reading anchors from both earlier releases of $id",
+    ({ id, firstHash, expandedHash, firstEffects, addedEffects }) => {
       const story = JSON.parse(
         readFileSync(`content/generated/stories/${id}.json`, "utf8"),
-      );
-      const beats = story.scenes.flatMap(
-        (scene: { beats: Array<{ id: string; effect: string }> }) =>
-          scene.beats,
-      );
-      expect(
-        beats.filter((beat: { effect: string }) => beat.effect !== "none"),
-      ).toHaveLength(8);
-      for (const beat of beats)
-        if (additions.includes(beat.id)) beat.effect = "none";
-      expect(contentHash(story)).toBe(oldHash);
+      ) as Story;
+      const beats = story.scenes.flatMap((scene) => scene.beats);
+      const currentEffects = beats
+        .filter((beat) => beat.effect !== "none")
+        .map((beat) => beat.effect);
+      expect(currentEffects).toHaveLength(8);
+      expect(new Set(currentEffects).size).toBe(7);
+
+      const oldReleases: [string, Record<string, Effect | undefined>][] = [
+        [firstHash, firstEffects],
+        [expandedHash, { ...firstEffects, ...addedEffects }],
+      ];
+      for (const [hash, effects] of oldReleases) {
+        for (const beat of beats) {
+          beat.effect = effects[beat.id] ?? "none";
+          delete beat.effectTarget;
+        }
+        expect(contentHash(story)).toBe(hash);
+      }
     },
   );
   it("compiles an exact emphasis target and rejects missing, ambiguous, and misplaced targets", () => {

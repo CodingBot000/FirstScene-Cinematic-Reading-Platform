@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import type { Story } from "@firstscene/story-schema";
 import {
   installLifecycleProbe,
   lifecycleSnapshot,
@@ -77,36 +79,41 @@ test("P03 QA-R09 typewriter supports immediate show and Escape without leaving h
   );
   await expect(paragraph.locator('[aria-hidden="true"]')).toHaveCount(0);
   await page.goto("/read/tide-station");
-  await jump(page, "tide-s04-b04");
-  await expect(
-    page.getByRole("button", { name: "즉시 표시", exact: true }),
-  ).toBeVisible();
+  const firstTransmission = page.locator("#tide-s01-b02");
+  const original = await firstTransmission.textContent();
+  await jump(page, "tide-s01-b02");
+  await expect(show).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.locator("#tide-s04-b04")).toHaveText(
-    "“소음이 아니라, 누군가 살던 자리야.”",
-  );
+  await expect(firstTransmission).toHaveText(original!);
 });
-test("newly selected passages animate in both stories and remain readable", async ({
-  page,
-}) => {
-  for (const [story, beat, kind] of [
-    ["post-office", "mail-s02-b03", "typewriter"],
-    ["post-office", "mail-s05-b01", "reveal"],
-    ["tide-station", "tide-s02-b04", "typewriter"],
-    ["tide-station", "tide-s05-b04", "reveal"],
-  ] as const) {
-    await page.goto(`/read/${story}`);
-    await jump(page, beat);
-    const paragraph = page.locator(`#${beat}`);
-    await expect(paragraph.locator(".fs-effect-clone")).toBeVisible();
-    if (kind === "typewriter")
-      await page
-        .getByRole("button", { name: "즉시 표시", exact: true })
-        .click();
-    await expect(paragraph.locator(".fs-effect-clone")).toHaveCount(0);
-    await expect(paragraph).not.toBeEmpty();
-  }
-});
+for (const id of ["post-office", "tide-station"]) {
+  const story = JSON.parse(
+    readFileSync(`content/generated/stories/${id}.json`, "utf8"),
+  ) as Story;
+  test(`all placed effects animate in ${story.id} and restore the original text`, async ({
+    page,
+  }) => {
+    await page.goto(`/read/${story.id}`);
+    const beats = story.scenes
+      .flatMap((scene) => scene.beats)
+      .filter((beat) => beat.effect !== "none");
+    expect(beats).toHaveLength(8);
+    expect(new Set(beats.map((beat) => beat.effect)).size).toBe(7);
+    for (const beat of beats) {
+      await jump(page, beat.id);
+      const paragraph = page.locator(`#${beat.id}`);
+      const overlay = paragraph.locator(".fs-effect-clone");
+      await expect(overlay).toHaveAttribute("data-text-effect", beat.effect);
+      if (beat.effect === "emphasis")
+        await expect(overlay.locator(".fs-effect-part")).toHaveText(
+          beat.effectTarget!,
+        );
+      if (beat.effect !== "word-wave") await page.keyboard.press("Escape");
+      await expect(overlay).toHaveCount(0);
+      await expect(paragraph).toHaveText(beat.text);
+    }
+  });
+}
 test("P03 QA-R10 missing Segmenter retains full original text without effects", async ({
   page,
 }) => {
