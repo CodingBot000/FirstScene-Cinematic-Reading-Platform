@@ -306,6 +306,10 @@ try {
       !(await pageA.evaluate(() => document.cookie)).includes("firstscene_dev"),
   );
   await pageA.goto("/read/post-office");
+  await pageA
+    .getByRole("dialog", { name: "마지막 읽은 위치에서 시작할까요?" })
+    .getByRole("button", { name: "확인", exact: true })
+    .click();
   await expect(pageA.locator(".fs-reader")).toHaveAttribute(
     "data-active-beat",
     targetBeat,
@@ -317,6 +321,10 @@ try {
   docker(["restart", "--time", "10", id]);
   await ready(origin);
   await pageA.reload();
+  await pageA
+    .getByRole("dialog", { name: "마지막 읽은 위치에서 시작할까요?" })
+    .getByRole("button", { name: "확인", exact: true })
+    .click();
   await expect(pageA.locator(".fs-reader")).toHaveAttribute(
     "data-active-beat",
     targetBeat,

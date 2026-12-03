@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { waitForReaderScrollToSettle } from "./reader-fixtures";
+import { confirmResume, resumePrompt } from "./reader-fixtures";
 import {
   LOCAL_CACHE_KEY,
   defaultPreferences,
@@ -234,6 +234,7 @@ test("P03 QA-R05 local font/mode/theme preferences and anchor survive actual rel
     .toBe(saved.beatId);
   await page.reload();
   await ready(page);
+  await confirmResume(page);
   await expect(page.locator(".fs-reader")).toHaveClass(/fs-reader-plain/);
   await expect(page.locator(".fs-reader")).toHaveAttribute(
     "data-theme",
@@ -251,6 +252,7 @@ test("P03 QA-R05 local font/mode/theme preferences and anchor survive actual rel
   await page.getByRole("radio", { name: "18px", exact: true }).check();
   await page.goto("/read/post-office");
   await ready(page);
+  await confirmResume(page);
   await expect(page.locator("#" + saved.beatId)).toHaveCSS("font-size", "18px");
   await expect(page.locator(".fs-reader")).toHaveAttribute(
     "data-active-beat",
@@ -263,6 +265,7 @@ test("P03 QA-R06 explicit hash beats saved anchor; unknown/malformed hash is neu
   await seed(page, "plain", saved);
   await page.goto("/read/post-office#main");
   await ready(page);
+  await confirmResume(page);
   await expect(page.locator(".fs-reader")).toHaveAttribute(
     "data-active-beat",
     saved.beatId,
@@ -381,7 +384,7 @@ test("sentence bookmark targets sit beside text in narrow and wide layouts", asy
     }
   }
 });
-test("P03 QA-R07 trusted user scroll wins over delayed font-ready restoration", async ({
+test("P03 QA-R07 declining resume keeps chapter one even when fonts finish loading later", async ({
   page,
 }) => {
   await seed(page, "plain", saved);
@@ -401,10 +404,21 @@ test("P03 QA-R07 trusted user scroll wins over delayed font-ready restoration", 
   });
   await page.goto("/read/post-office");
   await ready(page);
-  await page.mouse.wheel(0, 700);
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(400);
-  await waitForReaderScrollToSettle(page);
-  const before = await page.evaluate(() => scrollY);
+  const dialog = resumePrompt(page);
+  await expect(dialog).toBeVisible();
+  await expect(page.locator(".fs-reader")).toHaveAttribute(
+    "data-active-scene",
+    "mail-s01",
+  );
+  const actions = dialog.locator(".fs-dialog-actions");
+  const buttons = actions.getByRole("button");
+  await expect(buttons).toHaveCount(2);
+  const footer = (await actions.boundingBox())!;
+  const confirm = (await buttons.last().boundingBox())!;
+  expect(
+    footer.x + footer.width - confirm.x - confirm.width,
+  ).toBeLessThanOrEqual(1);
+  await actions.getByRole("button", { name: "취소", exact: true }).click();
   await page.evaluate(() =>
     (window as unknown as { releaseFontReady: () => void }).releaseFontReady(),
   );
@@ -415,8 +429,10 @@ test("P03 QA-R07 trusted user scroll wins over delayed font-ready restoration", 
         requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
       ),
   );
-  expect(Math.abs((await page.evaluate(() => scrollY)) - before)).toBeLessThan(
-    80,
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.locator(".fs-reader")).toHaveAttribute(
+    "data-active-scene",
+    "mail-s01",
   );
 });
 test("P03 plain entry requests zero actual GSAP-containing chunks", async ({

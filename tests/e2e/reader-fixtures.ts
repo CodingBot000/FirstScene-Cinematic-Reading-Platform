@@ -2,6 +2,16 @@ import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { SYNC_KEY } from "../../apps/web/features/reading-sync/outbox";
 
+export function resumePrompt(page: Page) {
+  return page.getByRole("dialog", { name: "마지막 읽은 위치에서 시작할까요?" });
+}
+
+export async function confirmResume(page: Page) {
+  await resumePrompt(page)
+    .getByRole("button", { name: "확인", exact: true })
+    .click();
+}
+
 export async function startReadingSession(page: Page) {
   const origin = new URL(test.info().project.use.baseURL!).origin;
   const response = await page.request.post("/api/v1/session", {

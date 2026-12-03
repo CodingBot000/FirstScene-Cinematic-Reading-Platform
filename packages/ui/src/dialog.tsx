@@ -10,6 +10,7 @@ export type DialogProps = {
   title: string;
   description?: string;
   children: ReactNode;
+  actions?: ReactNode;
   trigger?: ReactNode;
   contentClassName?: string;
   theme?: "light" | "dark";
@@ -22,6 +23,7 @@ export function Dialog({
   title,
   description,
   children,
+  actions,
   trigger,
   contentClassName = "",
   theme,
@@ -57,9 +59,13 @@ export function Dialog({
             {description ?? title}
           </D.Description>
           {children}
-          <D.Close asChild>
-            <Button variant="secondary">닫기</Button>
-          </D.Close>
+          <div className="fs-dialog-actions">
+            {actions ?? (
+              <D.Close asChild>
+                <Button variant="secondary">닫기</Button>
+              </D.Close>
+            )}
+          </div>
         </D.Content>
       </D.Portal>
     </D.Root>

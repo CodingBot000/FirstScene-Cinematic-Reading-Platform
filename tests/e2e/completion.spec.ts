@@ -5,6 +5,7 @@ import {
   dispatchReaderDeparture,
   startReadingSession,
 } from "./reader-fixtures";
+import { resumePrompt } from "./reader-fixtures";
 async function record(page: import("@playwright/test").Page) {
   const r = await page.request.get("/api/v1/me");
   expect(r.status()).toBe(200);
@@ -106,6 +107,7 @@ test("P05 completion is an explicit last CTA and a delayed acknowledgement prese
     ).violations,
   ).toEqual([]);
   await page.reload();
+  await expect(resumePrompt(page)).toHaveCount(0);
   await expect(
     page.getByText("완독 기록이 서버에 저장됐어요.", { exact: true }),
   ).toBeVisible();

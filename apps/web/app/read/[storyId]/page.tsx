@@ -60,6 +60,7 @@ export default async function Read({
   const next = catalog.nextOriginal(story.id);
   return (
     <ReaderController
+      key={story.id}
       story={story}
       assets={assets}
       openingCover={asset(story.coverAssetId)}

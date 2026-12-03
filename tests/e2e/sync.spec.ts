@@ -9,6 +9,7 @@ import {
   waitForReaderScrollToSettle,
   waitForSettingsSaved,
 } from "./reader-fixtures";
+import { resumePrompt } from "./reader-fixtures";
 import { verifyActiveTestDatabase } from "../../tools/database/isolated.mjs";
 async function me(page: Page) {
   const response = await page.request.get("/api/v1/me");
@@ -418,6 +419,15 @@ test("P05 real server progress restores after local caches are cleared; explicit
     localStorage.removeItem("firstscene:preference-binding:v1");
   });
   await page.reload();
+  await expect(resumePrompt(page)).toBeVisible();
+  await expect(page.locator(".fs-reader")).toHaveAttribute(
+    "data-active-scene",
+    "mail-s01",
+  );
+  await resumePrompt(page)
+    .getByRole("button", { name: "확인", exact: true })
+    .focus();
+  await page.keyboard.press("Space");
   await expect(page.locator(".fs-reader")).toHaveAttribute(
     "data-active-beat",
     "mail-s04-b03",

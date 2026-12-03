@@ -176,7 +176,6 @@ export function ReaderController({
             openingCover={openingCover}
             renderOpeningArtwork={renderOpeningArtwork}
             preferences={prefs}
-            initialAnchor={snapshot.initialAnchor}
             layoutAnchor={position.layoutAnchor}
             layoutRevision={position.layoutRevision}
             onLayoutRestored={position.onLayoutRestored}
@@ -196,6 +195,28 @@ export function ReaderController({
           onComplete={store.completeAnchor}
         />
       </main>
+      <Dialog
+        theme={prefs.theme}
+        returnFocusTo={main}
+        open={position.askingToResume && dialog === null}
+        onOpenChange={(open) => {
+          if (!open) position.chooseResume(false);
+        }}
+        title="마지막 읽은 위치에서 시작할까요?"
+        actions={
+          <>
+            <Button
+              variant="secondary"
+              onClick={() => position.chooseResume(false)}
+            >
+              취소
+            </Button>
+            <Button onClick={() => position.chooseResume(true)}>확인</Button>
+          </>
+        }
+      >
+        {null}
+      </Dialog>
       <ReaderSettingsDialog
         returnFocusTo={settingsButton}
         open={settingsOpen}
