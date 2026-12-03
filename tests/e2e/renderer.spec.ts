@@ -76,7 +76,8 @@ test("scrolling away from a running text effect preserves its timeline", async (
   await expect(overlay).toHaveAttribute("data-text-effect", "sentence-reveal");
   const originalOverlay = await overlay.elementHandle();
 
-  await jump(page, "tide-s01-b05");
+  // Return to a point before either of the first chapter’s effect passages.
+  await jump(page, "tide-s01-b01");
   await expect(overlay).toHaveCount(1);
   await expect(skip).toHaveCount(0);
 
@@ -128,6 +129,47 @@ test("unread effect text is concealed until arrival and revealed when effects ar
   await expect(later).toHaveCSS("opacity", "1");
   await expect(marked).toHaveCSS("opacity", "1");
   await expect(page.locator(".fs-effect-clone")).toHaveCount(0);
+});
+test("a fast scroll plays effect text that crosses the trigger and stays on screen", async ({
+  page,
+}) => {
+  await page.goto("/read/post-office");
+  const reader = page.locator(".fs-reader");
+  const passage = page.locator("#mail-s03-b04");
+  const overlay = passage.locator(".fs-effect-clone");
+  const earlierOffscreen = page.locator("#mail-s02-b01");
+  const moveTo = (viewportFraction: number) =>
+    passage.evaluate((element, fraction) => {
+      const { top } = element.getBoundingClientRect();
+      scrollTo({
+        top: scrollY + top - innerHeight * fraction,
+        behavior: "instant",
+      });
+    }, viewportFraction);
+
+  await expect(passage).toHaveAttribute("data-text-effect-pending", "");
+  await moveTo(0.76);
+  await expect(passage).toBeInViewport();
+  await expect(passage).toHaveCSS("opacity", "0");
+  const before = await passage.boundingBox();
+  expect(before!.y).toBeGreaterThan(page.viewportSize()!.height * 0.42);
+  expect(before!.height).toBeGreaterThan(0);
+
+  await moveTo(0.17);
+  await expect(passage).toBeInViewport();
+  await expect(reader).not.toHaveAttribute("data-active-beat", "mail-s03-b04");
+  await expect(overlay).toHaveAttribute("data-text-effect", "shake");
+  await expect(passage).toHaveCSS("opacity", "1");
+  expect((await passage.boundingBox())!.height).toBe(before!.height);
+  await expect(earlierOffscreen).toHaveAttribute(
+    "data-text-effect-pending",
+    "",
+  );
+  await expect(
+    page.getByRole("button", { name: "즉시 표시", exact: true }),
+  ).toHaveCount(1);
+  await expect(overlay).toHaveCount(0);
+  await expect(passage).toHaveText("편지는 과거로 배달되지 않았다.");
 });
 test("P03 QA-R09 typewriter supports immediate show and Escape without leaving hidden text", async ({
   page,

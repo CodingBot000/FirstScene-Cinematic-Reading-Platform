@@ -7,7 +7,6 @@ type Beat = Scene["beats"][number];
 type ReadingDocumentProps = {
   story: Story;
   enhanced?: boolean;
-  activeBeatId?: string;
   renderSceneLead?: (scene: Scene, index: number) => ReactNode;
   renderBeatAction?: ((beat: Beat) => ReactNode) | undefined;
   children?: ReactNode;
@@ -16,7 +15,6 @@ type ReadingDocumentProps = {
 export function ReadingDocument({
   story,
   enhanced = false,
-  activeBeatId,
   renderSceneLead,
   renderBeatAction,
   children,
@@ -44,9 +42,6 @@ export function ReadingDocument({
                 id={beat.id}
                 data-beat={beat.id}
                 data-effect={enhanced ? beat.effect : undefined}
-                data-text-effect-active={
-                  beat.id === activeBeatId ? "" : undefined
-                }
                 className="fs-type-reading"
                 tabIndex={enhanced ? -1 : undefined}
               >

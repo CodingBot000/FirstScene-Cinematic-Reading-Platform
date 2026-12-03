@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import type {
   Story,
@@ -8,9 +8,13 @@ import type {
 } from "@firstscene/story-schema";
 import { resolvePresentation } from "@firstscene/reader-core";
 import { useReadingLayout } from "./use-reading-layout.js";
-import type { ReadingPositionTracking } from "./use-reading-layout.js";
+import type {
+  ReadingFrame,
+  ReadingPositionTracking,
+} from "./use-reading-layout.js";
 export type { ReadingPositionTracking } from "./use-reading-layout.js";
 import { useReaderMotion } from "./use-reader-motion.js";
+import { useReaderTextEffects } from "./use-reader-text-effects.js";
 import { useInlineSceneMotion } from "./inline-scene-motion.js";
 import { ReaderBackground, useReaderBackground } from "./reader-background.js";
 import type { ReaderBackgroundEffect } from "./reader-background.js";
@@ -85,6 +89,7 @@ export function StoryReader({
   illustrationEffects,
   renderOpeningArtwork,
 }: StoryReaderProps) {
+  const root = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const playedIllustrations = useRef(new Set<string>());
   const osReduced = useSyncExternalStore(
@@ -98,7 +103,17 @@ export function StoryReader({
   const backdrop =
     preferences.mode === "cinematic" && !reduced ? backgroundEffect : undefined;
   const background = useReaderBackground(story, backdrop);
-  const { root, state, firstScene, bootDone } = useReadingLayout({
+  const onTextFrame = useReaderTextEffects(root, story, preferences, reduced);
+  const onBackgroundFrame = background.onReadingFrame;
+  const onReadingFrame = useCallback<ReadingFrame>(
+    (anchor, anchorY, layout, ready) => {
+      onBackgroundFrame?.(anchor, anchorY, layout);
+      if (ready) onTextFrame?.(anchorY, layout);
+    },
+    [onBackgroundFrame, onTextFrame],
+  );
+  const { state, firstScene } = useReadingLayout({
+    root,
     story,
     initialAnchor,
     layoutAnchor,
@@ -108,7 +123,8 @@ export function StoryReader({
     positionTracking,
     preferences,
     mobile,
-    onReadingFrame: background.onReadingFrame,
+    onReadingFrame:
+      onBackgroundFrame || onTextFrame ? onReadingFrame : undefined,
   });
   const presentation = resolvePresentation(story, state.beatId, {
     ...preferences,
@@ -130,17 +146,13 @@ export function StoryReader({
         : "backward"
       : null;
   useReaderMotion({
-    story,
     state,
     preferences,
     sceneId: presentation.sceneId,
-    effectEligible: presentation.effectEligible,
     reduced,
-    root,
     stage,
     mobile,
     slideDirection,
-    bootDone,
   });
   useInlineSceneMotion(
     root,
@@ -268,7 +280,6 @@ export function StoryReader({
       <ReadingDocument
         story={story}
         enhanced
-        activeBeatId={state.beatId}
         renderSceneLead={(scene, index) => {
           if (preferences.mode !== "cinematic") return null;
           const nearby = Math.abs(index - sceneIndex) <= 1;
