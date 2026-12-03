@@ -1,0 +1,47 @@
+{
+  "pullRequest": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/52",
+  "testedHead": "c0df31fd11f67e6c68493c348418cfa5df6eebe3",
+  "main": "2b2be66f2da296a058517fd82922c8d15abfd8b4",
+  "tree": "00720ac75a10276352bb9b30b713f0f0b9a3f3ea",
+  "domain": "https://firstscene-one.vercel.app",
+  "deployment": "https://vercel.com/miracle3days-projects/firstscene/2UVreMAh2yKBv2dh2uXCGygk6MD3",
+  "deploymentState": "READY",
+  "observedAt": "2026-12-02T17:26:48.173Z",
+  "repairedHeadLocalChecks": {
+    "visualBrowserCases": 16,
+    "lighthouseRuns": 9,
+    "performanceBrowserCases": 4,
+    "navigationAndExitCases": 9,
+    "containerSmoke": 13
+  },
+  "productionBrowserChecks": [
+    {
+      "engine": "chromium",
+      "widths": [
+        1440,
+        320
+      ],
+      "readerDestinations": true,
+      "settingsFocus": true,
+      "siteMenu": true,
+      "classicHome": true
+    },
+    {
+      "engine": "webkit",
+      "widths": [
+        390
+      ],
+      "readerDestinations": true,
+      "settingsFocus": true,
+      "isolatedPageErrors": 0,
+      "isolatedFailedFetches": 0
+    }
+  ],
+  "mainCI": {
+    "url": "https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/46933116993",
+    "observedStatus": "in_progress",
+    "laterStatus": "completed",
+    "conclusion": "failure",
+    "completedResultObservedAt": "2026-12-03T09:51:47.746Z"
+  }
+}
