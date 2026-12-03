@@ -8,6 +8,7 @@ type Motion = (
   parts: HTMLElement[],
   seconds: number,
   plan: ActiveTextEffectPlan,
+  replay: boolean,
 ) => void;
 
 function staggerWithin(count: number, seconds: number, duration: number) {
@@ -25,14 +26,15 @@ function addGlow(timeline: Timeline, overlay: HTMLElement, seconds: number) {
 }
 
 const motions: Record<ActiveTextEffectPlan["kind"], Motion> = {
-  reveal(timeline, overlay, parts, seconds, plan) {
+  reveal(timeline, overlay, parts, seconds, plan, replay) {
     addGlow(timeline, overlay, seconds);
-    timeline.fromTo(
-      overlay,
-      { y: plan.translatePx },
-      { y: 0, duration: Math.min(0.39, seconds), ease: "power2.out" },
-      0,
-    );
+    if (!replay)
+      timeline.fromTo(
+        overlay,
+        { y: plan.translatePx },
+        { y: 0, duration: Math.min(0.39, seconds), ease: "power2.out" },
+        0,
+      );
     const duration = Math.min(0.325, seconds);
     timeline.fromTo(
       parts,
@@ -74,7 +76,7 @@ const motions: Record<ActiveTextEffectPlan["kind"], Motion> = {
       0,
     );
   },
-  emphasis(timeline, _overlay, parts, seconds) {
+  emphasis(timeline, _overlay, parts, seconds, _plan, replay) {
     const color = getComputedStyle(parts[0]!)
       .getPropertyValue("--fs-action")
       .trim();
@@ -83,7 +85,7 @@ const motions: Record<ActiveTextEffectPlan["kind"], Motion> = {
       { backgroundSize: "0% 2px", top: "0em" },
       {
         backgroundSize: "100% 2px",
-        top: "-0.09em",
+        top: replay ? "0em" : "-0.09em",
         color,
         duration: seconds * 0.55,
         ease: "power2.out",
@@ -110,11 +112,11 @@ const motions: Record<ActiveTextEffectPlan["kind"], Motion> = {
       stagger: staggerWithin(parts.length, seconds, duration),
     });
   },
-  "sentence-reveal"(timeline, _overlay, parts, seconds) {
+  "sentence-reveal"(timeline, _overlay, parts, seconds, _plan, replay) {
     const duration = seconds * 0.4;
     timeline.fromTo(
       parts,
-      { opacity: 0, top: "0.22em" },
+      { opacity: 0, top: replay ? "0em" : "0.22em" },
       {
         opacity: 1,
         top: "0em",
@@ -132,10 +134,20 @@ export function animateTextEffect(
   parts: HTMLElement[],
   plan: ActiveTextEffectPlan,
   onFinish: () => void,
+  replay = false,
 ) {
   const timeline = gsap.timeline({ paused: true, onComplete: onFinish });
   try {
-    motions[plan.kind](timeline, overlay, parts, plan.durationMs / 1000, plan);
+    const seconds = plan.durationMs / 1000;
+    motions[plan.kind](timeline, overlay, parts, seconds, plan, replay);
+    if (replay) {
+      const fade = Math.min(0.18, seconds * 0.35);
+      timeline.to(
+        overlay,
+        { opacity: 0, duration: fade, ease: "power1.in" },
+        seconds - fade,
+      );
+    }
     timeline.play();
   } catch (error) {
     timeline.kill();

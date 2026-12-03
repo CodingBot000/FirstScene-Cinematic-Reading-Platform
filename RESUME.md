@@ -108,3 +108,5 @@
 `codex/reader-text-effect-scroll`의 `924d87c`에서 두 오리지널의 스크롤 배경 표시 불투명도를 1.3배로 조정했다. 동일 진행 위치의 데스크톱·모바일 비교와 브라우저 회귀 6건을 확인했다.
 
 `codex/reader-text-effect-trigger`의 `e8f939b`에서 글자 효과만 화면 상단 60%로 조정했다. 생산 빌드와 Chromium·WebKit 54건을 확인했다. 로컬 커밋 상태다.
+
+`codex/reader-replay-visible-text`의 `33856ff`에 이미 읽은 문단의 역스크롤 재생과 원문 가시성을 반영했다. 최신 main `04e0e4f` 기준이다. 브라우저 회귀 70건과 마지막 변경 후 대상 4건을 확인했다. 로컬 커밋 상태다.

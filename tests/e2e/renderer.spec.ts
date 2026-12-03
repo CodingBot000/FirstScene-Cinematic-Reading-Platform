@@ -42,28 +42,62 @@ test("P03 QA-R02/R03 jump/reverse resolves scene and local mood with at most2sta
   await expect(page.locator(".fs-reader")).toHaveAttribute("data-mood", "calm");
   await expect(page.locator("[data-beat]")).toHaveCount(36);
 });
-test("P03 QA-R03/U05 decorative text clone is hidden from accessibility and never replays on reverse", async ({
+test("P03 QA-R03/U05 reverse playback decorates visible prose once per return", async ({
   page,
 }) => {
   await page.goto("/read/post-office");
-  await jump(page, "mail-s01-b04");
   const paragraph = page.locator("#mail-s01-b04");
-  await expect(paragraph.locator('[aria-hidden="true"]')).toBeVisible();
-  await expect
-    .poll(() =>
-      paragraph
-        .locator(".fs-effect-clone")
-        .evaluate((el) => getComputedStyle(el).textShadow),
-    )
-    .toMatch(/^rgb\(/);
-  const snapshot = await paragraph.ariaSnapshot();
-  expect(
-    snapshot.split("보낸 사람 칸에는 아무 이름도 없었다.").length - 1,
-  ).toBe(1);
-  await expect(paragraph.locator('[aria-hidden="true"]')).toHaveCount(0);
-  await jump(page, "mail-s01-b02");
+  const overlay = paragraph.locator(".fs-effect-clone");
+  const original = paragraph.locator(".fs-effect-original");
+  const prose = "보낸 사람 칸에는 아무 이름도 없었다.";
+  const moveTo = (viewportFraction: number) =>
+    paragraph.evaluate(async (element, fraction) => {
+      const { top } = element.getBoundingClientRect();
+      scrollTo({
+        top: scrollY + top - innerHeight * fraction,
+        behavior: "instant",
+      });
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      );
+    }, viewportFraction);
+
   await jump(page, "mail-s01-b04");
-  await expect(paragraph.locator('[aria-hidden="true"]')).toHaveCount(0);
+  await expect(overlay).toBeVisible();
+  await expect(original).toHaveCSS("opacity", "0");
+  await expect(overlay).not.toHaveAttribute("data-text-effect-replay", "");
+  const firstSnapshot = await paragraph.ariaSnapshot();
+  expect(firstSnapshot.split(prose).length - 1).toBe(1);
+  await expect(overlay).toHaveCount(0);
+
+  await moveTo(-0.15);
+  await expect(paragraph).not.toBeInViewport();
+  await expect(paragraph).toHaveCSS("opacity", "1");
+  await moveTo(0.24);
+  await expect(overlay).toHaveAttribute("data-text-effect-replay", "");
+  await expect(original).toHaveCSS("opacity", "1");
+  await expect(original).toHaveText(prose);
+  await expect(paragraph).not.toHaveAttribute("data-text-effect-pending", "");
+  const replaySnapshot = await paragraph.ariaSnapshot();
+  expect(replaySnapshot.split(prose).length - 1).toBe(1);
+
+  // Finishing after re-entry must not start a second replay at the line.
+  await expect(overlay).toHaveCount(0);
+  await moveTo(0.72);
+  await expect(overlay).toHaveCount(0);
+  await expect(paragraph).toHaveText(prose);
+
+  await moveTo(0.35);
+  await expect(overlay).toHaveCount(0);
+  await moveTo(0.65);
+  await expect(overlay).toHaveAttribute("data-text-effect-replay", "");
+  await expect(original).toHaveCSS("opacity", "1");
+  await expect(
+    page.getByRole("button", { name: "효과 건너뛰기", exact: true }),
+  ).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(overlay).toHaveCount(0);
+  await expect(paragraph).toHaveText(prose);
 });
 test("scrolling away from a running text effect preserves its timeline", async ({
   page,
