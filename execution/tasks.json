@@ -1919,6 +1919,48 @@
       "updatedAt": "2026-12-03T08:40:37.833Z",
       "branch": "codex/reader-text-effect-arrival",
       "actorType": "agent"
+    },
+    {
+      "id": "P12-T10",
+      "phase": "P12",
+      "title": "텍스트 효과 도달선을 화면 높이 60%로 변경",
+      "dependencies": [
+        "P12-T09"
+      ],
+      "outputs": [
+        "packages/reader-react/src/use-reader-text-effects.ts",
+        "tests/e2e/renderer.spec.ts"
+      ],
+      "commandIds": [
+        "CMD-BUILD",
+        "CMD-LINT",
+        "CMD-E2E",
+        "CMD-WEBKIT"
+      ],
+      "acceptance": [
+        "문단 상단이 화면 상단 기준 60% 지점에 도달하면 효과를 재생한다.",
+        "62%에 있는 문단 텍스트는 숨기고 58%에 온 문단은 재생한다.",
+        "읽기 위치와 배경·장면의 기준선은 각자의 기존 값으로 처리한다."
+      ],
+      "requirementIds": [
+        "R04",
+        "R05"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "docs/02_DESIGN_SYSTEM.md",
+        "tests/e2e/renderer.spec.ts",
+        "WORK_LOG.md"
+      ],
+      "commit": "e8f939b94d7fc0f766f7d22df5cccc09011e03b5",
+      "startedAt": "2026-12-03T10:35:30.478Z",
+      "updatedAt": "2026-12-03T10:37:43.514Z",
+      "branch": "codex/reader-text-effect-trigger",
+      "actorType": "agent"
     }
   ]
 }
