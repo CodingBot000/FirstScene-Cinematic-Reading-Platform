@@ -35,6 +35,7 @@ export type ReadingFrame = (
   anchorY: number,
   layout: readonly BeatRect[],
   ready: boolean,
+  allowReplay: boolean,
 ) => void;
 
 type ReadingLayoutOptions = {
@@ -135,6 +136,7 @@ export function useReadingLayout({
         scrollY + innerHeight * 0.42,
         layout.current,
         bootDone.current,
+        false,
       );
   }, [onReadingFrame]);
   useEffect(() => {
@@ -176,7 +178,7 @@ export function useReadingLayout({
       if (!bootDone.current) return;
       const { onAnchorChange, positionTracking, onReadingFrame } =
         callbacks.current;
-      onReadingFrame?.(anchor, anchorY, layout.current, true);
+      onReadingFrame?.(anchor, anchorY, layout.current, true, animateScene);
       if (beatChanged) {
         lastNotifiedBeat = anchor.beatId;
         positionTracking?.onCheckpoint(anchor, "beat");

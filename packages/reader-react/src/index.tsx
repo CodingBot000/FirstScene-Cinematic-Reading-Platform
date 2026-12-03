@@ -106,9 +106,9 @@ export function StoryReader({
   const onTextFrame = useReaderTextEffects(root, story, preferences, reduced);
   const onBackgroundFrame = background.onReadingFrame;
   const onReadingFrame = useCallback<ReadingFrame>(
-    (anchor, anchorY, layout, ready) => {
+    (anchor, anchorY, layout, ready, allowReplay) => {
       onBackgroundFrame?.(anchor, anchorY, layout);
-      if (ready) onTextFrame?.(layout);
+      if (ready) onTextFrame?.(layout, allowReplay);
     },
     [onBackgroundFrame, onTextFrame],
   );

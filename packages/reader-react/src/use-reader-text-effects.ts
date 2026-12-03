@@ -36,6 +36,8 @@ export function useReaderTextEffects(
   const cues = useRef(new Map<string, Cue>());
   const running = useRef(new Map<string, () => void>());
   const skipOwner = useRef<HTMLElement | null>(null);
+  const previousScrollTop = useRef<number | null>(null);
+  const replayedOnReturn = useRef(new Set<string>());
 
   useEffect(() => {
     if (!enabled || player) return;
@@ -62,6 +64,7 @@ export function useReaderTextEffects(
     if (!prepared || !element) return;
     const pending = cues.current;
     const active = running.current;
+    const returning = replayedOnReturn.current;
     const seen = playedByContent.get(story.contentHash);
 
     for (const { beat } of storyBeats(story)) {
@@ -88,40 +91,71 @@ export function useReaderTextEffects(
       for (const { paragraph } of pending.values())
         paragraph.removeAttribute("data-text-effect-pending");
       pending.clear();
+      previousScrollTop.current = null;
+      returning.clear();
       skipOwner.current?.removeAttribute("data-text-effect-active");
       skipOwner.current = null;
     };
   }, [root, story, prepared, preferences.fontSize, preferences.theme]);
 
   const onTextFrame = useCallback(
-    (layout: readonly BeatRect[]) => {
+    (layout: readonly BeatRect[], allowReplay: boolean) => {
       const seen = playedByContent.get(story.contentHash);
       if (!seen) return;
       const viewportTop = scrollY;
-      const triggerY = viewportTop + innerHeight * textEffectTriggerRatio;
+      const previous = previousScrollTop.current;
+      previousScrollTop.current = viewportTop;
+      const returning = replayedOnReturn.current;
+      if (!allowReplay || (previous !== null && viewportTop > previous))
+        returning.clear();
+
+      const height = innerHeight;
+      const triggerOffset = height * textEffectTriggerRatio;
+      const triggerY = viewportTop + triggerOffset;
+      const viewportBottom = viewportTop + height;
+      const previousTriggerY = (previous ?? viewportTop) + triggerOffset;
+      const scrollingUp =
+        allowReplay && previous !== null && viewportTop < previous;
       let nextSkip: HTMLElement | null = null;
 
-      // A fast frame may land past the paragraph's active beat while its text
-      // is still on screen. Use its visible position, not the active beat ID.
       for (const { id, top, bottom } of layout) {
-        if (top > triggerY || bottom <= viewportTop) continue;
+        if (top >= viewportBottom || bottom <= viewportTop) continue;
         const cue = cues.current.get(id);
         if (!cue) continue;
         const { paragraph, plan } = cue;
-        if (!seen.has(id)) {
-          if (typeof player !== "function") continue;
-          const stop = player(paragraph, plan, () => {
-            running.current.delete(id);
-            if (skipOwner.current === paragraph) {
-              paragraph.removeAttribute("data-text-effect-active");
-              skipOwner.current = null;
-            }
-          });
+        const alreadyShown = seen.has(id);
+        const firstArrival = !alreadyShown && top <= triggerY;
+        // A quick return can enter the viewport without landing on the line.
+        // If the passage never left the screen, crossing back over the line is the cue.
+        const returningToPassage =
+          scrollingUp &&
+          alreadyShown &&
+          !returning.has(id) &&
+          (bottom <= previous || (previousTriggerY >= top && triggerY < top));
+        if (returningToPassage) returning.add(id);
+        if (
+          (firstArrival || returningToPassage) &&
+          typeof player === "function" &&
+          !running.current.has(id)
+        ) {
+          const stop = player(
+            paragraph,
+            plan,
+            () => {
+              running.current.delete(id);
+              if (skipOwner.current === paragraph) {
+                paragraph.removeAttribute("data-text-effect-active");
+                skipOwner.current = null;
+              }
+            },
+            { replay: returningToPassage },
+          );
           if (stop) running.current.set(id, stop);
           seen.add(id);
         }
-        paragraph.removeAttribute("data-text-effect-pending");
-        if (running.current.has(id)) nextSkip = paragraph;
+        if (seen.has(id)) paragraph.removeAttribute("data-text-effect-pending");
+        if (running.current.has(id) && (top <= triggerY || returning.has(id)))
+          nextSkip = paragraph;
       }
 
       if (nextSkip !== skipOwner.current) {

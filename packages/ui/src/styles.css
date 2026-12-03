@@ -151,6 +151,20 @@
   user-select: none;
 }
 
+/* A return pass decorates the already readable prose. */
+.fs-effect-clone[data-text-effect-replay] {
+  color: var(--fs-action);
+}
+
+.fs-effect-clone[data-text-effect-replay]:is([data-text-effect="shake"], [data-text-effect="word-wave"]) {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px var(--fs-action);
+}
+
+.fs-effect-clone[data-text-effect-replay][data-text-effect="emphasis"] {
+  color: transparent;
+}
+
 .fs-effect-part {
   position: relative;
 }

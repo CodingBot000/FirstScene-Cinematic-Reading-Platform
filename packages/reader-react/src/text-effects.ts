@@ -8,6 +8,7 @@ function mountTextEffect(
   plan: EffectPlan,
   animate: AnimateTextEffect,
   onFinish?: () => void,
+  replay = false,
 ) {
   if (
     plan.kind === "none" ||
@@ -19,9 +20,11 @@ function mountTextEffect(
 
   const doc = paragraph.ownerDocument;
   const original = doc.createElement("span");
+  original.className = "fs-effect-original";
   const overlay = doc.createElement("span");
   overlay.className = "fs-effect-clone";
   overlay.dataset.textEffect = plan.kind;
+  if (replay) overlay.dataset.textEffectReplay = "";
   overlay.setAttribute("aria-hidden", "true");
   const parts: HTMLElement[] = [];
   for (const segment of plan.segments) {
@@ -39,7 +42,7 @@ function mountTextEffect(
   const button = doc.createElement("button");
   button.type = "button";
   button.className = "fs-show-immediately";
-  button.textContent = "즉시 표시";
+  button.textContent = replay ? "효과 건너뛰기" : "즉시 표시";
   const onKey = (event: KeyboardEvent) => {
     if (event.key === "Escape") finish();
   };
@@ -64,7 +67,7 @@ function mountTextEffect(
     }
   }
 
-  original.style.opacity = "0";
+  if (!replay) original.style.opacity = "0";
   original.append(...paragraph.childNodes);
   paragraph.append(original, overlay);
   paragraph.classList.add("fs-text-effect-host");
@@ -74,7 +77,7 @@ function mountTextEffect(
   button.addEventListener("click", finish, { once: true });
 
   try {
-    stop = animate(overlay, parts, plan, finish);
+    stop = animate(overlay, parts, plan, finish, replay);
     return finished ? undefined : finish;
   } catch {
     finish();
@@ -83,8 +86,19 @@ function mountTextEffect(
 
 export async function loadTextEffectPlayer() {
   const { animateTextEffect } = await import("./text-effect-motion.js");
-  return (paragraph: HTMLElement, plan: EffectPlan, onFinish?: () => void) =>
-    mountTextEffect(paragraph, plan, animateTextEffect, onFinish);
+  return (
+    paragraph: HTMLElement,
+    plan: EffectPlan,
+    onFinish?: () => void,
+    options?: { replay: boolean },
+  ) =>
+    mountTextEffect(
+      paragraph,
+      plan,
+      animateTextEffect,
+      onFinish,
+      options?.replay,
+    );
 }
 
 /** Play a planned effect over a paragraph with plain text children. Returns an immediate stop function. */
