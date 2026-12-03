@@ -120,17 +120,19 @@ export function ReadingToolbar({
           목차
         </Button>
       ) : null}
-      {destinationLinks}
-      <Button
-        variant="ghost"
-        className="fs-navigation-icon"
-        aria-label="설정"
-        title="설정"
-        ref={settingsButtonRef}
-        onClick={onSettings}
-      >
-        <NavigationIcon name="settings" />
-      </Button>
+      <div className="fs-reader-actions">
+        {destinationLinks}
+        <Button
+          variant="ghost"
+          className="fs-navigation-icon"
+          aria-label="설정"
+          title="설정"
+          ref={settingsButtonRef}
+          onClick={onSettings}
+        >
+          <NavigationIcon name="settings" />
+        </Button>
+      </div>
     </header>
   );
 }
