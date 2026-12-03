@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
+import type { RefObject } from "react";
 import type {
   Story,
   ReadingAnchor,
@@ -29,7 +30,15 @@ export type ReadingPositionTracking = {
   ) => void;
 };
 
+export type ReadingFrame = (
+  anchor: ReadingAnchor,
+  anchorY: number,
+  layout: readonly BeatRect[],
+  ready: boolean,
+) => void;
+
 type ReadingLayoutOptions = {
+  root: RefObject<HTMLDivElement | null>;
   story: Story;
   initialAnchor: ReadingAnchor | null | undefined;
   layoutAnchor: ReadingAnchor | null | undefined;
@@ -39,16 +48,11 @@ type ReadingLayoutOptions = {
   positionTracking: ReadingPositionTracking | undefined;
   preferences: ReaderPrefs;
   mobile: boolean;
-  onReadingFrame:
-    | ((
-        anchor: ReadingAnchor,
-        anchorY: number,
-        layout: readonly BeatRect[],
-      ) => void)
-    | undefined;
+  onReadingFrame: ReadingFrame | undefined;
 };
 
 export function useReadingLayout({
+  root,
   story,
   initialAnchor,
   layoutAnchor,
@@ -60,8 +64,7 @@ export function useReadingLayout({
   mobile,
   onReadingFrame,
 }: ReadingLayoutOptions) {
-  const root = useRef<HTMLDivElement>(null),
-    layout = useRef<BeatRect[]>([]),
+  const layout = useRef<BeatRect[]>([]),
     latest = useRef<ReadingAnchor | null>(null),
     callbacks = useRef({ onAnchorChange, positionTracking, onReadingFrame }),
     bootDone = useRef(false),
@@ -92,7 +95,7 @@ export function useReadingLayout({
         ordinal,
       };
     });
-  }, []);
+  }, [root]);
   const trackPosition = useCallback((anchor: ReadingAnchor) => {
     latest.current = anchor;
     if (bootDone.current)
@@ -131,6 +134,7 @@ export function useReadingLayout({
         latest.current,
         scrollY + innerHeight * 0.42,
         layout.current,
+        bootDone.current,
       );
   }, [onReadingFrame]);
   useEffect(() => {
@@ -172,7 +176,7 @@ export function useReadingLayout({
       if (!bootDone.current) return;
       const { onAnchorChange, positionTracking, onReadingFrame } =
         callbacks.current;
-      onReadingFrame?.(anchor, anchorY, layout.current);
+      onReadingFrame?.(anchor, anchorY, layout.current, true);
       if (beatChanged) {
         lastNotifiedBeat = anchor.beatId;
         positionTracking?.onCheckpoint(anchor, "beat");
@@ -340,7 +344,7 @@ export function useReadingLayout({
     };
     // A late persistence response must not move an already-active reader.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [story, measure, restore, firstBeat.id, trackPosition]);
+  }, [story, measure, restore, firstBeat.id, trackPosition, root]);
   useLayoutEffect(() => {
     const anchor = layoutAnchor ?? latest.current;
     if (layoutAnchor && !bootDone.current) {
@@ -372,5 +376,5 @@ export function useReadingLayout({
     // The captured value is applied only with a layout change; clearing it on dialog close must not cancel the pending restoration.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preferences.fontSize, preferences.mode, mobile, restore, layoutRevision]);
-  return { root, state, firstScene, bootDone };
+  return { state, firstScene };
 }

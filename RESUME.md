@@ -99,3 +99,10 @@
 효과 대조 수정 소스는 `cafe132`다. 검증 기록의 두 화면, 순·역방향 및 목차 시나리오를 기준으로 통합 브랜치의 PR과 운영 배포를 확인한다. [검증 기록](evidence/qa/reader-effect-parity.json)
 
 `codex/reader-navigation-icons`의 `75dc042`에 홈·탐색·내 서재·설정 아이콘과 읽기 이탈 저장을 적용했다. 공개 main `ed46613` 기준이다. 브라우저 71건을 통과했다. 사용자 요청에 따라 하나의 PR로 합쳐 기존 Vercel main 연동 배포를 확인한다.
+
+`codex/reader-text-effect-arrival`의 `c2d021f`는 공개 main `2b2be66` 기준 도달 전 숨김과 빠른 스크롤 때 화면에 남은 효과 재생을 포함한다. Chromium·WebKit 64건을 확인했다. 로컬 검증 커밋 상태다.
+
+
+`codex/reader-text-effect-scroll`의 `d4c71a7`은 공개 main `ed46613` 기준 텍스트 재생 지속·도달 전 숨김 변경이다. 단위 193건과 Chromium·WebKit 관련 검사 46건을 통과했다. 현재 로컬 커밋 상태다.
+
+`codex/reader-text-effect-scroll`의 `924d87c`에서 두 오리지널의 스크롤 배경 표시 불투명도를 1.3배로 조정했다. 동일 진행 위치의 데스크톱·모바일 비교와 브라우저 회귀 6건을 확인했다.

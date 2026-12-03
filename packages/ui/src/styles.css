@@ -130,6 +130,15 @@
 
 }
 
+/* Pending text keeps its space and remains accessible to assistive technology. */
+.fs-reader-cinematic[data-motion="full"] [data-text-effect-pending] {
+  opacity: 0;
+}
+
+.fs-reader .fs-type-reading:not([data-text-effect-active]) + .fs-show-immediately {
+  display: none;
+}
+
 .fs-text-effect-host {
   position: relative;
 }
@@ -263,7 +272,7 @@
   inset-block-start: 0;
   height: 100svh;
   overflow: hidden;
-  opacity: var(--fs-background-opacity, 0);
+  opacity: calc(var(--fs-background-opacity, 0) * 1.3);
 }
 .fs-reader:has(.fs-effect-clone, [data-illustration-running])
   .fs-reader-background-shape {
