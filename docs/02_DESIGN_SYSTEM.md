@@ -47,6 +47,8 @@ Button은 native button, LinkButton은 `asChild` 또는 표준 anchor를 사용�
 
 앱이 라우팅과 표지 전환을 합성하고 패키지는 표준 링크와 UI 계약을 제공한다. 기존 root, 컴포넌트별 subpath 및 CSS 진입점도 계속 지원한다. UI Lab과 외부 React/Vite tarball 소비로 공개 진입점을 검증한다.
 
+오리지널을 다시 열어 저장된 위치가 있으면 먼저 이어 읽기를 묻는다. 확인은 저장된 문단과 문단 내 위치로 이동하고, 취소는 첫 장면 맨 위에서 시작한다. 문장 직접 링크는 링크의 문장을 연다. 모달의 작업 버튼은 내용 아래 오른쪽 끝에 모은다.
+
 ## 5. 컴포넌트 공통 상태
 default/hover/focus-visible/active/disabled/loading/error를 Storybook에 작성한다. 로딩 상태도 width를 유지하고 버튼이 중복 실행되지 않게 한다. “비활성”으로 오류를 숨기지 않는다. 포커스 outline 2px + offset 3px, 주요 터치 타겟 최소 44×44 CSS px. 접근성 요구의 세부 기준과 프로젝트의 더 엄격한 설계 목표를 구분한다. 화면 너비 640px 이하에서 공유 읽기 옵션(ToggleGroup)은 최소 높이 38px와 최소 너비 44px를 적용한다.
 

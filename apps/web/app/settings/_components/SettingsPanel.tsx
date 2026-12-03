@@ -85,29 +85,33 @@ export function SettingsPanel() {
             status.current?.focus({ preventScroll: true });
           }
         }}
+        actions={
+          <>
+            <Button
+              disabled={records.status === "deleting"}
+              onClick={async () => {
+                if (
+                  !records.canResumeDeletion ||
+                  (await records.resumeAfterFailedDeletion())
+                )
+                  setDeleting(false);
+              }}
+            >
+              {records.canResumeDeletion ? "기존 기록 계속 사용" : "취소"}
+            </Button>
+            <Button
+              disabled={records.status === "deleting"}
+              onClick={async () => {
+                if (await records.erase()) {
+                  setDeleting(false);
+                }
+              }}
+            >
+              모든 기록 삭제
+            </Button>
+          </>
+        }
       >
-        <Button
-          disabled={records.status === "deleting"}
-          onClick={async () => {
-            if (
-              !records.canResumeDeletion ||
-              (await records.resumeAfterFailedDeletion())
-            )
-              setDeleting(false);
-          }}
-        >
-          {records.canResumeDeletion ? "기존 기록 계속 사용" : "취소"}
-        </Button>
-        <Button
-          disabled={records.status === "deleting"}
-          onClick={async () => {
-            if (await records.erase()) {
-              setDeleting(false);
-            }
-          }}
-        >
-          모든 기록 삭제
-        </Button>
         {records.deletionNotice && records.status !== "deleted" ? (
           <p role="status">{records.deletionNotice}</p>
         ) : null}

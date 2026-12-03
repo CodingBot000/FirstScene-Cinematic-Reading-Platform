@@ -38,29 +38,38 @@ export function useReadingPosition({
   const [layoutAnchor, setLayoutAnchor] = useState<ReadingAnchor | null>(null);
   const [layoutRevision, setLayoutRevision] = useState(0);
   const [interacted, setInteracted] = useState(false);
-  const [remoteRestored, setRemoteRestored] = useState(false);
+  const [entryChoice, setEntryChoice] = useState<"resume" | "restart" | null>(
+    null,
+  );
+  const [resuming, setResuming] = useState(false);
+  const [resumedAnchor, setResumedAnchor] = useState<ReadingAnchor | null>(
+    null,
+  );
   const settingsTarget = useRef<ReadingAnchor | null>(null);
   const latest = useRef<ReadingAnchor | null>(null);
   const firstVisible = useRef<ReadingAnchor | null>(null);
   const lastDeparture = useRef<ReadingAnchor | null>(null);
   const readerPath = "/read/" + storyId;
 
-  const initialServerLayout =
-    ready &&
-    !initialAnchor &&
-    !remoteRestored &&
-    !interacted &&
-    readBeatFragment(location.hash) === undefined
-      ? remoteInitial
-      : null;
+  const directEntry = ready && readBeatFragment(location.hash) !== undefined;
+  const resumeCandidate =
+    ready && !directEntry && entryChoice === null
+      ? (initialAnchor ?? (interacted ? undefined : remoteInitial))
+      : undefined;
+  const savedPosition =
+    resumedAnchor ??
+    (directEntry ? (initialAnchor ?? remoteInitial) : undefined);
   const canRecord =
-    ready && (hydrated || interacted) && !writesPaused && !initialServerLayout;
+    ready &&
+    (hydrated || interacted) &&
+    !writesPaused &&
+    !resumeCandidate &&
+    !resuming;
 
   const record = useCallback(
     (anchor: ReadingAnchor, leaving = false) => {
       // The router can change the URL and scroll before the old reader unmounts.
       if (!canRecord || (!leaving && location.pathname !== readerPath)) return;
-      const savedPosition = initialAnchor ?? remoteInitial;
       const first = firstVisible.current;
       const firstBeatIsStartingPosition = savedPosition
         ? savedPosition.beatId === first?.beatId
@@ -74,6 +83,7 @@ export function useReadingPosition({
       const retainedLocalPosition =
         leaving &&
         !lastDeparture.current &&
+        (entryChoice === "resume" || directEntry) &&
         initialAnchor &&
         !sameReadingPosition(initialAnchor, remoteInitial);
       if (
@@ -93,6 +103,9 @@ export function useReadingPosition({
     [
       canRecord,
       readerPath,
+      savedPosition,
+      directEntry,
+      entryChoice,
       initialAnchor,
       remoteInitial,
       saveLocalAnchor,
@@ -139,7 +152,16 @@ export function useReadingPosition({
   useLayoutEffect(() => {
     const previous = history.scrollRestoration;
     history.scrollRestoration = "manual";
-    const manual = () => setInteracted(true);
+    return () => {
+      history.scrollRestoration = previous;
+    };
+  }, []);
+  useLayoutEffect(() => {
+    if (resumeCandidate) return;
+    const manual = () => {
+      setInteracted(true);
+      setResuming(false);
+    };
     const key = (event: KeyboardEvent) => {
       if (
         [
@@ -158,24 +180,42 @@ export function useReadingPosition({
     window.addEventListener("touchmove", manual, { passive: true });
     window.addEventListener("keydown", key);
     return () => {
-      history.scrollRestoration = previous;
       window.removeEventListener("wheel", manual);
       window.removeEventListener("touchmove", manual);
       window.removeEventListener("keydown", key);
     };
-  }, []);
+  }, [resumeCandidate]);
 
   const onLayoutRestored = useCallback(() => {
-    if (initialServerLayout) firstVisible.current = null;
-    setRemoteRestored(true);
+    if (resuming) {
+      // Let the first measured frame after restoration establish the entry
+      // position. Pixel rounding during the scroll is not reading progress.
+      firstVisible.current = null;
+      latest.current = null;
+    }
+    setResuming(false);
     if (!settingsOpen) setLayoutAnchor(null);
-  }, [initialServerLayout, settingsOpen]);
+  }, [resuming, settingsOpen]);
 
   return {
     sceneIndex,
-    layoutAnchor: layoutAnchor ?? initialServerLayout ?? null,
-    layoutRevision:
-      layoutRevision + (hydrated && !initialAnchor && remoteInitial ? 1 : 0),
+    layoutAnchor,
+    layoutRevision,
+    askingToResume: Boolean(resumeCandidate),
+    chooseResume(resume: boolean) {
+      if (!resumeCandidate) return;
+      setEntryChoice(resume ? "resume" : "restart");
+      latest.current = null;
+      firstVisible.current = null;
+      if (resume) {
+        setResuming(true);
+        setResumedAnchor(resumeCandidate);
+        setLayoutAnchor(resumeCandidate);
+        setLayoutRevision((value) => value + 1);
+      } else {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    },
     tracking,
     leave,
     onLayoutRestored,

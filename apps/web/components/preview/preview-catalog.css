@@ -95,11 +95,6 @@
 .preview-card-status{font-size:10px;line-height:1.4;white-space:nowrap;color:var(--fs-muted);padding-top:4px}
 .preview-card-summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:11px;color:var(--fs-muted);line-height:1.65;margin-top:8px;min-height:35px}
 .preview-dialog-summary{font-size:16px;font-weight:500;line-height:1.85;margin-top:18px}
-.preview-dialog > .fs-button:last-child {
-  display: flex;
-  width: fit-content;
-  margin-inline-start: auto;
-}
 @media (hover:hover) and (pointer:fine){
   .preview-card:hover .preview-cover{transform:translateY(-8px) scale(1.025);box-shadow:0 20px 28px rgba(16,25,33,.22)}
   .preview-card:hover .preview-cover-art{transform:rotate(2deg) scale(1.12);opacity:.82}

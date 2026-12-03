@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { confirmResume, resumePrompt } from "./reader-fixtures";
 
 const progressPath = "/api/v1/progress/post-office";
 
@@ -155,6 +156,12 @@ test("native reload preserves and transmits the exit position once", async ({
   await positionAt(page, id, 0.71);
   // Fast second movement in the current beat is sampled at document exit.
   await page.reload();
+  await expect(resumePrompt(page)).toBeVisible();
+  await expect(page.locator(".fs-reader")).toHaveAttribute(
+    "data-active-scene",
+    "mail-s01",
+  );
+  await confirmResume(page);
   await expect(page.locator(".fs-reader")).toHaveAttribute(
     "data-active-beat",
     id,
@@ -229,6 +236,7 @@ test("keyboard skip to the body preserves the resumed paragraph and fraction", a
     exact: true,
   });
   await continueReading.click();
+  await confirmResume(page);
   const reader = page.locator(".fs-reader");
   await expect(reader).toHaveAttribute("data-active-beat", beat);
   const paragraph = page.locator("#" + beat);
@@ -252,6 +260,7 @@ test("keyboard skip to the body preserves the resumed paragraph and fraction", a
   await expect(reader).toHaveAttribute("data-active-beat", beat);
   await library.click();
   await continueReading.click();
+  await confirmResume(page);
   await expect(reader).toHaveAttribute("data-active-beat", beat);
   const [after] = await progressFor(page);
   expect(after.fraction).toBeCloseTo(saved.fraction, 1);

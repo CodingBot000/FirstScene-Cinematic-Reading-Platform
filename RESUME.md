@@ -110,3 +110,7 @@
 `codex/reader-text-effect-trigger`의 `e8f939b`에서 글자 효과만 화면 상단 60%로 조정했다. 생산 빌드와 Chromium·WebKit 54건을 확인했다. 로컬 커밋 상태다.
 
 `codex/reader-replay-visible-text`의 `33856ff`에 이미 읽은 문단의 역스크롤 재생과 원문 가시성을 반영했다. 최신 main `04e0e4f` 기준이다. 브라우저 회귀 70건과 마지막 변경 후 대상 4건을 확인했다. 로컬 커밋 상태다.
+
+`codex/compact-header-icons`의 `e03180b`에 사이트·리더 우측 아이콘 간격을 반영했다. 브라우저 검사 20건을 확인했다. 로컬 커밋 상태다.
+
+읽기 재개 확인·공통 버튼 정렬과 아이콘 간격을 `codex/compact-header-icons`의 PR #56에서 통합한다. `15a3699`에서 로컬 재개 및 저장 검증을 마쳤다.

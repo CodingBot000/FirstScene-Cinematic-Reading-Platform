@@ -2008,6 +2008,92 @@
       "updatedAt": "2026-12-03T11:33:42.917Z",
       "branch": "codex/reader-replay-visible-text",
       "actorType": "agent"
+    },
+    {
+      "id": "P12-T12",
+      "phase": "P12",
+      "title": "상단 탐색 아이콘 간격 축소",
+      "dependencies": [
+        "P12-T08"
+      ],
+      "outputs": [
+        "packages/ui/src/feedback.tsx",
+        "packages/ui/src/styles.css",
+        "apps/web/app/site.css"
+      ],
+      "commandIds": [
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-WEBKIT"
+      ],
+      "acceptance": [
+        "세 우측 아이콘을 같은 간격으로 모으고 44px 터치 영역을 확보한다.",
+        "모바일과 데스크톱에서 내비게이션과 읽기 설정의 동작을 확인한다."
+      ],
+      "requirementIds": [
+        "R01",
+        "R06"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "WORK_LOG.md",
+        "tests/e2e/mobile-journey.spec.ts"
+      ],
+      "commit": "e03180ba65bfb5b9ea06dccfdec2d287fee3eb21",
+      "startedAt": "2026-12-03T20:17:06.738Z",
+      "updatedAt": "2026-12-03T20:17:57.484Z",
+      "branch": "codex/compact-header-icons",
+      "actorType": "agent"
+    },
+    {
+      "id": "P12-T13",
+      "phase": "P12",
+      "title": "읽기 위치 선택 모달과 공통 버튼 정렬",
+      "dependencies": [
+        "P12-T08",
+        "P04-T03"
+      ],
+      "outputs": [
+        "apps/web/app/read/[storyId]/_components/use-reading-position.ts",
+        "packages/ui/src/dialog.tsx"
+      ],
+      "commandIds": [
+        "CMD-BUILD",
+        "CMD-LINT",
+        "CMD-E2E",
+        "CMD-WEBKIT",
+        "CMD-A11Y"
+      ],
+      "acceptance": [
+        "저장된 문단은 확인 후에만 복원하고 취소하면 첫 장면 맨 위를 표시한다.",
+        "명시적인 문장 링크를 유지하고 선택을 기다리는 동안 진도를 덮어쓰지 않는다.",
+        "한 개 또는 두 개의 모달 동작을 공통으로 오른쪽 아래에 정렬한다."
+      ],
+      "requirementIds": [
+        "R06",
+        "R07",
+        "R12"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "docs/02_DESIGN_SYSTEM.md",
+        "tests/e2e/preferences.spec.ts",
+        "tests/e2e/sync.spec.ts",
+        "WORK_LOG.md"
+      ],
+      "commit": "15a3699652dda7010b4d00a2cb433e7545e505c3",
+      "startedAt": "2026-12-03T20:27:52.674Z",
+      "updatedAt": "2026-12-03T20:30:48.819Z",
+      "branch": "codex/compact-header-icons",
+      "actorType": "agent"
     }
   ]
 }

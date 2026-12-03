@@ -67,7 +67,12 @@ export function useReadingLayout({
 }: ReadingLayoutOptions) {
   const layout = useRef<BeatRect[]>([]),
     latest = useRef<ReadingAnchor | null>(null),
-    callbacks = useRef({ onAnchorChange, positionTracking, onReadingFrame }),
+    callbacks = useRef({
+      onAnchorChange,
+      positionTracking,
+      onReadingFrame,
+      onLayoutRestored,
+    }),
     bootDone = useRef(false),
     manualNavigation = useRef(0),
     suppressNextTransition = useRef(true),
@@ -126,8 +131,13 @@ export function useReadingLayout({
     [measure, story, trackPosition],
   );
   useLayoutEffect(() => {
-    callbacks.current = { onAnchorChange, positionTracking, onReadingFrame };
-  }, [onAnchorChange, positionTracking, onReadingFrame]);
+    callbacks.current = {
+      onAnchorChange,
+      positionTracking,
+      onReadingFrame,
+      onLayoutRestored,
+    };
+  }, [onAnchorChange, positionTracking, onReadingFrame, onLayoutRestored]);
   // Repaint a re-enabled effect at the restored position before the next scroll.
   useLayoutEffect(() => {
     if (latest.current)
@@ -327,8 +337,13 @@ export function useReadingLayout({
               : saved;
           if (manualNavigation.current === epoch && target) restore(target);
           bootDone.current = true;
-          if (target && manualNavigation.current === epoch)
+          if (target && manualNavigation.current === epoch) {
             callbacks.current.onAnchorChange?.(target);
+            if (pending?.anchor === target) {
+              pendingLayoutAnchor.current = null;
+              callbacks.current.onLayoutRestored?.();
+            }
+          }
           schedule();
         });
     } catch (error) {
