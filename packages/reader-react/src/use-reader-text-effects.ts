@@ -16,6 +16,7 @@ type Player = Awaited<ReturnType<typeof loadTextEffectPlayer>>;
 type Cue = { paragraph: HTMLElement; plan: ActiveTextEffectPlan };
 
 const playerLoadDeadlineMs = 3000;
+const textEffectTriggerRatio = 0.6;
 
 export function useReaderTextEffects(
   root: RefObject<HTMLDivElement | null>,
@@ -93,16 +94,17 @@ export function useReaderTextEffects(
   }, [root, story, prepared, preferences.fontSize, preferences.theme]);
 
   const onTextFrame = useCallback(
-    (anchorY: number, layout: readonly BeatRect[]) => {
+    (layout: readonly BeatRect[]) => {
       const seen = playedByContent.get(story.contentHash);
       if (!seen) return;
       const viewportTop = scrollY;
+      const triggerY = viewportTop + innerHeight * textEffectTriggerRatio;
       let nextSkip: HTMLElement | null = null;
 
       // A fast frame may land past the paragraph's active beat while its text
       // is still on screen. Use its visible position, not the active beat ID.
       for (const { id, top, bottom } of layout) {
-        if (top > anchorY || bottom <= viewportTop) continue;
+        if (top > triggerY || bottom <= viewportTop) continue;
         const cue = cues.current.get(id);
         if (!cue) continue;
         const { paragraph, plan } = cue;

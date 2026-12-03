@@ -108,7 +108,7 @@ export function StoryReader({
   const onReadingFrame = useCallback<ReadingFrame>(
     (anchor, anchorY, layout, ready) => {
       onBackgroundFrame?.(anchor, anchorY, layout);
-      if (ready) onTextFrame?.(anchorY, layout);
+      if (ready) onTextFrame?.(layout);
     },
     [onBackgroundFrame, onTextFrame],
   );
