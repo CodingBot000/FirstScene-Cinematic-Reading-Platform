@@ -187,9 +187,15 @@ export function useReadingPosition({
   }, [resumeCandidate]);
 
   const onLayoutRestored = useCallback(() => {
+    if (resuming) {
+      // Let the first measured frame after restoration establish the entry
+      // position. Pixel rounding during the scroll is not reading progress.
+      firstVisible.current = null;
+      latest.current = null;
+    }
     setResuming(false);
     if (!settingsOpen) setLayoutAnchor(null);
-  }, [settingsOpen]);
+  }, [resuming, settingsOpen]);
 
   return {
     sceneIndex,
