@@ -1961,6 +1961,53 @@
       "updatedAt": "2026-12-03T10:37:43.514Z",
       "branch": "codex/reader-text-effect-trigger",
       "actorType": "agent"
+    },
+    {
+      "id": "P12-T11",
+      "phase": "P12",
+      "title": "원문을 유지하는 리더 역스크롤 효과 재생",
+      "dependencies": [
+        "P12-T09",
+        "P12-T10"
+      ],
+      "outputs": [
+        "packages/reader-react/src/use-reader-text-effects.ts",
+        "packages/reader-react/src/text-effects.ts",
+        "packages/reader-react/src/text-effect-motion.ts",
+        "tests/e2e/renderer.spec.ts"
+      ],
+      "commandIds": [
+        "CMD-BUILD",
+        "CMD-LINT",
+        "CMD-UNIT",
+        "CMD-E2E",
+        "CMD-WEBKIT"
+      ],
+      "acceptance": [
+        "처음 읽는 효과 문단은 기존처럼 자리를 유지하며 글자를 순서대로 보여준다.",
+        "위로 돌아와 본 문단에 도달하면 원문이 보이고 효과를 한 번 재생한다.",
+        "랜딩과 이미 진행 중인 재생, 일반 읽기 및 효과 줄이기 흐름을 확인한다."
+      ],
+      "requirementIds": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "docs/02_DESIGN_SYSTEM.md",
+        "tests/e2e/renderer.spec.ts",
+        "WORK_LOG.md"
+      ],
+      "commit": "33856ffabb815f2cab0763d4b7ba59f491ac1001",
+      "startedAt": "2026-12-03T11:31:01.817Z",
+      "updatedAt": "2026-12-03T11:33:42.917Z",
+      "branch": "codex/reader-replay-visible-text",
+      "actorType": "agent"
     }
   ]
 }
