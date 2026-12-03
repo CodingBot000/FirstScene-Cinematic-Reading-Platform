@@ -76,10 +76,12 @@ test("scrolling away from a running text effect preserves its timeline", async (
   await expect(overlay).toHaveAttribute("data-text-effect", "sentence-reveal");
   const originalOverlay = await overlay.elementHandle();
 
-  // Return to a point before either of the first chapter’s effect passages.
+  // Off-screen playback continues, while a different visible passage may start.
   await jump(page, "tide-s01-b01");
   await expect(overlay).toHaveCount(1);
-  await expect(skip).toHaveCount(0);
+  await expect(
+    page.locator("#tide-s02-b04 + .fs-show-immediately"),
+  ).toBeHidden();
 
   await jump(page, "tide-s01-b04");
   await expect(page.locator("#tide-s01-b04 .fs-effect-clone")).toBeAttached();
@@ -103,9 +105,23 @@ test("unread effect text is concealed until arrival and revealed when effects ar
   await expect(marked).toHaveCSS("opacity", "0");
   await expect(later).toHaveCSS("opacity", "0");
   await expect(page.locator("#mail-s01-b05")).toHaveCSS("opacity", "1");
+  const placeAt = (viewportFraction: number) =>
+    marked.evaluate(async (element, fraction) => {
+      const { top } = element.getBoundingClientRect();
+      scrollTo({
+        top: scrollY + top - innerHeight * fraction,
+        behavior: "instant",
+      });
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      );
+    }, viewportFraction);
+  await placeAt(0.62);
+  await expect(marked).toBeInViewport();
+  await expect(marked).toHaveCSS("opacity", "0");
   const before = await marked.boundingBox();
 
-  await jump(page, "mail-s01-b04");
+  await placeAt(0.58);
   await expect(marked.locator(".fs-effect-clone")).toBeAttached();
   await expect(marked).toHaveCSS("opacity", "1");
   expect((await marked.boundingBox())?.height).toBe(before?.height);
@@ -152,7 +168,7 @@ test("a fast scroll plays effect text that crosses the trigger and stays on scre
   await expect(passage).toBeInViewport();
   await expect(passage).toHaveCSS("opacity", "0");
   const before = await passage.boundingBox();
-  expect(before!.y).toBeGreaterThan(page.viewportSize()!.height * 0.42);
+  expect(before!.y).toBeGreaterThan(page.viewportSize()!.height * 0.6);
   expect(before!.height).toBeGreaterThan(0);
 
   await moveTo(0.17);
@@ -186,11 +202,16 @@ test("P03 QA-R09 typewriter supports immediate show and Escape without leaving h
   await expect(paragraph.locator('[aria-hidden="true"]')).toHaveCount(0);
   await page.goto("/read/tide-station");
   const firstTransmission = page.locator("#tide-s01-b02");
-  const original = await firstTransmission.textContent();
+  const tide = JSON.parse(
+    readFileSync("content/generated/stories/tide-station.json", "utf8"),
+  ) as Story;
+  const original = tide.scenes[0]!.beats.find(
+    (beat) => beat.id === "tide-s01-b02",
+  )!.text;
   await jump(page, "tide-s01-b02");
   await expect(show).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(firstTransmission).toHaveText(original!);
+  await expect(firstTransmission).toHaveText(original);
 });
 for (const id of ["post-office", "tide-station"]) {
   const story = JSON.parse(

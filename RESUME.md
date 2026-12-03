@@ -106,3 +106,5 @@
 `codex/reader-text-effect-scroll`의 `d4c71a7`은 공개 main `ed46613` 기준 텍스트 재생 지속·도달 전 숨김 변경이다. 단위 193건과 Chromium·WebKit 관련 검사 46건을 통과했다. 현재 로컬 커밋 상태다.
 
 `codex/reader-text-effect-scroll`의 `924d87c`에서 두 오리지널의 스크롤 배경 표시 불투명도를 1.3배로 조정했다. 동일 진행 위치의 데스크톱·모바일 비교와 브라우저 회귀 6건을 확인했다.
+
+`codex/reader-text-effect-trigger`의 `e8f939b`에서 글자 효과만 화면 상단 60%로 조정했다. 생산 빌드와 Chromium·WebKit 54건을 확인했다. 로컬 커밋 상태다.
