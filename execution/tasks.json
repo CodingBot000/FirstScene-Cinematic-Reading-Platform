@@ -2008,6 +2008,46 @@
       "updatedAt": "2026-12-03T11:33:42.917Z",
       "branch": "codex/reader-replay-visible-text",
       "actorType": "agent"
+    },
+    {
+      "id": "P12-T12",
+      "phase": "P12",
+      "title": "상단 탐색 아이콘 간격 축소",
+      "dependencies": [
+        "P12-T08"
+      ],
+      "outputs": [
+        "packages/ui/src/feedback.tsx",
+        "packages/ui/src/styles.css",
+        "apps/web/app/site.css"
+      ],
+      "commandIds": [
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-WEBKIT"
+      ],
+      "acceptance": [
+        "세 우측 아이콘을 같은 간격으로 모으고 44px 터치 영역을 확보한다.",
+        "모바일과 데스크톱에서 내비게이션과 읽기 설정의 동작을 확인한다."
+      ],
+      "requirementIds": [
+        "R01",
+        "R06"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "WORK_LOG.md",
+        "tests/e2e/mobile-journey.spec.ts"
+      ],
+      "commit": "e03180ba65bfb5b9ea06dccfdec2d287fee3eb21",
+      "startedAt": "2026-12-03T20:17:06.738Z",
+      "updatedAt": "2026-12-03T20:17:57.484Z",
+      "branch": "codex/compact-header-icons",
+      "actorType": "agent"
     }
   ]
 }
