@@ -2048,6 +2048,52 @@
       "updatedAt": "2026-12-03T20:17:57.484Z",
       "branch": "codex/compact-header-icons",
       "actorType": "agent"
+    },
+    {
+      "id": "P12-T13",
+      "phase": "P12",
+      "title": "읽기 위치 선택 모달과 공통 버튼 정렬",
+      "dependencies": [
+        "P12-T08",
+        "P04-T03"
+      ],
+      "outputs": [
+        "apps/web/app/read/[storyId]/_components/use-reading-position.ts",
+        "packages/ui/src/dialog.tsx"
+      ],
+      "commandIds": [
+        "CMD-BUILD",
+        "CMD-LINT",
+        "CMD-E2E",
+        "CMD-WEBKIT",
+        "CMD-A11Y"
+      ],
+      "acceptance": [
+        "저장된 문단은 확인 후에만 복원하고 취소하면 첫 장면 맨 위를 표시한다.",
+        "명시적인 문장 링크를 유지하고 선택을 기다리는 동안 진도를 덮어쓰지 않는다.",
+        "한 개 또는 두 개의 모달 동작을 공통으로 오른쪽 아래에 정렬한다."
+      ],
+      "requirementIds": [
+        "R06",
+        "R07",
+        "R12"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "docs/02_DESIGN_SYSTEM.md",
+        "tests/e2e/preferences.spec.ts",
+        "tests/e2e/sync.spec.ts",
+        "WORK_LOG.md"
+      ],
+      "commit": "15a3699652dda7010b4d00a2cb433e7545e505c3",
+      "startedAt": "2026-12-03T20:27:52.674Z",
+      "updatedAt": "2026-12-03T20:30:48.819Z",
+      "branch": "codex/compact-header-icons",
+      "actorType": "agent"
     }
   ]
 }
