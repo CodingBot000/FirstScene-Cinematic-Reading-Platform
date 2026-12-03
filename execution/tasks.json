@@ -1787,6 +1787,52 @@
       "updatedAt": "2026-12-02T16:56:12.248Z",
       "branch": "codex/reader-navigation-icons",
       "actorType": "agent"
+    },
+    {
+      "id": "P12-T09",
+      "phase": "P12",
+      "title": "빠른 스크롤에서도 효과 문단 도달 감지",
+      "dependencies": [
+        "P12-T02",
+        "P12-T05",
+        "P12-T08"
+      ],
+      "outputs": [
+        "packages/reader-react/src/use-reader-text-effects.ts",
+        "tests/e2e/renderer.spec.ts"
+      ],
+      "commandIds": [
+        "CMD-BUILD",
+        "CMD-LINT",
+        "CMD-UNIT",
+        "CMD-E2E",
+        "CMD-WEBKIT"
+      ],
+      "acceptance": [
+        "효과 문단이 한 프레임에 읽기 기준선을 건너뛰어도 화면 안에 남으면 재생한다.",
+        "도달 전에는 문단 자리만 유지하고, 재생을 시작한 효과는 스크롤 속도와 무관하게 끝까지 재생한다.",
+        "일반 읽기·효과 줄이기·플레이어 오류에서는 즉시 읽을 수 있는 본문을 표시한다."
+      ],
+      "requirementIds": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "docs/02_DESIGN_SYSTEM.md",
+        "tests/e2e/renderer.spec.ts",
+        "WORK_LOG.md"
+      ],
+      "commit": "c2d021ff578aebd105b36f6fef40fbbc45139eac",
+      "startedAt": "2026-12-03T08:36:12.464Z",
+      "updatedAt": "2026-12-03T08:40:37.833Z",
+      "branch": "codex/reader-text-effect-arrival",
+      "actorType": "agent"
     }
   ]
 }
