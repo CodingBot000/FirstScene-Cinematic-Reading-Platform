@@ -73,6 +73,16 @@ html{scroll-behavior:auto}#main:not(.site-main){scroll-margin-top:96px}body{marg
   .site-header nav {
     flex: 0 0 auto;
   }
+  /* Tighten the visible spacing while keeping each 44px link target. */
+  .site-header nav > .fs-navigation-icon > svg {
+    position: relative;
+  }
+  .site-header nav > .fs-navigation-icon:first-child > svg {
+    inset-inline-start: 12px;
+  }
+  .site-header nav > .fs-navigation-icon:last-child > svg {
+    inset-inline-end: 12px;
+  }
 }
 @media (max-width: 359px) {
   .site-header-inner {
