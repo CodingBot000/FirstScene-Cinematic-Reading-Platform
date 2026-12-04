@@ -903,3 +903,6 @@ PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 
 
 ## 2026-12-04T10:56:40.119Z — P13-T05
 - 로고 반복 간격을 검수용 5초로 임시 설정했다. Chromium·WebKit 각 2건과 로컬 미리보기의 실제 5초 간격을 확인했다. 코드 fb603def1c8f3cfea70d147a7d6da25aeff39413. [검증 기록](evidence/qa/interactive-redesign/wordmark-5s.json)
+
+## 2026-12-04T11:02:13.483Z — P13-T05
+- 반복 모션에 복귀 거리 80%에서 이어지는 글자 순서를 적용했다. 생산 빌드, Chromium·WebKit 각 2건과 390px에서 11개 글자의 시작 순서를 확인했다. 코드 3490be11f35c0cc8fde47894285bc02a3b24c480. [검증 기록](evidence/qa/interactive-redesign/wordmark-sequence.json)

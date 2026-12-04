@@ -136,3 +136,5 @@
 3D 책장만 확대했다. 1440px와 390px에서 책장의 가로 너비 82.5~92%를 채우고, 오른쪽에서 왼쪽으로 들어오는 프레임을 확인했다. 로컬 미리보기는 복원한 홈 기준에 책장 수정만 적용했다. Chromium·WebKit 각 10건을 통과했다. [검증 결과](evidence/qa/interactive-redesign/shelf-motion/index.json)
 
 상단 로고 반복 간격은 사용자 요청에 따라 임시로 5초다. [검증 기록](evidence/qa/interactive-redesign/wordmark-5s.json)
+
+5초마다 상단 로고가 왼쪽부터 움직이며 앞 글자가 복귀 거리의 80%에 도달하면 다음 글자가 시작한다. [검증 결과](evidence/qa/interactive-redesign/wordmark-sequence.json)
