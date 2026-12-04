@@ -1,9 +1,11 @@
 import { gsap } from "gsap";
 import {
   AmbientLight,
+  Box3,
   BoxGeometry,
   CanvasTexture,
   DirectionalLight,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   MeshLambertMaterial,
@@ -205,6 +207,7 @@ export async function mountBookshelf(
   const camera = new OrthographicCamera(-2, 2, 1, -1, 0.1, 30);
   camera.position.set(0, 2.04, 9);
   camera.lookAt(0, 0.82, 0);
+  camera.updateMatrixWorld();
 
   const textures: Texture[] = [];
   const materials: Material[] = [];
@@ -235,6 +238,8 @@ export async function mountBookshelf(
   }[] = [];
   const ray = new Raycaster();
   const pointer = new Vector2();
+  const viewFromBook = new Matrix4();
+  const bookBounds = new Box3();
 
   function footprint({
     width,
@@ -247,6 +252,34 @@ export async function mountBookshelf(
     return (
       width * Math.cos(restingAngle) + layoutDepth * Math.sin(restingAngle)
     );
+  }
+
+  function fitBookVertically(
+    mesh: Mesh,
+    width: number,
+    height: number,
+    depth: number,
+  ) {
+    mesh.updateMatrix();
+    viewFromBook.multiplyMatrices(camera.matrixWorldInverse, mesh.matrix);
+    bookBounds.min.set(-width / 2 - 0.002, -height / 2, -depth / 2);
+    bookBounds.max.set(width / 2, height / 2, depth / 2);
+    bookBounds.applyMatrix4(viewFromBook);
+
+    const padding = (camera.top - camera.bottom) * 0.024;
+    const top = camera.top - padding;
+    const bottom = camera.bottom + padding;
+    const available = top - bottom;
+    const span = bookBounds.max.y - bookBounds.min.y;
+    const fit = Math.min(1, available / span);
+    const center = viewFromBook.elements[13]!;
+
+    // Preserve the selected size when shifting is sufficient.
+    if (fit < 1) mesh.scale.multiplyScalar(fit);
+    const upper = center + (bookBounds.max.y - center) * fit;
+    const lower = center + (bookBounds.min.y - center) * fit;
+    const offset = Math.max(0, bottom - lower) - Math.max(0, upper - top);
+    mesh.position.y += offset / camera.matrixWorldInverse.elements[5]!;
   }
 
   function shouldDraw() {
@@ -280,6 +313,8 @@ export async function mountBookshelf(
       book.mesh.scale.setScalar(
         1 + enlargement * (focusScale - 1) - recede * 0.11,
       );
+      if (focus > 0)
+        fitBookVertically(book.mesh, book.width, book.height, book.depth);
       if (book.shadow) {
         const { x, z } = book.mesh.position;
         book.shadow.position.set(x + 0.025, -0.02, z + 0.045);
