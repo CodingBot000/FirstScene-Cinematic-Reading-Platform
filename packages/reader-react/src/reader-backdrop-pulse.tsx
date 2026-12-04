@@ -13,7 +13,7 @@ export function playReaderBackdropPulse(layer: HTMLDivElement | null) {
       { "--fs-reader-shake-x": `${offsets[2]}px`, offset: 0.64 },
       { "--fs-reader-shake-x": "0px" },
     ],
-    { duration: desktop ? 680 : 560, composite: "add" },
+    { duration: desktop ? 1360 : 1120, composite: "add" },
   );
 }
 

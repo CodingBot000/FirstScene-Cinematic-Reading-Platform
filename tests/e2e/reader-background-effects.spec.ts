@@ -73,7 +73,7 @@ for (const [story, beatId, nextBeat] of [
       behindContent: true,
       moved: true,
       capped: true,
-      duration: page.viewportSize()!.width > 1024 ? 680 : 560,
+      duration: page.viewportSize()!.width > 1024 ? 1360 : 1120,
     });
     await expect(page.locator(".fs-reader")).toHaveAttribute(
       "data-active-scene",
