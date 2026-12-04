@@ -1,0 +1,23 @@
+{
+  "productionBuild": "passed",
+  "chromium": {
+    "startTime": "2026-12-04T11:07:38.855Z",
+    "duration": 19842.59,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "webkit": {
+    "startTime": "2026-12-04T11:07:59.283Z",
+    "duration": 20824.279,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "previewBase": "480ffb9",
+  "desktop": "hover brings hit mesh forward, click opens existing classic introduction",
+  "touch": "focus starts on pointerdown, tap opens after tween, pan cancels activation",
+  "upcomingDestination": "existing genre discovery link"
+}
