@@ -1,0 +1,24 @@
+[
+  {
+    "input": "mouse",
+    "rest": {
+      "scale": 1,
+      "depth": 0.36
+    },
+    "active": {
+      "scale": 1.06,
+      "z": 0.575
+    }
+  },
+  {
+    "input": "touch",
+    "rest": {
+      "scale": 1,
+      "depth": 0.36
+    },
+    "active": {
+      "scale": 1.32,
+      "z": 0.575
+    }
+  }
+]

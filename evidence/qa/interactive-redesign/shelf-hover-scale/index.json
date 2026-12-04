@@ -1,0 +1,23 @@
+{
+  "productionBuild": "passed",
+  "chromium": {
+    "startTime": "2026-12-04T11:47:43.493Z",
+    "duration": 8137.209,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "webkit": {
+    "startTime": "2026-12-04T11:47:52.226Z",
+    "duration": 5896.7300000000005,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "hoverEnlargementMultiplier": 0.5,
+  "touchEnlargementMultiplier": 1,
+  "restScale": 1,
+  "physicalDepthMultiplier": 0.8
+}

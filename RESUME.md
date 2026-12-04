@@ -148,3 +148,5 @@
 투명한 3D 책장에 책 아래 접촉 그림자를 더하고 고전·예정작의 홈 중복 2D 목록을 임시로 접었다. 키보드 초점, 장르 주소 직접 진입과 3D 대체 표시를 검증했다. [검증 결과](evidence/qa/interactive-redesign/shelf-contact/index.json)
 
 책장 입장 슬라이드를 제거하고 선택 전진 거리는 50%, 책 두께는 80%로 줄였다. 앞표지 가로·세로와 카메라 구도를 유지했으며 Chromium·WebKit 각 12건을 통과했다. [검증 결과](evidence/qa/interactive-redesign/shelf-static/index.json)
+
+마우스 호버로 늘어나는 배율만 절반으로 줄였다. 1440px에서 첫 책은 기본 배율 1에서 선택 배율 1.06으로 움직였다. 기본 크기·두께와 모바일 탭 확대는 유지했다. [검증 결과](evidence/qa/interactive-redesign/shelf-hover-scale/index.json)
