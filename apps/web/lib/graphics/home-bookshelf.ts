@@ -217,6 +217,7 @@ export async function mountBookshelf(
   let restingAngle = 1.05;
   let rowStart = 0;
   let active = -1;
+  let activeEnlargement = 0.5;
   let opening = false;
   let pressed:
     | { index: number; x: number; y: number; pointerId: number; touch: boolean }
@@ -230,7 +231,7 @@ export async function mountBookshelf(
     depth: number;
     layoutDepth: number;
     height: number;
-    pose: { focus: number; recede: number };
+    pose: { focus: number; recede: number; enlargement: number };
   }[] = [];
   const ray = new Raycaster();
   const pointer = new Vector2();
@@ -258,7 +259,7 @@ export async function mountBookshelf(
       const extent = footprint(book);
       const destination = edge + extent / 2;
       edge += extent + gap;
-      const { focus, recede } = book.pose;
+      const { focus, recede, enlargement } = book.pose;
       const focusScale = Math.max(
         1.12,
         Math.min(
@@ -276,7 +277,9 @@ export async function mountBookshelf(
         restingAngle - focus * (restingAngle - 0.085),
         0,
       );
-      book.mesh.scale.setScalar(1 + focus * (focusScale - 1) - recede * 0.11);
+      book.mesh.scale.setScalar(
+        1 + enlargement * (focusScale - 1) - recede * 0.11,
+      );
       if (book.shadow) {
         const { x, z } = book.mesh.position;
         book.shadow.position.set(x + 0.025, -0.02, z + 0.045);
@@ -310,9 +313,11 @@ export async function mountBookshelf(
       ? active
       : -1;
   }
-  function focusBook(index: number, complete?: () => void) {
-    if (index === active && !complete) return;
+  function focusBook(index: number, enlargement = 0.5, complete?: () => void) {
+    if (index === active && enlargement === activeEnlargement && !complete)
+      return;
     active = index;
+    activeEnlargement = enlargement;
     if (index < 0) delete canvas.dataset.activeBook;
     else canvas.dataset.activeBook = String(index);
     emphasis?.kill();
@@ -320,6 +325,7 @@ export async function mountBookshelf(
       books.map(({ pose }) => pose),
       {
         focus: (i: number) => Number(i === index),
+        enlargement: (i: number) => (i === index ? enlargement : 0),
         recede: (i: number) => Number(index >= 0 && i !== index),
         duration: 0.43,
         ease: "power3.out",
@@ -347,7 +353,7 @@ export async function mountBookshelf(
         pointerId: event.pointerId,
         touch,
       };
-      if (touch) focusBook(index);
+      if (touch) focusBook(index, 1);
     }
   }
   function releaseBook(event: PointerEvent) {
@@ -367,7 +373,7 @@ export async function mountBookshelf(
     }
     canvas.dataset.bookOpening = "";
     if (active !== start.index)
-      focusBook(start.index, () => openBook(cover.href));
+      focusBook(start.index, 1, () => openBook(cover.href));
     else if (emphasis && emphasis.progress() < 1)
       emphasis?.eventCallback("onComplete", () => openBook(cover.href));
     else openBook(cover.href);
@@ -614,7 +620,7 @@ export async function mountBookshelf(
         depth,
         layoutDepth,
         height,
-        pose: { focus: 0, recede: 0 },
+        pose: { focus: 0, recede: 0, enlargement: 0 },
       });
       scene.add(book);
     });
