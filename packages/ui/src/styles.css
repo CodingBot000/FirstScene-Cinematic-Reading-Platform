@@ -362,13 +362,25 @@
 }
 
 /* Scroll position controls these decorative layers without reflowing the reader. */
+@property --fs-reader-shake-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
 .fs-reader-backdrop-pulse {
+  --fs-reader-shake-min: -2.4px;
+  --fs-reader-shake-max: 3.6px;
   position: absolute;
   inset: 0;
   inset-inline-start: -7px;
+  transform: translateX(clamp(var(--fs-reader-shake-min), var(--fs-reader-shake-x), var(--fs-reader-shake-max)));
 }
 @media (width > 1024px) {
-  .fs-reader-backdrop-pulse { inset-inline: -12px; }
+  .fs-reader-backdrop-pulse {
+    --fs-reader-shake-min: -4.2px;
+    --fs-reader-shake-max: 6.6px;
+    inset-inline: -12px;
+  }
 }
 .fs-reader-moment-art,
 .fs-reader-moment-edges {
@@ -404,7 +416,6 @@
   .fs-reader-moment-art {
   opacity: calc(var(--fs-moment-power, 0) * .62);
 }
-.fs-reader[data-active-scene="mail-s01"] .fs-reader-background-shape,
 [data-reader-moment="window-light"] .fs-reader-moment-edges {
   visibility: hidden;
 }

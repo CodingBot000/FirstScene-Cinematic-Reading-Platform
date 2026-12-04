@@ -108,20 +108,16 @@ export function StoryReader({
     preferences.mode === "cinematic" && !reduced ? backgroundEffect : undefined;
   const background = useReaderBackground(story, backdrop);
   const pulseLayer = useRef<HTMLDivElement>(null);
-  const pulseOnTextBeat = backdrop?.pulseOnTextBeat;
-  const onEffectStart = useCallback(
-    (beatId: string) => {
-      if (beatId === pulseOnTextBeat)
-        playReaderBackdropPulse(pulseLayer.current);
-    },
-    [pulseOnTextBeat],
-  );
+  const pulseOnTextEffect = backdrop?.pulseOnTextEffect;
+  const onEffectStart = useCallback(() => {
+    playReaderBackdropPulse(pulseLayer.current);
+  }, []);
   const onTextFrame = useReaderTextEffects(
     root,
     story,
     preferences,
     reduced,
-    onEffectStart,
+    pulseOnTextEffect ? onEffectStart : undefined,
   );
   const onBackgroundFrame = background.onReadingFrame;
   const onReadingFrame = useCallback<ReadingFrame>(
@@ -288,7 +284,7 @@ export function StoryReader({
             attach={background.attach}
             motif={backdrop.motif}
             wrapShape={
-              pulseOnTextBeat
+              pulseOnTextEffect
                 ? (shape) => (
                     <ReaderBackdropPulse layer={pulseLayer}>
                       {shape}
