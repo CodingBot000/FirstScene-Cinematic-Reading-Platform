@@ -18,16 +18,19 @@ import {
 type SceneArtworkProps = {
   scene: CinematicSceneDefinition;
   index: number;
-  postCover: AssetProps;
   tideCover: AssetProps;
 };
 
-function SceneArtwork({
-  scene,
-  index,
-  postCover,
-  tideCover,
-}: SceneArtworkProps) {
+function SceneArtwork({ scene, index, tideCover }: SceneArtworkProps) {
+  if (scene.illustration === "brand") {
+    return (
+      <div
+        className="cinematic-visual cinematic-brand-field"
+        data-cinematic-visual={index}
+        aria-hidden="true"
+      />
+    );
+  }
   return (
     <figure
       className="cinematic-visual"
@@ -55,9 +58,8 @@ function SceneArtwork({
         </div>
       ) : (
         <ResponsiveAsset
-          {...(scene.illustration === "post" ? postCover : tideCover)}
+          {...tideCover}
           decorative
-          priority={index === 0}
           aspectRatio="3 / 4"
           sizes="(max-width: 359px) 90px, (max-width: 640px) 124px, (max-width: 1023px) 35vw, min(64vw, 820px)"
         />
@@ -69,12 +71,7 @@ function SceneArtwork({
 
 const paperPanels = ["west", "north", "east", "south", "center"] as const;
 
-function CinematicScene({
-  scene,
-  index,
-  postCover,
-  tideCover,
-}: SceneArtworkProps) {
+function CinematicScene({ scene, index, tideCover }: SceneArtworkProps) {
   const title = (
     <>
       <span className="cinematic-title-line">{scene.heading}</span>
@@ -118,12 +115,7 @@ function CinematicScene({
           {scene.action}
         </Link>
       </div>
-      <SceneArtwork
-        scene={scene}
-        index={index}
-        postCover={postCover}
-        tideCover={tideCover}
-      />
+      <SceneArtwork scene={scene} index={index} tideCover={tideCover} />
     </article>
   );
 }
@@ -135,13 +127,7 @@ function CinematicScene({
  *
  * The scene data and GSAP timeline live in separate small modules.
  */
-export function CinematicPrologue({
-  postCover,
-  tideCover,
-}: {
-  postCover: AssetProps;
-  tideCover: AssetProps;
-}) {
+export function CinematicPrologue({ tideCover }: { tideCover: AssetProps }) {
   const rootRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -237,7 +223,6 @@ export function CinematicPrologue({
               key={scene.id}
               scene={scene}
               index={index}
-              postCover={postCover}
               tideCover={tideCover}
             />
           ))}

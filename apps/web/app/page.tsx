@@ -22,10 +22,7 @@ export default function Home() {
   });
   return (
     <SiteShell>
-      <CinematicPrologue
-        postCover={asset("mail-cover")}
-        tideCover={asset("tide-cover")}
-      />
+      <CinematicPrologue tideCover={asset("tide-cover")} />
       <section className="home-collection" id="read-now">
         <div className="section-heading">
           <h2>인터랙티브 소설 두 편</h2>
@@ -38,6 +35,11 @@ export default function Home() {
             <StoryBrowseCard
               key={story.id}
               {...storyCard(story, asset(story.coverAssetId))}
+              action={
+                <Link href={"/read/" + story.id} className="fs-text-link">
+                  {story.title} 읽기
+                </Link>
+              }
             />
           ))}
         </div>

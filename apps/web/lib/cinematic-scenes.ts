@@ -4,13 +4,13 @@
  * This makes narrow-screen and JavaScript-disabled reading unambiguous.
  */
 export type CinematicSceneDefinition = {
-  id: "letter" | "station" | "archive";
+  id: "firstscene" | "station" | "archive";
   eyebrow: string;
   heading: string;
   accent: string;
   description: readonly [string, string];
   chapter: string;
-  illustration: "post" | "tide" | "archive";
+  illustration: "brand" | "tide" | "archive";
   artworkCaption: string;
   href: string;
   action: string;
@@ -18,19 +18,19 @@ export type CinematicSceneDefinition = {
 
 export const cinematicScenes: readonly CinematicSceneDefinition[] = [
   {
-    id: "letter",
-    eyebrow: "FIRSTSCENE — AN INTERACTIVE READING SPACE",
+    id: "firstscene",
+    eyebrow: "FirstScene.",
     heading: "문장을 읽고,",
     accent: "장면에 머물다.",
     description: [
-      "한 통의 편지에서 시작된 밤.",
-      "이야기는 눈앞의 풍경이 됩니다.",
+      "오리지널 소설과 한국 근대문학 고전.",
+      "이야기를 읽고 장면을 만나는 공간입니다.",
     ],
     chapter: "01 / 첫 번째 장면",
-    illustration: "post",
-    artworkCaption: "THE LAST POST OFFICE · NO. 01",
-    href: "/read/post-office",
-    action: "빛을 접어 보내는 우체국 읽기",
+    illustration: "brand",
+    artworkCaption: "",
+    href: "/discover",
+    action: "작품 탐색",
   },
   {
     id: "station",

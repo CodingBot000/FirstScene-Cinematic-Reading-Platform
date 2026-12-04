@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const responsiveWidths = [320, 360, 390, 430, 768, 900, 1023];
 
-test("each narrow-screen scene pairs its own art, text, and working destination", async ({
+test("narrow-screen home centers the brand and pairs story artwork with working links", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -43,13 +43,20 @@ test("each narrow-screen scene pairs its own art, text, and working destination"
         };
       }),
     );
-    expect(layout.map((scene) => scene.links[0])).toEqual([
-      "/read/post-office",
-      "/read/tide-station",
-      "/discover",
+    expect(layout.map((scene) => scene.links)).toEqual([
+      ["/discover"],
+      ["/read/tide-station"],
+      ["/discover"],
     ]);
+    expect(layout[0]?.imageCount).toBe(0);
+    await expect(
+      scenes.first().getByText("FirstScene.", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      scenes.first().getByText("한 통의 편지에서 시작된 밤."),
+    ).toHaveCount(0);
 
-    for (const scene of layout) {
+    for (const scene of layout.slice(1)) {
       expect(scene.imageCount).toBeGreaterThan(0);
       if (width <= 359) {
         // Tiny phone: cover above copy, without compressing Korean headings.
