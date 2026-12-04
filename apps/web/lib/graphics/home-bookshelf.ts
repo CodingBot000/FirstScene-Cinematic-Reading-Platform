@@ -209,14 +209,11 @@ export async function mountBookshelf(
   const textures: Texture[] = [];
   const materials: Material[] = [];
   const geometries: BufferGeometry[] = [];
-  let animation: gsap.core.Timeline | undefined;
   let emphasis: gsap.core.Tween | undefined;
   let observer: IntersectionObserver | undefined;
   let sizes: ResizeObserver | undefined;
   let disposed = false;
   let visible = false;
-  let settled = false;
-  let shelfWidth = 3;
   let restingAngle = 1.05;
   let rowStart = 0;
   let active = -1;
@@ -231,15 +228,24 @@ export async function mountBookshelf(
     shadow: Mesh<PlaneGeometry, MeshBasicMaterial> | undefined;
     width: number;
     depth: number;
+    layoutDepth: number;
     height: number;
-    motion: { progress: number };
     pose: { focus: number; recede: number };
   }[] = [];
   const ray = new Raycaster();
   const pointer = new Vector2();
 
-  function footprint({ width, depth }: { width: number; depth: number }) {
-    return width * Math.cos(restingAngle) + depth * Math.sin(restingAngle);
+  function footprint({
+    width,
+    layoutDepth,
+  }: {
+    width: number;
+    layoutDepth: number;
+  }) {
+    // Frame the original shelf footprint so thinning a book does not zoom the view.
+    return (
+      width * Math.cos(restingAngle) + layoutDepth * Math.sin(restingAngle)
+    );
   }
 
   function shouldDraw() {
@@ -248,13 +254,10 @@ export async function mountBookshelf(
   function draw() {
     if (!shouldDraw()) return;
     let edge = rowStart;
-    for (const [index, book] of books.entries()) {
+    for (const book of books) {
       const extent = footprint(book);
       const destination = edge + extent / 2;
       edge += extent + gap;
-      const progress = book.motion.progress;
-      const entranceX = shelfWidth + book.width * 0.64;
-      const tilt = 1 - progress;
       const { focus, recede } = book.pose;
       const focusScale = Math.max(
         1.12,
@@ -264,16 +267,14 @@ export async function mountBookshelf(
         ),
       );
       book.mesh.position.set(
-        entranceX + (destination * (1 - focus * 0.24) - entranceX) * progress,
-        book.height / 2 + tilt * 0.12 + focus * 0.25 - recede * 0.07,
-        tilt * 0.24 + focus * 1.15 - recede * 0.55,
+        destination * (1 - focus * 0.24),
+        book.height / 2 + focus * 0.25 - recede * 0.07,
+        focus * 0.575 - recede * 0.55,
       );
       book.mesh.rotation.set(
-        tilt * 0.08 - focus * 0.045,
-        restingAngle -
-          tilt * (0.54 + index * 0.025) -
-          focus * (restingAngle - 0.085),
-        -tilt * 0.12,
+        -focus * 0.045,
+        restingAngle - focus * (restingAngle - 0.085),
+        0,
       );
       book.mesh.scale.setScalar(1 + focus * (focusScale - 1) - recede * 0.11);
       if (book.shadow) {
@@ -281,7 +282,7 @@ export async function mountBookshelf(
         book.shadow.position.set(x + 0.025, -0.02, z + 0.045);
         book.shadow.rotation.z = book.mesh.rotation.y;
         book.shadow.scale.set(book.width * 1.14, book.depth * 2.8, 1);
-        book.shadow.material.opacity = 0.24 - focus * 0.075 - tilt * 0.055;
+        book.shadow.material.opacity = 0.24 - focus * 0.075;
       }
     }
     renderer.render(scene, camera);
@@ -377,11 +378,8 @@ export async function mountBookshelf(
   }
   function updatePlayback() {
     if (shouldDraw()) {
-      canvas.dataset.renderer = settled ? "settled" : "entering";
-      animation?.resume();
+      canvas.dataset.renderer = "settled";
       draw();
-    } else {
-      animation?.pause();
     }
   }
   function resize() {
@@ -405,7 +403,7 @@ export async function mountBookshelf(
       hitEdge += extent + gap;
     }
     const halfHeight = Math.max(0.92, rowWidth / (2 * aspect * 0.92));
-    shelfWidth = aspect * halfHeight;
+    const shelfWidth = aspect * halfHeight;
     camera.left = -shelfWidth;
     camera.right = shelfWidth;
     camera.top = halfHeight;
@@ -429,7 +427,6 @@ export async function mountBookshelf(
     delete canvas.dataset.bookOpening;
     observer?.disconnect();
     sizes?.disconnect();
-    animation?.kill();
     emphasis?.kill();
     canvas.removeEventListener("pointermove", hoverBook);
     canvas.removeEventListener("pointerleave", leaveBook);
@@ -500,18 +497,9 @@ export async function mountBookshelf(
       height: [1.56, 1.45, 1.51, 1.59, 1.48][i % 5]!,
       depth: [0.45, 0.37, 0.42, 0.49, 0.39][i % 5]!,
     }));
-    const entrance = gsap.timeline({
-      paused: true,
-      onUpdate: draw,
-      onComplete: () => {
-        settled = true;
-        canvas.dataset.renderer = "settled";
-      },
-    });
-    animation = entrance;
-
     coverTextures.forEach((cover, i) => {
-      const { height, depth } = dimensions[i]!;
+      const { height, depth: layoutDepth } = dimensions[i]!;
+      const depth = layoutDepth * 0.8;
       const image = cover.image as HTMLImageElement;
       const width = (image.naturalWidth / image.naturalHeight) * height;
       cover.colorSpace = SRGBColorSpace;
@@ -606,7 +594,6 @@ export async function mountBookshelf(
         materials.push(lettering);
         geometries.push(face);
       }
-      const motion = { progress: 0 };
       let shadow: Mesh<PlaneGeometry, MeshBasicMaterial> | undefined;
       if (shadowMap && shadowGeometry) {
         const material = new MeshBasicMaterial({
@@ -625,25 +612,17 @@ export async function mountBookshelf(
         shadow,
         width,
         depth,
+        layoutDepth,
         height,
-        motion,
         pose: { focus: 0, recede: 0 },
       });
       scene.add(book);
-      entrance.to(
-        motion,
-        { progress: 1, duration: 1.27, ease: "power1.out" },
-        i * 0.205,
-      );
     });
 
-    observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = !!entry?.isIntersecting && entry.intersectionRatio >= 0.52;
-        updatePlayback();
-      },
-      { threshold: [0, 0.52] },
-    );
+    observer = new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+      updatePlayback();
+    });
     sizes = new ResizeObserver(resize);
     resize();
     canvas.dataset.shelfReady = "";

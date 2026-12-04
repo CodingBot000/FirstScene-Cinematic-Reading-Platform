@@ -17,7 +17,7 @@
   visibility: hidden;
   pointer-events: none;
 }
-.home-bookshelf canvas:is([data-renderer="entering"], [data-renderer="settled"]) {
+.home-bookshelf canvas[data-renderer="settled"] {
   visibility: visible;
   pointer-events: auto;
   touch-action: pan-y pinch-zoom;
