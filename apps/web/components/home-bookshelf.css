@@ -28,6 +28,14 @@
 .home-bookshelf canvas[data-shelf-ready] + .home-bookshelf-still {
   visibility: hidden;
 }
+.home-bookshelf:has(> canvas[data-shelf-ready]) + .home-bookshelf-list:not(:focus-within, :has(:target)) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .home-bookshelf-still {
   display: flex;
   gap: clamp(4px, .7vw, 10px);
@@ -45,7 +53,7 @@
   object-position: center;
   border: 1px solid rgb(241 196 156 / 21%);
   border-radius: 3px 3px 1px 1px;
-  box-shadow: 4px 5px 10px rgb(7 5 4 / 40%);
+  box-shadow: 0 7px 10px -7px rgb(24 17 13 / 42%);
 }
 .home-bookshelf-still img:nth-child(2n) {
   height: 93%;

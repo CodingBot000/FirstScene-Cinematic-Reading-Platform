@@ -16,17 +16,22 @@ for (const viewport of [
         "pinned",
       );
     }
+    for (const canvas of await page.locator(".home-bookshelf canvas").all()) {
+      await expect(canvas).toHaveAttribute("data-renderer", "static");
+    }
     for (const [section, count] of [
       ["classics", 4],
       ["upcoming", 5],
     ] as const) {
       const shelf = page.locator(`[data-bookshelf="${section}"]`);
       const canvas = shelf.locator("canvas");
-      await expect(canvas).toHaveAttribute("data-renderer", "static");
       await expect(shelf.locator("img")).toHaveCount(count);
       await shelf.scrollIntoViewIfNeeded();
       await expect(canvas).toHaveAttribute("data-renderer", "settled");
       await expect(canvas).toBeVisible();
+      await expect(
+        page.locator(`[data-bookshelf="${section}"] + .home-bookshelf-list`),
+      ).toHaveCSS("clip-path", "inset(50%)");
       expect(
         await canvas.evaluate((el: HTMLCanvasElement) => el.width),
       ).toBeGreaterThan(300);
@@ -34,7 +39,13 @@ for (const viewport of [
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(viewport.width);
-    await page.getByRole("link", { name: "SF · 시간 예정작 보기" }).click();
+    const genre = page.getByRole("link", { name: "SF · 시간 예정작 보기" });
+    await genre.focus();
+    await expect(page.locator(".preview-featured-grid")).toHaveCSS(
+      "clip-path",
+      "none",
+    );
+    await genre.press("Enter");
     await expect(page).toHaveURL(/\/discover\?status=coming&genre=time$/);
   });
 }

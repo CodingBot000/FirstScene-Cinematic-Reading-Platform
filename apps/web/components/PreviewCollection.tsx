@@ -28,7 +28,8 @@ export function PreviewCollection() {
       </div>
 
       <HomeBookshelf covers={previewCovers} tone="upcoming" />
-      <div className="preview-featured-grid">
+      {/* TODO: Remove this duplicate 2D list during the final refactor. */}
+      <div className="preview-featured-grid home-bookshelf-list">
         {previewShelves.map(({ id, genre, stories: [story] }) => {
           if (!story) return null;
           const anchor = "preview-" + id;

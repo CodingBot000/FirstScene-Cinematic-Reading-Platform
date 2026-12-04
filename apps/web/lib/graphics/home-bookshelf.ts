@@ -170,6 +170,22 @@ function pageEdgeTexture() {
   return texture;
 }
 
+function contactShadowTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 128;
+  const context = canvas.getContext("2d");
+  if (!context) return undefined;
+  const gradient = context.createRadialGradient(64, 64, 4, 64, 64, 63);
+  gradient.addColorStop(0, "#221914");
+  gradient.addColorStop(0.35, "rgba(34,25,20,.78)");
+  gradient.addColorStop(1, "rgba(34,25,20,0)");
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, 128, 128);
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  return texture;
+}
+
 export async function mountBookshelf(
   canvas: HTMLCanvasElement,
   covers: readonly BookshelfCover[],
@@ -212,6 +228,7 @@ export async function mountBookshelf(
   const books: {
     mesh: Mesh;
     restHitArea: Mesh;
+    shadow: Mesh<PlaneGeometry, MeshBasicMaterial> | undefined;
     width: number;
     depth: number;
     height: number;
@@ -259,6 +276,13 @@ export async function mountBookshelf(
         -tilt * 0.12,
       );
       book.mesh.scale.setScalar(1 + focus * (focusScale - 1) - recede * 0.11);
+      if (book.shadow) {
+        const { x, z } = book.mesh.position;
+        book.shadow.position.set(x + 0.025, -0.02, z + 0.045);
+        book.shadow.rotation.z = book.mesh.rotation.y;
+        book.shadow.scale.set(book.width * 1.14, book.depth * 2.8, 1);
+        book.shadow.material.opacity = 0.24 - focus * 0.075 - tilt * 0.055;
+      }
     }
     renderer.render(scene, camera);
   }
@@ -447,6 +471,12 @@ export async function mountBookshelf(
 
     const coverTextures = [...textures];
     const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const shadowMap = contactShadowTexture();
+    const shadowGeometry = shadowMap ? new PlaneGeometry(1, 1) : undefined;
+    if (shadowMap && shadowGeometry) {
+      textures.push(shadowMap);
+      geometries.push(shadowGeometry);
+    }
     const pages = pageEdgeTexture();
     const sidePages = pages?.clone();
     if (pages && sidePages) {
@@ -577,9 +607,22 @@ export async function mountBookshelf(
         geometries.push(face);
       }
       const motion = { progress: 0 };
+      let shadow: Mesh<PlaneGeometry, MeshBasicMaterial> | undefined;
+      if (shadowMap && shadowGeometry) {
+        const material = new MeshBasicMaterial({
+          map: shadowMap,
+          transparent: true,
+          depthWrite: false,
+        });
+        materials.push(material);
+        shadow = new Mesh(shadowGeometry, material);
+        shadow.rotation.x = -Math.PI / 2;
+        scene.add(shadow);
+      }
       books.push({
         mesh: book,
         restHitArea: book.clone(false),
+        shadow,
         width,
         depth,
         height,

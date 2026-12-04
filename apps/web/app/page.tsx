@@ -69,7 +69,8 @@ export default function Home() {
           시네마틱 작품과 구분됩니다.
         </p>
         <HomeBookshelf covers={classicsShelf} tone="classics" />
-        <div className="classic-home-grid">
+        {/* TODO: Remove this duplicate 2D list during the final refactor. */}
+        <div className="classic-home-grid home-bookshelf-list">
           {featuredClassics.map(({ story, cover }, index) => (
             <ClassicCard
               key={story.id}
