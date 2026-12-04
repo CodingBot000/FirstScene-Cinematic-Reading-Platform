@@ -31,6 +31,10 @@ for (const [story, motif, passage] of motifs) {
     await expect(layer).toHaveAttribute("data-background-motif", motif);
     await expect(layer).toHaveAttribute("aria-hidden", "true");
     await expect(layer).toHaveCSS("pointer-events", "none");
+    if (motif === "folded-light") {
+      await expect(shape).toHaveCSS("clip-path", "none");
+      await expect(shape).toHaveCSS("background-image", /^radial-gradient/);
+    }
     const seedOrigin = await layer.evaluate((element) =>
       element.style.getPropertyValue("--fs-background-origin"),
     );
