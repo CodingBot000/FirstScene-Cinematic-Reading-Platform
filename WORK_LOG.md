@@ -984,3 +984,32 @@ PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 
 
 ## 2026-12-04T14:39:14.253Z — P13-T02
 - VERIFYING → DONE. Code commit: 11a5761fb5b7a6f461f964d0efab1322f1f91077. Evidence: evidence/qa/interactive-redesign/shelf-paper-riffle/index.json, evidence/qa/interactive-redesign/shelf-book-opening/index.json, evidence/qa/interactive-redesign/shelf-back-navigation/index.json, evidence/qa/interactive-redesign/shelf-vertical-fit/index.json.
+
+## 2026-12-04T15:27:19.256Z — P12-T12
+- DONE → IN_PROGRESS. Code commit: e03180ba65bfb5b9ea06dccfdec2d287fee3eb21. Evidence: in progress.
+
+## 2026-12-04T15:28:19.100Z — P12-T12
+- IN_PROGRESS → VERIFYING. Code commit: e03180ba65bfb5b9ea06dccfdec2d287fee3eb21. Evidence: in progress.
+
+## 2026-12-04T15:28:19.342Z — P12-T12
+- VERIFYING → DONE. Code commit: 2e64525469374e74812f7afcc7b9392020cb4fb9. Evidence: WORK_LOG.md, tests/e2e/mobile-journey.spec.ts.
+- Desktop used 24px between the 20px icon boxes, and mobile previously used the same 44px link layout. The browser measured 24px at 1280px and 12px at 320px and 390px after the CSS change. All three link targets remained 44×44px at every measured width. The 320px header link opened Discover, the production build succeeded, and 20 Chromium and WebKit mobile-journey tests passed.
+
+## 2026-12-04T15:30:16.194Z — P13-T02
+- DONE → IN_PROGRESS. Code commit: 11a5761fb5b7a6f461f964d0efab1322f1f91077. Evidence: in progress.
+
+## 2026-12-04T15:31:51.748Z — P13-T02
+- IN_PROGRESS → VERIFYING. Code commit: 11a5761fb5b7a6f461f964d0efab1322f1f91077. Evidence: in progress.
+
+## 2026-12-04T15:31:51.851Z — P13-T02
+- VERIFYING → DONE. Code commit: cab0abbfe2f8fb7783761c5cf07a767ed7a186e7. Evidence: WORK_LOG.md, tests/e2e/home-bookshelf.spec.ts, evidence/qa/interactive-redesign/shelf-paper-riffle/index.json, evidence/qa/interactive-redesign/shelf-back-navigation/index.json, evidence/qa/interactive-redesign/shelf-vertical-fit/index.json.
+- The last turning sheet starts the ivory fade. The layer clears over 180ms after the destination renders. Chromium and WebKit passed all 24 bookshelf and home regression checks, including desktop and 390px touch transition order, back navigation, and reduced motion. The local in-app browser showed the ivory layer and the Camellias introduction. Production build passed.
+
+## 2026-12-04T16:05:20.244Z — P13-T02
+- DONE → IN_PROGRESS. Code commit: cab0abbfe2f8fb7783761c5cf07a767ed7a186e7. Evidence: in progress.
+
+## 2026-12-04T16:08:13.215Z — P13-T02
+- IN_PROGRESS → VERIFYING. Code commit: cab0abbfe2f8fb7783761c5cf07a767ed7a186e7. Evidence: in progress.
+
+## 2026-12-04T16:08:13.371Z — P13-T02
+- VERIFYING → DONE. Code commit: 0d193b7d23930d770e912c416661ac079f6ea87d. Evidence: evidence/qa/interactive-redesign/shelf-centered-opening/index.json, evidence/qa/interactive-redesign/shelf-paper-riffle/index.json, evidence/qa/interactive-redesign/shelf-back-navigation/index.json.

@@ -25,6 +25,18 @@
 .home-bookshelf canvas[data-active-book] {
   cursor: pointer;
 }
+.home-bookshelf:has(> canvas[data-book-stage]) {
+  isolation: auto;
+}
+.home-bookshelf canvas.home-bookshelf-snapshot {
+  visibility: visible;
+}
+.home-bookshelf canvas[data-book-stage] {
+  position: fixed;
+  inset: auto;
+  z-index: 90;
+  pointer-events: none;
+}
 .home-bookshelf canvas[data-renderer="settled"] + .home-bookshelf-still:not(:focus-within, :has(:target)) {
   opacity: 0;
   pointer-events: none;

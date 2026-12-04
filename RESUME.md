@@ -166,3 +166,15 @@
 ## 책 선택 시 종이 넘김
 
 `11a5761`에서 열린 3D 표지 안에 굽은 종이 여섯 장이 차례로 넘어가도록 구성했다. Chromium·WebKit 검사 24건과 로컬 브라우저에서 동백꽃의 종이 넘김 후 작품 소개 이동을 확인했다. [검증 기록](evidence/qa/interactive-redesign/shelf-paper-riffle/index.json)
+
+## 모바일 상단 메뉴 아이콘 간격
+
+`2e64525`에서 640px 이하의 시각적 간격을 24px에서 12px로 줄였다. 44px 터치 영역을 유지했고 Chromium·WebKit 모바일 회귀 검사 20건을 통과했다.
+
+## 3D 책에서 작품 화면으로 이어지는 페이드
+
+`cab0abb`에서 마지막 장부터 아이보리색 페이드를 시작하고 도착 화면을 180ms에 걸쳐 드러나게 했다. Chromium과 WebKit의 회귀 검사 24건을 통과했다.
+
+## 선택한 3D 책을 현재 화면 중앙에서 열기
+
+선택한 책이 현재 뷰포트 중앙에 도착한 뒤 표지와 종이를 움직이고, 뷰포트 크기가 바뀌면 펼친 지면 크기를 조정한다. Chromium과 WebKit에서 모바일 터치, 낮은 창, 애니메이션 중 두 차례 리사이즈를 확인했다. [검증 기록](evidence/qa/interactive-redesign/shelf-centered-opening/index.json)

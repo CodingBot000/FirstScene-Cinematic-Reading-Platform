@@ -1,4 +1,38 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+async function trackPageFade(page: Page) {
+  const phases: { phase: string; pathname: string }[] = [];
+  await page.exposeFunction(
+    "recordBookshelfFade",
+    (phase: string, pathname: string) => {
+      phases.push({ phase, pathname });
+    },
+  );
+  await page.addInitScript(() => {
+    const browser = window as typeof window & {
+      recordBookshelfFade: (phase: string, pathname: string) => Promise<void>;
+    };
+    new MutationObserver((records) => {
+      for (const { target } of records) {
+        if (
+          !(target instanceof HTMLElement) ||
+          !target.matches(".bookshelf-page-fade")
+        )
+          continue;
+        if (target.dataset.phase)
+          void browser.recordBookshelfFade(
+            target.dataset.phase,
+            location.pathname,
+          );
+      }
+    }).observe(document, {
+      attributes: true,
+      attributeFilter: ["data-phase"],
+      subtree: true,
+    });
+  });
+  return phases;
+}
 
 for (const viewport of [
   { width: 1440, height: 900 },
@@ -59,6 +93,7 @@ test("reduced motion and WebGL context loss keep the navigable shelf cards", asy
 
   const shelf = page.locator('[data-bookshelf="classics"]');
   const canvas = shelf.locator("canvas");
+  await expect(page.locator(".bookshelf-page-fade")).toBeHidden();
   await expect(canvas).toHaveAttribute("data-renderer", "static");
   await expect(shelf.locator("img").first()).toBeVisible();
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -107,8 +142,11 @@ test("hover brings the hit book forward and click opens its existing introductio
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
+  const phases = await trackPageFade(page);
   await page.goto("/#classic-home-heading");
-  const canvas = page.locator('[data-bookshelf="classics"] canvas');
+  const canvas = page.locator(
+    '[data-bookshelf="classics"] canvas[data-renderer]',
+  );
   await expect(canvas).toHaveAttribute("data-renderer", "settled");
   const bounds = await canvas.boundingBox();
   expect(bounds).toBeTruthy();
@@ -123,24 +161,45 @@ test("hover brings the hit book forward and click opens its existing introductio
   await expect(canvas).not.toHaveAttribute("data-book-opening");
   await page.mouse.click(x, y);
   await expect(canvas).toHaveAttribute("data-book-opening", "");
+  await expect(canvas).toHaveAttribute("data-book-stage", "");
+  await expect(canvas).toHaveAttribute("data-book-centered", "");
   await expect(canvas).toHaveAttribute("data-book-spreading", "");
+  await page.setViewportSize({ width: 900, height: 360 });
+  await expect(canvas).toHaveCSS("position", "fixed");
+  await expect(canvas).toHaveCSS("height", "360px");
   await expect(canvas).toHaveAttribute("data-book-riffling", "");
   await expect(page).toHaveURL(/\/#classic-home-heading$/);
+  const fade = page.locator(".bookshelf-page-fade");
   await expect(page).toHaveURL(/\/stories\/classic-lucky-day$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "운수 좋은 날",
+  );
+  await expect(fade).not.toHaveAttribute("data-phase");
+  await expect(fade).toHaveCSS("opacity", "0");
+  await expect
+    .poll(() => phases)
+    .toEqual([
+      { phase: "covering", pathname: "/" },
+      { phase: "revealing", pathname: "/stories/classic-lucky-day" },
+    ]);
   await page.goBack();
   await expect(page).toHaveURL(/\/#classic-home-heading$/);
   await expect(page.locator(".home-bookshelf-list")).toHaveCount(0);
   await expect(canvas).toHaveAttribute("data-renderer", "settled");
+  await expect(canvas).not.toHaveAttribute("data-book-stage");
 });
 
 test.describe("touch shelf selection", () => {
-  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  test.use({ viewport: { width: 390, height: 400 }, hasTouch: true });
 
   test("a single tap animates the upcoming book and opens its genre", async ({
     page,
   }) => {
+    const phases = await trackPageFade(page);
     await page.goto("/#coming-soon");
-    const canvas = page.locator('[data-bookshelf="upcoming"] canvas');
+    const canvas = page.locator(
+      '[data-bookshelf="upcoming"] canvas[data-renderer]',
+    );
     await expect(canvas).toHaveAttribute("data-renderer", "settled");
     const bounds = await canvas.boundingBox();
     expect(bounds).toBeTruthy();
@@ -150,10 +209,20 @@ test.describe("touch shelf selection", () => {
     );
     await expect(canvas).toHaveAttribute("data-book-opening", "");
     await expect(canvas).toHaveAttribute("data-active-book", "0");
+    await expect(canvas).toHaveAttribute("data-book-centered", "");
     await expect(canvas).toHaveAttribute("data-book-spreading", "");
     await expect(canvas).toHaveAttribute("data-book-riffling", "");
     await expect(page).toHaveURL(/\/#coming-soon$/);
+    const fade = page.locator(".bookshelf-page-fade");
     await expect(page).toHaveURL(/\/discover\?status=coming&genre=time$/);
+    await expect(page.locator(".discovery-preview-card").first()).toBeVisible();
+    await expect(fade).not.toHaveAttribute("data-phase");
+    await expect
+      .poll(() => phases)
+      .toEqual([
+        { phase: "covering", pathname: "/" },
+        { phase: "revealing", pathname: "/discover" },
+      ]);
     await page.goBack();
     await expect(page).toHaveURL(/\/#coming-soon$/);
     await expect(page.locator(".home-bookshelf-list")).toHaveCount(0);

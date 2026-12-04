@@ -1,0 +1,122 @@
+{
+  "taskId": "P13-T02",
+  "commit": "0d193b7d23930d770e912c416661ac079f6ea87d",
+  "status": "PASS",
+  "observedAt": "2026-12-04T16:08:13.338Z",
+  "productionBuildExitCode": 0,
+  "browserChecks": {
+    "projects": [
+      "chromium",
+      "webkit"
+    ],
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "horizontalAndVerticalClipLimits": [
+    -1,
+    1
+  ],
+  "webglVertexProjection": {
+    "chromium": [
+      {
+        "scenario": "desktop 1440x900",
+        "viewportFrames": [
+          "1440x900"
+        ],
+        "frames": 47,
+        "maxAbsClipCoord": 0.4950478754417515,
+        "maxSimultaneousSheets": 5
+      },
+      {
+        "scenario": "short desktop 1024x330",
+        "viewportFrames": [
+          "1024x330"
+        ],
+        "frames": 48,
+        "maxAbsClipCoord": 0.8139130134185748,
+        "maxSimultaneousSheets": 5
+      },
+      {
+        "scenario": "touch 390x400",
+        "viewportFrames": [
+          "390x400"
+        ],
+        "frames": 49,
+        "maxAbsClipCoord": 0.8490644826798076,
+        "maxSimultaneousSheets": 5
+      },
+      {
+        "scenario": "touch 320x280",
+        "viewportFrames": [
+          "320x280"
+        ],
+        "frames": 48,
+        "maxAbsClipCoord": 0.8490644826798075,
+        "maxSimultaneousSheets": 5
+      },
+      {
+        "scenario": "during opening 1280x850 to 860x325 to 1050x620",
+        "viewportFrames": [
+          "1280x850",
+          "860x325",
+          "1050x620"
+        ],
+        "frames": 68,
+        "maxAbsClipCoord": 0.9301863012846954,
+        "maxSimultaneousSheets": 5
+      }
+    ],
+    "webkit": [
+      {
+        "scenario": "desktop 1440x900",
+        "viewportFrames": [
+          "1440x900"
+        ],
+        "frames": 52,
+        "maxAbsClipCoord": 0.4950478754417515,
+        "maxSimultaneousSheets": 5
+      },
+      {
+        "scenario": "short desktop 1024x330",
+        "viewportFrames": [
+          "1024x330"
+        ],
+        "frames": 52,
+        "maxAbsClipCoord": 0.8139130134185748,
+        "maxSimultaneousSheets": 5
+      },
+      {
+        "scenario": "touch 390x400",
+        "viewportFrames": [
+          "390x400"
+        ],
+        "frames": 51,
+        "maxAbsClipCoord": 0.8490644826798076,
+        "maxSimultaneousSheets": 5
+      },
+      {
+        "scenario": "touch 320x280",
+        "viewportFrames": [
+          "320x280"
+        ],
+        "frames": 51,
+        "maxAbsClipCoord": 0.8490644826798075,
+        "maxSimultaneousSheets": 5
+      },
+      {
+        "scenario": "during opening 1280x850 to 860x325 to 1050x620",
+        "viewportFrames": [
+          "1280x850",
+          "860x325",
+          "1050x620"
+        ],
+        "frames": 66,
+        "maxAbsClipCoord": 0.9301863012846954,
+        "maxSimultaneousSheets": 5
+      }
+    ]
+  },
+  "visualCheck": "At 1024x330, the selected book opened at the visible viewport center with all corners visible before the Camellias introduction."
+}
