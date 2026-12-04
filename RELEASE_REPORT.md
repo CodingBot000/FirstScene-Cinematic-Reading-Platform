@@ -54,3 +54,9 @@ Vercel 접근/대상과 실제 운영 smoke가 검증되기 전에는 프로덕�
 최종 소스의 기능 검사 17그룹이 통과했다. 같은 제품 소스 지문에서 성능과 시각 캡처 2그룹을 확인했다. Chromium 141건, Linux WebKit 135건, 단위 테스트 194건이 성공했다. 초기 Linux WebKit의 장면 전환 프레임 간헐 실패는 개편 이전 소스에서도 재현했고, 최종 실행에는 실패·스킵이 없었다. 에이전트 시각 검수는 320·390·1024·1440px에서 10/12였다. [검증 원장](evidence/qa/interactive-redesign/index.json) · [시각 검수](evidence/qa/interactive-redesign/visual-review.md)
 
 이 변경의 실기기 확인과 사람 평가 결과는 미확인이다. 공개 환경 배포는 미실행 상태다.
+
+## 상단 글자 애니메이션과 3D 책장 운영 배포
+
+[PR #57](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/pull/57)을 병합한 `4540fe9d3cc760b4d259a7d465ffa173fe07d008`이 Vercel 운영 배포 `dpl_xEkFhL1nKxM7p97FyHZJE4Ugq4Aq`에 반영됐다. 공개 별칭에서 홈, 준비 상태, 고전 작품 소개, 오리지널 리더가 HTTP 200을 반환했다. 홈 응답에서 상단 글자 애니메이션과 두 3D 책장 마크업을 확인했다. 운영 쓰기와 롤백은 이번 점검 범위에서 제외했다. [운영 사이트](https://firstscene-one.vercel.app)
+
+GitHub 핵심 검사와 렌더링 시각 검사는 통과했다. GitHub 페이지 로딩 성능 검사는 두 차례 실패했다. 배포 소스 `bc63d71`의 로컬 Lighthouse 9회 측정과 브라우저 성능 검사 4건은 통과했다. 후속 책 잘림 수정 `5958d7c`의 검증 증거는 로컬 브랜치에 있다. [GitHub Actions](https://github.com/CodingBot000/FirstScene-Cinematic-Reading-Platform/actions/runs/47328956289) · [책장 검증 기록](evidence/qa/interactive-redesign/shelf-vertical-fit/index.json)
