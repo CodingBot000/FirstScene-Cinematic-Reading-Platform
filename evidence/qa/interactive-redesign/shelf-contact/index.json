@@ -1,0 +1,26 @@
+{
+  "productionBuild": "passed",
+  "previewBase": "480ffb9",
+  "chromium": {
+    "startTime": "2026-12-04T11:29:20.543Z",
+    "duration": 20178.512,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "webkit": {
+    "startTime": "2026-12-04T11:29:41.317Z",
+    "duration": 21125.322,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "checks": [
+    "transparent stage with floor contact shadows only",
+    "duplicate 2D lists visually collapsed with WebGL",
+    "keyboard focus shows the list",
+    "direct anchor and non-WebGL fallback preserved"
+  ]
+}

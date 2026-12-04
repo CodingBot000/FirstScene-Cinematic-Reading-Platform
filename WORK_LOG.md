@@ -921,3 +921,12 @@ PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 
 
 ## 2026-12-04T11:24:06.020Z — P13-T02
 - VERIFYING → DONE. Code commit: bd56087b000a0862f4f0f2900e4ea56e4e725806. Evidence: evidence/qa/interactive-redesign/shelf-selection/index.json, evidence/qa/interactive-redesign/shelf-materials/index.json, evidence/qa/interactive-redesign/shelf-spine/index.json, evidence/qa/interactive-redesign/shelf-spine/classics-1440.png, evidence/qa/interactive-redesign/shelf-spine/classics-390.png, evidence/qa/interactive-redesign/shelf-spine/text-layout.json.
+
+## 2026-12-04T11:30:35.913Z — P13-T02
+- DONE → IN_PROGRESS. Code commit: bd56087b000a0862f4f0f2900e4ea56e4e725806. Evidence: in progress.
+
+## 2026-12-04T11:30:35.961Z — P13-T02
+- IN_PROGRESS → VERIFYING. Code commit: bd56087b000a0862f4f0f2900e4ea56e4e725806. Evidence: in progress.
+
+## 2026-12-04T11:30:36.048Z — P13-T02
+- VERIFYING → DONE. Code commit: bf92cae2fc7480cf49a313a9ab0ccc2c4e2b796c. Evidence: evidence/qa/interactive-redesign/shelf-contact/index.json, evidence/qa/interactive-redesign/shelf-contact/visual-checks.json, evidence/qa/interactive-redesign/shelf-contact/shelf-1440.png, evidence/qa/interactive-redesign/shelf-contact/shelf-390.png, evidence/qa/interactive-redesign/shelf-spine/index.json.

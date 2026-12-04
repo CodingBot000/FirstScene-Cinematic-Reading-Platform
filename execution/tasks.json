@@ -2164,21 +2164,20 @@
       "gate": "local",
       "weight": 1,
       "status": "DONE",
-      "attempts": 3,
+      "attempts": 4,
       "blockers": [],
       "evidence": [
-        "evidence/qa/interactive-redesign/shelf-selection/index.json",
-        "evidence/qa/interactive-redesign/shelf-materials/index.json",
-        "evidence/qa/interactive-redesign/shelf-spine/index.json",
-        "evidence/qa/interactive-redesign/shelf-spine/classics-1440.png",
-        "evidence/qa/interactive-redesign/shelf-spine/classics-390.png",
-        "evidence/qa/interactive-redesign/shelf-spine/text-layout.json"
+        "evidence/qa/interactive-redesign/shelf-contact/index.json",
+        "evidence/qa/interactive-redesign/shelf-contact/visual-checks.json",
+        "evidence/qa/interactive-redesign/shelf-contact/shelf-1440.png",
+        "evidence/qa/interactive-redesign/shelf-contact/shelf-390.png",
+        "evidence/qa/interactive-redesign/shelf-spine/index.json"
       ],
       "startedAt": "2026-12-04T09:38:00.518Z",
       "branch": "codex/interactive-redesign",
       "actorType": "agent",
-      "updatedAt": "2026-12-04T11:24:06.020Z",
-      "commit": "bd56087b000a0862f4f0f2900e4ea56e4e725806"
+      "updatedAt": "2026-12-04T11:30:36.048Z",
+      "commit": "bf92cae2fc7480cf49a313a9ab0ccc2c4e2b796c"
     },
     {
       "id": "P13-T03",

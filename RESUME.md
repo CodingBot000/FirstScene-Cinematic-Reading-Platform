@@ -144,3 +144,5 @@
 상단 로고 반복 간격은 30초다. [검증 결과](evidence/qa/interactive-redesign/wordmark-30s.json)
 
 책등에 위에서 아래로 읽는 제목과 하단의 가로 저자명을 표시했다. 책장 배경은 임시로 투명하게 두었다. 1440px·390px에서 책등에 삽화가 그려지지 않는 점을 확인했고 Chromium·WebKit 각 12건이 통과했다. [검증 결과](evidence/qa/interactive-redesign/shelf-spine/index.json)
+
+투명한 3D 책장에 책 아래 접촉 그림자를 더하고 고전·예정작의 홈 중복 2D 목록을 임시로 접었다. 키보드 초점, 장르 주소 직접 진입과 3D 대체 표시를 검증했다. [검증 결과](evidence/qa/interactive-redesign/shelf-contact/index.json)
