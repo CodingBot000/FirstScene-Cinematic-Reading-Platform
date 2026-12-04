@@ -197,6 +197,8 @@ export async function mountBookshelf(
   covers: readonly BookshelfCover[],
   signal: AbortSignal,
   openBook: (href: string) => void,
+  prepareBook: (href: string) => void,
+  turnLastPage: () => void,
 ) {
   const context = canvas.getContext("webgl2", {
     alpha: true,
@@ -466,6 +468,7 @@ export async function mountBookshelf(
     const book = books[start.index];
     if (!cover || !book) return;
     openingHref = cover.href;
+    prepareBook(cover.href);
     focusBook(start.index, 1);
     canvas.dataset.bookOpening = "";
     const timeline = gsap.timeline({
@@ -497,6 +500,7 @@ export async function mountBookshelf(
           onStart: () => {
             page.visible = true;
             canvas.dataset.bookRiffling = "";
+            if (index === book.turningPages.length - 1) turnLastPage();
           },
           onComplete: () => {
             page.visible = false;

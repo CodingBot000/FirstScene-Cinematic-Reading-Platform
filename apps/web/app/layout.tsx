@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
+import { BookshelfPageFade } from "../components/BookshelfPageFade";
 import "@firstscene/tokens/css";
 import "@firstscene/ui/css";
 import "./site.css";
@@ -22,7 +23,9 @@ export default async function Layout({ children }: { children: ReactNode }) {
   await headers();
   return (
     <html lang="ko">
-      <body>{children}</body>
+      <body>
+        <BookshelfPageFade>{children}</BookshelfPageFade>
+      </body>
     </html>
   );
 }

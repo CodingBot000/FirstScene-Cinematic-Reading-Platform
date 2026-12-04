@@ -1,0 +1,20 @@
+.bookshelf-page-fade {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #fff5e3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+}
+
+.bookshelf-page-fade[data-phase="covering"] {
+  opacity: 1;
+  transition: opacity 260ms ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookshelf-page-fade {
+    display: none;
+  }
+}

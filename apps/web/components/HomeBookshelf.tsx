@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useContext, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { BookshelfCover } from "../lib/graphics/home-bookshelf";
 import { reducedMotionMedia } from "../lib/motion-policy";
+import { BeginBookshelfFade } from "./BookshelfPageFade";
 import "./home-bookshelf.css";
 
 export function HomeBookshelf({
@@ -16,12 +17,14 @@ export function HomeBookshelf({
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const router = useRouter();
+  const beginFade = useContext(BeginBookshelfFade);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || !covers.length) return;
     const motion = window.matchMedia(reducedMotionMedia);
     let loading: AbortController | undefined;
+    let cancelFade: (() => void) | undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -37,7 +40,12 @@ export function HomeBookshelf({
                 covers,
                 controller.signal,
                 (href) => {
+                  cancelFade = undefined;
                   router.push(href);
+                },
+                (href) => router.prefetch(href),
+                () => {
+                  cancelFade = beginFade?.();
                 },
               );
           })
@@ -52,6 +60,8 @@ export function HomeBookshelf({
     function configure() {
       observer.disconnect();
       loading?.abort();
+      cancelFade?.();
+      cancelFade = undefined;
       loading = undefined;
       if (canvas) {
         canvas.dataset.renderer = "static";
@@ -64,9 +74,10 @@ export function HomeBookshelf({
     return () => {
       observer.disconnect();
       loading?.abort();
+      cancelFade?.();
       motion.removeEventListener("change", configure);
     };
-  }, [covers, router]);
+  }, [beginFade, covers, router]);
 
   if (!covers.length) return null;
   return (
