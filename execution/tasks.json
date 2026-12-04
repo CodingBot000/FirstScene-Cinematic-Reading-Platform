@@ -1676,16 +1676,16 @@
       "gate": "local",
       "weight": 1,
       "status": "DONE",
-      "attempts": 6,
+      "attempts": 7,
       "blockers": [],
       "evidence": [
         "WORK_LOG.md",
         "tests/e2e/reader-background-effects.spec.ts",
         "evidence/qa/reader-background-effects/index.json"
       ],
-      "commit": "34e017bdefec3069dea12479abce02fcc5daf098",
+      "commit": "57b5f221475f2c43e9d20685b92392e944c0cb5d",
       "startedAt": "2026-12-02T10:03:10.008Z",
-      "updatedAt": "2026-12-04T17:32:35.075Z",
+      "updatedAt": "2026-12-04T17:38:37.029Z",
       "branch": "codex/interactive-redesign",
       "actorType": "agent"
     },
