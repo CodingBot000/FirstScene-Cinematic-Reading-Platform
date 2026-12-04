@@ -14,11 +14,13 @@ export default function Home() {
     story,
     cover: classicCover(story.id, "card"),
   }));
-  const classicsShelf = featuredClassics.flatMap(({ cover }) => {
+  const classicsShelf = featuredClassics.flatMap(({ story, cover }) => {
     const texture = cover?.variants.find(
       ({ width, format }) => width === 320 && format === "webp",
     );
-    return texture ? [texture.path] : [];
+    return texture
+      ? [{ src: texture.path, title: story.title, author: story.author }]
+      : [];
   });
   return (
     <SiteShell animateWordmark>

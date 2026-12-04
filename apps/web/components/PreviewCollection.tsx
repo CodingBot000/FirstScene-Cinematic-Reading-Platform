@@ -6,7 +6,9 @@ const upcomingHref = "/discover?status=coming";
 
 export function PreviewCollection() {
   const previewCovers = previewShelves.flatMap(({ stories: [story] }) =>
-    story?.artworkAsset ? [story.artworkAsset] : [],
+    story?.artworkAsset
+      ? [{ src: story.artworkAsset, title: story.title }]
+      : [],
   );
   return (
     <section className="preview-collection" aria-labelledby="coming-soon">

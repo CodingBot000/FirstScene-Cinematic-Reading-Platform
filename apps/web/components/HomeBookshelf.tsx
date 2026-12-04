@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { BookshelfCover } from "../lib/graphics/home-bookshelf";
 import { reducedMotionMedia } from "../lib/motion-policy";
 import "./home-bookshelf.css";
 
@@ -8,7 +9,7 @@ export function HomeBookshelf({
   covers,
   tone,
 }: {
-  covers: readonly string[];
+  covers: readonly BookshelfCover[];
   tone: "classics" | "upcoming";
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -62,7 +63,7 @@ export function HomeBookshelf({
     <div className="home-bookshelf" data-bookshelf={tone} aria-hidden="true">
       <canvas ref={canvasRef} data-renderer="static" />
       <div className="home-bookshelf-still">
-        {covers.map((src) => (
+        {covers.map(({ src }) => (
           <img key={src} src={src} alt="" loading="lazy" decoding="async" />
         ))}
       </div>

@@ -2,6 +2,7 @@ import { gsap } from "gsap";
 import {
   AmbientLight,
   BoxGeometry,
+  CanvasTexture,
   DirectionalLight,
   Mesh,
   MeshLambertMaterial,
@@ -13,9 +14,81 @@ import {
   type Texture,
 } from "three";
 
+export type BookshelfCover = {
+  src: string;
+  title: string;
+  author?: string;
+};
+
+function titleLines(
+  context: CanvasRenderingContext2D,
+  title: string,
+  width: number,
+) {
+  const lines: string[] = [];
+  for (const word of title.split(/\s+/)) {
+    const last = lines.at(-1);
+    if (last && context.measureText(last + " " + word).width <= width) {
+      lines[lines.length - 1] = last + " " + word;
+    } else {
+      lines.push(word);
+    }
+  }
+  return lines;
+}
+
+function frontCoverTexture(
+  image: HTMLImageElement,
+  { title, author }: BookshelfCover,
+) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = Math.round(
+    (canvas.width * image.naturalHeight) / image.naturalWidth,
+  );
+  const context = canvas.getContext("2d");
+  if (!context) return undefined;
+  const { width, height } = canvas;
+  context.drawImage(image, 0, 0, width, height);
+
+  const shade = context.createLinearGradient(0, height * 0.44, 0, height);
+  shade.addColorStop(0, "transparent");
+  shade.addColorStop(0.42, "rgba(13, 15, 21, .74)");
+  shade.addColorStop(1, "rgba(13, 15, 21, .97)");
+  context.fillStyle = shade;
+  context.fillRect(0, height * 0.44, width, height * 0.56);
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  const usableWidth = width * 0.84;
+  const titleSize = 64;
+  context.fillStyle = "#fff7e8";
+  context.font = `bold ${titleSize}px "Noto Serif KR", "AppleMyungjo", Batang, serif`;
+  const lines = titleLines(context, title, usableWidth);
+  const lineHeight = titleSize * 1.24;
+  const titleBottom = author ? height * 0.79 : height * 0.85;
+  lines.forEach((line, i) =>
+    context.fillText(
+      line,
+      width / 2,
+      titleBottom - (lines.length - 1 - i) * lineHeight,
+      usableWidth,
+    ),
+  );
+  if (author) {
+    context.fillStyle = "#e9dcc8";
+    context.font =
+      'bold 42px "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+    context.fillText(author, width / 2, height * 0.9, usableWidth);
+  }
+
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  return texture;
+}
+
 export async function mountBookshelf(
   canvas: HTMLCanvasElement,
-  covers: readonly string[],
+  covers: readonly BookshelfCover[],
   signal: AbortSignal,
 ) {
   const context = canvas.getContext("webgl2", {
@@ -99,7 +172,7 @@ export async function mountBookshelf(
     // Wider frames show a little more of each front cover. Narrow frames
     // turn the books toward their spines so they still fill the shelf.
     restingAngle =
-      1.36 - Math.min(1, Math.max(0, (aspect - 1.55) / 1.45)) * 0.43;
+      1.17 - Math.min(1, Math.max(0, (aspect - 1.55) / 1.45)) * 0.24;
     const rowWidth =
       books.reduce((sum, book) => sum + footprint(book), 0) +
       gap * Math.max(0, books.length - 1);
@@ -146,7 +219,7 @@ export async function mountBookshelf(
   try {
     const loader = new TextureLoader();
     const loaded = await Promise.allSettled(
-      covers.map((cover) => loader.loadAsync(cover)),
+      covers.map(({ src }) => loader.loadAsync(src)),
     );
     for (const result of loaded) {
       if (result.status !== "fulfilled") continue;
@@ -190,9 +263,18 @@ export async function mountBookshelf(
       spine.needsUpdate = true;
       textures.push(spine);
 
-      const artwork = new MeshLambertMaterial({ map: cover });
+      const front = frontCoverTexture(image, covers[i]!);
+      if (front) {
+        front.anisotropy = Math.min(
+          8,
+          renderer.capabilities.getMaxAnisotropy(),
+        );
+        textures.push(front);
+      }
+      const artwork = new MeshLambertMaterial({ map: front ?? cover });
+      const back = new MeshLambertMaterial({ map: cover });
       const binding = new MeshLambertMaterial({ map: spine });
-      materials.push(artwork, binding);
+      materials.push(artwork, back, binding);
       const shape = new BoxGeometry(width, height, depth);
       geometries.push(shape);
       // BoxGeometry uses right, left, top, bottom, front, back material order.
@@ -202,7 +284,7 @@ export async function mountBookshelf(
         paper,
         paper,
         artwork,
-        artwork,
+        back,
       ]);
       const motion = { progress: 0 };
       books.push({ mesh: book, width, depth, height, motion });
