@@ -1,0 +1,27 @@
+{
+  "taskId": "P13-T02",
+  "commit": "0c55afd1721e9e150d4565784dfae4079b8a6fd0",
+  "status": "PASS",
+  "observedAt": "2026-12-04T12:40:01.076Z",
+  "productionBuildExitCode": 0,
+  "browserChecks": {
+    "projects": [
+      "chromium",
+      "webkit"
+    ],
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "inAppBackNavigation": {
+    "from": "/stories/classic-lucky-day",
+    "to": "/#classic-home-heading",
+    "samplesDuringReturn": 7,
+    "duplicateCardGrids": 0,
+    "scrollYBefore": 2366,
+    "scrollYDuringReturn": 2366,
+    "upcomingShelfPageYBefore": 3193,
+    "upcomingShelfPageYDuringReturn": 3193
+  }
+}
