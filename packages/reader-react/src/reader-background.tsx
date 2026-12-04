@@ -5,6 +5,7 @@ import type { ReadingAnchor, Story } from "@firstscene/story-schema";
 
 export type ReaderBackgroundEffect = {
   motif: "contours" | "folded-light";
+  pulseOnTextBeat?: string;
   /** Scene peak opacity (0–1) and the point in the scene where it peaks (0–1). */
   scenes: Readonly<
     Partial<

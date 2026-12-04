@@ -6,6 +6,53 @@ const motifs = [
   ["post-office", "folded-light", "mail-s02-b03"],
 ] as const;
 
+test("the echo backdrop pulse finishes after scrolling to another scene", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/read/tide-station");
+  await expect(page.locator('[data-reader-ready="true"]')).toBeVisible();
+  const pulse = page.locator(".fs-reader-backdrop-pulse");
+  const observation = await pulse.evaluate(async (element) => {
+    const echo = document.getElementById("tide-s03-b04")!;
+    const nextScene = document.getElementById("tide-s04-b01")!;
+    const top = (target: HTMLElement) =>
+      scrollY + target.getBoundingClientRect().top;
+    const target = top(nextScene);
+    const frame = () => new Promise<number>(requestAnimationFrame);
+    scrollTo(0, top(echo) - innerHeight * 0.55);
+    let animation: Animation | undefined;
+    for (let i = 0; i < 120 && !animation; i++) {
+      await frame();
+      animation = element.getAnimations()[0];
+    }
+    if (!animation) return null;
+    const textWasPlaying = !!echo.querySelector(".fs-effect-clone");
+    scrollTo(0, target);
+    await frame();
+    const stillRunning = element.getAnimations().includes(animation);
+    await animation.finished;
+    return {
+      textWasPlaying,
+      stillRunning,
+      state: animation.playState,
+      opacity: getComputedStyle(element).opacity,
+    };
+  });
+  expect(observation).toEqual({
+    textWasPlaying: true,
+    stillRunning: true,
+    state: "finished",
+    opacity: "0",
+  });
+  await expect(page.locator(".fs-reader")).toHaveAttribute(
+    "data-active-scene",
+    "tide-s04",
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(pulse).toHaveCount(0);
+});
+
 async function scrollToPassage(page: Page, id: string, offset: number) {
   return page.locator("#" + id).evaluate((element, offset) => {
     const top =

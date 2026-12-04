@@ -5,6 +5,7 @@ export const readerBackgroundEffects: Readonly<
 > = {
   "tide-station": {
     motif: "contours",
+    pulseOnTextBeat: "tide-s03-b04",
     scenes: {
       "tide-s01": {
         opacity: 0.13,

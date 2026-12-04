@@ -362,6 +362,19 @@
 }
 
 /* Scroll position controls these decorative layers without reflowing the reader. */
+.fs-reader-backdrop-pulse {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse clamp(20px, 7vw, 105px) 52% at 0% 48%, rgba(109, 181, 197, .27), transparent),
+    radial-gradient(ellipse clamp(18px, 6vw, 90px) 44% at 100% 56%, rgba(73, 140, 169, .21), transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs-reader-backdrop-pulse { display: none; }
+}
 .fs-reader-moment-art,
 .fs-reader-moment-edges {
   pointer-events: none;
