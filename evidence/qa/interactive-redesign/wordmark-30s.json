@@ -1,0 +1,23 @@
+{
+  "commit": "476853b296c867222d4bb2723a6e01742e92a4ab",
+  "intervalMs": 30000,
+  "targetReturnFraction": 0.6,
+  "productionBuild": "passed",
+  "browserRegressionPassed": {
+    "chromium": 2,
+    "webkit": 2
+  },
+  "timingMethod": "Playwright browser clock",
+  "checkedPulseStartsMs": [
+    30000,
+    60000
+  ],
+  "previewUrl": "http://127.0.0.1:3112/",
+  "preview": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "firstPulseCheckedMs": 30000
+  }
+}

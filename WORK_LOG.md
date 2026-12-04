@@ -909,3 +909,6 @@ PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 
 
 ## 2026-12-04T11:06:38.330Z — P13-T05
 - 다음 글자의 시작 기준을 복귀 거리 60%로 조정했다. 공유 작업공간의 책장 수정과 분리해 생산 빌드, Chromium·WebKit 각 2건, 390px 미리보기에서 실제 타이밍을 확인했다. 코드 b61f2ea4e0daded12ba5127a75757dd3f4c8c469. [검증 기록](evidence/qa/interactive-redesign/wordmark-return-60.json)
+
+## 2026-12-04T11:09:58.819Z — P13-T05
+- 상단 로고 반복 간격을 30초로 설정했다. Chromium과 WebKit 각 2건에서 30초·60초의 시작 시점과 글자 복귀 거리 60% 기준을 확인했다. 코드 476853b296c867222d4bb2723a6e01742e92a4ab. [검증 기록](evidence/qa/interactive-redesign/wordmark-30s.json)
