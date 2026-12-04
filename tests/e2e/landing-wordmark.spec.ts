@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-test("landing wordmark enters once and moves briefly every five seconds", async ({
+test("landing wordmark enters once and moves briefly every thirty seconds", async ({
   page,
 }) => {
+  const pulseInterval = 30_000;
   const start = Date.now();
   await page.clock.install({ time: start });
   await page.clock.pauseAt(start + 1_000);
@@ -30,7 +31,7 @@ test("landing wordmark enters once and moves briefly every five seconds", async 
   await expect(first).toHaveCSS("opacity", "1");
   await expect(first).toHaveCSS("transform", "none");
 
-  await page.clock.fastForward(3_650);
+  await page.clock.fastForward(pulseInterval - 1_350);
   await expect(first).toHaveCSS("transform", "none");
   const beforeFirstPulse = await page.evaluate(() => Date.now());
   await page.clock.runFor(180);
@@ -70,14 +71,16 @@ test("landing wordmark enters once and moves briefly every five seconds", async 
   );
 
   const afterFirstPulse = await page.evaluate(() => Date.now());
-  await page.clock.fastForward(beforeFirstPulse + 5_000 - afterFirstPulse);
+  await page.clock.fastForward(
+    beforeFirstPulse + pulseInterval - afterFirstPulse,
+  );
   await expect(first).toHaveCSS("transform", "none");
   await page.clock.runFor(250);
   await expect(first).not.toHaveCSS("transform", "none");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(first).toHaveCSS("transform", "none");
-  await page.clock.fastForward(5_125);
+  await page.clock.fastForward(pulseInterval + 125);
   await expect(first).toHaveCSS("transform", "none");
 });
 
