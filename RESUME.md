@@ -166,3 +166,7 @@
 ## 책 선택 시 종이 넘김
 
 `11a5761`에서 열린 3D 표지 안에 굽은 종이 여섯 장이 차례로 넘어가도록 구성했다. Chromium·WebKit 검사 24건과 로컬 브라우저에서 동백꽃의 종이 넘김 후 작품 소개 이동을 확인했다. [검증 기록](evidence/qa/interactive-redesign/shelf-paper-riffle/index.json)
+
+## 모바일 상단 메뉴 아이콘 간격
+
+`2e64525`에서 640px 이하의 시각적 간격을 24px에서 12px로 줄였다. 44px 터치 영역을 유지했고 Chromium·WebKit 모바일 회귀 검사 20건을 통과했다.
