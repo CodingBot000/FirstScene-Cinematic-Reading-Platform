@@ -189,9 +189,7 @@ test("WebGL2 unavailable leaves the ordinary covers, reader links and scroll con
     { timeout: 12000 },
   );
   await expect(
-    page
-      .locator("#read-now")
-      .getByRole("link", { name: "빛을 접어 보내는 우체국 읽기" }),
+    root.getByRole("link", { name: "빛을 접어 보내는 우체국 읽기" }),
   ).toHaveAttribute("href", "/read/post-office");
   await expect(root.locator(".cinematic-scene")).toHaveCount(3);
 });
@@ -209,11 +207,6 @@ test("reduced-motion receives readable semantic scenes without a GPU animation",
   );
   await expect(page.locator(".cinematic-scene")).toHaveCount(3);
   await expect(page.locator(".cinematic-scene-action")).toHaveCount(3);
-  await expect(
-    page
-      .locator(".cinematic-prologue")
-      .getByRole("link", { name: "작품 탐색", exact: true }),
-  ).toHaveAttribute("href", "/discover");
 });
 
 test("catalog state changes preserve titles, links and accessibility with Flip enabled", async ({

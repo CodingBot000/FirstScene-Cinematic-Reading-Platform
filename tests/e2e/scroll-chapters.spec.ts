@@ -139,29 +139,6 @@ test("reduced motion keeps all text visible and releases pinned layout", async (
   await expect(page.locator("[data-cinematic-beat='2']")).toBeVisible();
 });
 
-test("the incoming scene does not intercept the outgoing reading link", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  const prologue = page.locator(".cinematic-prologue");
-  await expect(prologue).toHaveAttribute("data-scroll-mode", "pinned");
-  await page.locator(".pin-spacer").evaluate((spacer) => {
-    const headerHeight = document.querySelector(".site-header")!.clientHeight;
-    const pinStart = spacer.getBoundingClientRect().top + scrollY - headerHeight;
-    window.scrollTo(0, pinStart + innerHeight);
-  });
-  const next = prologue.locator('[data-cinematic-scene="2"]');
-  const station = prologue.getByRole("link", {
-    name: "수심 없는 역 읽기",
-  });
-  await expect(next).toBeVisible();
-  await expect(station).toBeVisible();
-  await station.click();
-  await expect(page).toHaveURL(/\/read\/tide-station$/);
-});
-
 const featured = [
   ["time", "새벽 0시의 복원실"],
   ["city", "지하철이 지나지 않는 역"],

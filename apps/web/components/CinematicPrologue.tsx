@@ -18,19 +18,16 @@ import {
 type SceneArtworkProps = {
   scene: CinematicSceneDefinition;
   index: number;
+  postCover: AssetProps;
   tideCover: AssetProps;
 };
 
-function SceneArtwork({ scene, index, tideCover }: SceneArtworkProps) {
-  if (scene.illustration === "brand") {
-    return (
-      <div
-        className="cinematic-visual cinematic-brand-field"
-        data-cinematic-visual={index}
-        aria-hidden="true"
-      />
-    );
-  }
+function SceneArtwork({
+  scene,
+  index,
+  postCover,
+  tideCover,
+}: SceneArtworkProps) {
   return (
     <figure
       className="cinematic-visual"
@@ -58,10 +55,11 @@ function SceneArtwork({ scene, index, tideCover }: SceneArtworkProps) {
         </div>
       ) : (
         <ResponsiveAsset
-          {...tideCover}
+          {...(scene.illustration === "post" ? postCover : tideCover)}
           decorative
+          priority={index === 0}
           aspectRatio="3 / 4"
-          sizes="(max-width: 359px) 90px, (max-width: 640px) 124px, (max-width: 1023px) 35vw, min(64vw, 820px)"
+          sizes="(max-width: 359px) 90px, (max-width: 640px) 124px, (max-width: 1023px) 35vw, 350px"
         />
       )}
       <figcaption>{scene.artworkCaption}</figcaption>
@@ -69,9 +67,12 @@ function SceneArtwork({ scene, index, tideCover }: SceneArtworkProps) {
   );
 }
 
-const paperPanels = ["west", "north", "east", "south", "center"] as const;
-
-function CinematicScene({ scene, index, tideCover }: SceneArtworkProps) {
+function CinematicScene({
+  scene,
+  index,
+  postCover,
+  tideCover,
+}: SceneArtworkProps) {
   const title = (
     <>
       <span className="cinematic-title-line">{scene.heading}</span>
@@ -88,16 +89,6 @@ function CinematicScene({ scene, index, tideCover }: SceneArtworkProps) {
       data-layout={index === 1 ? "reverse" : "normal"}
       aria-labelledby={`cinematic-heading-${scene.id}`}
     >
-      {index === 0 && (
-        <div
-          className="cinematic-paper cinematic-paper--opening"
-          aria-hidden="true"
-        >
-          {paperPanels.map((panel) => (
-            <span key={panel} data-paper-panel={panel} />
-          ))}
-        </div>
-      )}
       <div className="cinematic-beat" data-cinematic-beat={index}>
         <p className="cinematic-kicker">{scene.eyebrow}</p>
         {index === 0 ? (
@@ -115,7 +106,12 @@ function CinematicScene({ scene, index, tideCover }: SceneArtworkProps) {
           {scene.action}
         </Link>
       </div>
-      <SceneArtwork scene={scene} index={index} tideCover={tideCover} />
+      <SceneArtwork
+        scene={scene}
+        index={index}
+        postCover={postCover}
+        tideCover={tideCover}
+      />
     </article>
   );
 }
@@ -127,7 +123,13 @@ function CinematicScene({ scene, index, tideCover }: SceneArtworkProps) {
  *
  * The scene data and GSAP timeline live in separate small modules.
  */
-export function CinematicPrologue({ tideCover }: { tideCover: AssetProps }) {
+export function CinematicPrologue({
+  postCover,
+  tideCover,
+}: {
+  postCover: AssetProps;
+  tideCover: AssetProps;
+}) {
   const rootRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -148,16 +150,6 @@ export function CinematicPrologue({ tideCover }: { tideCover: AssetProps }) {
     const eligible = () =>
       !enteredBelowPrologue &&
       allowsLandingMotion(desktop.matches, reduced.matches);
-    const navigation = performance.getEntriesByType("navigation")[0] as
-      PerformanceNavigationTiming | undefined;
-    if (
-      !location.hash &&
-      window.scrollY <= 1 &&
-      navigation?.type !== "back_forward" &&
-      !reduced.matches
-    ) {
-      root.dataset.opening = "play";
-    }
     let disposed = false;
     let generation = 0;
     let cleanup = () => {};
@@ -190,7 +182,6 @@ export function CinematicPrologue({ tideCover }: { tideCover: AssetProps }) {
     return () => {
       disposed = true;
       generation += 1;
-      delete root.dataset.opening;
       desktop.removeEventListener("change", configure);
       reduced.removeEventListener("change", configure);
       cleanup();
@@ -223,16 +214,9 @@ export function CinematicPrologue({ tideCover }: { tideCover: AssetProps }) {
               key={scene.id}
               scene={scene}
               index={index}
+              postCover={postCover}
               tideCover={tideCover}
             />
-          ))}
-        </div>
-        <div
-          className="cinematic-paper cinematic-paper--scroll"
-          aria-hidden="true"
-        >
-          {paperPanels.map((panel) => (
-            <span key={panel} data-paper-panel={panel} />
           ))}
         </div>
 
