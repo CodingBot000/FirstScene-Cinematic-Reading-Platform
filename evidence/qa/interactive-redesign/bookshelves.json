@@ -1,0 +1,22 @@
+{
+  "productionBuild": "passed",
+  "isolatedPostgreSQL": true,
+  "visualReview": "In-app browser desktop and 390px WebGL shelves rendered with nine covers; no app errors on mobile",
+  "realHandset": false,
+  "chromium": {
+    "startTime": "2026-12-04T09:43:34.155Z",
+    "duration": 15760.039999999999,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "webkit": {
+    "startTime": "2026-12-04T09:43:50.780Z",
+    "duration": 10950.697,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -118,3 +118,5 @@
 ## 인터랙티브 리디자인
 
 홈 오프닝의 종이 접힘과 사선 전환, 읽기 링크 겹침 수정을 검증했다. Chromium과 WebKit 각각 17건 및 데스크톱·390px 화면을 확인했다. 다음 작업은 P13-T02의 Three.js 책장이다. [검증 결과](evidence/qa/interactive-redesign/opening.json)
+
+고전·예정작 Three.js 책장을 데스크톱과 390px에서 확인했다. Chromium·WebKit 각 11건에 책장과 홈 링크, 효과 줄이기, 컨텍스트 유실 대체 화면을 포함했다. 모바일 실기기 성능 측정은 남아 있다. 다음 작업은 P13-T03이다. [검증 결과](evidence/qa/interactive-redesign/bookshelves.json)

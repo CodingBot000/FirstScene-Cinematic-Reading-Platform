@@ -1,10 +1,10 @@
 # PROGRESS
 
 - 제품 상태: **IN_PROGRESS**
-- 제품 작업 완료: **46 / 53**
-- local gate: 46 / 50; public gate: 0 / 3
+- 제품 작업 완료: **47 / 53**
+- local gate: 47 / 50; public gate: 0 / 3
 - 현재: 없음
-- 다음 실행 가능: P13-T02
+- 다음 실행 가능: P13-T03
 - 실제 제품 QA·생성 이미지·DB·배포의 완료는 각 작업 증거로만 확인한다.
 
 | Task | 상태 |
@@ -59,7 +59,7 @@
 | P12-T12 상단 탐색 아이콘 간격 축소 | DONE |
 | P12-T13 읽기 위치 선택 모달과 공통 버튼 정렬 | DONE |
 | P13-T01 홈 시네마틱 오프닝 | DONE |
-| P13-T02 고전과 예정작 Three.js 책장 | PENDING |
+| P13-T02 고전과 예정작 Three.js 책장 | DONE |
 | P13-T03 오리지널 두 편의 리더 시각 연출 | PENDING |
 | P13-T04 리디자인 통합 회귀 및 최종 검수 | PENDING |
 
