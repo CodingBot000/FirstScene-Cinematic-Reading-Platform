@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import type { BookshelfCover } from "../lib/graphics/home-bookshelf";
 import { reducedMotionMedia } from "../lib/motion-policy";
 import "./home-bookshelf.css";
@@ -69,12 +70,34 @@ export function HomeBookshelf({
 
   if (!covers.length) return null;
   return (
-    <div className="home-bookshelf" data-bookshelf={tone} aria-hidden="true">
-      <canvas ref={canvasRef} data-renderer="static" />
+    <div className="home-bookshelf" data-bookshelf={tone}>
+      <canvas ref={canvasRef} data-renderer="static" aria-hidden="true" />
       <div className="home-bookshelf-still">
-        {covers.map(({ src }) => (
-          <img key={src} src={src} alt="" loading="lazy" decoding="async" />
-        ))}
+        {covers.map(({ src, title, author, href, anchor, linkLabel }) => {
+          const cover = (
+            <img src={src} alt="" loading="lazy" decoding="async" />
+          );
+          return anchor ? (
+            <article key={href} aria-labelledby={anchor}>
+              <h3 id={anchor} tabIndex={-1}>
+                {title}
+              </h3>
+              <a href={href} aria-label={linkLabel ?? title}>
+                {cover}
+              </a>
+            </article>
+          ) : (
+            <div key={href}>
+              <Link
+                href={href}
+                prefetch={false}
+                aria-label={`${title}, ${author} 작품 소개`}
+              >
+                {cover}
+              </Link>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

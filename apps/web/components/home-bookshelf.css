@@ -25,16 +25,9 @@
 .home-bookshelf canvas[data-active-book] {
   cursor: pointer;
 }
-.home-bookshelf canvas[data-shelf-ready] + .home-bookshelf-still {
-  visibility: hidden;
-}
-.home-bookshelf:has(> canvas[data-shelf-ready]) + .home-bookshelf-list:not(:focus-within, :has(:target)) {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+.home-bookshelf canvas[data-renderer="settled"] + .home-bookshelf-still:not(:focus-within, :has(:target)) {
+  opacity: 0;
+  pointer-events: none;
 }
 .home-bookshelf-still {
   display: flex;
@@ -44,28 +37,55 @@
   height: 87%;
   transform: translateY(-4%);
 }
-.home-bookshelf-still img {
-  display: block;
+.home-bookshelf-still > * {
+  position: relative;
   flex: 1 1 0;
   min-width: 0;
   height: 100%;
+}
+.home-bookshelf-still > :nth-child(2n) {
+  height: 93%;
+}
+.home-bookshelf-still > :nth-child(3n) {
+  height: 97%;
+}
+.home-bookshelf-still a,
+.home-bookshelf-still img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.home-bookshelf-still img {
   object-fit: cover;
   object-position: center;
   border: 1px solid rgb(241 196 156 / 21%);
   border-radius: 3px 3px 1px 1px;
   box-shadow: 0 7px 10px -7px rgb(24 17 13 / 42%);
 }
-.home-bookshelf-still img:nth-child(2n) {
-  height: 93%;
+.home-bookshelf-still h3:not(:target, :focus) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
 }
-.home-bookshelf-still img:nth-child(3n) {
-  height: 97%;
+.home-bookshelf-still h3:is(:target, :focus) {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 4px;
+  background: white;
+  font-size: clamp(12px, 1.4vw, 18px);
+  overflow-wrap: anywhere;
 }
 @media (prefers-reduced-motion: reduce) {
   .home-bookshelf canvas {
     visibility: hidden !important;
   }
   .home-bookshelf .home-bookshelf-still {
-    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
   }
 }

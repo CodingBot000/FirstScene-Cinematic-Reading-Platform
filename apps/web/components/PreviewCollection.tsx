@@ -1,20 +1,22 @@
-import { PreviewCover } from "./preview/PreviewCover";
 import { HomeBookshelf } from "./HomeBookshelf";
 import { previewCount, previewShelves } from "../lib/preview-catalog";
 
 const upcomingHref = "/discover?status=coming";
 
 export function PreviewCollection() {
-  const previewCovers = previewShelves.flatMap(({ id, stories: [story] }) =>
-    story?.artworkAsset
-      ? [
-          {
-            src: story.artworkAsset,
-            title: story.title,
-            href: upcomingHref + "&genre=" + id,
-          },
-        ]
-      : [],
+  const previewCovers = previewShelves.flatMap(
+    ({ id, genre, stories: [story] }) =>
+      story?.artworkAsset
+        ? [
+            {
+              src: story.artworkAsset,
+              title: story.title,
+              href: upcomingHref + "&genre=" + id,
+              anchor: "preview-" + id,
+              linkLabel: `${genre} 예정작 보기`,
+            },
+          ]
+        : [],
   );
   return (
     <section className="preview-collection" aria-labelledby="coming-soon">
@@ -28,7 +30,7 @@ export function PreviewCollection() {
       </div>
 
       <HomeBookshelf covers={previewCovers} tone="upcoming" />
-      {/* TODO: Remove this duplicate 2D list during the final refactor. */}
+      {/* TODO: Remove this duplicate 2D list during the final refactor.
       <div className="preview-featured-grid home-bookshelf-list">
         {previewShelves.map(({ id, genre, stories: [story] }) => {
           if (!story) return null;
@@ -53,6 +55,7 @@ export function PreviewCollection() {
           );
         })}
       </div>
+      */}
     </section>
   );
 }

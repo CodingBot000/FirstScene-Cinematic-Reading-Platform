@@ -6,7 +6,6 @@ import { PreviewCollection } from "../components/PreviewCollection";
 import { catalog, asset } from "../lib/catalog";
 import { storyCard } from "../components/story-card-props";
 import { classicCover } from "../lib/classic-cover";
-import { ClassicCard } from "../components/ClassicCard";
 import { HomeBookshelf } from "../components/HomeBookshelf";
 export default function Home() {
   const { originals, classics } = catalog;
@@ -69,7 +68,7 @@ export default function Home() {
           시네마틱 작품과 구분됩니다.
         </p>
         <HomeBookshelf covers={classicsShelf} tone="classics" />
-        {/* TODO: Remove this duplicate 2D list during the final refactor. */}
+        {/* TODO: Remove this duplicate 2D list during the final refactor.
         <div className="classic-home-grid home-bookshelf-list">
           {featuredClassics.map(({ story, cover }, index) => (
             <ClassicCard
@@ -80,6 +79,7 @@ export default function Home() {
             />
           ))}
         </div>
+        */}
       </section>
       <PreviewCollection />
     </SiteShell>

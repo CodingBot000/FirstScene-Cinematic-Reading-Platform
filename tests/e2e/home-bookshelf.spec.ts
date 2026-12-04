@@ -29,9 +29,10 @@ for (const viewport of [
       await shelf.scrollIntoViewIfNeeded();
       await expect(canvas).toHaveAttribute("data-renderer", "settled");
       await expect(canvas).toBeVisible();
-      await expect(
-        page.locator(`[data-bookshelf="${section}"] + .home-bookshelf-list`),
-      ).toHaveCSS("clip-path", "inset(50%)");
+      await expect(shelf.locator(".home-bookshelf-still")).toHaveCSS(
+        "opacity",
+        "0",
+      );
       expect(
         await canvas.evaluate((el: HTMLCanvasElement) => el.width),
       ).toBeGreaterThan(300);
@@ -41,10 +42,9 @@ for (const viewport of [
     ).toBe(viewport.width);
     const genre = page.getByRole("link", { name: "SF · 시간 예정작 보기" });
     await genre.focus();
-    await expect(page.locator(".preview-featured-grid")).toHaveCSS(
-      "clip-path",
-      "none",
-    );
+    await expect(
+      page.locator('[data-bookshelf="upcoming"] .home-bookshelf-still'),
+    ).toHaveCSS("opacity", "1");
     await genre.press("Enter");
     await expect(page).toHaveURL(/\/discover\?status=coming&genre=time$/);
   });
@@ -63,9 +63,15 @@ test("reduced motion and WebGL context loss keep the navigable shelf cards", asy
   await expect(shelf.locator("img").first()).toBeVisible();
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(canvas).toHaveAttribute("data-renderer", "settled");
+  const nextShelfOffset = () =>
+    page
+      .locator('[data-bookshelf="upcoming"]')
+      .evaluate((el) => Math.round(el.getBoundingClientRect().top + scrollY));
+  const settledOffset = await nextShelfOffset();
   await canvas.dispatchEvent("webglcontextlost");
   await expect(canvas).toHaveAttribute("data-renderer", "fallback");
   await expect(shelf.locator("img").first()).toBeVisible();
+  expect(await nextShelfOffset()).toBe(settledOffset);
 
   await page
     .getByRole("link", { name: /운수 좋은 날, 현진건 작품 소개/ })
@@ -116,6 +122,10 @@ test("hover brings the hit book forward and click opens its existing introductio
   await expect(canvas).toHaveAttribute("data-active-book", "0");
   await page.mouse.click(x, y);
   await expect(page).toHaveURL(/\/stories\/classic-lucky-day$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/#classic-home-heading$/);
+  await expect(page.locator(".home-bookshelf-list")).toHaveCount(0);
+  await expect(canvas).toHaveAttribute("data-renderer", "settled");
 });
 
 test.describe("touch shelf selection", () => {
@@ -136,5 +146,9 @@ test.describe("touch shelf selection", () => {
     await expect(canvas).toHaveAttribute("data-book-opening", "");
     await expect(canvas).toHaveAttribute("data-active-book", "0");
     await expect(page).toHaveURL(/\/discover\?status=coming&genre=time$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/#coming-soon$/);
+    await expect(page.locator(".home-bookshelf-list")).toHaveCount(0);
+    await expect(canvas).toHaveAttribute("data-renderer", "settled");
   });
 });

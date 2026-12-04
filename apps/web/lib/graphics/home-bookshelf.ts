@@ -28,6 +28,8 @@ export type BookshelfCover = {
   title: string;
   author?: string;
   href: string;
+  anchor?: string;
+  linkLabel?: string;
 };
 
 function titleLines(
@@ -419,8 +421,8 @@ export async function mountBookshelf(
   }
   function updatePlayback() {
     if (shouldDraw()) {
-      canvas.dataset.renderer = "settled";
       draw();
+      canvas.dataset.renderer = "settled";
     }
   }
   function resize() {
@@ -463,7 +465,6 @@ export async function mountBookshelf(
   function dispose() {
     if (disposed) return;
     disposed = true;
-    delete canvas.dataset.shelfReady;
     delete canvas.dataset.activeBook;
     delete canvas.dataset.bookOpening;
     observer?.disconnect();
@@ -666,7 +667,6 @@ export async function mountBookshelf(
     });
     sizes = new ResizeObserver(resize);
     resize();
-    canvas.dataset.shelfReady = "";
     observer.observe(canvas);
     sizes.observe(canvas);
     canvas.addEventListener("pointermove", hoverBook);
