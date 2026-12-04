@@ -2238,10 +2238,18 @@
       ],
       "gate": "local",
       "weight": 1,
-      "status": "PENDING",
-      "attempts": 0,
+      "status": "DONE",
+      "attempts": 1,
       "blockers": [],
-      "evidence": []
+      "evidence": [
+        "evidence/qa/interactive-redesign/index.json",
+        "evidence/qa/interactive-redesign/visual-review.md"
+      ],
+      "startedAt": "2026-12-04T09:49:41.140Z",
+      "branch": "codex/interactive-redesign",
+      "actorType": "agent",
+      "updatedAt": "2026-12-04T10:15:42.468Z",
+      "commit": "a82b34126370a07403c4dd4dd7bd54152960d9c6"
     }
   ]
 }

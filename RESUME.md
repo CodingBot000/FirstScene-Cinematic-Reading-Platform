@@ -122,3 +122,5 @@
 고전·예정작 Three.js 책장을 데스크톱과 390px에서 확인했다. Chromium·WebKit 각 11건에 책장과 홈 링크, 효과 줄이기, 컨텍스트 유실 대체 화면을 포함했다. 모바일 실기기 성능 측정은 남아 있다. 다음 작업은 P13-T03이다. [검증 결과](evidence/qa/interactive-redesign/bookshelves.json)
 
 두 오리지널의 지정 문단에 종이 접힘, 빛의 창, 수위선, 파문 효과를 적용했다. Chromium·Linux WebKit 각 15건으로 모션·일반 읽기, 장면 효과, 북마크와 이탈 저장을 확인했다. 다음 작업은 P13-T04 통합 회귀다. [검증 결과](evidence/qa/interactive-redesign/reader.json)
+
+리디자인 P13 네 작업의 로컬 구현과 검증을 완료했다. 최종 기능 검사 17그룹과 동일 소스의 성능·시각 검사 2그룹이 통과했다. 공개 배포와 물리 모바일 기기 계측은 별도다. [통합 증거](evidence/qa/interactive-redesign/index.json)
