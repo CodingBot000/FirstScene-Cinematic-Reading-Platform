@@ -5,6 +5,7 @@ import {
   BoxGeometry,
   CanvasTexture,
   DirectionalLight,
+  Group,
   Matrix4,
   Mesh,
   MeshBasicMaterial,
@@ -215,6 +216,7 @@ export async function mountBookshelf(
   const materials: Material[] = [];
   const geometries: BufferGeometry[] = [];
   let emphasis: gsap.core.Tween | undefined;
+  let openingMotion: gsap.core.Timeline | undefined;
   let observer: IntersectionObserver | undefined;
   let sizes: ResizeObserver | undefined;
   let disposed = false;
@@ -223,13 +225,17 @@ export async function mountBookshelf(
   let rowStart = 0;
   let active = -1;
   let activeEnlargement = 0.5;
-  let opening = false;
+  let openingHref: string | undefined;
+  const openingPose = { approach: 0, spread: 0 };
   let pressed:
     | { index: number; x: number; y: number; pointerId: number; touch: boolean }
     | undefined;
   const gap = 0.075;
   const books: {
     mesh: Mesh;
+    frontHinge: Group;
+    flyleaf: Mesh;
+    firstPage: Mesh;
     restHitArea: Mesh;
     shadow: Mesh<PlaneGeometry, MeshBasicMaterial> | undefined;
     width: number;
@@ -242,6 +248,8 @@ export async function mountBookshelf(
   const pointer = new Vector2();
   const viewFromBook = new Matrix4();
   const bookBounds = new Box3();
+  const coverBounds = new Box3();
+  const viewFromCover = new Matrix4();
 
   function footprint({
     width,
@@ -256,24 +264,36 @@ export async function mountBookshelf(
     );
   }
 
-  function fitBookVertically(
-    mesh: Mesh,
-    width: number,
-    height: number,
-    depth: number,
+  function fitBook(
+    { mesh, frontHinge, width, height, depth }: (typeof books)[number],
+    spread: number,
   ) {
     mesh.updateMatrix();
     viewFromBook.multiplyMatrices(camera.matrixWorldInverse, mesh.matrix);
     bookBounds.min.set(-width / 2 - 0.002, -height / 2, -depth / 2);
     bookBounds.max.set(width / 2, height / 2, depth / 2);
     bookBounds.applyMatrix4(viewFromBook);
+    if (spread) {
+      frontHinge.updateMatrix();
+      viewFromCover.multiplyMatrices(viewFromBook, frontHinge.matrix);
+      coverBounds.min.set(0, -height / 2, -0.014);
+      coverBounds.max.set(width, height / 2, 0.014);
+      bookBounds.union(coverBounds.applyMatrix4(viewFromCover));
+    }
 
     const padding = (camera.top - camera.bottom) * 0.024;
     const top = camera.top - padding;
     const bottom = camera.bottom + padding;
     const available = top - bottom;
     const span = bookBounds.max.y - bookBounds.min.y;
-    const fit = Math.min(1, available / span);
+    const fit = Math.min(
+      1,
+      available / span,
+      spread
+        ? ((camera.right - camera.left) * 0.92) /
+            (bookBounds.max.x - bookBounds.min.x)
+        : 1,
+    );
     const center = viewFromBook.elements[13]!;
 
     // Preserve the selected size when shifting is sufficient.
@@ -282,6 +302,14 @@ export async function mountBookshelf(
     const lower = center + (bookBounds.min.y - center) * fit;
     const offset = Math.max(0, bottom - lower) - Math.max(0, upper - top);
     mesh.position.y += offset / camera.matrixWorldInverse.elements[5]!;
+    if (spread) {
+      const halfWidth = camera.right * 0.92;
+      const centerX = mesh.position.x;
+      const right = centerX + (bookBounds.max.x - centerX) * fit;
+      const left = centerX + (bookBounds.min.x - centerX) * fit;
+      mesh.position.x +=
+        Math.max(0, -halfWidth - left) - Math.max(0, right - halfWidth);
+    }
   }
 
   function shouldDraw() {
@@ -315,8 +343,21 @@ export async function mountBookshelf(
       book.mesh.scale.setScalar(
         1 + enlargement * (focusScale - 1) - recede * 0.11,
       );
-      if (focus > 0)
-        fitBookVertically(book.mesh, book.width, book.height, book.depth);
+      const selected = openingHref && book === books[active];
+      const spread = selected ? openingPose.spread : 0;
+      if (selected) {
+        const { approach } = openingPose;
+        book.mesh.position.x *= 1 - approach;
+        book.mesh.position.x += book.width * 0.42 * spread;
+        book.mesh.position.z += 1.6 * approach;
+        book.mesh.rotation.x -= 0.13 * approach;
+        book.mesh.rotation.y *= 1 - approach;
+        book.mesh.scale.multiplyScalar(1 + 0.18 * approach);
+      }
+      book.frontHinge.rotation.y = -Math.PI * 0.91 * spread;
+      book.flyleaf.visible = spread > 0;
+      book.firstPage.visible = spread > 0;
+      if (focus > 0 || selected) fitBook(book, spread);
       if (book.shadow) {
         const { x, z } = book.mesh.position;
         book.shadow.position.set(x + 0.025, -0.02, z + 0.045);
@@ -342,7 +383,10 @@ export async function mountBookshelf(
     )[0];
     if (hit)
       return books.findIndex(
-        ({ mesh }) => mesh === hit.object || mesh === hit.object.parent,
+        ({ mesh }) =>
+          mesh === hit.object ||
+          mesh === hit.object.parent ||
+          mesh === hit.object.parent?.parent,
       );
     // As the hovered book lifts away, keep its original spot live too.
     const current = books[active];
@@ -350,9 +394,8 @@ export async function mountBookshelf(
       ? active
       : -1;
   }
-  function focusBook(index: number, enlargement = 0.5, complete?: () => void) {
-    if (index === active && enlargement === activeEnlargement && !complete)
-      return;
+  function focusBook(index: number, enlargement = 0.5) {
+    if (index === active && enlargement === activeEnlargement) return;
     active = index;
     activeEnlargement = enlargement;
     if (index < 0) delete canvas.dataset.activeBook;
@@ -367,19 +410,18 @@ export async function mountBookshelf(
         duration: 0.43,
         ease: "power3.out",
         onUpdate: draw,
-        onComplete: () => complete?.(),
       },
     );
   }
   function hoverBook(event: PointerEvent) {
-    if (!opening && event.pointerType === "mouse" && !event.buttons)
+    if (!openingHref && event.pointerType === "mouse" && !event.buttons)
       focusBook(bookAt(event));
   }
   function leaveBook() {
-    if (!opening) focusBook(-1);
+    if (!openingHref) focusBook(-1);
   }
   function pressBook(event: PointerEvent) {
-    if (opening || event.button !== 0 || !event.isPrimary) return;
+    if (openingHref || event.button !== 0 || !event.isPrimary) return;
     const index = bookAt(event);
     if (index >= 0) {
       const touch = event.pointerType === "touch";
@@ -396,27 +438,37 @@ export async function mountBookshelf(
   function releaseBook(event: PointerEvent) {
     const start = pressed;
     pressed = undefined;
-    if (!start || opening || start.pointerId !== event.pointerId) return;
+    if (!start || openingHref || start.pointerId !== event.pointerId) return;
     if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > 12) {
       if (start.touch) focusBook(-1);
       return;
     }
     const cover = covers[start.index];
     if (!cover) return;
-    opening = true;
-    if (!start.touch) {
-      openBook(cover.href);
-      return;
-    }
+    openingHref = cover.href;
+    focusBook(start.index, 1);
     canvas.dataset.bookOpening = "";
-    if (active !== start.index)
-      focusBook(start.index, 1, () => openBook(cover.href));
-    else if (emphasis && emphasis.progress() < 1)
-      emphasis?.eventCallback("onComplete", () => openBook(cover.href));
-    else openBook(cover.href);
+    openingMotion = gsap.timeline({
+      onUpdate: draw,
+      onComplete: () => openBook(cover.href),
+    });
+    openingMotion
+      .to(openingPose, { approach: 1, duration: 0.3, ease: "power2.out" })
+      .to(
+        openingPose,
+        {
+          spread: 1,
+          duration: 0.42,
+          ease: "power2.inOut",
+          onStart: () => {
+            canvas.dataset.bookSpreading = "";
+          },
+        },
+        0.25,
+      );
   }
   function cancelPress() {
-    if (pressed?.touch && !opening) focusBook(-1);
+    if (pressed?.touch && !openingHref) focusBook(-1);
     pressed = undefined;
   }
   function updatePlayback() {
@@ -467,9 +519,11 @@ export async function mountBookshelf(
     disposed = true;
     delete canvas.dataset.activeBook;
     delete canvas.dataset.bookOpening;
+    delete canvas.dataset.bookSpreading;
     observer?.disconnect();
     sizes?.disconnect();
     emphasis?.kill();
+    openingMotion?.kill();
     canvas.removeEventListener("pointermove", hoverBook);
     canvas.removeEventListener("pointerleave", leaveBook);
     canvas.removeEventListener("pointerdown", pressBook);
@@ -484,8 +538,10 @@ export async function mountBookshelf(
     renderer.dispose();
   }
   function loseContext() {
+    const pending = openingMotion?.isActive() && openingHref;
     dispose();
     canvas.dataset.renderer = "fallback";
+    if (pending) openBook(pending);
   }
 
   signal.addEventListener("abort", dispose, { once: true });
@@ -534,7 +590,8 @@ export async function mountBookshelf(
       color: "#f1e5d0",
       map: sidePages ?? null,
     });
-    materials.push(paper, foreEdge);
+    const openPaper = new MeshLambertMaterial({ color: "#fff5e3" });
+    materials.push(paper, foreEdge, openPaper);
     const dimensions = coverTextures.map((_, i) => ({
       height: [1.56, 1.45, 1.51, 1.59, 1.48][i % 5]!,
       depth: [0.45, 0.37, 0.42, 0.49, 0.39][i % 5]!,
@@ -603,6 +660,19 @@ export async function mountBookshelf(
         artwork,
         binding,
       ]);
+      const frontHinge = new Group();
+      frontHinge.position.set(-width / 2, 0, (depth - boardThickness) / 2);
+      frontBoard.position.x = width / 2;
+      const leafGeometry = new PlaneGeometry(width - 0.055, height - 0.07);
+      const flyleaf = new Mesh(leafGeometry, openPaper);
+      flyleaf.position.set(width / 2, 0, -boardThickness / 2 - 0.001);
+      flyleaf.rotation.y = Math.PI;
+      flyleaf.visible = false;
+      const firstPage = new Mesh(leafGeometry, openPaper);
+      firstPage.position.z = depth / 2 - boardThickness + 0.001;
+      firstPage.visible = false;
+      frontHinge.add(frontBoard, flyleaf);
+      geometries.push(leafGeometry);
       const backBoard = new Mesh(board, [
         binding,
         binding,
@@ -612,10 +682,9 @@ export async function mountBookshelf(
         back,
       ]);
       const spineBoard = new Mesh(spine, binding);
-      frontBoard.position.z = (depth - boardThickness) / 2;
-      backBoard.position.z = -frontBoard.position.z;
+      backBoard.position.z = -frontHinge.position.z;
       spineBoard.position.x = (0.12 - width) / 2;
-      book.add(frontBoard, backBoard, spineBoard);
+      book.add(frontHinge, backBoard, spineBoard, firstPage);
 
       const labelWidth = depth - 0.082;
       const label = spineLettering(covers[i]!, height, labelWidth);
@@ -650,6 +719,9 @@ export async function mountBookshelf(
       }
       books.push({
         mesh: book,
+        frontHinge,
+        flyleaf,
+        firstPage,
         restHitArea: book.clone(false),
         shadow,
         width,
