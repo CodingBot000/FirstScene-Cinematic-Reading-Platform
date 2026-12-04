@@ -146,3 +146,5 @@
 책등에 위에서 아래로 읽는 제목과 하단의 가로 저자명을 표시했다. 책장 배경은 임시로 투명하게 두었다. 1440px·390px에서 책등에 삽화가 그려지지 않는 점을 확인했고 Chromium·WebKit 각 12건이 통과했다. [검증 결과](evidence/qa/interactive-redesign/shelf-spine/index.json)
 
 투명한 3D 책장에 책 아래 접촉 그림자를 더하고 고전·예정작의 홈 중복 2D 목록을 임시로 접었다. 키보드 초점, 장르 주소 직접 진입과 3D 대체 표시를 검증했다. [검증 결과](evidence/qa/interactive-redesign/shelf-contact/index.json)
+
+책장 입장 슬라이드를 제거하고 선택 전진 거리는 50%, 책 두께는 80%로 줄였다. 앞표지 가로·세로와 카메라 구도를 유지했으며 Chromium·WebKit 각 12건을 통과했다. [검증 결과](evidence/qa/interactive-redesign/shelf-static/index.json)

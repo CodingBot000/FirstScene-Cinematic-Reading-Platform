@@ -2164,20 +2164,20 @@
       "gate": "local",
       "weight": 1,
       "status": "DONE",
-      "attempts": 4,
+      "attempts": 5,
       "blockers": [],
       "evidence": [
-        "evidence/qa/interactive-redesign/shelf-contact/index.json",
-        "evidence/qa/interactive-redesign/shelf-contact/visual-checks.json",
-        "evidence/qa/interactive-redesign/shelf-contact/shelf-1440.png",
-        "evidence/qa/interactive-redesign/shelf-contact/shelf-390.png",
-        "evidence/qa/interactive-redesign/shelf-spine/index.json"
+        "evidence/qa/interactive-redesign/shelf-static/index.json",
+        "evidence/qa/interactive-redesign/shelf-static/dimensions.json",
+        "evidence/qa/interactive-redesign/shelf-static/rest.png",
+        "evidence/qa/interactive-redesign/shelf-static/hover.png",
+        "evidence/qa/interactive-redesign/shelf-contact/index.json"
       ],
       "startedAt": "2026-12-04T09:38:00.518Z",
       "branch": "codex/interactive-redesign",
       "actorType": "agent",
-      "updatedAt": "2026-12-04T11:30:36.048Z",
-      "commit": "bf92cae2fc7480cf49a313a9ab0ccc2c4e2b796c"
+      "updatedAt": "2026-12-04T11:45:05.034Z",
+      "commit": "4100d49f6e059e75700d1c68487c418af1b83915"
     },
     {
       "id": "P13-T03",
