@@ -59,10 +59,11 @@ function SceneArtwork({
           decorative
           priority={index === 0}
           aspectRatio="3 / 4"
-          sizes="(max-width: 359px) 90px, (max-width: 640px) 124px, (max-width: 1023px) 35vw, 350px"
+          sizes="(max-width: 359px) 90px, (max-width: 640px) 124px, (max-width: 1023px) 35vw, min(64vw, 820px)"
         />
       )}
       <figcaption>{scene.artworkCaption}</figcaption>
+      {index === 0 && <span className="cinematic-opening-fold" />}
     </figure>
   );
 }
@@ -150,6 +151,16 @@ export function CinematicPrologue({
     const eligible = () =>
       !enteredBelowPrologue &&
       allowsLandingMotion(desktop.matches, reduced.matches);
+    const navigation = performance.getEntriesByType("navigation")[0] as
+      PerformanceNavigationTiming | undefined;
+    if (
+      !location.hash &&
+      window.scrollY <= 1 &&
+      navigation?.type !== "back_forward" &&
+      !reduced.matches
+    ) {
+      root.dataset.opening = "play";
+    }
     let disposed = false;
     let generation = 0;
     let cleanup = () => {};
@@ -182,6 +193,7 @@ export function CinematicPrologue({
     return () => {
       disposed = true;
       generation += 1;
+      delete root.dataset.opening;
       desktop.removeEventListener("change", configure);
       reduced.removeEventListener("change", configure);
       cleanup();
@@ -219,6 +231,7 @@ export function CinematicPrologue({
             />
           ))}
         </div>
+        <div className="cinematic-scene-cut" aria-hidden="true" />
 
         <div className="cinematic-rail" aria-hidden="true">
           <span className="cinematic-rail-label">SCROLL TO UNFOLD</span>

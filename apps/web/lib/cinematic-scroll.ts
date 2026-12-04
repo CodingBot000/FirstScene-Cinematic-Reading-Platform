@@ -17,10 +17,12 @@ export function mountCinematicScroll(root: HTMLElement): () => void {
   const atmospheres = Array.from(
     root.querySelectorAll<HTMLElement>(".cinematic-atmosphere"),
   );
+  const cut = root.querySelector<HTMLElement>(".cinematic-scene-cut");
   if (
     scenes.length !== cinematicScenes.length ||
     visuals.length !== cinematicScenes.length ||
-    atmospheres.length !== 2
+    atmospheres.length !== 2 ||
+    !cut
   )
     throw new Error("CINEMATIC_SCENE_STRUCTURE_MISMATCH");
 
@@ -64,6 +66,12 @@ export function mountCinematicScroll(root: HTMLElement): () => void {
       timeline
         .to(visuals[0]!, { scale: 1.1, yPercent: -4, duration: 1.0 }, 0)
         .to(atmospheres[0]!, { autoAlpha: 0.85, duration: 0.8 }, 0.35)
+        .fromTo(
+          cut,
+          { xPercent: 110, autoAlpha: 1 },
+          { xPercent: -110, duration: 0.65, ease: "power2.inOut" },
+          0.6,
+        )
         .to(scenes[0]!, { autoAlpha: 0, y: -32, duration: 0.32 }, 0.74)
         .to(scenes[1]!, { autoAlpha: 1, y: 0, duration: 0.32 }, 0.92)
         .to(atmospheres[0]!, { autoAlpha: 0.12, duration: 0.72 }, 0.99)
