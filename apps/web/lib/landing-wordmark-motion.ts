@@ -32,7 +32,7 @@ function animateEntrance(letters: HTMLElement[], dot: HTMLElement) {
 
 function animatePulse(letters: HTMLElement[], dot: HTMLElement) {
   const legDuration = 0.12;
-  const returnDistanceAtNextStart = 0.8;
+  const returnDistanceAtNextStart = 0.6;
   // Invert sine.inOut to turn the return distance into a time offset.
   const returnTimeFraction =
     Math.acos(1 - 2 * returnDistanceAtNextStart) / Math.PI;

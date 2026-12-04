@@ -58,8 +58,8 @@ test("landing wordmark enters once and moves briefly every five seconds", async 
     inverseSine(1 - firstLift) - inverseSine(secondLift);
   const returnDistanceAtSecondStart =
     (1 - Math.cos(Math.PI * returnTimeAtSecondStart)) / 2;
-  expect(returnDistanceAtSecondStart).toBeGreaterThan(0.77);
-  expect(returnDistanceAtSecondStart).toBeLessThan(0.83);
+  expect(returnDistanceAtSecondStart).toBeGreaterThan(0.57);
+  expect(returnDistanceAtSecondStart).toBeLessThan(0.63);
   await expect(letters.nth(2)).toHaveCSS("transform", "none");
 
   await page.clock.runFor(2_600);
