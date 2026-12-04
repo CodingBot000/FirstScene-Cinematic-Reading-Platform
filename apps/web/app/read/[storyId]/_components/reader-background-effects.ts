@@ -28,7 +28,7 @@ export const readerBackgroundEffects: Readonly<
       "mail-s01": {
         opacity: 0.15,
         peak: 0.34,
-        moment: { beatId: "mail-s01-b02", kind: "letter-fold" },
+        moment: { beatId: "mail-s01-b02", kind: "window-light" },
       },
       "mail-s02": {
         opacity: 0.34,
