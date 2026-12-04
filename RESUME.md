@@ -138,3 +138,5 @@
 상단 로고 반복 간격은 사용자 요청에 따라 임시로 5초다. [검증 기록](evidence/qa/interactive-redesign/wordmark-5s.json)
 
 5초마다 상단 로고가 왼쪽부터 움직이며 앞 글자가 복귀 거리의 80%에 도달하면 다음 글자가 시작한다. [검증 결과](evidence/qa/interactive-redesign/wordmark-sequence.json)
+
+상단 로고에서 다음 글자는 앞 글자가 복귀 거리의 60%에 도달하면 시작한다. [검증 결과](evidence/qa/interactive-redesign/wordmark-return-60.json)

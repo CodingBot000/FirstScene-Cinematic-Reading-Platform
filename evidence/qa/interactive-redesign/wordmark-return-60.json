@@ -1,0 +1,18 @@
+{
+  "commit": "b61f2ea4e0daded12ba5127a75757dd3f4c8c469",
+  "temporaryIntervalMs": 5000,
+  "targetReturnFraction": 0.6,
+  "isolatedProductionBuild": "passed",
+  "browserRegressionPassed": {
+    "chromium": 2,
+    "webkit": 2
+  },
+  "previewUrl": "http://127.0.0.1:3112/",
+  "preview": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "estimatedReturnFractionAtSecondStart": 0.6000260223447808
+  }
+}

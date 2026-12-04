@@ -2277,7 +2277,7 @@
         "CMD-VISUAL"
       ],
       "acceptance": [
-        "랜딩 상단 로고에만 첫 진입과 순차 반복 모션을 적용한다. 앞 글자가 원래 자리까지 80% 돌아오면 다음 글자가 시작한다. 임시 반복 간격은 5초다.",
+        "랜딩 상단 로고에만 첫 진입과 순차 반복 모션을 적용한다. 앞 글자가 원래 자리까지 60% 돌아오면 다음 글자가 시작한다. 임시 반복 간격은 5초다.",
         "기기 동작 줄이기와 스크립트 없는 환경에서 홈 링크를 읽고 사용할 수 있다.",
         "데스크톱과 모바일에서 헤더 안의 로고와 메뉴를 확인하고 우체국·역 소개를 보존한다."
       ],
@@ -2288,18 +2288,19 @@
       "gate": "local",
       "weight": 1,
       "status": "DONE",
-      "attempts": 3,
+      "attempts": 4,
       "blockers": [],
       "evidence": [
         "evidence/qa/interactive-redesign/wordmark.json",
         "evidence/qa/interactive-redesign/wordmark-5s.json",
-        "evidence/qa/interactive-redesign/wordmark-sequence.json"
+        "evidence/qa/interactive-redesign/wordmark-sequence.json",
+        "evidence/qa/interactive-redesign/wordmark-return-60.json"
       ],
       "startedAt": "2026-12-04T10:41:58.299Z",
       "branch": "codex/interactive-redesign",
       "actorType": "agent",
-      "updatedAt": "2026-12-04T11:02:13.483Z",
-      "commit": "3490be11f35c0cc8fde47894285bc02a3b24c480"
+      "updatedAt": "2026-12-04T11:06:38.330Z",
+      "commit": "b61f2ea4e0daded12ba5127a75757dd3f4c8c469"
     }
   ]
 }

@@ -906,3 +906,6 @@ PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 
 
 ## 2026-12-04T11:02:13.483Z — P13-T05
 - 반복 모션에 복귀 거리 80%에서 이어지는 글자 순서를 적용했다. 생산 빌드, Chromium·WebKit 각 2건과 390px에서 11개 글자의 시작 순서를 확인했다. 코드 3490be11f35c0cc8fde47894285bc02a3b24c480. [검증 기록](evidence/qa/interactive-redesign/wordmark-sequence.json)
+
+## 2026-12-04T11:06:38.330Z — P13-T05
+- 다음 글자의 시작 기준을 복귀 거리 60%로 조정했다. 공유 작업공간의 책장 수정과 분리해 생산 빌드, Chromium·WebKit 각 2건, 390px 미리보기에서 실제 타이밍을 확인했다. 코드 b61f2ea4e0daded12ba5127a75757dd3f4c8c469. [검증 기록](evidence/qa/interactive-redesign/wordmark-return-60.json)
