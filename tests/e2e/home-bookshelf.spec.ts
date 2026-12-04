@@ -144,7 +144,9 @@ test("hover brings the hit book forward and click opens its existing introductio
   await page.setViewportSize({ width: 1440, height: 900 });
   const phases = await trackPageFade(page);
   await page.goto("/#classic-home-heading");
-  const canvas = page.locator('[data-bookshelf="classics"] canvas');
+  const canvas = page.locator(
+    '[data-bookshelf="classics"] canvas[data-renderer]',
+  );
   await expect(canvas).toHaveAttribute("data-renderer", "settled");
   const bounds = await canvas.boundingBox();
   expect(bounds).toBeTruthy();
@@ -159,7 +161,12 @@ test("hover brings the hit book forward and click opens its existing introductio
   await expect(canvas).not.toHaveAttribute("data-book-opening");
   await page.mouse.click(x, y);
   await expect(canvas).toHaveAttribute("data-book-opening", "");
+  await expect(canvas).toHaveAttribute("data-book-stage", "");
+  await expect(canvas).toHaveAttribute("data-book-centered", "");
   await expect(canvas).toHaveAttribute("data-book-spreading", "");
+  await page.setViewportSize({ width: 900, height: 360 });
+  await expect(canvas).toHaveCSS("position", "fixed");
+  await expect(canvas).toHaveCSS("height", "360px");
   await expect(canvas).toHaveAttribute("data-book-riffling", "");
   await expect(page).toHaveURL(/\/#classic-home-heading$/);
   const fade = page.locator(".bookshelf-page-fade");
@@ -179,17 +186,20 @@ test("hover brings the hit book forward and click opens its existing introductio
   await expect(page).toHaveURL(/\/#classic-home-heading$/);
   await expect(page.locator(".home-bookshelf-list")).toHaveCount(0);
   await expect(canvas).toHaveAttribute("data-renderer", "settled");
+  await expect(canvas).not.toHaveAttribute("data-book-stage");
 });
 
 test.describe("touch shelf selection", () => {
-  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  test.use({ viewport: { width: 390, height: 400 }, hasTouch: true });
 
   test("a single tap animates the upcoming book and opens its genre", async ({
     page,
   }) => {
     const phases = await trackPageFade(page);
     await page.goto("/#coming-soon");
-    const canvas = page.locator('[data-bookshelf="upcoming"] canvas');
+    const canvas = page.locator(
+      '[data-bookshelf="upcoming"] canvas[data-renderer]',
+    );
     await expect(canvas).toHaveAttribute("data-renderer", "settled");
     const bounds = await canvas.boundingBox();
     expect(bounds).toBeTruthy();
@@ -199,6 +209,7 @@ test.describe("touch shelf selection", () => {
     );
     await expect(canvas).toHaveAttribute("data-book-opening", "");
     await expect(canvas).toHaveAttribute("data-active-book", "0");
+    await expect(canvas).toHaveAttribute("data-book-centered", "");
     await expect(canvas).toHaveAttribute("data-book-spreading", "");
     await expect(canvas).toHaveAttribute("data-book-riffling", "");
     await expect(page).toHaveURL(/\/#coming-soon$/);
