@@ -1,0 +1,9 @@
+.landing-wordmark-motion {
+  display: inline-block;
+  clip-path: inset(-4px -12px);
+  pointer-events: none;
+}
+
+.landing-wordmark-motion > span {
+  display: inline-block;
+}

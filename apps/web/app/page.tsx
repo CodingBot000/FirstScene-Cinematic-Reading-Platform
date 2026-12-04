@@ -21,7 +21,7 @@ export default function Home() {
     return texture ? [texture.path] : [];
   });
   return (
-    <SiteShell>
+    <SiteShell animateWordmark>
       <CinematicPrologue
         postCover={asset("mail-cover")}
         tideCover={asset("tide-cover")}
