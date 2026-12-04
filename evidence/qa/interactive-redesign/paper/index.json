@@ -1,0 +1,26 @@
+{
+  "productionBuild": "passed",
+  "chromium": {
+    "startTime": "2026-12-04T10:30:49.410Z",
+    "duration": 11346.013,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "webkit": {
+    "startTime": "2026-12-04T10:31:03.911Z",
+    "duration": 8599.996,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "checked": [
+    "desktop and mobile arrival",
+    "five-panel close",
+    "station artwork reveal",
+    "reverse scroll",
+    "existing reading link"
+  ]
+}

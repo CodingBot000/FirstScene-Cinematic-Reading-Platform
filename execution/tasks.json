@@ -2127,14 +2127,17 @@
       "blockers": [],
       "evidence": [
         "evidence/qa/interactive-redesign/opening.json",
-        "evidence/qa/interactive-redesign/opening-320.png",
-        "evidence/qa/interactive-redesign/opening-390.png"
+        "evidence/qa/interactive-redesign/paper/index.json",
+        "evidence/qa/interactive-redesign/paper/arrival.png",
+        "evidence/qa/interactive-redesign/paper/cut.png",
+        "evidence/qa/interactive-redesign/paper/station.png",
+        "evidence/qa/interactive-redesign/paper/mobile-arrival.png"
       ],
       "startedAt": "2026-12-04T09:33:30.150Z",
       "branch": "codex/interactive-redesign",
       "actorType": "agent",
-      "updatedAt": "2026-12-04T09:38:00.384Z",
-      "commit": "c2f23981302c79925d24e533b9275d4731475700"
+      "updatedAt": "2026-12-04T10:31:33.222Z",
+      "commit": "0f8ca223f777b0faf620d2d5af4831499ba80baa"
     },
     {
       "id": "P13-T02",

@@ -847,3 +847,12 @@ PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 
 
 ## 2026-12-04T10:15:42.468Z — P13-T04
 - VERIFYING → DONE. Code commit: a82b34126370a07403c4dd4dd7bd54152960d9c6. Evidence: evidence/qa/interactive-redesign/index.json, evidence/qa/interactive-redesign/visual-review.md.
+
+## 2026-12-04T10:31:33.062Z — P13-T01
+- DONE → FAILED_REPAIR. Code commit: c2f23981302c79925d24e533b9275d4731475700. Evidence: in progress.
+
+## 2026-12-04T10:31:33.105Z — P13-T01
+- FAILED_REPAIR → VERIFYING. Code commit: c2f23981302c79925d24e533b9275d4731475700. Evidence: in progress.
+
+## 2026-12-04T10:31:33.222Z — P13-T01
+- VERIFYING → DONE. Code commit: 0f8ca223f777b0faf620d2d5af4831499ba80baa. Evidence: evidence/qa/interactive-redesign/opening.json, evidence/qa/interactive-redesign/paper/index.json, evidence/qa/interactive-redesign/paper/arrival.png, evidence/qa/interactive-redesign/paper/cut.png, evidence/qa/interactive-redesign/paper/station.png, evidence/qa/interactive-redesign/paper/mobile-arrival.png.
