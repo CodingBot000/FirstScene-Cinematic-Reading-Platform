@@ -30,8 +30,11 @@ test("the echo backdrop pulse finishes after scrolling to another scene", async 
     const textWasPlaying = !!echo.querySelector(".fs-effect-clone");
     const frames = (animation.effect as KeyframeEffect).getKeyframes();
     const positionOnly =
-      frames.some((frame) => frame.transform === "translateX(6px)") &&
-      frames.every((frame) => !("opacity" in frame));
+      frames.some(
+        (frame) =>
+          frame.transform ===
+          (innerWidth > 1024 ? "translateX(11px)" : "translateX(6px)"),
+      ) && frames.every((frame) => !("opacity" in frame));
     const behindContent = !!element.closest(".fs-reader-background-viewport");
     scrollTo(0, target);
     await frame();
