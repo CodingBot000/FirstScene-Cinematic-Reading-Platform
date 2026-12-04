@@ -1,0 +1,27 @@
+{
+  "previewBase": "480ffb9",
+  "productionBuild": "passed",
+  "chromium": {
+    "startTime": "2026-12-04T11:17:58.118Z",
+    "duration": 19412.009,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "webkit": {
+    "startTime": "2026-12-04T11:18:18.130Z",
+    "duration": 20810.632999999998,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "checks": [
+    "four 640px classic sources observed at both viewports",
+    "original SVG illustrations rasterized at 768px",
+    "untextured rounded spine and separate hard covers",
+    "procedural layered paper at the top and fore-edge",
+    "desktop hover and mobile tap navigation"
+  ]
+}
