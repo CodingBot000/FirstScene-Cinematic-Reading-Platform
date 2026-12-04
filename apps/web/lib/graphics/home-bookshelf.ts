@@ -8,12 +8,14 @@ import {
   MeshBasicMaterial,
   MeshLambertMaterial,
   OrthographicCamera,
+  PlaneGeometry,
   Raycaster,
   Scene,
   SRGBColorSpace,
   TextureLoader,
   Vector2,
   WebGLRenderer,
+  type BufferGeometry,
   type Material,
   type Texture,
 } from "three";
@@ -94,6 +96,52 @@ function frontCoverTexture(
   return texture;
 }
 
+function spineLettering(
+  { title, author }: BookshelfCover,
+  height: number,
+  width: number,
+) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = Math.round((canvas.width * height) / width);
+  const context = canvas.getContext("2d");
+  if (!context) return undefined;
+
+  const letters = Array.from(title.trim());
+  const rowCount = letters.reduce(
+    (rows, letter) => rows + (/\s/u.test(letter) ? 0.45 : 1),
+    0,
+  );
+  const size = Math.floor(
+    Math.min(canvas.width * 0.49, (canvas.height * 0.7) / (rowCount * 1.16)),
+  );
+  const center = canvas.width / 2;
+  let y = canvas.height * 0.085 + size / 2;
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.fillStyle = "#f3e7d0";
+  context.font = `bold ${size}px "Noto Serif KR", "AppleMyungjo", Batang, serif`;
+  for (const letter of letters) {
+    const space = /\s/u.test(letter);
+    if (!space) context.fillText(letter, center, y, canvas.width * 0.82);
+    y += size * 1.16 * (space ? 0.45 : 1);
+  }
+
+  if (author) {
+    context.font = `bold ${Math.round(canvas.width * 0.26)}px "Noto Sans KR", "Apple SD Gothic Neo", sans-serif`;
+    context.fillText(
+      author,
+      center,
+      canvas.height * 0.918,
+      canvas.width * 0.84,
+    );
+  }
+
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  return texture;
+}
+
 function pageEdgeTexture() {
   const canvas = document.createElement("canvas");
   canvas.width = 512;
@@ -144,7 +192,7 @@ export async function mountBookshelf(
 
   const textures: Texture[] = [];
   const materials: Material[] = [];
-  const geometries: BoxGeometry[] = [];
+  const geometries: BufferGeometry[] = [];
   let animation: gsap.core.Timeline | undefined;
   let emphasis: gsap.core.Tween | undefined;
   let observer: IntersectionObserver | undefined;
@@ -470,7 +518,13 @@ export async function mountBookshelf(
         1,
         0.007,
       );
-      const spine = new RoundedBoxGeometry(0.12, height, depth - 0.01, 2, 0.035);
+      const spine = new RoundedBoxGeometry(
+        0.12,
+        height,
+        depth - 0.01,
+        2,
+        0.035,
+      );
       geometries.push(pageBlock, board, spine);
       // Each hard cover wraps a recessed paper block. The spine is solid binding.
       const book = new Mesh(pageBlock, [
@@ -502,6 +556,26 @@ export async function mountBookshelf(
       backBoard.position.z = -frontBoard.position.z;
       spineBoard.position.x = (0.12 - width) / 2;
       book.add(frontBoard, backBoard, spineBoard);
+
+      const labelWidth = depth - 0.082;
+      const label = spineLettering(covers[i]!, height, labelWidth);
+      if (label) {
+        label.anisotropy = anisotropy;
+        const lettering = new MeshBasicMaterial({
+          map: label,
+          transparent: true,
+          alphaTest: 0.08,
+          depthWrite: false,
+        });
+        const face = new PlaneGeometry(labelWidth, height);
+        const print = new Mesh(face, lettering);
+        print.rotation.y = -Math.PI / 2;
+        print.position.x = -width / 2 - 0.001;
+        book.add(print);
+        textures.push(label);
+        materials.push(lettering);
+        geometries.push(face);
+      }
       const motion = { progress: 0 };
       books.push({
         mesh: book,

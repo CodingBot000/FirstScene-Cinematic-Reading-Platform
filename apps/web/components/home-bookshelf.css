@@ -1,6 +1,4 @@
 .home-bookshelf {
-  --shelf-shadow: #17100d;
-  --shelf-light: #69452f;
   position: relative;
   display: grid;
   place-items: center;
@@ -9,21 +7,6 @@
   block-size: clamp(206px, 33vw, 445px);
   margin-block: 16px 22px;
   border-radius: 6px;
-  background:
-    linear-gradient(0deg, rgba(11, 8, 6, .8), transparent 28%),
-    radial-gradient(ellipse at 50% 30%, var(--shelf-light), var(--shelf-shadow) 79%);
-}
-.home-bookshelf[data-bookshelf="upcoming"] {
-  --shelf-shadow: #111825;
-  --shelf-light: #364c59;
-}
-.home-bookshelf::after {
-  content: "";
-  position: absolute;
-  inset: 86% 0 0;
-  z-index: -1;
-  border-top: 1px solid rgba(224, 182, 137, .22);
-  background: linear-gradient(176deg, rgba(230, 188, 147, .07), transparent 40%);
 }
 .home-bookshelf canvas {
   position: absolute;
