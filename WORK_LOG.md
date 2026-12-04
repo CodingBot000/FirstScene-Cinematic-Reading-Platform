@@ -1033,3 +1033,13 @@ PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 
 ## 2026-12-04T16:43:01.645Z — P12-T04
 - VERIFYING → DONE. Code commit: 64e9f483bfb0662a5bd354001bc4a0390b23e5be. Evidence: WORK_LOG.md, tests/e2e/reader-background-effects.spec.ts, evidence/qa/reader-background-effects/index.json.
 - The opening Post Office scene uses a soft local glow on the existing window and sill, driven by the second passage and removed after exiting the cue. Compared desktop and 390px rendering. Chromium and WebKit passed all 10 background-effect checks, including reverse scrolling and the motion settings.
+
+## 2026-12-04T16:46:00.263Z — P12-T04
+- DONE → IN_PROGRESS. Code commit: 64e9f483bfb0662a5bd354001bc4a0390b23e5be. Evidence: in progress.
+
+## 2026-12-04T16:46:34.075Z — P12-T04
+- IN_PROGRESS → VERIFYING. Code commit: 64e9f483bfb0662a5bd354001bc4a0390b23e5be. Evidence: in progress.
+
+## 2026-12-04T16:46:34.178Z — P12-T04
+- VERIFYING → DONE. Code commit: 501556faf72d816a758fc1ff376a1cd78c00e346. Evidence: WORK_LOG.md, tests/e2e/reader-background-effects.spec.ts, evidence/qa/reader-background-effects/index.json.
+- Replaced the Post Office's polygon backdrop with soft radial light. Verified the second passage of scene 2 at desktop and mobile widths and passed all 10 Chromium/WebKit reader-background checks.
