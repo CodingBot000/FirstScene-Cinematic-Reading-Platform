@@ -1,0 +1,222 @@
+[
+  {
+    "width": 1440,
+    "section": "classics",
+    "frames": [
+      {
+        "left": 0.534,
+        "right": 0.999,
+        "width": 0.466,
+        "height": 0.912,
+        "pixels": 151737
+      },
+      {
+        "left": 0.355,
+        "right": 0.999,
+        "width": 0.645,
+        "height": 0.921,
+        "pixels": 206844
+      },
+      {
+        "left": 0.165,
+        "right": 0.999,
+        "width": 0.835,
+        "height": 0.946,
+        "pixels": 271834
+      },
+      {
+        "left": 0.104,
+        "right": 0.999,
+        "width": 0.896,
+        "height": 0.958,
+        "pixels": 299055
+      },
+      {
+        "left": 0.087,
+        "right": 0.999,
+        "width": 0.913,
+        "height": 0.958,
+        "pixels": 312829
+      },
+      {
+        "left": 0.087,
+        "right": 0.955,
+        "width": 0.869,
+        "height": 0.956,
+        "pixels": 306767
+      }
+    ],
+    "settled": {
+      "left": 0.087,
+      "right": 0.912,
+      "width": 0.825,
+      "height": 0.951,
+      "pixels": 302315
+    }
+  },
+  {
+    "width": 1440,
+    "section": "upcoming",
+    "frames": [
+      {
+        "left": 0.527,
+        "right": 0.999,
+        "width": 0.473,
+        "height": 0.816,
+        "pixels": 128847
+      },
+      {
+        "left": 0.363,
+        "right": 0.999,
+        "width": 0.637,
+        "height": 0.826,
+        "pixels": 166000
+      },
+      {
+        "left": 0.222,
+        "right": 0.999,
+        "width": 0.778,
+        "height": 0.857,
+        "pixels": 211319
+      },
+      {
+        "left": 0.122,
+        "right": 0.999,
+        "width": 0.878,
+        "height": 0.855,
+        "pixels": 245577
+      },
+      {
+        "left": 0.065,
+        "right": 0.999,
+        "width": 0.935,
+        "height": 0.862,
+        "pixels": 267777
+      },
+      {
+        "left": 0.04,
+        "right": 0.999,
+        "width": 0.96,
+        "height": 0.86,
+        "pixels": 286183
+      }
+    ],
+    "settled": {
+      "left": 0.04,
+      "right": 0.959,
+      "width": 0.92,
+      "height": 0.855,
+      "pixels": 298763
+    }
+  },
+  {
+    "width": 390,
+    "section": "classics",
+    "frames": [
+      {
+        "left": 0.786,
+        "right": 0.997,
+        "width": 0.214,
+        "height": 0.854,
+        "pixels": 12001
+      },
+      {
+        "left": 0.577,
+        "right": 0.997,
+        "width": 0.423,
+        "height": 0.864,
+        "pixels": 23215
+      },
+      {
+        "left": 0.329,
+        "right": 0.997,
+        "width": 0.671,
+        "height": 0.869,
+        "pixels": 35087
+      },
+      {
+        "left": 0.194,
+        "right": 0.997,
+        "width": 0.806,
+        "height": 0.879,
+        "pixels": 41044
+      },
+      {
+        "left": 0.109,
+        "right": 0.997,
+        "width": 0.891,
+        "height": 0.883,
+        "pixels": 45049
+      },
+      {
+        "left": 0.057,
+        "right": 0.997,
+        "width": 0.943,
+        "height": 0.898,
+        "pixels": 48306
+      }
+    ],
+    "settled": {
+      "left": 0.04,
+      "right": 0.957,
+      "width": 0.92,
+      "height": 0.898,
+      "pixels": 51081
+    }
+  },
+  {
+    "width": 390,
+    "section": "upcoming",
+    "frames": [
+      {
+        "left": 0.574,
+        "right": 0.997,
+        "width": 0.426,
+        "height": 0.699,
+        "pixels": 16754
+      },
+      {
+        "left": 0.383,
+        "right": 0.997,
+        "width": 0.617,
+        "height": 0.704,
+        "pixels": 23460
+      },
+      {
+        "left": 0.249,
+        "right": 0.997,
+        "width": 0.751,
+        "height": 0.704,
+        "pixels": 28675
+      },
+      {
+        "left": 0.146,
+        "right": 0.997,
+        "width": 0.854,
+        "height": 0.718,
+        "pixels": 33211
+      },
+      {
+        "left": 0.077,
+        "right": 0.997,
+        "width": 0.923,
+        "height": 0.733,
+        "pixels": 36480
+      },
+      {
+        "left": 0.043,
+        "right": 0.997,
+        "width": 0.957,
+        "height": 0.728,
+        "pixels": 38544
+      }
+    ],
+    "settled": {
+      "left": 0.04,
+      "right": 0.957,
+      "width": 0.92,
+      "height": 0.718,
+      "pixels": 40658
+    }
+  }
+]

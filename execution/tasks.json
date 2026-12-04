@@ -2164,16 +2164,21 @@
       "gate": "local",
       "weight": 1,
       "status": "DONE",
-      "attempts": 1,
+      "attempts": 2,
       "blockers": [],
       "evidence": [
-        "evidence/qa/interactive-redesign/bookshelves.json"
+        "evidence/qa/interactive-redesign/bookshelves.json",
+        "evidence/qa/interactive-redesign/shelf-motion/index.json",
+        "evidence/qa/interactive-redesign/shelf-motion/coverage.json",
+        "evidence/qa/interactive-redesign/shelf-motion/entry-1440.png",
+        "evidence/qa/interactive-redesign/shelf-motion/classics-1440.png",
+        "evidence/qa/interactive-redesign/shelf-motion/upcoming-390.png"
       ],
       "startedAt": "2026-12-04T09:38:00.518Z",
       "branch": "codex/interactive-redesign",
       "actorType": "agent",
-      "updatedAt": "2026-12-04T09:44:26.379Z",
-      "commit": "7b8fa1fb616abc61bc17a4dd0d99a47ea11d8d87"
+      "updatedAt": "2026-12-04T10:54:59.997Z",
+      "commit": "5127500e91a280a1eb83791add8d63648bc1f256"
     },
     {
       "id": "P13-T03",

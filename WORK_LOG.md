@@ -891,3 +891,12 @@ PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 
 
 ## 2026-12-04T10:50:54.421Z — P13-T05
 - VERIFYING → DONE. 코드 커밋 2ac39f2e2177f1b4e35a572a2fde4470836f5959. Chromium과 WebKit 각 18건, 1440px·390px·320px 화면, 60초·120초 반복과 동작 줄이기 전환을 확인했다. [검증 기록](evidence/qa/interactive-redesign/wordmark.json)
+
+## 2026-12-04T10:54:59.875Z — P13-T02
+- DONE → IN_PROGRESS. Code commit: 7b8fa1fb616abc61bc17a4dd0d99a47ea11d8d87. Evidence: in progress.
+
+## 2026-12-04T10:54:59.923Z — P13-T02
+- IN_PROGRESS → VERIFYING. Code commit: 7b8fa1fb616abc61bc17a4dd0d99a47ea11d8d87. Evidence: in progress.
+
+## 2026-12-04T10:54:59.997Z — P13-T02
+- VERIFYING → DONE. Code commit: 5127500e91a280a1eb83791add8d63648bc1f256. Evidence: evidence/qa/interactive-redesign/bookshelves.json, evidence/qa/interactive-redesign/shelf-motion/index.json, evidence/qa/interactive-redesign/shelf-motion/coverage.json, evidence/qa/interactive-redesign/shelf-motion/entry-1440.png, evidence/qa/interactive-redesign/shelf-motion/classics-1440.png, evidence/qa/interactive-redesign/shelf-motion/upcoming-390.png.

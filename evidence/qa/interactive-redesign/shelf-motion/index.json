@@ -1,0 +1,32 @@
+{
+  "previewBase": "480ffb9",
+  "productionBuild": "passed",
+  "chromium": {
+    "startTime": "2026-12-04T10:53:57.944Z",
+    "duration": 14462.743999999999,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "webkit": {
+    "startTime": "2026-12-04T10:54:12.991Z",
+    "duration": 14801.893,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "motion": {
+    "direction": "right to left",
+    "staggerSeconds": 0.205,
+    "upcomingDurationSeconds": 2.09
+  },
+  "checks": [
+    "restored home order",
+    "moving shelf frames",
+    "visible shelf coverage",
+    "original title and genre links",
+    "reduced motion and WebGL fallback"
+  ]
+}
