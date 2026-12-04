@@ -124,6 +124,7 @@ test("hover brings the hit book forward and click opens its existing introductio
   await page.mouse.click(x, y);
   await expect(canvas).toHaveAttribute("data-book-opening", "");
   await expect(canvas).toHaveAttribute("data-book-spreading", "");
+  await expect(canvas).toHaveAttribute("data-book-riffling", "");
   await expect(page).toHaveURL(/\/#classic-home-heading$/);
   await expect(page).toHaveURL(/\/stories\/classic-lucky-day$/);
   await page.goBack();
@@ -150,6 +151,7 @@ test.describe("touch shelf selection", () => {
     await expect(canvas).toHaveAttribute("data-book-opening", "");
     await expect(canvas).toHaveAttribute("data-active-book", "0");
     await expect(canvas).toHaveAttribute("data-book-spreading", "");
+    await expect(canvas).toHaveAttribute("data-book-riffling", "");
     await expect(page).toHaveURL(/\/#coming-soon$/);
     await expect(page).toHaveURL(/\/discover\?status=coming&genre=time$/);
     await page.goBack();

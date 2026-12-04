@@ -5,6 +5,7 @@ import {
   BoxGeometry,
   CanvasTexture,
   DirectionalLight,
+  DoubleSide,
   Group,
   Matrix4,
   Mesh,
@@ -231,11 +232,13 @@ export async function mountBookshelf(
     | { index: number; x: number; y: number; pointerId: number; touch: boolean }
     | undefined;
   const gap = 0.075;
+  const turningPageCount = 6;
   const books: {
     mesh: Mesh;
     frontHinge: Group;
     flyleaf: Mesh;
     firstPage: Mesh;
+    turningPages: Mesh<PlaneGeometry, MeshLambertMaterial>[];
     restHitArea: Mesh;
     shadow: Mesh<PlaneGeometry, MeshBasicMaterial> | undefined;
     width: number;
@@ -265,7 +268,14 @@ export async function mountBookshelf(
   }
 
   function fitBook(
-    { mesh, frontHinge, width, height, depth }: (typeof books)[number],
+    {
+      mesh,
+      frontHinge,
+      turningPages,
+      width,
+      height,
+      depth,
+    }: (typeof books)[number],
     spread: number,
   ) {
     mesh.updateMatrix();
@@ -279,6 +289,13 @@ export async function mountBookshelf(
       coverBounds.min.set(0, -height / 2, -0.014);
       coverBounds.max.set(width, height / 2, 0.014);
       bookBounds.union(coverBounds.applyMatrix4(viewFromCover));
+      for (const page of turningPages) {
+        const bounds = page.geometry.boundingBox;
+        if (!page.visible || !bounds) continue;
+        page.updateMatrix();
+        viewFromCover.multiplyMatrices(viewFromBook, page.matrix);
+        bookBounds.union(coverBounds.copy(bounds).applyMatrix4(viewFromCover));
+      }
     }
 
     const padding = (camera.top - camera.bottom) * 0.024;
@@ -377,10 +394,12 @@ export async function mountBookshelf(
       1 - ((event.clientY - rect.top) / rect.height) * 2,
     );
     ray.setFromCamera(pointer, camera);
-    const hit = ray.intersectObjects(
-      books.map(({ mesh }) => mesh),
-      true,
-    )[0];
+    const hit = ray
+      .intersectObjects(
+        books.map(({ mesh }) => mesh),
+        true,
+      )
+      .find(({ object }) => object.visible);
     if (hit)
       return books.findIndex(
         ({ mesh }) =>
@@ -444,15 +463,17 @@ export async function mountBookshelf(
       return;
     }
     const cover = covers[start.index];
-    if (!cover) return;
+    const book = books[start.index];
+    if (!cover || !book) return;
     openingHref = cover.href;
     focusBook(start.index, 1);
     canvas.dataset.bookOpening = "";
-    openingMotion = gsap.timeline({
+    const timeline = gsap.timeline({
       onUpdate: draw,
       onComplete: () => openBook(cover.href),
     });
-    openingMotion
+    openingMotion = timeline;
+    timeline
       .to(openingPose, { approach: 1, duration: 0.3, ease: "power2.out" })
       .to(
         openingPose,
@@ -466,6 +487,24 @@ export async function mountBookshelf(
         },
         0.25,
       );
+    book.turningPages.forEach((page, index) => {
+      timeline.to(
+        page.rotation,
+        {
+          y: -Math.PI * 0.9,
+          duration: 0.29,
+          ease: "sine.inOut",
+          onStart: () => {
+            page.visible = true;
+            canvas.dataset.bookRiffling = "";
+          },
+          onComplete: () => {
+            page.visible = false;
+          },
+        },
+        0.46 + index * 0.068,
+      );
+    });
   }
   function cancelPress() {
     if (pressed?.touch && !openingHref) focusBook(-1);
@@ -520,6 +559,7 @@ export async function mountBookshelf(
     delete canvas.dataset.activeBook;
     delete canvas.dataset.bookOpening;
     delete canvas.dataset.bookSpreading;
+    delete canvas.dataset.bookRiffling;
     observer?.disconnect();
     sizes?.disconnect();
     emphasis?.kill();
@@ -591,7 +631,10 @@ export async function mountBookshelf(
       map: sidePages ?? null,
     });
     const openPaper = new MeshLambertMaterial({ color: "#fff5e3" });
-    materials.push(paper, foreEdge, openPaper);
+    const turningPaper = ["#fff8ea", "#e9d8bc"].map(
+      (color) => new MeshLambertMaterial({ color, side: DoubleSide }),
+    );
+    materials.push(paper, foreEdge, openPaper, ...turningPaper);
     const dimensions = coverTextures.map((_, i) => ({
       height: [1.56, 1.45, 1.51, 1.59, 1.48][i % 5]!,
       depth: [0.45, 0.37, 0.42, 0.49, 0.39][i % 5]!,
@@ -686,6 +729,36 @@ export async function mountBookshelf(
       spineBoard.position.x = (0.12 - width) / 2;
       book.add(frontHinge, backBoard, spineBoard, firstPage);
 
+      const sheetWidth = width - 0.065;
+      const sheet = new PlaneGeometry(sheetWidth, height - 0.08, 12, 4);
+      sheet.translate(sheetWidth / 2, 0, 0);
+      const vertices = sheet.attributes.position!;
+      for (let vertex = 0; vertex < vertices.count; vertex += 1) {
+        const t = vertices.getX(vertex) / sheetWidth;
+        const flex = 1 + (vertices.getY(vertex) / height) * 0.5;
+        vertices.setZ(vertex, Math.sin(t * Math.PI) * sheetWidth * 0.14 * flex);
+      }
+      sheet.computeVertexNormals();
+      sheet.computeBoundingBox();
+      geometries.push(sheet);
+      const turningPages = Array.from(
+        { length: turningPageCount },
+        (_, index) => {
+          const page = new Mesh(
+            sheet,
+            turningPaper[index % turningPaper.length]!,
+          );
+          page.position.set(
+            -width / 2 + 0.033,
+            0,
+            firstPage.position.z + 0.004 * (turningPageCount - index),
+          );
+          page.visible = false;
+          book.add(page);
+          return page;
+        },
+      );
+
       const labelWidth = depth - 0.082;
       const label = spineLettering(covers[i]!, height, labelWidth);
       if (label) {
@@ -722,6 +795,7 @@ export async function mountBookshelf(
         frontHinge,
         flyleaf,
         firstPage,
+        turningPages,
         restHitArea: book.clone(false),
         shadow,
         width,
