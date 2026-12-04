@@ -900,3 +900,6 @@ PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 
 
 ## 2026-12-04T10:54:59.997Z — P13-T02
 - VERIFYING → DONE. Code commit: 5127500e91a280a1eb83791add8d63648bc1f256. Evidence: evidence/qa/interactive-redesign/bookshelves.json, evidence/qa/interactive-redesign/shelf-motion/index.json, evidence/qa/interactive-redesign/shelf-motion/coverage.json, evidence/qa/interactive-redesign/shelf-motion/entry-1440.png, evidence/qa/interactive-redesign/shelf-motion/classics-1440.png, evidence/qa/interactive-redesign/shelf-motion/upcoming-390.png.
+
+## 2026-12-04T10:56:40.119Z — P13-T05
+- 로고 반복 간격을 검수용 5초로 임시 설정했다. Chromium·WebKit 각 2건과 로컬 미리보기의 실제 5초 간격을 확인했다. 코드 fb603def1c8f3cfea70d147a7d6da25aeff39413. [검증 기록](evidence/qa/interactive-redesign/wordmark-5s.json)

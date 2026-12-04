@@ -2277,7 +2277,7 @@
         "CMD-VISUAL"
       ],
       "acceptance": [
-        "랜딩 좌측 상단 로고에만 첫 진입과 60초 간격의 짧은 글자 모션을 적용한다.",
+        "랜딩 좌측 상단 로고에만 첫 진입과 짧은 반복 모션을 적용한다. 임시 검수 간격은 5초다.",
         "기기 동작 줄이기와 스크립트 없는 환경에서 홈 링크를 읽고 사용할 수 있다.",
         "데스크톱과 모바일에서 헤더 안의 로고와 메뉴를 확인하고 우체국·역 소개를 보존한다."
       ],
@@ -2288,16 +2288,17 @@
       "gate": "local",
       "weight": 1,
       "status": "DONE",
-      "attempts": 1,
+      "attempts": 2,
       "blockers": [],
       "evidence": [
-        "evidence/qa/interactive-redesign/wordmark.json"
+        "evidence/qa/interactive-redesign/wordmark.json",
+        "evidence/qa/interactive-redesign/wordmark-5s.json"
       ],
       "startedAt": "2026-12-04T10:41:58.299Z",
       "branch": "codex/interactive-redesign",
       "actorType": "agent",
-      "updatedAt": "2026-12-04T10:50:54.421Z",
-      "commit": "2ac39f2e2177f1b4e35a572a2fde4470836f5959"
+      "updatedAt": "2026-12-04T10:56:40.119Z",
+      "commit": "fb603def1c8f3cfea70d147a7d6da25aeff39413"
     }
   ]
 }

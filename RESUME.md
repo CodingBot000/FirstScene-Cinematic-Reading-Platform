@@ -134,3 +134,5 @@
 상단 FirstScene 로고의 첫 진입과 60초 반복 모션은 `2ac39f2`에 적용했다. 우체국·역 오프닝을 복원한 커밋 위에서 Chromium과 WebKit 각 18건을 확인했다. [검증 결과](evidence/qa/interactive-redesign/wordmark.json)
 
 3D 책장만 확대했다. 1440px와 390px에서 책장의 가로 너비 82.5~92%를 채우고, 오른쪽에서 왼쪽으로 들어오는 프레임을 확인했다. 로컬 미리보기는 복원한 홈 기준에 책장 수정만 적용했다. Chromium·WebKit 각 10건을 통과했다. [검증 결과](evidence/qa/interactive-redesign/shelf-motion/index.json)
+
+상단 로고 반복 간격은 사용자 요청에 따라 임시로 5초다. [검증 기록](evidence/qa/interactive-redesign/wordmark-5s.json)
