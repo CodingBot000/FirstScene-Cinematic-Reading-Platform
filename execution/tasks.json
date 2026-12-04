@@ -2164,9 +2164,10 @@
       "gate": "local",
       "weight": 1,
       "status": "DONE",
-      "attempts": 9,
+      "attempts": 10,
       "blockers": [],
       "evidence": [
+        "evidence/qa/interactive-redesign/shelf-paper-riffle/index.json",
         "evidence/qa/interactive-redesign/shelf-book-opening/index.json",
         "evidence/qa/interactive-redesign/shelf-back-navigation/index.json",
         "evidence/qa/interactive-redesign/shelf-vertical-fit/index.json"
@@ -2174,8 +2175,8 @@
       "startedAt": "2026-12-04T09:38:00.518Z",
       "branch": "codex/interactive-redesign",
       "actorType": "agent",
-      "updatedAt": "2026-12-04T14:26:15.434Z",
-      "commit": "315ceafbb6c7317b2f7ebc191de0b5ffc03ec15e"
+      "updatedAt": "2026-12-04T14:39:14.253Z",
+      "commit": "11a5761fb5b7a6f461f964d0efab1322f1f91077"
     },
     {
       "id": "P13-T03",

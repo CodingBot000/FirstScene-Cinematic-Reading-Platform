@@ -975,3 +975,12 @@ PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 
 
 ## 2026-12-04T14:26:15.434Z — P13-T02
 - VERIFYING → DONE. Code commit: 315ceafbb6c7317b2f7ebc191de0b5ffc03ec15e. Evidence: evidence/qa/interactive-redesign/shelf-book-opening/index.json, evidence/qa/interactive-redesign/shelf-back-navigation/index.json, evidence/qa/interactive-redesign/shelf-vertical-fit/index.json.
+
+## 2026-12-04T14:38:01.587Z — P13-T02
+- DONE → IN_PROGRESS. Code commit: 315ceafbb6c7317b2f7ebc191de0b5ffc03ec15e. Evidence: in progress.
+
+## 2026-12-04T14:39:00.130Z — P13-T02
+- IN_PROGRESS → VERIFYING. Code commit: 315ceafbb6c7317b2f7ebc191de0b5ffc03ec15e. Evidence: in progress.
+
+## 2026-12-04T14:39:14.253Z — P13-T02
+- VERIFYING → DONE. Code commit: 11a5761fb5b7a6f461f964d0efab1322f1f91077. Evidence: evidence/qa/interactive-redesign/shelf-paper-riffle/index.json, evidence/qa/interactive-redesign/shelf-book-opening/index.json, evidence/qa/interactive-redesign/shelf-back-navigation/index.json, evidence/qa/interactive-redesign/shelf-vertical-fit/index.json.

@@ -162,3 +162,7 @@
 ## 3D 책 선택 시 표지 열림
 
 `315ceaf`에서 책을 선택하면 책장 앞쪽으로 이동해 책등을 축으로 표지가 열린 다음 기존 주소로 이동한다. 데스크톱 클릭, 390px 터치 에뮬레이션, 뒤로가기와 정적 링크 경로를 Chromium과 WebKit에서 검증했다. [검증 기록](evidence/qa/interactive-redesign/shelf-book-opening/index.json)
+
+## 책 선택 시 종이 넘김
+
+`11a5761`에서 열린 3D 표지 안에 굽은 종이 여섯 장이 차례로 넘어가도록 구성했다. Chromium·WebKit 검사 24건과 로컬 브라우저에서 동백꽃의 종이 넘김 후 작품 소개 이동을 확인했다. [검증 기록](evidence/qa/interactive-redesign/shelf-paper-riffle/index.json)
