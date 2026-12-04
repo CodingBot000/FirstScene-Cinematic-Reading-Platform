@@ -31,6 +31,10 @@ for (const [story, motif, passage] of motifs) {
     await expect(layer).toHaveAttribute("data-background-motif", motif);
     await expect(layer).toHaveAttribute("aria-hidden", "true");
     await expect(layer).toHaveCSS("pointer-events", "none");
+    if (motif === "folded-light") {
+      await expect(shape).toHaveCSS("clip-path", "none");
+      await expect(shape).toHaveCSS("background-image", /^radial-gradient/);
+    }
     const seedOrigin = await layer.evaluate((element) =>
       element.style.getPropertyValue("--fs-background-origin"),
     );
@@ -121,7 +125,7 @@ for (const [story, firstBeat, firstMoment, laterBeat, laterMoment] of [
   [
     "post-office",
     "mail-s01-b02",
-    "letter-fold",
+    "window-light",
     "mail-s02-b01",
     "memory-window",
   ],
@@ -143,7 +147,24 @@ for (const [story, firstBeat, firstMoment, laterBeat, laterMoment] of [
     await expect(reader).toHaveAttribute("data-reader-moment", firstMoment);
     await expect(edges).toHaveAttribute("aria-hidden", "true");
     await expect(edges).toHaveCSS("pointer-events", "none");
-    await expect(edges).not.toHaveCSS("opacity", "0");
+    if (firstMoment === "window-light") {
+      const glow = reader.locator(".fs-reader-moment-art:visible");
+      await expect(edges).toHaveCSS("visibility", "hidden");
+      await expect(glow).toHaveCSS("mix-blend-mode", "screen");
+      await expect(glow).not.toHaveCSS("opacity", "0");
+      const activePower = await reader.evaluate((element) =>
+        Number(element.style.getPropertyValue("--fs-moment-power")),
+      );
+      await scrollToPassage(page, "mail-s01-b05", 22);
+      await expect(reader).not.toHaveAttribute(
+        "data-reader-moment",
+        "window-light",
+      );
+      await expect(glow).toHaveCSS("opacity", "0");
+      expect(activePower).toBeGreaterThan(0);
+    } else {
+      await expect(edges).not.toHaveCSS("opacity", "0");
+    }
 
     await scrollToPassage(page, laterBeat, 22);
     await expect(reader).toHaveAttribute("data-reader-moment", laterMoment);

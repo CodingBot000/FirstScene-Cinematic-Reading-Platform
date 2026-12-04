@@ -1676,17 +1676,17 @@
       "gate": "local",
       "weight": 1,
       "status": "DONE",
-      "attempts": 1,
+      "attempts": 3,
       "blockers": [],
       "evidence": [
-        "evidence/qa/reader-background-effects/index.json",
-        "evidence/qa/reader-background-effects/reading-backgrounds.jpg",
-        "tests/e2e/reader-background-effects.spec.ts"
+        "WORK_LOG.md",
+        "tests/e2e/reader-background-effects.spec.ts",
+        "evidence/qa/reader-background-effects/index.json"
       ],
-      "commit": "30273d2de48f6b782c62266b9f74062ef59f8758",
+      "commit": "501556faf72d816a758fc1ff376a1cd78c00e346",
       "startedAt": "2026-12-02T10:03:10.008Z",
-      "updatedAt": "2026-12-02T10:12:01.699Z",
-      "branch": "codex/reader-background-effects",
+      "updatedAt": "2026-12-04T16:46:34.178Z",
+      "branch": "codex/interactive-redesign",
       "actorType": "agent"
     },
     {

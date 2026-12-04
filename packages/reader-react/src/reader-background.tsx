@@ -15,7 +15,8 @@ export type ReaderBackgroundEffect = {
           peak: number;
           moment?: {
             beatId: string;
-            kind: "letter-fold" | "memory-window" | "waterline" | "echo-ripple";
+            kind:
+              "window-light" | "memory-window" | "waterline" | "echo-ripple";
           };
         }
       >

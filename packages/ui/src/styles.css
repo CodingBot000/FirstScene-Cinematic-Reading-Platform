@@ -331,16 +331,12 @@
 }
 [data-background-motif="folded-light"] .fs-reader-background-shape {
   background:
-    linear-gradient(114deg, transparent 24%, #ffd191 24% 49%, #bd711f 49% 50%, transparent 50%),
-    linear-gradient(72deg, transparent 23%, #e2a654 23% 44%, #b77231 44% 45%, transparent 45%);
-  clip-path: polygon(
-    0 calc(var(--fs-background-origin) - 33%),
-    calc(19% + 64% * var(--fs-background-opening)) 14%,
-    calc(28% + 84% * var(--fs-background-opening)) calc(40% + 33% * var(--fs-background-opening)),
-    9% 84%,
-    0 72%
-  );
-  mask-image: radial-gradient(ellipse at 7% 54%, black 17%, transparent 72%);
+    radial-gradient(ellipse 48% 42% at 0% var(--fs-background-origin),
+      rgba(235, 160, 85, .34), rgba(184, 108, 52, .14) 46%, transparent 100%),
+    radial-gradient(ellipse 34% 26% at 12% 72%,
+      rgba(242, 195, 128, .18), transparent 100%);
+  transform: translateY(calc(var(--fs-background-travel) * -12px))
+    scale(calc(1 + var(--fs-background-opening) * .1));
 }
 @media (max-width: 1024px) {
   .fs-reader-cinematic {
@@ -400,16 +396,24 @@
   .fs-reader-moment-art {
   opacity: calc(var(--fs-moment-power, 0) * .62);
 }
-[data-reader-moment="letter-fold"] .fs-reader-moment-art::before {
-  background: linear-gradient(119deg, #38291d 2%, #c17f41 31%, #f5cc8f 56%, #8a4b27 71%, transparent 80%);
-  clip-path: polygon(0 0, 92% 0, 61% 100%, 0 100%);
-  transform: perspective(700px) translateX(calc(var(--fs-moment-progress) * -56%))
-    rotateY(calc(var(--fs-moment-progress) * -68deg));
-  transform-origin: 0 50%;
+.fs-reader[data-active-scene="mail-s01"] .fs-reader-background-shape,
+[data-reader-moment="window-light"] .fs-reader-moment-edges {
+  visibility: hidden;
 }
-[data-reader-moment="letter-fold"] .fs-reader-moment-art::after {
-  background: radial-gradient(ellipse at 35% 80%, #f2b86a 0%, rgba(248, 194, 121, .43) 34%, transparent 73%);
-  transform: translateX(calc(var(--fs-moment-progress) * 59%));
+[data-reader-moment="window-light"] .fs-reader-moment-art {
+  mix-blend-mode: screen;
+  opacity: calc(var(--fs-moment-power, 0) * .68);
+}
+[data-reader-moment="window-light"] .fs-reader-moment-art::before {
+  /* Follow the painted window and let the glow fall off on the surrounding wood. */
+  background: radial-gradient(ellipse 22% 36% at 77% 34%,
+    rgba(117, 175, 210, .43), rgba(80, 141, 175, .24) 44%, transparent 100%);
+  transform-origin: 77% 34%;
+  transform: scale(calc(1 + var(--fs-moment-power, 0) * .18));
+}
+[data-reader-moment="window-light"] .fs-reader-moment-art::after {
+  background: radial-gradient(ellipse 19% 12% at 77% 61%,
+    rgba(190, 202, 174, .18), transparent 100%);
 }
 [data-reader-moment="memory-window"] .fs-reader-moment-art::before {
   inset: 5% 5% 7% 12%;
@@ -425,7 +429,7 @@
   background: linear-gradient(90deg, transparent 18%, rgba(255, 215, 149, .42) 52%, transparent 86%);
   transform: translateX(calc(var(--fs-moment-progress) * 26%));
 }
-:is([data-reader-moment="letter-fold"], [data-reader-moment="memory-window"])
+[data-reader-moment="memory-window"]
   .fs-reader-moment-edges {
   background:
     linear-gradient(128deg, rgba(209, 127, 69, .61), transparent 47%, rgba(255, 212, 137, .64)),
