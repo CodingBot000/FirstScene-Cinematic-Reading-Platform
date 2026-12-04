@@ -9,7 +9,7 @@ import { classicCover } from "../lib/classic-cover";
 import { HomeBookshelf } from "../components/HomeBookshelf";
 export default function Home() {
   const { originals, classics } = catalog;
-  const featuredClassics = classics.slice(0, 4).map((story) => ({
+  const featuredClassics = classics.slice(0, 8).map((story) => ({
     story,
     cover: classicCover(story.id, "card"),
   }));

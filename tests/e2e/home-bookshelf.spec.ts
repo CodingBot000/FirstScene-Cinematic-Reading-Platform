@@ -53,31 +53,38 @@ for (const viewport of [
     for (const canvas of await page.locator(".home-bookshelf canvas").all()) {
       await expect(canvas).toHaveAttribute("data-renderer", "static");
     }
-    for (const [section, count] of [
-      ["classics", 4],
-      ["upcoming", 5],
-    ] as const) {
-      const shelf = page.locator(`[data-bookshelf="${section}"]`);
-      const canvas = shelf.locator("canvas");
-      await expect(shelf.locator("img")).toHaveCount(count);
-      await shelf.scrollIntoViewIfNeeded();
-      await expect(canvas).toHaveAttribute("data-renderer", "settled");
-      await expect(canvas).toBeVisible();
-      await expect(shelf.locator(".home-bookshelf-still")).toHaveCSS(
-        "opacity",
-        "0",
+    for (const section of ["classics", "upcoming"]) {
+      const rows = page.locator(
+        `[data-bookshelf="${section}"] [data-bookshelf-row]:visible`,
       );
-      expect(
-        await canvas.evaluate((el: HTMLCanvasElement) => el.width),
-      ).toBeGreaterThan(300);
+      await expect(rows).toHaveCount(viewport.width === 1440 ? 2 : 1);
+      for (const row of await rows.all()) {
+        const canvas = row.locator("canvas");
+        await expect(row.locator("img")).toHaveCount(4);
+        await row.scrollIntoViewIfNeeded();
+        await expect(canvas).toHaveAttribute("data-renderer", "settled");
+        await expect(canvas).toBeVisible();
+        await expect(row.locator(".home-bookshelf-still")).toHaveCSS(
+          "opacity",
+          "0",
+        );
+        expect(
+          await canvas.evaluate((el: HTMLCanvasElement) => el.width),
+        ).toBeGreaterThan(300);
+      }
     }
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(viewport.width);
-    const genre = page.getByRole("link", { name: "SF · 시간 예정작 보기" });
+    const genre = page.getByRole("link", {
+      name: "SF · 시간 예정작 보기",
+      exact: true,
+    });
     await genre.focus();
     await expect(
-      page.locator('[data-bookshelf="upcoming"] .home-bookshelf-still'),
+      page.locator(
+        '[data-bookshelf="upcoming"] [data-bookshelf-row="1"] .home-bookshelf-still',
+      ),
     ).toHaveCSS("opacity", "1");
     await genre.press("Enter");
     await expect(page).toHaveURL(/\/discover\?status=coming&genre=time$/);
@@ -91,7 +98,9 @@ test("reduced motion and WebGL context loss keep the navigable shelf cards", asy
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#classic-home-heading");
 
-  const shelf = page.locator('[data-bookshelf="classics"]');
+  const shelf = page.locator(
+    '[data-bookshelf="classics"] [data-bookshelf-row="1"]',
+  );
   const canvas = shelf.locator("canvas");
   await expect(page.locator(".bookshelf-page-fade")).toBeHidden();
   await expect(canvas).toHaveAttribute("data-renderer", "static");
@@ -126,7 +135,9 @@ test("without WebGL2 the upcoming anchor and all-books destination still work", 
     } as typeof getContext;
   });
   await page.goto("/#preview-city");
-  const shelf = page.locator('[data-bookshelf="upcoming"]');
+  const shelf = page.locator(
+    '[data-bookshelf="upcoming"] [data-bookshelf-row="1"]',
+  );
   await expect(shelf.locator("canvas")).toHaveAttribute(
     "data-renderer",
     "fallback",
@@ -145,7 +156,7 @@ test("hover brings the hit book forward and click opens its existing introductio
   const phases = await trackPageFade(page);
   await page.goto("/#classic-home-heading");
   const canvas = page.locator(
-    '[data-bookshelf="classics"] canvas[data-renderer]',
+    '[data-bookshelf="classics"] [data-bookshelf-row="1"] canvas[data-renderer]',
   );
   await expect(canvas).toHaveAttribute("data-renderer", "settled");
   const bounds = await canvas.boundingBox();
@@ -198,7 +209,7 @@ test.describe("touch shelf selection", () => {
     const phases = await trackPageFade(page);
     await page.goto("/#coming-soon");
     const canvas = page.locator(
-      '[data-bookshelf="upcoming"] canvas[data-renderer]',
+      '[data-bookshelf="upcoming"] [data-bookshelf-row="1"] canvas[data-renderer]',
     );
     await expect(canvas).toHaveAttribute("data-renderer", "settled");
     const bounds = await canvas.boundingBox();

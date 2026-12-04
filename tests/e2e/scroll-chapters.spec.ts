@@ -147,7 +147,7 @@ const featured = [
   ["after-dark", "불이 꺼지지 않는 방"],
 ] as const;
 
-test("390px home presents one upcoming story per genre and opens all 34", async ({
+test("390px home presents four upcoming stories and opens all 34", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -160,9 +160,9 @@ test("390px home presents one upcoming story per genre and opens all 34", async 
     name: "공개 예정작",
     exact: true,
   });
-  await expect(section.getByRole("article")).toHaveCount(5);
+  await expect(section.getByRole("article")).toHaveCount(4);
   await expect(section.getByRole("heading", { level: 3 })).toHaveText(
-    featured.map(([, title]) => title),
+    featured.slice(0, 4).map(([, title]) => title),
   );
   const all = section.getByRole("link", {
     name: "공개 예정작 34편 모두 보기",
