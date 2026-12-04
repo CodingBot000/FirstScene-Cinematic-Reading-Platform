@@ -4,6 +4,10 @@
 
 demo link: [https://firstscene-one.vercel.app/](https://firstscene-one.vercel.app/)
 
+[포트폴리오 데모 영상](https://firstscene-one.vercel.app/portfolio-demo/)
+
+영상을 갱신할 때는 [latest.mp4](apps/web/public/portfolio-demo/latest.mp4)를 같은 이름의 MP4로 교체해 `main`에 반영합니다. Vercel 운영 배포가 끝나면 기존 주소에서 새 영상이 재생됩니다.
+
 [대표 화면](docs/public/images/fs-fse-02-classic-introduction.png) · [읽기 기록·브라우저 성능·빌드 검증 사례](docs/public/case-study.md#2026-11-28-고도화-검증)
 
 ## 제품 사용 흐름
