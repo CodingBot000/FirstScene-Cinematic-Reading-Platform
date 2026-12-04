@@ -1004,3 +1004,12 @@ PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 
 ## 2026-12-04T15:31:51.851Z — P13-T02
 - VERIFYING → DONE. Code commit: cab0abbfe2f8fb7783761c5cf07a767ed7a186e7. Evidence: WORK_LOG.md, tests/e2e/home-bookshelf.spec.ts, evidence/qa/interactive-redesign/shelf-paper-riffle/index.json, evidence/qa/interactive-redesign/shelf-back-navigation/index.json, evidence/qa/interactive-redesign/shelf-vertical-fit/index.json.
 - The last turning sheet starts the ivory fade. The layer clears over 180ms after the destination renders. Chromium and WebKit passed all 24 bookshelf and home regression checks, including desktop and 390px touch transition order, back navigation, and reduced motion. The local in-app browser showed the ivory layer and the Camellias introduction. Production build passed.
+
+## 2026-12-04T16:05:20.244Z — P13-T02
+- DONE → IN_PROGRESS. Code commit: cab0abbfe2f8fb7783761c5cf07a767ed7a186e7. Evidence: in progress.
+
+## 2026-12-04T16:08:13.215Z — P13-T02
+- IN_PROGRESS → VERIFYING. Code commit: cab0abbfe2f8fb7783761c5cf07a767ed7a186e7. Evidence: in progress.
+
+## 2026-12-04T16:08:13.371Z — P13-T02
+- VERIFYING → DONE. Code commit: 0d193b7d23930d770e912c416661ac079f6ea87d. Evidence: evidence/qa/interactive-redesign/shelf-centered-opening/index.json, evidence/qa/interactive-redesign/shelf-paper-riffle/index.json, evidence/qa/interactive-redesign/shelf-back-navigation/index.json.

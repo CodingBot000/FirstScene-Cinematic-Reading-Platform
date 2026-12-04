@@ -2164,20 +2164,18 @@
       "gate": "local",
       "weight": 1,
       "status": "DONE",
-      "attempts": 11,
+      "attempts": 12,
       "blockers": [],
       "evidence": [
-        "WORK_LOG.md",
-        "tests/e2e/home-bookshelf.spec.ts",
+        "evidence/qa/interactive-redesign/shelf-centered-opening/index.json",
         "evidence/qa/interactive-redesign/shelf-paper-riffle/index.json",
-        "evidence/qa/interactive-redesign/shelf-back-navigation/index.json",
-        "evidence/qa/interactive-redesign/shelf-vertical-fit/index.json"
+        "evidence/qa/interactive-redesign/shelf-back-navigation/index.json"
       ],
       "startedAt": "2026-12-04T09:38:00.518Z",
       "branch": "codex/interactive-redesign",
       "actorType": "agent",
-      "updatedAt": "2026-12-04T15:31:51.851Z",
-      "commit": "cab0abbfe2f8fb7783761c5cf07a767ed7a186e7"
+      "updatedAt": "2026-12-04T16:08:13.371Z",
+      "commit": "0d193b7d23930d770e912c416661ac079f6ea87d"
     },
     {
       "id": "P13-T03",

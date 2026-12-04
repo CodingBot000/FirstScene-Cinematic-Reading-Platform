@@ -174,3 +174,7 @@
 ## 3D 책에서 작품 화면으로 이어지는 페이드
 
 `cab0abb`에서 마지막 장부터 아이보리색 페이드를 시작하고 도착 화면을 180ms에 걸쳐 드러나게 했다. Chromium과 WebKit의 회귀 검사 24건을 통과했다.
+
+## 선택한 3D 책을 현재 화면 중앙에서 열기
+
+선택한 책이 현재 뷰포트 중앙에 도착한 뒤 표지와 종이를 움직이고, 뷰포트 크기가 바뀌면 펼친 지면 크기를 조정한다. Chromium과 WebKit에서 모바일 터치, 낮은 창, 애니메이션 중 두 차례 리사이즈를 확인했다. [검증 기록](evidence/qa/interactive-redesign/shelf-centered-opening/index.json)
