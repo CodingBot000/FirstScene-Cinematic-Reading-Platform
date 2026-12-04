@@ -1,6 +1,7 @@
 import { gsap } from "gsap";
 
-const pulseIntervalMs = 60_000;
+// Temporarily shortened so the pulse is easier to review on the landing page.
+const pulseIntervalMs = 5_000;
 
 function animateEntrance(letters: HTMLElement[], dot: HTMLElement) {
   const center = (letters.length - 1) / 2;

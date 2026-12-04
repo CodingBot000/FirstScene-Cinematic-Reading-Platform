@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("landing wordmark enters once and moves briefly every minute", async ({
+test("landing wordmark enters once and moves briefly every five seconds", async ({
   page,
 }) => {
   const start = Date.now();
@@ -30,7 +30,7 @@ test("landing wordmark enters once and moves briefly every minute", async ({
   await expect(first).toHaveCSS("opacity", "1");
   await expect(first).toHaveCSS("transform", "none");
 
-  await page.clock.fastForward(58_650);
+  await page.clock.fastForward(3_650);
   await expect(first).toHaveCSS("transform", "none");
   await page.clock.runFor(225);
   await expect(first).not.toHaveCSS("transform", "none");
@@ -38,14 +38,14 @@ test("landing wordmark enters once and moves briefly every minute", async ({
   await page.clock.runFor(850);
   await expect(first).toHaveCSS("transform", "none");
 
-  await page.clock.fastForward(58_900);
+  await page.clock.fastForward(3_900);
   await expect(first).toHaveCSS("transform", "none");
   await page.clock.runFor(250);
   await expect(first).not.toHaveCSS("transform", "none");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(first).toHaveCSS("transform", "none");
-  await page.clock.fastForward(60_125);
+  await page.clock.fastForward(5_125);
   await expect(first).toHaveCSS("transform", "none");
 });
 
