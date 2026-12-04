@@ -1,0 +1,33 @@
+{
+  "taskId": "P13-T02",
+  "commit": "315ceafbb6c7317b2f7ebc191de0b5ffc03ec15e",
+  "status": "PASS",
+  "observedAt": "2026-12-04T14:26:15.401Z",
+  "productionBuildExitCode": 0,
+  "browserChecks": {
+    "projects": [
+      "chromium",
+      "webkit"
+    ],
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "desktopSequence": [
+    "hover",
+    "click",
+    "approach",
+    "spread while home URL is active",
+    "classic introduction",
+    "back to shelf"
+  ],
+  "mobileEmulationSequence": [
+    "tap",
+    "approach",
+    "spread while home URL is active",
+    "upcoming genre",
+    "back to shelf"
+  ],
+  "visualObservation": "The front cover opened along its spine and exposed both paper surfaces before navigation."
+}

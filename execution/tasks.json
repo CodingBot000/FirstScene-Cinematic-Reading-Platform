@@ -2164,17 +2164,18 @@
       "gate": "local",
       "weight": 1,
       "status": "DONE",
-      "attempts": 8,
+      "attempts": 9,
       "blockers": [],
       "evidence": [
+        "evidence/qa/interactive-redesign/shelf-book-opening/index.json",
         "evidence/qa/interactive-redesign/shelf-back-navigation/index.json",
         "evidence/qa/interactive-redesign/shelf-vertical-fit/index.json"
       ],
       "startedAt": "2026-12-04T09:38:00.518Z",
       "branch": "codex/interactive-redesign",
       "actorType": "agent",
-      "updatedAt": "2026-12-04T12:40:01.113Z",
-      "commit": "0c55afd1721e9e150d4565784dfae4079b8a6fd0"
+      "updatedAt": "2026-12-04T14:26:15.434Z",
+      "commit": "315ceafbb6c7317b2f7ebc191de0b5ffc03ec15e"
     },
     {
       "id": "P13-T03",

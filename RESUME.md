@@ -158,3 +158,7 @@
 ## 책장에서 뒤로 돌아올 때 중복 카드 제거
 
 `0c55afd`에서 고전·예정작 2D 카드 그리드를 주석 처리하고, 책장 내부에 키보드와 WebGL 미지원 환경을 위한 작품 링크를 유지했다. Chromium과 WebKit의 회귀 검사 24건을 통과했다. [복귀 화면 검증 기록](evidence/qa/interactive-redesign/shelf-back-navigation/index.json)
+
+## 3D 책 선택 시 표지 열림
+
+`315ceaf`에서 책을 선택하면 책장 앞쪽으로 이동해 책등을 축으로 표지가 열린 다음 기존 주소로 이동한다. 데스크톱 클릭, 390px 터치 에뮬레이션, 뒤로가기와 정적 링크 경로를 Chromium과 WebKit에서 검증했다. [검증 기록](evidence/qa/interactive-redesign/shelf-book-opening/index.json)
