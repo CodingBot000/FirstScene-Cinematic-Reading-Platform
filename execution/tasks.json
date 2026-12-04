@@ -2126,16 +2126,16 @@
       "attempts": 1,
       "blockers": [],
       "evidence": [
-        "evidence/qa/interactive-redesign/brand/index.json",
-        "evidence/qa/interactive-redesign/brand/home-1440.png",
-        "evidence/qa/interactive-redesign/brand/home-390.png",
-        "evidence/qa/interactive-redesign/paper/index.json"
+        "evidence/qa/interactive-redesign/restored/index.json",
+        "evidence/qa/interactive-redesign/restored/01-post-office.png",
+        "evidence/qa/interactive-redesign/restored/02-station.png",
+        "evidence/qa/interactive-redesign/restored/mobile.png"
       ],
       "startedAt": "2026-12-04T09:33:30.150Z",
       "branch": "codex/interactive-redesign",
       "actorType": "agent",
-      "updatedAt": "2026-12-04T10:39:34.032Z",
-      "commit": "856f84dee17ee6e4dc4f22f67595d48cad79c3ec"
+      "updatedAt": "2026-12-04T10:47:47.819Z",
+      "commit": "8ac2b61be6b88d511948952864b30db09b6519a1"
     },
     {
       "id": "P13-T02",

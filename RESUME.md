@@ -128,3 +128,5 @@
 홈 오프닝을 화면 전체를 덮는 다섯 면 전환으로 수정했다. Chromium과 WebKit 각각 11개 홈 회귀 검사, 1440px와 390px 첫 장면 및 스크롤 복귀를 확인했다. [검증 결과](evidence/qa/interactive-redesign/paper/index.json)
 
 첫 장면의 우체국 이미지와 작품 문구를 FirstScene 소개로 바꾸고 작품 직접 읽기는 오리지널 목록에 배치했다. 로컬 3100에서 데스크톱·390px를 확인했고 Chromium·WebKit 홈 검사 각 17건이 통과했다. [검증 결과](evidence/qa/interactive-redesign/brand/index.json)
+
+사용자 요청에 따라 홈 오프닝을 리디자인 이전 우체국·역 순서로 복원했다. Chromium·WebKit 각 20건을 통과했다. [복원 검증](evidence/qa/interactive-redesign/restored/index.json)

@@ -1,0 +1,26 @@
+{
+  "openingSource": "06df296",
+  "productionBuild": "passed",
+  "chromium": {
+    "startTime": "2026-12-04T10:47:07.511Z",
+    "duration": 9542.789,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "webkit": {
+    "startTime": "2026-12-04T10:47:17.700Z",
+    "duration": 11472.638,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "checked": [
+    "original post office first",
+    "station second",
+    "desktop and mobile",
+    "both existing 3D shelves"
+  ]
+}

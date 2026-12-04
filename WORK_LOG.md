@@ -865,3 +865,23 @@ PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 
 
 ## 2026-12-04T10:39:34.032Z — P13-T01
 - VERIFYING → DONE. Code commit: 856f84dee17ee6e4dc4f22f67595d48cad79c3ec. Evidence: evidence/qa/interactive-redesign/brand/index.json, evidence/qa/interactive-redesign/brand/home-1440.png, evidence/qa/interactive-redesign/brand/home-390.png, evidence/qa/interactive-redesign/paper/index.json.
+
+## 2026-12-04T10:41:58.299Z — P13-T05
+- PENDING → IN_PROGRESS.
+
+## 2026-12-04T10:43:49.409Z — P13-T05
+- IN_PROGRESS → FAILED_REPAIR. 기본값 없는 선택 props 전달이 exactOptionalPropertyTypes 검사에서 실패해 SiteShell에서 기본값을 정했다.
+
+## 2026-12-04T10:46:35.336Z — P13-T05
+- FAILED_REPAIR → VERIFYING. 빌드와 패키지 경계를 통과했다. 브라우저 가상 시계에서 첫 모션을 관측하기 전에 프레임을 진행하도록 검사 절차를 수정했다.
+
+## 2026-12-04T10:47:47.682Z — P13-T01
+- DONE → FAILED_REPAIR. Code commit: 856f84dee17ee6e4dc4f22f67595d48cad79c3ec. Evidence: in progress.
+
+## 2026-12-04T10:47:47.726Z — P13-T01
+- FAILED_REPAIR → VERIFYING. Code commit: 856f84dee17ee6e4dc4f22f67595d48cad79c3ec. Evidence: in progress.
+
+## 2026-12-04T10:47:47.819Z — P13-T01
+- VERIFYING → DONE. Code commit: 8ac2b61be6b88d511948952864b30db09b6519a1. Evidence: evidence/qa/interactive-redesign/restored/index.json, evidence/qa/interactive-redesign/restored/01-post-office.png, evidence/qa/interactive-redesign/restored/02-station.png, evidence/qa/interactive-redesign/restored/mobile.png.
+
+사용자 요청으로 P13-T05의 미완료 워드마크 모션을 취소하고 기존 우체국·역 오프닝을 복원했다. 3D 책장 코드는 유지했다.
