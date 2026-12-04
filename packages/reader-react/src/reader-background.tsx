@@ -1,5 +1,5 @@
 import { useCallback, useRef } from "react";
-import type { RefCallback } from "react";
+import type { ReactNode, RefCallback } from "react";
 import type { BeatRect } from "@firstscene/reader-core";
 import type { ReadingAnchor, Story } from "@firstscene/story-schema";
 
@@ -126,10 +126,13 @@ export function useReaderBackground(
 export function ReaderBackground({
   attach,
   motif,
+  wrapShape,
 }: {
   attach: RefCallback<HTMLDivElement>;
   motif: ReaderBackgroundEffect["motif"];
+  wrapShape?: ((shape: ReactNode) => ReactNode) | undefined;
 }) {
+  const shape = <div className="fs-reader-background-shape" />;
   return (
     <div
       className="fs-reader-background"
@@ -138,7 +141,7 @@ export function ReaderBackground({
       ref={attach}
     >
       <div className="fs-reader-background-viewport">
-        <div className="fs-reader-background-shape" />
+        {wrapShape ? wrapShape(shape) : shape}
       </div>
     </div>
   );

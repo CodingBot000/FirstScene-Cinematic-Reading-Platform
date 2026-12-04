@@ -28,6 +28,11 @@ test("the echo backdrop pulse finishes after scrolling to another scene", async 
     }
     if (!animation) return null;
     const textWasPlaying = !!echo.querySelector(".fs-effect-clone");
+    const frames = (animation.effect as KeyframeEffect).getKeyframes();
+    const positionOnly =
+      frames.some((frame) => frame.transform === "translateX(6px)") &&
+      frames.every((frame) => !("opacity" in frame));
+    const behindContent = !!element.closest(".fs-reader-background-viewport");
     scrollTo(0, target);
     await frame();
     const stillRunning = element.getAnimations().includes(animation);
@@ -36,14 +41,18 @@ test("the echo backdrop pulse finishes after scrolling to another scene", async 
       textWasPlaying,
       stillRunning,
       state: animation.playState,
-      opacity: getComputedStyle(element).opacity,
+      positionOnly,
+      behindContent,
+      transform: getComputedStyle(element).transform,
     };
   });
   expect(observation).toEqual({
     textWasPlaying: true,
     stillRunning: true,
     state: "finished",
-    opacity: "0",
+    positionOnly: true,
+    behindContent: true,
+    transform: "none",
   });
   await expect(page.locator(".fs-reader")).toHaveAttribute(
     "data-active-scene",

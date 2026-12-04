@@ -284,11 +284,22 @@ export function StoryReader({
     >
       {backdrop ? (
         <>
-          <ReaderBackground attach={background.attach} motif={backdrop.motif} />
+          <ReaderBackground
+            attach={background.attach}
+            motif={backdrop.motif}
+            wrapShape={
+              pulseOnTextBeat
+                ? (shape) => (
+                    <ReaderBackdropPulse layer={pulseLayer}>
+                      {shape}
+                    </ReaderBackdropPulse>
+                  )
+                : undefined
+            }
+          />
           <div className="fs-reader-moment-edges" aria-hidden="true" />
         </>
       ) : null}
-      {pulseOnTextBeat && <ReaderBackdropPulse layer={pulseLayer} />}
       {preferences.mode === "cinematic" ? (
         <aside className="fs-reader-stage" aria-label="현재 장면">
           {!mobile && renderOpeningArtwork
