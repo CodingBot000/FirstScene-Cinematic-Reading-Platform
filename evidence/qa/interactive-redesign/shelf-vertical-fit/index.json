@@ -1,0 +1,61 @@
+{
+  "taskId": "P13-T02",
+  "status": "PASS",
+  "observedAt": "2026-12-04T12:03:48.679Z",
+  "beforeFix": {
+    "desktopHoverMaximumY": 1.09608,
+    "mobile390TouchMaximumY": 1.03278
+  },
+  "clipSpaceVerticalBounds": [
+    -1,
+    1
+  ],
+  "desktopWidthsPx": [
+    1440,
+    1024
+  ],
+  "emulatedTouchWidthsPx": [
+    390,
+    320
+  ],
+  "browserBounds": [
+    {
+      "browserName": "chromium",
+      "books": 36,
+      "frames": 911,
+      "min": -0.9465118562245317,
+      "max": 0.9520000000000006
+    },
+    {
+      "browserName": "webkit",
+      "books": 36,
+      "frames": 940,
+      "min": -0.9519999999999998,
+      "max": 0.9520000000000004
+    }
+  ],
+  "functionalBrowserChecks": {
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "artifacts": [
+    {
+      "path": "evidence/qa/interactive-redesign/shelf-vertical-fit/desktop-hover.png",
+      "sha256": "f8913084fc65ee4b63a4a84b77bd181217ce182a8e443c248b7adada67cd9e64"
+    },
+    {
+      "path": "evidence/qa/interactive-redesign/shelf-vertical-fit/mobile-touch.png",
+      "sha256": "ca4129e60e35e7df9afc91825a99c9dd90c25cefc7ef7bb9a1d55cd8535473d6"
+    },
+    {
+      "path": "evidence/qa/interactive-redesign/shelf-vertical-fit/chromium-bounds.json",
+      "sha256": "9e0496356f72ae3a8c224ef91e10fca40668c5e465bb2b43deedcee4e77bca59"
+    },
+    {
+      "path": "evidence/qa/interactive-redesign/shelf-vertical-fit/webkit-bounds.json",
+      "sha256": "59c5e29f08fdb386e5d08efe202a523b54fbee3c5c5d90cdbe2eb0e08f37dc82"
+    }
+  ]
+}

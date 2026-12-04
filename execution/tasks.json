@@ -2164,19 +2164,17 @@
       "gate": "local",
       "weight": 1,
       "status": "DONE",
-      "attempts": 6,
+      "attempts": 8,
       "blockers": [],
       "evidence": [
-        "evidence/qa/interactive-redesign/shelf-hover-scale/index.json",
-        "evidence/qa/interactive-redesign/shelf-hover-scale/dimension-check.json",
-        "evidence/qa/interactive-redesign/shelf-hover-scale/hover.png",
-        "evidence/qa/interactive-redesign/shelf-static/index.json"
+        "evidence/qa/interactive-redesign/shelf-back-navigation/index.json",
+        "evidence/qa/interactive-redesign/shelf-vertical-fit/index.json"
       ],
       "startedAt": "2026-12-04T09:38:00.518Z",
       "branch": "codex/interactive-redesign",
       "actorType": "agent",
-      "updatedAt": "2026-12-04T11:48:26.485Z",
-      "commit": "0834c2a44716226518769bdaca34977b317d8fc9"
+      "updatedAt": "2026-12-04T12:40:01.113Z",
+      "commit": "0c55afd1721e9e150d4565784dfae4079b8a6fd0"
     },
     {
       "id": "P13-T03",

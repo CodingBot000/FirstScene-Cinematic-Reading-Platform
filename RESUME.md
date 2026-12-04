@@ -150,3 +150,11 @@
 책장 입장 슬라이드를 제거하고 선택 전진 거리는 50%, 책 두께는 80%로 줄였다. 앞표지 가로·세로와 카메라 구도를 유지했으며 Chromium·WebKit 각 12건을 통과했다. [검증 결과](evidence/qa/interactive-redesign/shelf-static/index.json)
 
 마우스 호버로 늘어나는 배율만 절반으로 줄였다. 1440px에서 첫 책은 기본 배율 1에서 선택 배율 1.06으로 움직였다. 기본 크기·두께와 모바일 탭 확대는 유지했다. [검증 결과](evidence/qa/interactive-redesign/shelf-hover-scale/index.json)
+
+## 3D 책장 확대 시 위아래 잘림 수정
+
+코드 커밋은 `5958d7c`입니다. Chromium과 WebKit에서 화면 폭 1440px·1024px의 호버, 390px·320px의 터치 에뮬레이션으로 두 책장의 9권을 모두 확인했습니다. 책 열기와 랜딩 회귀 검사 24건을 통과했습니다. [검증 기록](evidence/qa/interactive-redesign/shelf-vertical-fit/index.json)
+
+## 책장에서 뒤로 돌아올 때 중복 카드 제거
+
+`0c55afd`에서 고전·예정작 2D 카드 그리드를 주석 처리하고, 책장 내부에 키보드와 WebGL 미지원 환경을 위한 작품 링크를 유지했다. Chromium과 WebKit의 회귀 검사 24건을 통과했다. [복귀 화면 검증 기록](evidence/qa/interactive-redesign/shelf-back-navigation/index.json)
