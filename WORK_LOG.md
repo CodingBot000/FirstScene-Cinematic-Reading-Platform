@@ -808,3 +808,12 @@ main `04e0e4f`에서 분기해 `33856ff`로 오리지널 리더의 효과 문단
 `15a3699`에서 오리지널 재진입 때 확인하면 저장 문단 내 위치를 복원하고 취소하면 맨 위에서 시작하도록 했다. 링크의 문장 목적지는 유지했다. 공통 모달 버튼은 내용 하단 오른쪽 정렬로 바꿨다. 데스크톱과 모바일에서 선택 전 첫 장면, 취소 뒤 위치 0, 키보드 확인 뒤 문단 비율 0.35, 한 개와 두 개의 버튼 정렬을 검수했다. 재개와 실DB sync는 격리 DB에서 Chromium과 WebKit 각 12건, Chromium 이탈·피드백·삽화 14건을 통과했다. 한 DB에 합친 실행의 sync 실패는 분리 실행에서 통과했고, 병렬 실행 중 공유 산출물 충돌로 실패했던 시나리오도 별도 실행에서 확인했다. PR #56에 아이콘 간격과 함께 반영한다.
 
 PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 단계가 실패했다. 같은 후보의 Chromium·Linux WebKit 성능 재검사는 모두 통과했다. 별도 컨테이너 검사가 복원 좌표의 픽셀 반올림을 진도 변경으로 처리하는 경우를 잡아, 복원 후 처음 측정한 위치를 시작 기준으로 사용하도록 보완했다. 보완 후 컨테이너 13건이 통과했다.
+
+## 2026-12-04T09:33:30.150Z — P13-T01
+- PENDING → IN_PROGRESS. Evidence: in progress.
+
+## 2026-12-04T09:38:00.281Z — P13-T01
+- IN_PROGRESS → VERIFYING. Evidence: in progress.
+
+## 2026-12-04T09:38:00.384Z — P13-T01
+- VERIFYING → DONE. Code commit: c2f23981302c79925d24e533b9275d4731475700. Evidence: evidence/qa/interactive-redesign/opening.json, evidence/qa/interactive-redesign/opening-320.png, evidence/qa/interactive-redesign/opening-390.png.

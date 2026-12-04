@@ -114,3 +114,7 @@
 `codex/compact-header-icons`의 `e03180b`에 사이트·리더 우측 아이콘 간격을 반영했다. 브라우저 검사 20건을 확인했다. 로컬 커밋 상태다.
 
 읽기 재개 확인·공통 버튼 정렬과 아이콘 간격을 `codex/compact-header-icons`의 PR #56에서 통합한다. `15a3699`에서 로컬 재개 및 저장 검증을 마쳤다.
+
+## 인터랙티브 리디자인
+
+홈 오프닝의 종이 접힘과 사선 전환, 읽기 링크 겹침 수정을 검증했다. Chromium과 WebKit 각각 17건 및 데스크톱·390px 화면을 확인했다. 다음 작업은 P13-T02의 Three.js 책장이다. [검증 결과](evidence/qa/interactive-redesign/opening.json)
