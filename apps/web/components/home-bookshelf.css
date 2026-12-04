@@ -6,7 +6,7 @@
   place-items: center;
   isolation: isolate;
   overflow: hidden;
-  block-size: clamp(166px, 26vw, 300px);
+  block-size: clamp(206px, 33vw, 445px);
   margin-block: 16px 22px;
   border-radius: 6px;
   background:
@@ -20,7 +20,7 @@
 .home-bookshelf::after {
   content: "";
   position: absolute;
-  inset: 78% 0 0;
+  inset: 86% 0 0;
   z-index: -1;
   border-top: 1px solid rgba(224, 182, 137, .22);
   background: linear-gradient(176deg, rgba(230, 188, 147, .07), transparent 40%);
@@ -37,19 +37,21 @@
 .home-bookshelf canvas:is([data-renderer="entering"], [data-renderer="settled"]) {
   visibility: visible;
 }
-.home-bookshelf canvas:is([data-renderer="entering"], [data-renderer="settled"]) + .home-bookshelf-still {
+.home-bookshelf canvas[data-shelf-ready] + .home-bookshelf-still {
   visibility: hidden;
 }
 .home-bookshelf-still {
   display: flex;
-  gap: clamp(4px, 1vw, 9px);
+  gap: clamp(4px, .7vw, 10px);
   align-items: end;
-  height: 72%;
+  width: 90%;
+  height: 87%;
   transform: translateY(-4%);
 }
 .home-bookshelf-still img {
   display: block;
-  width: clamp(24px, 5vw, 62px);
+  flex: 1 1 0;
+  min-width: 0;
   height: 100%;
   object-fit: cover;
   object-position: center;

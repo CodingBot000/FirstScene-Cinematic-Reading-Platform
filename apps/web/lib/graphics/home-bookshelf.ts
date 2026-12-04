@@ -29,8 +29,8 @@ export async function mountBookshelf(
   renderer.setClearColor(0, 0);
   const scene = new Scene();
   const camera = new OrthographicCamera(-2, 2, 1, -1, 0.1, 30);
-  camera.position.set(0, 2.2, 8);
-  camera.lookAt(0, 0.79, 0);
+  camera.position.set(0, 2.04, 9);
+  camera.lookAt(0, 0.82, 0);
 
   const textures: Texture[] = [];
   const materials: MeshLambertMaterial[] = [];
@@ -41,12 +41,47 @@ export async function mountBookshelf(
   let disposed = false;
   let visible = false;
   let settled = false;
+  let shelfWidth = 3;
+  let restingAngle = 1.05;
+  let rowStart = 0;
+  const gap = 0.075;
+  const books: {
+    mesh: Mesh;
+    width: number;
+    depth: number;
+    height: number;
+    motion: { progress: number };
+  }[] = [];
+
+  function footprint({ width, depth }: { width: number; depth: number }) {
+    return width * Math.cos(restingAngle) + depth * Math.sin(restingAngle);
+  }
 
   function shouldDraw() {
     return visible && !disposed && !document.hidden;
   }
   function draw() {
-    if (shouldDraw()) renderer.render(scene, camera);
+    if (!shouldDraw()) return;
+    let edge = rowStart;
+    for (const [index, book] of books.entries()) {
+      const extent = footprint(book);
+      const destination = edge + extent / 2;
+      edge += extent + gap;
+      const progress = book.motion.progress;
+      const entranceX = shelfWidth + book.width * 0.64;
+      const tilt = 1 - progress;
+      book.mesh.position.set(
+        entranceX + (destination - entranceX) * progress,
+        book.height / 2 + tilt * 0.12,
+        tilt * 0.24,
+      );
+      book.mesh.rotation.set(
+        tilt * 0.08,
+        restingAngle - tilt * (0.54 + index * 0.025),
+        -tilt * 0.12,
+      );
+    }
+    renderer.render(scene, camera);
   }
   function updatePlayback() {
     if (shouldDraw()) {
@@ -61,9 +96,18 @@ export async function mountBookshelf(
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!width || !height) return;
     const aspect = width / height;
-    const halfHeight = Math.max(1.04, 1.57 / aspect);
-    camera.left = -aspect * halfHeight;
-    camera.right = aspect * halfHeight;
+    // Wider frames show a little more of each front cover. Narrow frames
+    // turn the books toward their spines so they still fill the shelf.
+    restingAngle =
+      1.36 - Math.min(1, Math.max(0, (aspect - 1.55) / 1.45)) * 0.43;
+    const rowWidth =
+      books.reduce((sum, book) => sum + footprint(book), 0) +
+      gap * Math.max(0, books.length - 1);
+    rowStart = -rowWidth / 2;
+    const halfHeight = Math.max(0.92, rowWidth / (2 * aspect * 0.92));
+    shelfWidth = aspect * halfHeight;
+    camera.left = -shelfWidth;
+    camera.right = shelfWidth;
     camera.top = halfHeight;
     camera.bottom = -halfHeight;
     camera.updateProjectionMatrix();
@@ -80,6 +124,7 @@ export async function mountBookshelf(
   function dispose() {
     if (disposed) return;
     disposed = true;
+    delete canvas.dataset.shelfReady;
     observer?.disconnect();
     sizes?.disconnect();
     animation?.kill();
@@ -123,12 +168,6 @@ export async function mountBookshelf(
       height: [1.56, 1.45, 1.51, 1.59, 1.48][i % 5]!,
       depth: [0.45, 0.37, 0.42, 0.49, 0.39][i % 5]!,
     }));
-    const gap = 0.13;
-    const totalWidth =
-      dimensions.reduce((sum, book) => sum + book.depth, 0) +
-      gap * (dimensions.length - 1);
-    let edge = -totalWidth / 2;
-
     const entrance = gsap.timeline({
       paused: true,
       onUpdate: draw,
@@ -165,41 +204,26 @@ export async function mountBookshelf(
         artwork,
         artwork,
       ]);
-      const x = edge + depth / 2;
-      edge += depth + gap;
-      book.position.set(5.8 + i * 0.44, height / 2 + 0.32, 0.4);
-      book.rotation.set(0.07, 0.33 - i * 0.045, -0.16);
+      const motion = { progress: 0 };
+      books.push({ mesh: book, width, depth, height, motion });
       scene.add(book);
-
-      const time = i * 0.11;
-      entrance
-        .to(
-          book.position,
-          { x, y: height / 2, z: 0, duration: 0.83, ease: "power3.out" },
-          time,
-        )
-        .to(
-          book.rotation,
-          {
-            x: 0,
-            y: Math.PI / 2 - 0.095,
-            z: 0,
-            duration: 0.83,
-            ease: "power2.out",
-          },
-          time,
-        );
+      entrance.to(
+        motion,
+        { progress: 1, duration: 1.27, ease: "power1.out" },
+        i * 0.205,
+      );
     });
 
     observer = new IntersectionObserver(
       ([entry]) => {
-        visible = !!entry?.isIntersecting && entry.intersectionRatio >= 0.16;
+        visible = !!entry?.isIntersecting && entry.intersectionRatio >= 0.52;
         updatePlayback();
       },
-      { threshold: [0, 0.16] },
+      { threshold: [0, 0.52] },
     );
     sizes = new ResizeObserver(resize);
     resize();
+    canvas.dataset.shelfReady = "";
     observer.observe(canvas);
     sizes.observe(canvas);
     document.addEventListener("visibilitychange", updatePlayback);
