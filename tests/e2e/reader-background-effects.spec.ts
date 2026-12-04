@@ -116,3 +116,51 @@ test("OS motion, reader motion and plain mode remove the overlay", async ({
   await expect(page.locator(".fs-reader-plain")).toBeVisible();
   await expect(page.locator("[data-beat]")).toHaveCount(36);
 });
+
+for (const [story, firstBeat, firstMoment, laterBeat, laterMoment] of [
+  [
+    "post-office",
+    "mail-s01-b02",
+    "letter-fold",
+    "mail-s02-b01",
+    "memory-window",
+  ],
+  ["tide-station", "tide-s01-b03", "waterline", "tide-s03-b04", "echo-ripple"],
+] as const) {
+  test(`${story} plays both visual moments and follows reverse reading`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(`/read/${story}`);
+    await expect(page.locator("[data-reader-ready]")).toHaveAttribute(
+      "data-reader-ready",
+      "true",
+    );
+    const reader = page.locator(".fs-reader");
+    const edges = reader.locator(".fs-reader-moment-edges");
+
+    await scrollToPassage(page, firstBeat, 24);
+    await expect(reader).toHaveAttribute("data-reader-moment", firstMoment);
+    await expect(edges).toHaveAttribute("aria-hidden", "true");
+    await expect(edges).toHaveCSS("pointer-events", "none");
+    await expect(edges).not.toHaveCSS("opacity", "0");
+
+    await scrollToPassage(page, laterBeat, 22);
+    await expect(reader).toHaveAttribute("data-reader-moment", laterMoment);
+    await expect(page.locator("#" + laterBeat)).toBeInViewport();
+    const progress = await reader.evaluate((el) =>
+      el.style.getPropertyValue("--fs-moment-progress"),
+    );
+    await scrollToPassage(page, laterBeat, 45);
+    await expect(reader).not.toHaveCSS("--fs-moment-progress", progress);
+    await scrollToPassage(page, laterBeat, 22);
+    await expect(reader).toHaveCSS("--fs-moment-progress", progress);
+
+    await scrollToPassage(page, firstBeat, 24);
+    await expect(reader).toHaveAttribute("data-reader-moment", firstMoment);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(reader).not.toHaveAttribute("data-reader-moment");
+    await expect(edges).toHaveCount(0);
+    await expect(page.locator("[data-beat]")).toHaveCount(36);
+  });
+}

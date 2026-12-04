@@ -6,7 +6,21 @@ import type { ReadingAnchor, Story } from "@firstscene/story-schema";
 export type ReaderBackgroundEffect = {
   motif: "contours" | "folded-light";
   /** Scene peak opacity (0–1) and the point in the scene where it peaks (0–1). */
-  scenes: Readonly<Partial<Record<string, { opacity: number; peak: number }>>>;
+  scenes: Readonly<
+    Partial<
+      Record<
+        string,
+        {
+          opacity: number;
+          peak: number;
+          moment?: {
+            beatId: string;
+            kind: "letter-fold" | "memory-window" | "waterline" | "echo-ripple";
+          };
+        }
+      >
+    >
+  >;
 };
 
 const MIN_OPACITY = 0.045;
@@ -17,11 +31,22 @@ export function useReaderBackground(
   effect: ReaderBackgroundEffect | undefined,
 ) {
   const layer = useRef<HTMLDivElement | null>(null);
+  const reader = useRef<HTMLElement | null>(null);
   const seed = useRef<number | undefined>(undefined);
   const attach = useCallback<RefCallback<HTMLDivElement>>((element) => {
     layer.current = element;
-    if (!element) return;
+    if (!element) {
+      const root = reader.current;
+      if (root) {
+        delete root.dataset.readerMoment;
+        root.style.removeProperty("--fs-moment-progress");
+        root.style.removeProperty("--fs-moment-power");
+      }
+      reader.current = null;
+      return;
+    }
 
+    reader.current = element.parentElement;
     seed.current ??= Math.floor(Math.random() * 0x1000000);
     const offset = (seed.current & 255) / 255;
     const angle = ((seed.current >> 8) & 255) / 255;
@@ -52,6 +77,28 @@ export function useReaderBackground(
 
       const progress = clamp((anchorY - start.top) / (end - start.top));
       const cue = effect.scenes[scene.id];
+      const root = reader.current;
+      if (root) {
+        const moment = cue?.moment;
+        const beat = moment && layout.find(({ id }) => id === moment.beatId);
+        if (moment && beat) {
+          const center = beat.top + (beat.bottom - beat.top) * 0.35;
+          const reach = Math.min(360, Math.max(145, (end - start.top) * 0.26));
+          const phase = clamp((anchorY - center + reach) / (2 * reach));
+          if (phase > 0 && phase < 1) {
+            root.dataset.readerMoment = moment.kind;
+            root.style.setProperty("--fs-moment-progress", phase.toFixed(4));
+            root.style.setProperty(
+              "--fs-moment-power",
+              Math.sin(phase * Math.PI).toFixed(4),
+            );
+          } else {
+            delete root.dataset.readerMoment;
+          }
+        } else {
+          delete root.dataset.readerMoment;
+        }
+      }
       const peak = Math.max(0.01, Math.min(0.99, cue?.peak ?? 0.5));
       const distanceToPeak =
         progress <= peak ? progress / peak : (1 - progress) / (1 - peak);
