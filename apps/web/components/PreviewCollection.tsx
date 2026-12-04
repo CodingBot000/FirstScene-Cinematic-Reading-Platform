@@ -1,9 +1,13 @@
 import { PreviewCover } from "./preview/PreviewCover";
+import { HomeBookshelf } from "./HomeBookshelf";
 import { previewCount, previewShelves } from "../lib/preview-catalog";
 
 const upcomingHref = "/discover?status=coming";
 
 export function PreviewCollection() {
+  const previewCovers = previewShelves.flatMap(({ stories: [story] }) =>
+    story?.artworkAsset ? [story.artworkAsset] : [],
+  );
   return (
     <section className="preview-collection" aria-labelledby="coming-soon">
       <div className="preview-collection-heading">
@@ -15,6 +19,7 @@ export function PreviewCollection() {
         </a>
       </div>
 
+      <HomeBookshelf covers={previewCovers} tone="upcoming" />
       <div className="preview-featured-grid">
         {previewShelves.map(({ id, genre, stories: [story] }) => {
           if (!story) return null;

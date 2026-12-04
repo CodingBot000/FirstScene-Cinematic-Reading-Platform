@@ -1,0 +1,210 @@
+import { gsap } from "gsap";
+import {
+  AmbientLight,
+  BoxGeometry,
+  DirectionalLight,
+  Mesh,
+  MeshLambertMaterial,
+  OrthographicCamera,
+  Scene,
+  SRGBColorSpace,
+  TextureLoader,
+  WebGLRenderer,
+  type Texture,
+} from "three";
+
+export async function mountBookshelf(
+  canvas: HTMLCanvasElement,
+  covers: readonly string[],
+  signal: AbortSignal,
+) {
+  const context = canvas.getContext("webgl2", {
+    alpha: true,
+    antialias: true,
+    powerPreference: "low-power",
+  });
+  if (!context) throw new Error("BOOKSHELF_WEBGL_UNAVAILABLE");
+
+  const renderer = new WebGLRenderer({ canvas, context });
+  renderer.setClearColor(0, 0);
+  const scene = new Scene();
+  const camera = new OrthographicCamera(-2, 2, 1, -1, 0.1, 30);
+  camera.position.set(0, 2.2, 8);
+  camera.lookAt(0, 0.79, 0);
+
+  const textures: Texture[] = [];
+  const materials: MeshLambertMaterial[] = [];
+  const geometries: BoxGeometry[] = [];
+  let animation: gsap.core.Timeline | undefined;
+  let observer: IntersectionObserver | undefined;
+  let sizes: ResizeObserver | undefined;
+  let disposed = false;
+  let visible = false;
+  let settled = false;
+
+  function shouldDraw() {
+    return visible && !disposed && !document.hidden;
+  }
+  function draw() {
+    if (shouldDraw()) renderer.render(scene, camera);
+  }
+  function updatePlayback() {
+    if (shouldDraw()) {
+      canvas.dataset.renderer = settled ? "settled" : "entering";
+      animation?.resume();
+      draw();
+    } else {
+      animation?.pause();
+    }
+  }
+  function resize() {
+    const { clientWidth: width, clientHeight: height } = canvas;
+    if (!width || !height) return;
+    const aspect = width / height;
+    const halfHeight = Math.max(1.04, 1.57 / aspect);
+    camera.left = -aspect * halfHeight;
+    camera.right = aspect * halfHeight;
+    camera.top = halfHeight;
+    camera.bottom = -halfHeight;
+    camera.updateProjectionMatrix();
+    const pixelRatio = Math.min(
+      devicePixelRatio,
+      1.35,
+      1100 / width,
+      450 / height,
+    );
+    renderer.setPixelRatio(pixelRatio);
+    renderer.setSize(width, height, false);
+    draw();
+  }
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    observer?.disconnect();
+    sizes?.disconnect();
+    animation?.kill();
+    canvas.removeEventListener("webglcontextlost", loseContext);
+    document.removeEventListener("visibilitychange", updatePlayback);
+    signal.removeEventListener("abort", dispose);
+    for (const texture of textures) texture.dispose();
+    for (const material of materials) material.dispose();
+    for (const geometry of geometries) geometry.dispose();
+    renderer.dispose();
+  }
+  function loseContext() {
+    dispose();
+    canvas.dataset.renderer = "fallback";
+  }
+
+  signal.addEventListener("abort", dispose, { once: true });
+  canvas.addEventListener("webglcontextlost", loseContext, { once: true });
+  try {
+    const loader = new TextureLoader();
+    const loaded = await Promise.allSettled(
+      covers.map((cover) => loader.loadAsync(cover)),
+    );
+    for (const result of loaded) {
+      if (result.status !== "fulfilled") continue;
+      if (disposed) result.value.dispose();
+      else textures.push(result.value);
+    }
+    if (disposed) return;
+    if (textures.length !== covers.length)
+      throw new Error("BOOKSHELF_COVER_UNAVAILABLE");
+
+    const light = new DirectionalLight("#fff0dc", 1.8);
+    light.position.set(-2.5, 4, 5);
+    scene.add(new AmbientLight("#e8e9ff", 1.3), light);
+
+    const paper = new MeshLambertMaterial({ color: "#d8c8ab" });
+    materials.push(paper);
+    const coverTextures = [...textures];
+    const dimensions = coverTextures.map((_, i) => ({
+      height: [1.56, 1.45, 1.51, 1.59, 1.48][i % 5]!,
+      depth: [0.45, 0.37, 0.42, 0.49, 0.39][i % 5]!,
+    }));
+    const gap = 0.13;
+    const totalWidth =
+      dimensions.reduce((sum, book) => sum + book.depth, 0) +
+      gap * (dimensions.length - 1);
+    let edge = -totalWidth / 2;
+
+    const entrance = gsap.timeline({
+      paused: true,
+      onUpdate: draw,
+      onComplete: () => {
+        settled = true;
+        canvas.dataset.renderer = "settled";
+      },
+    });
+    animation = entrance;
+
+    coverTextures.forEach((cover, i) => {
+      const { height, depth } = dimensions[i]!;
+      const image = cover.image as HTMLImageElement;
+      const width = (image.naturalWidth / image.naturalHeight) * height;
+      cover.colorSpace = SRGBColorSpace;
+      const spine = cover.clone();
+      // Both maps share the same image. The spine takes only the center UV strip.
+      spine.repeat.x = Math.min(1, depth / width);
+      spine.offset.x = (1 - spine.repeat.x) / 2;
+      spine.needsUpdate = true;
+      textures.push(spine);
+
+      const artwork = new MeshLambertMaterial({ map: cover });
+      const binding = new MeshLambertMaterial({ map: spine });
+      materials.push(artwork, binding);
+      const shape = new BoxGeometry(width, height, depth);
+      geometries.push(shape);
+      // BoxGeometry uses right, left, top, bottom, front, back material order.
+      const book = new Mesh(shape, [
+        paper,
+        binding,
+        paper,
+        paper,
+        artwork,
+        artwork,
+      ]);
+      const x = edge + depth / 2;
+      edge += depth + gap;
+      book.position.set(5.8 + i * 0.44, height / 2 + 0.32, 0.4);
+      book.rotation.set(0.07, 0.33 - i * 0.045, -0.16);
+      scene.add(book);
+
+      const time = i * 0.11;
+      entrance
+        .to(
+          book.position,
+          { x, y: height / 2, z: 0, duration: 0.83, ease: "power3.out" },
+          time,
+        )
+        .to(
+          book.rotation,
+          {
+            x: 0,
+            y: Math.PI / 2 - 0.095,
+            z: 0,
+            duration: 0.83,
+            ease: "power2.out",
+          },
+          time,
+        );
+    });
+
+    observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = !!entry?.isIntersecting && entry.intersectionRatio >= 0.16;
+        updatePlayback();
+      },
+      { threshold: [0, 0.16] },
+    );
+    sizes = new ResizeObserver(resize);
+    resize();
+    observer.observe(canvas);
+    sizes.observe(canvas);
+    document.addEventListener("visibilitychange", updatePlayback);
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+}

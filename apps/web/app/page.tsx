@@ -7,8 +7,19 @@ import { catalog, asset } from "../lib/catalog";
 import { storyCard } from "../components/story-card-props";
 import { classicCover } from "../lib/classic-cover";
 import { ClassicCard } from "../components/ClassicCard";
+import { HomeBookshelf } from "../components/HomeBookshelf";
 export default function Home() {
   const { originals, classics } = catalog;
+  const featuredClassics = classics.slice(0, 4).map((story) => ({
+    story,
+    cover: classicCover(story.id, "card"),
+  }));
+  const classicsShelf = featuredClassics.flatMap(({ cover }) => {
+    const texture = cover?.variants.find(
+      ({ width, format }) => width === 320 && format === "webp",
+    );
+    return texture ? [texture.path] : [];
+  });
   return (
     <SiteShell>
       <CinematicPrologue
@@ -44,13 +55,14 @@ export default function Home() {
           저작권 보호기간이 만료된 원작의 출처 표시된 전사본입니다. 오리지널
           시네마틱 작품과 구분됩니다.
         </p>
+        <HomeBookshelf covers={classicsShelf} tone="classics" />
         <div className="classic-home-grid">
-          {classics.slice(0, 4).map((story, index) => (
+          {featuredClassics.map(({ story, cover }, index) => (
             <ClassicCard
               key={story.id}
               story={story}
               index={index}
-              cover={classicCover(story.id, "card")}
+              cover={cover}
             />
           ))}
         </div>

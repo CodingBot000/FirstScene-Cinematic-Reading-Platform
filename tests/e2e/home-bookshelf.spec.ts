@@ -1,0 +1,87 @@
+import { expect, test } from "@playwright/test";
+
+for (const viewport of [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+]) {
+  test(`the two WebGL shelves settle with original cover strips at ${viewport.width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    if (viewport.width === 1440) {
+      await expect(page.locator(".cinematic-prologue")).toHaveAttribute(
+        "data-scroll-mode",
+        "pinned",
+      );
+    }
+    for (const [section, count] of [
+      ["classics", 4],
+      ["upcoming", 5],
+    ] as const) {
+      const shelf = page.locator(`[data-bookshelf="${section}"]`);
+      const canvas = shelf.locator("canvas");
+      await expect(canvas).toHaveAttribute("data-renderer", "static");
+      await expect(shelf.locator("img")).toHaveCount(count);
+      await shelf.scrollIntoViewIfNeeded();
+      await expect(canvas).toHaveAttribute("data-renderer", "settled");
+      await expect(canvas).toBeVisible();
+      expect(
+        await canvas.evaluate((el: HTMLCanvasElement) => el.width),
+      ).toBeGreaterThan(300);
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(viewport.width);
+    await page.getByRole("link", { name: "SF · 시간 예정작 보기" }).click();
+    await expect(page).toHaveURL(/\/discover\?status=coming&genre=time$/);
+  });
+}
+
+test("reduced motion and WebGL context loss keep the navigable shelf cards", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#classic-home-heading");
+
+  const shelf = page.locator('[data-bookshelf="classics"]');
+  const canvas = shelf.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-renderer", "static");
+  await expect(shelf.locator("img").first()).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(canvas).toHaveAttribute("data-renderer", "settled");
+  await canvas.dispatchEvent("webglcontextlost");
+  await expect(canvas).toHaveAttribute("data-renderer", "fallback");
+  await expect(shelf.locator("img").first()).toBeVisible();
+
+  await page
+    .getByRole("link", { name: /운수 좋은 날, 현진건 작품 소개/ })
+    .click();
+  await expect(page).toHaveURL(/\/stories\/classic-lucky-day$/);
+});
+
+test("without WebGL2 the upcoming anchor and all-books destination still work", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      if (type === "webgl2") return null;
+      return Reflect.apply(getContext, this, [type, ...args]);
+    } as typeof getContext;
+  });
+  await page.goto("/#preview-city");
+  const shelf = page.locator('[data-bookshelf="upcoming"]');
+  await expect(shelf.locator("canvas")).toHaveAttribute(
+    "data-renderer",
+    "fallback",
+  );
+  await expect(
+    page.getByRole("heading", { name: "지하철이 지나지 않는 역" }),
+  ).toBeInViewport();
+  await page.getByRole("link", { name: "공개 예정작 34편 모두 보기" }).click();
+  await expect(page).toHaveURL(/\/discover\?status=coming$/);
+});
