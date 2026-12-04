@@ -364,3 +364,115 @@
     display: none;
   }
 }
+
+/* Scroll position controls these decorative layers without reflowing the reader. */
+.fs-reader-moment-art,
+.fs-reader-moment-edges {
+  pointer-events: none;
+  opacity: 0;
+}
+.fs-reader-moment-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: inherit;
+}
+.fs-reader-moment-art::before,
+.fs-reader-moment-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.fs-reader-moment-edges {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  mask-image: linear-gradient(90deg, black, transparent 9%, transparent 91%, black);
+}
+[data-reader-moment] .fs-reader-moment-art {
+  opacity: calc(var(--fs-moment-power, 0) * .93);
+}
+[data-reader-moment] .fs-reader-moment-edges {
+  opacity: calc(var(--fs-moment-power, 0) * .66);
+}
+[data-reader-moment]:has(.fs-effect-clone, [data-illustration-running])
+  .fs-reader-moment-art {
+  opacity: calc(var(--fs-moment-power, 0) * .62);
+}
+[data-reader-moment="letter-fold"] .fs-reader-moment-art::before {
+  background: linear-gradient(119deg, #38291d 2%, #c17f41 31%, #f5cc8f 56%, #8a4b27 71%, transparent 80%);
+  clip-path: polygon(0 0, 92% 0, 61% 100%, 0 100%);
+  transform: perspective(700px) translateX(calc(var(--fs-moment-progress) * -56%))
+    rotateY(calc(var(--fs-moment-progress) * -68deg));
+  transform-origin: 0 50%;
+}
+[data-reader-moment="letter-fold"] .fs-reader-moment-art::after {
+  background: radial-gradient(ellipse at 35% 80%, #f2b86a 0%, rgba(248, 194, 121, .43) 34%, transparent 73%);
+  transform: translateX(calc(var(--fs-moment-progress) * 59%));
+}
+[data-reader-moment="memory-window"] .fs-reader-moment-art::before {
+  inset: 5% 5% 7% 12%;
+  background:
+    linear-gradient(90deg, transparent 47%, #7e5035 49% 51%, transparent 53%),
+    linear-gradient(0deg, transparent 44%, #7e5035 46% 48%, transparent 50%),
+    radial-gradient(ellipse at 56% 52%, rgba(255, 222, 151, .13) 20%, #f4c87b 73%);
+  box-shadow: inset 0 0 30px #ad6838;
+  border: 2px solid #ffd695;
+  transform: scaleX(calc(.25 + var(--fs-moment-progress) * .75));
+}
+[data-reader-moment="memory-window"] .fs-reader-moment-art::after {
+  background: linear-gradient(90deg, transparent 18%, rgba(255, 215, 149, .42) 52%, transparent 86%);
+  transform: translateX(calc(var(--fs-moment-progress) * 26%));
+}
+:is([data-reader-moment="letter-fold"], [data-reader-moment="memory-window"])
+  .fs-reader-moment-edges {
+  background:
+    linear-gradient(128deg, rgba(209, 127, 69, .61), transparent 47%, rgba(255, 212, 137, .64)),
+    radial-gradient(at 0 calc(var(--fs-moment-progress) * 100%), #f4c985, transparent 58%);
+}
+[data-reader-moment="waterline"] .fs-reader-moment-art::before {
+  background:
+    linear-gradient(0deg, #0a2941, rgba(21, 111, 137, .44) 56%, rgba(130, 234, 235, .84) 59%, transparent 64%),
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(159, 228, 233, .23) 24px 25px);
+  transform: translateY(calc(40% - var(--fs-moment-progress) * 65%));
+}
+[data-reader-moment="waterline"] .fs-reader-moment-art::after {
+  background: linear-gradient(159deg, transparent 44%, rgba(186, 249, 248, .78) 49%, transparent 54%);
+  transform: translateY(calc(27% - var(--fs-moment-progress) * 66%));
+}
+[data-reader-moment="echo-ripple"] .fs-reader-moment-art::before {
+  background:
+    repeating-radial-gradient(ellipse at 48% 55%, transparent 0 13px, rgba(141, 230, 246, .78) 15px 17px, transparent 21px 33px),
+    radial-gradient(ellipse, rgba(32, 113, 145, .56), transparent 68%);
+  mask-image: radial-gradient(ellipse at 48% 55%, black 26%, transparent 68%);
+  transform: scale(calc(1.44 - var(--fs-moment-progress) * .7));
+}
+[data-reader-moment="waterline"] .fs-reader-moment-edges {
+  --fs-water-height: calc(80% - var(--fs-moment-progress) * 65%);
+  background: linear-gradient(0deg, #235373, #287585 calc(100% - var(--fs-water-height)),
+    #a6f3ed calc(102% - var(--fs-water-height)), transparent calc(107% - var(--fs-water-height)));
+}
+[data-reader-moment="echo-ripple"] .fs-reader-moment-edges {
+  background:
+    repeating-radial-gradient(ellipse at 5% calc(var(--fs-moment-progress) * 75%), transparent 0 18px, #76cfdb 19px 21px, transparent 23px 36px),
+    linear-gradient(22deg, #173d6a, transparent, #387e9e);
+}
+@media (max-width: 1024px) {
+  .fs-reader-mobile-image:has(> .fs-reader-moment-art) {
+    position: relative;
+  }
+  .fs-reader-mobile-image > .fs-reader-moment-art {
+    bottom: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .fs-reader-moment-edges {
+    mask-image: linear-gradient(90deg, black, transparent 20px, transparent calc(100% - 20px), black);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs-reader-moment-art,
+  .fs-reader-moment-edges {
+    display: none;
+  }
+}

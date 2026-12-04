@@ -1,0 +1,22 @@
+{
+  "baselineCommit": "06df296",
+  "baselineLinuxWebkit": {
+    "startTime": "2026-12-04T10:09:16.824Z",
+    "duration": 21293.038,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "baselineFailure": "Intermittent missing animation frame in the existing mobile story-motion test",
+  "redesignLinuxWebkitDiagnostic": {
+    "startTime": "2026-12-04T10:00:49.474Z",
+    "duration": 15161.321,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "frameEvidence": "Both artwork and heading animations started. On failing runs, requestAnimationFrame callbacks were more than 800 ms apart, outside the 500 ms slide window.",
+  "experiments": "Shared-frame scheduling and sequential animation checks were tried and reverted after the baseline reproduced the same failure."
+}

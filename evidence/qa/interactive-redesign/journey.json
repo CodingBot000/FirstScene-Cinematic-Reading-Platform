@@ -1,0 +1,11 @@
+{
+  "origin": "http://127.0.0.1:3104",
+  "browser": "Chromium",
+  "viewport": { "width": 1440, "height": 1000 },
+  "path": ["home", "discover", "search", "story-detail", "reader", "library", "resume"],
+  "story": "tide-station",
+  "savedBeat": "tide-s03-b03",
+  "resumedBeat": "tide-s03-b03",
+  "savedFraction": 0.5211,
+  "restoredFraction": 0.5210731907894737
+}

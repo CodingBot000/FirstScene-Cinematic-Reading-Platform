@@ -1,0 +1,16 @@
+[
+  {
+    "width": 1440,
+    "bookShelf": true,
+    "transparentStage": true,
+    "duplicateVisuallyHidden": true,
+    "keyboardRevealsList": true
+  },
+  {
+    "width": 390,
+    "bookShelf": true,
+    "transparentStage": true,
+    "duplicateVisuallyHidden": true,
+    "keyboardRevealsList": true
+  }
+]

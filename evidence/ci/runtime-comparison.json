@@ -1,0 +1,450 @@
+{
+  "baseline": [
+    {
+      "id": 46735547455,
+      "event": "pull_request",
+      "runtime": 854,
+      "elapsed": 857,
+      "steps": {
+        "Set up job": 1,
+        "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 3,
+        "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 1,
+        "Run npm install --global pnpm@10.14.0": 2,
+        "Run pnpm install --frozen-lockfile": 6,
+        "Install and launch Chromium on the runner": 9,
+        "Prepare the pinned WebKit runtime": 41,
+        "Run pnpm build:packages": 12,
+        "Run pnpm db:ci:up": 8,
+        "Run node tools/database/ci-run.mjs pnpm db:prepare-test": 3,
+        "Run node tools/database/ci-run.mjs pnpm db:ci:verify": 1,
+        "Run node tools/database/ci-run.mjs pnpm check:ci": 719,
+        "Run pnpm container:build": 39,
+        "Run node tools/database/ci-run.mjs pnpm container:smoke": 5,
+        "Remove only owned disposable database": 0,
+        "Export allowlisted CI evidence": 0,
+        "Upload CI evidence summary": 1,
+        "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 0,
+        "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 1,
+        "Complete job": 0
+      }
+    },
+    {
+      "id": 46723040750,
+      "event": "push",
+      "runtime": 750,
+      "elapsed": 755,
+      "steps": {
+        "Set up job": 3,
+        "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 8,
+        "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 4,
+        "Run npm install --global pnpm@10.14.0": 3,
+        "Run pnpm install --frozen-lockfile": 4,
+        "Install and launch Chromium on the runner": 11,
+        "Prepare the pinned WebKit runtime": 29,
+        "Run pnpm build:packages": 9,
+        "Run pnpm db:ci:up": 6,
+        "Run node tools/database/ci-run.mjs pnpm db:prepare-test": 2,
+        "Run node tools/database/ci-run.mjs pnpm db:ci:verify": 1,
+        "Run node tools/database/ci-run.mjs pnpm check:ci": 628,
+        "Run pnpm container:build": 31,
+        "Run node tools/database/ci-run.mjs pnpm container:smoke": 4,
+        "Remove only owned disposable database": 0,
+        "Export allowlisted CI evidence": 0,
+        "Upload CI evidence summary": 2,
+        "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 0,
+        "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 1,
+        "Complete job": 0
+      }
+    },
+    {
+      "id": 46721634414,
+      "event": "push",
+      "runtime": 742,
+      "elapsed": 745,
+      "steps": {
+        "Set up job": 2,
+        "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 7,
+        "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 5,
+        "Run npm install --global pnpm@10.14.0": 3,
+        "Run pnpm install --frozen-lockfile": 4,
+        "Install and launch Chromium on the runner": 12,
+        "Prepare the pinned WebKit runtime": 30,
+        "Run pnpm build:packages": 9,
+        "Run pnpm db:ci:up": 6,
+        "Run node tools/database/ci-run.mjs pnpm db:prepare-test": 2,
+        "Run node tools/database/ci-run.mjs pnpm db:ci:verify": 1,
+        "Run node tools/database/ci-run.mjs pnpm check:ci": 624,
+        "Run pnpm container:build": 29,
+        "Run node tools/database/ci-run.mjs pnpm container:smoke": 4,
+        "Remove only owned disposable database": 0,
+        "Export allowlisted CI evidence": 0,
+        "Upload CI evidence summary": 1,
+        "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 0,
+        "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 1,
+        "Complete job": 0
+      }
+    },
+    {
+      "id": 46718523652,
+      "event": "pull_request",
+      "runtime": 930,
+      "elapsed": 933,
+      "steps": {
+        "Set up job": 1,
+        "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 3,
+        "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 4,
+        "Run npm install --global pnpm@10.14.0": 3,
+        "Run pnpm install --frozen-lockfile": 6,
+        "Install and launch Chromium on the runner": 15,
+        "Prepare the pinned WebKit runtime": 49,
+        "Run pnpm build:packages": 13,
+        "Run pnpm db:ci:up": 10,
+        "Run node tools/database/ci-run.mjs pnpm db:prepare-test": 3,
+        "Run node tools/database/ci-run.mjs pnpm db:ci:verify": 1,
+        "Run node tools/database/ci-run.mjs pnpm check:ci": 767,
+        "Run pnpm container:build": 45,
+        "Run node tools/database/ci-run.mjs pnpm container:smoke": 5,
+        "Remove only owned disposable database": 0,
+        "Export allowlisted CI evidence": 0,
+        "Upload CI evidence summary": 1,
+        "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 0,
+        "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 1,
+        "Complete job": 0
+      }
+    },
+    {
+      "id": 46717413112,
+      "event": "workflow_dispatch",
+      "runtime": 805,
+      "elapsed": 811,
+      "steps": {
+        "Set up job": 1,
+        "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 3,
+        "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 1,
+        "Run npm install --global pnpm@10.14.0": 2,
+        "Run pnpm install --frozen-lockfile": 6,
+        "Install and launch Chromium on the runner": 10,
+        "Prepare the pinned WebKit runtime": 44,
+        "Run pnpm build:packages": 10,
+        "Run pnpm db:ci:up": 10,
+        "Run node tools/database/ci-run.mjs pnpm db:prepare-test": 2,
+        "Run node tools/database/ci-run.mjs pnpm db:ci:verify": 1,
+        "Run node tools/database/ci-run.mjs pnpm check:ci": 670,
+        "Run pnpm container:build": 37,
+        "Run node tools/database/ci-run.mjs pnpm container:smoke": 4,
+        "Remove only owned disposable database": 0,
+        "Export allowlisted CI evidence": 0,
+        "Upload CI evidence summary": 1,
+        "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 0,
+        "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 1,
+        "Complete job": 0
+      }
+    }
+  ],
+  "optimized": {
+    "run": 46743275648,
+    "head": "50d178d9c2014a8ce6f083bc0eb1c0c5ed99e21c",
+    "elapsedSeconds": 677,
+    "runnerSeconds": 1058,
+    "jobs": [
+      {
+        "name": "suites (core)",
+        "seconds": 630,
+        "steps": {
+          "Set up job": 1,
+          "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 3,
+          "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 0,
+          "Run npm install --global pnpm@10.14.0": 3,
+          "Run pnpm install --frozen-lockfile": 7,
+          "Install and launch Chromium on the runner": 11,
+          "Prepare the pinned WebKit runtime": 34,
+          "Run pnpm build:packages": 14,
+          "Run pnpm db:ci:up": 8,
+          "Run node tools/database/ci-run.mjs pnpm db:prepare-test": 3,
+          "Run node tools/database/ci-run.mjs pnpm db:ci:verify": 2,
+          "Run node tools/database/ci-run.mjs pnpm check:ci -- --group=core": 491,
+          "Run pnpm container:build": 41,
+          "Run node tools/database/ci-run.mjs pnpm container:smoke": 5,
+          "Remove only owned disposable database": 1,
+          "Export allowlisted CI evidence": 0,
+          "Upload CI evidence summary": 1,
+          "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 0,
+          "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 1,
+          "Complete job": 0
+        }
+      },
+      {
+        "name": "suites (rendering)",
+        "seconds": 409,
+        "steps": {
+          "Set up job": 1,
+          "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 2,
+          "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 1,
+          "Run npm install --global pnpm@10.14.0": 1,
+          "Run pnpm install --frozen-lockfile": 6,
+          "Install and launch Chromium on the runner": 9,
+          "Prepare the pinned WebKit runtime": 44,
+          "Run pnpm build:packages": 10,
+          "Run pnpm db:ci:up": 10,
+          "Run node tools/database/ci-run.mjs pnpm db:prepare-test": 2,
+          "Run node tools/database/ci-run.mjs pnpm db:ci:verify": 1,
+          "Prepare the production build for rendering checks": 23,
+          "Run node tools/database/ci-run.mjs pnpm check:ci -- --group=rendering": 294,
+          "Remove only owned disposable database": 1,
+          "Export allowlisted CI evidence": 0,
+          "Upload CI evidence summary": 1,
+          "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 0,
+          "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 0,
+          "Complete job": 0
+        }
+      },
+      {
+        "name": "check",
+        "seconds": 19,
+        "steps": {
+          "Set up job": 3,
+          "Require all suite jobs to succeed": 0,
+          "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 7,
+          "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 5,
+          "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c": 0,
+          "Verify and combine all CI evidence": 0,
+          "Upload CI evidence summary": 1,
+          "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": 0,
+          "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 0,
+          "Complete job": 0
+        }
+      }
+    ],
+    "summary": {
+      "commit": "e2b8a2dc583ed5bfea18e2ec8c40cee6b788e209",
+      "group": null,
+      "observedAt": "2026-12-01T21:07:27.795Z",
+      "status": "CI_CHECKS_PASSED",
+      "suites": [
+        {
+          "id": "lint",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 10,
+          "passedTests": null,
+          "failedTests": null,
+          "skippedTests": null
+        },
+        {
+          "id": "type",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 26,
+          "passedTests": null,
+          "failedTests": null,
+          "skippedTests": null
+        },
+        {
+          "id": "boundaries",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 1,
+          "passedTests": null,
+          "failedTests": null,
+          "skippedTests": null
+        },
+        {
+          "id": "content",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 4,
+          "passedTests": null,
+          "failedTests": null,
+          "skippedTests": null
+        },
+        {
+          "id": "unit",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 4,
+          "passedTests": 188,
+          "failedTests": 0,
+          "skippedTests": 0
+        },
+        {
+          "id": "database",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 6,
+          "passedTests": 24,
+          "failedTests": 0,
+          "skippedTests": 0
+        },
+        {
+          "id": "production-build",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 30,
+          "passedTests": null,
+          "failedTests": null,
+          "skippedTests": null
+        },
+        {
+          "id": "api",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 12,
+          "passedTests": 25,
+          "failedTests": 0,
+          "skippedTests": 0
+        },
+        {
+          "id": "storybook",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 3,
+          "passedTests": null,
+          "failedTests": null,
+          "skippedTests": null
+        },
+        {
+          "id": "chromium",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 168,
+          "passedTests": 118,
+          "failedTests": 0,
+          "skippedTests": 0
+        },
+        {
+          "id": "webkit",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 169,
+          "passedTests": 112,
+          "failedTests": 0,
+          "skippedTests": 0
+        },
+        {
+          "id": "accessibility",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 6,
+          "passedTests": 2,
+          "failedTests": 0,
+          "skippedTests": 0
+        },
+        {
+          "id": "assets",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 1,
+          "passedTests": null,
+          "failedTests": null,
+          "skippedTests": null
+        },
+        {
+          "id": "security-negatives",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 14,
+          "passedTests": null,
+          "failedTests": null,
+          "skippedTests": null
+        },
+        {
+          "id": "external-packages",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 29,
+          "passedTests": null,
+          "failedTests": null,
+          "skippedTests": null
+        },
+        {
+          "id": "startup",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 7,
+          "passedTests": null,
+          "failedTests": null,
+          "skippedTests": null
+        },
+        {
+          "id": "performance",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 186,
+          "passedTests": null,
+          "failedTests": null,
+          "skippedTests": null
+        },
+        {
+          "id": "visual",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 107,
+          "passedTests": null,
+          "failedTests": null,
+          "skippedTests": null
+        },
+        {
+          "id": "ledger",
+          "exitCode": 0,
+          "executed": true,
+          "reportVerified": true,
+          "durationSeconds": 0,
+          "passedTests": null,
+          "failedTests": null,
+          "skippedTests": null
+        }
+      ],
+      "runtime": {
+        "chromium": "159.0.8154.6",
+        "webkit": "27.2",
+        "playwright": "1.65.1",
+        "node": "v24.22.3",
+        "pnpm": "10.14.0",
+        "imageId": "sha256:ba10d66bb0ac7e84a3443101705296ae1786a445c5f567c7eb9010c4cc7beefc"
+      },
+      "database": {
+        "isolatedPostgres": true,
+        "version": "17.12",
+        "testsPassed": 24
+      },
+      "performance": {
+        "navigationRuns": 9,
+        "browserChecksPassed": 4,
+        "budgetPassed": true,
+        "diagnostics": []
+      },
+      "privateSourceReview": "DEFERRED_TO_RELEASE",
+      "visual": "CAPTURES_COLLECTED_REVIEW_REQUIRED",
+      "containerSmoke": {
+        "passedChecks": 13
+      },
+      "releaseReady": false
+    }
+  },
+  "medianBeforeSeconds": 811,
+  "savedSeconds": 134,
+  "canceledRuns": [
+    46741388696,
+    46741622879
+  ],
+  "requiredStatusContext": "check",
+  "branchPolicyChanged": false
+}

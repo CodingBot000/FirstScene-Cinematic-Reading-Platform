@@ -1,0 +1,44 @@
+[
+  {
+    "viewport": 1440,
+    "images": [
+      {
+        "src": "classic-lucky-day.c3d41bec009c.webp",
+        "width": 640
+      },
+      {
+        "src": "classic-fiery-sonata.72a62e45cd9d.webp",
+        "width": 640
+      },
+      {
+        "src": "classic-camellias.e6eed6438666.webp",
+        "width": 640
+      },
+      {
+        "src": "classic-manmubang.cf5219bf8acb.webp",
+        "width": 640
+      }
+    ]
+  },
+  {
+    "viewport": 390,
+    "images": [
+      {
+        "src": "classic-lucky-day.c3d41bec009c.webp",
+        "width": 640
+      },
+      {
+        "src": "classic-fiery-sonata.72a62e45cd9d.webp",
+        "width": 640
+      },
+      {
+        "src": "classic-camellias.e6eed6438666.webp",
+        "width": 640
+      },
+      {
+        "src": "classic-manmubang.cf5219bf8acb.webp",
+        "width": 640
+      }
+    ]
+  }
+]

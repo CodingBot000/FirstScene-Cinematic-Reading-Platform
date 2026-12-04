@@ -1,0 +1,112 @@
+{
+  "chromium": true,
+  "realHandset": false,
+  "threeChunk": "1p2xwhx8r7q2n.js",
+  "gzipBytes": 133654,
+  "samples": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "run": 1,
+      "threeBeforeScroll": false,
+      "afterSlideMs": 1469,
+      "threeResources": 1,
+      "longTasks": [
+        180
+      ],
+      "horizontalOverflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "run": 2,
+      "threeBeforeScroll": false,
+      "afterSlideMs": 1390,
+      "threeResources": 1,
+      "longTasks": [
+        130
+      ],
+      "horizontalOverflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "run": 3,
+      "threeBeforeScroll": false,
+      "afterSlideMs": 1386,
+      "threeResources": 1,
+      "longTasks": [
+        131
+      ],
+      "horizontalOverflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "run": 1,
+      "threeBeforeScroll": false,
+      "afterSlideMs": 1376,
+      "threeResources": 1,
+      "longTasks": [
+        130
+      ],
+      "horizontalOverflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "run": 1,
+      "threeBeforeScroll": false,
+      "afterSlideMs": 1454,
+      "threeResources": 1,
+      "longTasks": [
+        131
+      ],
+      "horizontalOverflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "run": 2,
+      "threeBeforeScroll": false,
+      "afterSlideMs": 1375,
+      "threeResources": 1,
+      "longTasks": [
+        130
+      ],
+      "horizontalOverflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "run": 3,
+      "threeBeforeScroll": false,
+      "afterSlideMs": 1368,
+      "threeResources": 1,
+      "longTasks": [
+        130
+      ],
+      "horizontalOverflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "run": 1,
+      "threeBeforeScroll": false,
+      "afterSlideMs": 1359,
+      "threeResources": 1,
+      "longTasks": [
+        130
+      ],
+      "horizontalOverflow": false,
+      "pageErrors": []
+    }
+  ]
+}

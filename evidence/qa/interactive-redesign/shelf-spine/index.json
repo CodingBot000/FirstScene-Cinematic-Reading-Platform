@@ -1,0 +1,27 @@
+{
+  "productionBuild": "passed",
+  "previewBase": "480ffb9",
+  "chromium": {
+    "startTime": "2026-12-04T11:23:05.065Z",
+    "duration": 20167.505,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "webkit": {
+    "startTime": "2026-12-04T11:23:25.819Z",
+    "duration": 21307.679,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "verified": [
+    "vertical title glyph placement",
+    "bottom horizontal author",
+    "no illustration drawn to spine label",
+    "transparent shelf backdrop",
+    "book hover and tap"
+  ]
+}

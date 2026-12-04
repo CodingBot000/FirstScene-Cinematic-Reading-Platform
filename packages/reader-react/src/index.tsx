@@ -247,6 +247,7 @@ export function StoryReader({
           played={playedIllustrations}
         />
       </div>
+      {backdrop && <div className="fs-reader-moment-art" aria-hidden="true" />}
     </div>
   );
   return (
@@ -263,7 +264,10 @@ export function StoryReader({
       }
     >
       {backdrop ? (
-        <ReaderBackground attach={background.attach} motif={backdrop.motif} />
+        <>
+          <ReaderBackground attach={background.attach} motif={backdrop.motif} />
+          <div className="fs-reader-moment-edges" aria-hidden="true" />
+        </>
       ) : null}
       {preferences.mode === "cinematic" ? (
         <aside className="fs-reader-stage" aria-label="현재 장면">
@@ -312,6 +316,9 @@ export function StoryReader({
               {mobile && index === 0 && renderOpeningArtwork
                 ? renderOpeningArtwork(artwork)
                 : artwork}
+              {mobile && backdrop && index === sceneIndex && (
+                <div className="fs-reader-moment-art" aria-hidden="true" />
+              )}
               {portrait(scene.portraitAssetId, mobile && nearby)}
             </div>
           );

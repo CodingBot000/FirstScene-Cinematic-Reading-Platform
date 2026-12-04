@@ -1,9 +1,21 @@
 import { PreviewCover } from "./preview/PreviewCover";
+import { HomeBookshelf } from "./HomeBookshelf";
 import { previewCount, previewShelves } from "../lib/preview-catalog";
 
 const upcomingHref = "/discover?status=coming";
 
 export function PreviewCollection() {
+  const previewCovers = previewShelves.flatMap(({ id, stories: [story] }) =>
+    story?.artworkAsset
+      ? [
+          {
+            src: story.artworkAsset,
+            title: story.title,
+            href: upcomingHref + "&genre=" + id,
+          },
+        ]
+      : [],
+  );
   return (
     <section className="preview-collection" aria-labelledby="coming-soon">
       <div className="preview-collection-heading">
@@ -15,7 +27,9 @@ export function PreviewCollection() {
         </a>
       </div>
 
-      <div className="preview-featured-grid">
+      <HomeBookshelf covers={previewCovers} tone="upcoming" />
+      {/* TODO: Remove this duplicate 2D list during the final refactor. */}
+      <div className="preview-featured-grid home-bookshelf-list">
         {previewShelves.map(({ id, genre, stories: [story] }) => {
           if (!story) return null;
           const anchor = "preview-" + id;

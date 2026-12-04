@@ -1,0 +1,29 @@
+{
+  "previewBase": "480ffb9",
+  "productionBuild": "passed",
+  "chromium": {
+    "startTime": "2026-12-04T11:00:14.119Z",
+    "duration": 14537.241,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "webkit": {
+    "startTime": "2026-12-04T11:00:29.318Z",
+    "duration": 15288.705,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "checks": [
+    "classic titles and catalog authors on front cover",
+    "upcoming titles",
+    "center-cropped original spines",
+    "labels turn with the book",
+    "desktop 1440px and mobile 390px",
+    "restored opening"
+  ],
+  "localOrigin": "http://127.0.0.1:3100"
+}

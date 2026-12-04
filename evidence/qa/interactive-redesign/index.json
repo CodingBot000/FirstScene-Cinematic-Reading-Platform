@@ -1,0 +1,154 @@
+{
+  "status": "REDESIGN_QA_VERIFIED",
+  "sourceCommit": "726c6dda8bdd5d06a99cf06f7540c07bf403d3d6",
+  "sourceFingerprint": {
+    "sha256": "cf02e17d6687c8a914a8d9d2731e1162eeef5eb96beab9db1e4026f20a10bb3c",
+    "files": 491,
+    "roots": [
+      "apps/web",
+      "packages/ui",
+      "packages/tokens",
+      "packages/story-schema",
+      "packages/reader-core",
+      "packages/reader-react",
+      "content/generated",
+      "pnpm-lock.yaml",
+      "package.json",
+      "pnpm-workspace.yaml",
+      ".npmrc",
+      "tsconfig.base.json"
+    ]
+  },
+  "validatedSuites": [
+    "lint",
+    "type",
+    "boundaries",
+    "content",
+    "unit",
+    "database",
+    "production-build",
+    "api",
+    "storybook",
+    "chromium",
+    "webkit",
+    "accessibility",
+    "assets",
+    "security-negatives",
+    "external-packages",
+    "startup",
+    "ledger",
+    "performance",
+    "visual"
+  ],
+  "reports": {
+    "core": {
+      "path": "evidence/qa/ci-run/2026-12-04T10-10-00-166Z-3ce4246c/index.json",
+      "sha256": "0aa3af0064dc7d98d7761845723012693098dfdb39f1a86e62c78037cb1f20c5",
+      "status": "CI_CHECKS_PASSED"
+    },
+    "rendering": {
+      "sourceReport": "evidence/qa/ci-run/2026-12-04T09-49-57-113Z-53ed6bcc/index.json",
+      "sha256": "7d455a4786b054801af7ad71da2971d757a51d7dc0f8250e3b8e0bc2d8f43b2c",
+      "passedGroups": [
+        "performance",
+        "visual"
+      ],
+      "otherGroups": "Superseded by the clean core rerun with the same product source fingerprint."
+    }
+  },
+  "counts": {
+    "unit": 194,
+    "database": 26,
+    "chromium": 141,
+    "webkit": 135,
+    "api": 25
+  },
+  "scope": {
+    "originals": 2,
+    "newReaderMoments": 4,
+    "classicShelfBooks": 4,
+    "upcomingShelfBooks": 5,
+    "mobileThreeEnabledWhenSupported": true,
+    "contentFilesChanged": false
+  },
+  "limitations": {
+    "physicalMobileTest": false,
+    "humanUsabilityTest": false,
+    "deployed": false,
+    "baselineWebkitIntermittency": "webkit-diagnostics.json"
+  },
+  "artifacts": [
+    {
+      "path": "asset-fallback.json",
+      "sha256": "4ed2fc135c979abf22f6e76d9f04cba637618b0f6a2db9cf2275dc1d4002c24d"
+    },
+    {
+      "path": "bookshelves.json",
+      "sha256": "e85f23c209958a5d35f267361bbcc444c772991f2546c08bb73ce1c681f44b04"
+    },
+    {
+      "path": "journey.json",
+      "sha256": "07c03b36d309f98830648cbf1829cce4638a97a31c849870a110ba348d86c899"
+    },
+    {
+      "path": "opening-320.png",
+      "sha256": "b9a98c98c4a339dfd1895417786fc84a228094af60b6e24e37d1498776bf3b0e"
+    },
+    {
+      "path": "opening-390.png",
+      "sha256": "8ca2ffc42f3bebb29a9f3be0ccb03f03ff6163ea03fb6fca9c5b25730350feee"
+    },
+    {
+      "path": "opening.json",
+      "sha256": "10f50a97e3518bc479f70c0f62ce4dc95af8bc9d59aded729697810d422160ed"
+    },
+    {
+      "path": "reader.json",
+      "sha256": "73199355ea01cb6dc0fa0c4ee8a3a53ef1fa2ed6b95239307bb601d502347462"
+    },
+    {
+      "path": "screens/classic-shelf-1440.png",
+      "sha256": "102d603c5c8410cb7c6f6876a1085fb45deec856a7181447186189da6c3c5442"
+    },
+    {
+      "path": "screens/echo-ripple-390.png",
+      "sha256": "25756ce1195a6d47b2acf062495020be01acafe208020ef8e4187a0c63b1665a"
+    },
+    {
+      "path": "screens/home-1024.png",
+      "sha256": "2d3820f0fa8690c71c8a36460854cd4ba60b9e65d7ad40fdf480a9ca5d15cfc0"
+    },
+    {
+      "path": "screens/home-1440.png",
+      "sha256": "1fb4b02ef20d26afeb5416fc6bc05fccbbb45dc6a970734b228e489e802444ed"
+    },
+    {
+      "path": "screens/home-320.png",
+      "sha256": "0cf4d16b5eacbde7a2f0419eefab4b3446368ae8af5e7c989ae06bdd6f77eed9"
+    },
+    {
+      "path": "screens/home-390.png",
+      "sha256": "7ca7b0d4b6dbd8ff5b669d7795034a9b53a4265e89b868e57bbd25b7a9592284"
+    },
+    {
+      "path": "screens/memory-window-1440.png",
+      "sha256": "f93f07771196bf165a65ffb464ca148a8bec8a4802664a26c9b7fa9239a5a197"
+    },
+    {
+      "path": "screens/upcoming-shelf-390.png",
+      "sha256": "cf5dc7cd219eef6ceb4e27bf2999c6e88c98aed2d5353191f9e7357dfb671bc8"
+    },
+    {
+      "path": "shelf-load.json",
+      "sha256": "b81e12751d823d3e0ce34129269e8b62334840df430f0974ba15367e2bb6f02b"
+    },
+    {
+      "path": "visual-review.md",
+      "sha256": "53f2a091893fcec403f79e5f28b0e6ec919efb6ab791d3ca611ec2c73f855690"
+    },
+    {
+      "path": "webkit-diagnostics.json",
+      "sha256": "33dd759bdb238b9f90b2041fc647349ed68fd79a927d3b85e185719e4d95a83a"
+    }
+  ]
+}

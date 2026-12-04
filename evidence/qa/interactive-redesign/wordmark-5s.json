@@ -1,0 +1,21 @@
+{
+  "commit": "fb603def1c8f3cfea70d147a7d6da25aeff39413",
+  "temporaryIntervalMs": 5000,
+  "productionBuild": "passed",
+  "browserRegressionPassed": {
+    "chromium": 2,
+    "webkit": 2
+  },
+  "previewUrl": "http://127.0.0.1:3112/",
+  "preview": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "pulseOnsetsMs": [
+      5147,
+      10147
+    ],
+    "intervalMs": 5000
+  }
+}

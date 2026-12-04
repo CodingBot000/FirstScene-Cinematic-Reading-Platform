@@ -808,3 +808,143 @@ main `04e0e4f`에서 분기해 `33856ff`로 오리지널 리더의 효과 문단
 `15a3699`에서 오리지널 재진입 때 확인하면 저장 문단 내 위치를 복원하고 취소하면 맨 위에서 시작하도록 했다. 링크의 문장 목적지는 유지했다. 공통 모달 버튼은 내용 하단 오른쪽 정렬로 바꿨다. 데스크톱과 모바일에서 선택 전 첫 장면, 취소 뒤 위치 0, 키보드 확인 뒤 문단 비율 0.35, 한 개와 두 개의 버튼 정렬을 검수했다. 재개와 실DB sync는 격리 DB에서 Chromium과 WebKit 각 12건, Chromium 이탈·피드백·삽화 14건을 통과했다. 한 DB에 합친 실행의 sync 실패는 분리 실행에서 통과했고, 병렬 실행 중 공유 산출물 충돌로 실패했던 시나리오도 별도 실행에서 확인했다. PR #56에 아이콘 간격과 함께 반영한다.
 
 PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 단계가 실패했다. 같은 후보의 Chromium·Linux WebKit 성능 재검사는 모두 통과했다. 별도 컨테이너 검사가 복원 좌표의 픽셀 반올림을 진도 변경으로 처리하는 경우를 잡아, 복원 후 처음 측정한 위치를 시작 기준으로 사용하도록 보완했다. 보완 후 컨테이너 13건이 통과했다.
+
+## 2026-12-04T09:33:30.150Z — P13-T01
+- PENDING → IN_PROGRESS. Evidence: in progress.
+
+## 2026-12-04T09:38:00.281Z — P13-T01
+- IN_PROGRESS → VERIFYING. Evidence: in progress.
+
+## 2026-12-04T09:38:00.384Z — P13-T01
+- VERIFYING → DONE. Code commit: c2f23981302c79925d24e533b9275d4731475700. Evidence: evidence/qa/interactive-redesign/opening.json, evidence/qa/interactive-redesign/opening-320.png, evidence/qa/interactive-redesign/opening-390.png.
+
+## 2026-12-04T09:38:00.518Z — P13-T02
+- PENDING → IN_PROGRESS. Evidence: in progress.
+
+## 2026-12-04T09:44:26.246Z — P13-T02
+- IN_PROGRESS → VERIFYING. Evidence: in progress.
+
+## 2026-12-04T09:44:26.379Z — P13-T02
+- VERIFYING → DONE. Code commit: 7b8fa1fb616abc61bc17a4dd0d99a47ea11d8d87. Evidence: evidence/qa/interactive-redesign/bookshelves.json.
+
+## 2026-12-04T09:44:26.527Z — P13-T03
+- PENDING → IN_PROGRESS. Evidence: in progress.
+
+## 2026-12-04T09:49:40.915Z — P13-T03
+- IN_PROGRESS → VERIFYING. Evidence: in progress.
+
+## 2026-12-04T09:49:41.020Z — P13-T03
+- VERIFYING → DONE. Code commit: 2c70bfd0d7c2c6c3795c26770407764d1995639d. Evidence: evidence/qa/interactive-redesign/reader.json.
+
+## 2026-12-04T09:49:41.140Z — P13-T04
+- PENDING → IN_PROGRESS. Evidence: in progress.
+
+## 2026-12-04T10:04:56.169Z — P13-T04
+- IN_PROGRESS → FAILED_REPAIR. Evidence: in progress.
+
+## 2026-12-04T10:09:59.944Z — P13-T04
+- FAILED_REPAIR → VERIFYING. Evidence: in progress.
+
+## 2026-12-04T10:15:42.468Z — P13-T04
+- VERIFYING → DONE. Code commit: a82b34126370a07403c4dd4dd7bd54152960d9c6. Evidence: evidence/qa/interactive-redesign/index.json, evidence/qa/interactive-redesign/visual-review.md.
+
+## 2026-12-04T10:31:33.062Z — P13-T01
+- DONE → FAILED_REPAIR. Code commit: c2f23981302c79925d24e533b9275d4731475700. Evidence: in progress.
+
+## 2026-12-04T10:31:33.105Z — P13-T01
+- FAILED_REPAIR → VERIFYING. Code commit: c2f23981302c79925d24e533b9275d4731475700. Evidence: in progress.
+
+## 2026-12-04T10:31:33.222Z — P13-T01
+- VERIFYING → DONE. Code commit: 0f8ca223f777b0faf620d2d5af4831499ba80baa. Evidence: evidence/qa/interactive-redesign/opening.json, evidence/qa/interactive-redesign/paper/index.json, evidence/qa/interactive-redesign/paper/arrival.png, evidence/qa/interactive-redesign/paper/cut.png, evidence/qa/interactive-redesign/paper/station.png, evidence/qa/interactive-redesign/paper/mobile-arrival.png.
+
+## 2026-12-04T10:39:33.882Z — P13-T01
+- DONE → FAILED_REPAIR. Code commit: 0f8ca223f777b0faf620d2d5af4831499ba80baa. Evidence: in progress.
+
+## 2026-12-04T10:39:33.927Z — P13-T01
+- FAILED_REPAIR → VERIFYING. Code commit: 0f8ca223f777b0faf620d2d5af4831499ba80baa. Evidence: in progress.
+
+## 2026-12-04T10:39:34.032Z — P13-T01
+- VERIFYING → DONE. Code commit: 856f84dee17ee6e4dc4f22f67595d48cad79c3ec. Evidence: evidence/qa/interactive-redesign/brand/index.json, evidence/qa/interactive-redesign/brand/home-1440.png, evidence/qa/interactive-redesign/brand/home-390.png, evidence/qa/interactive-redesign/paper/index.json.
+
+## 2026-12-04T10:41:58.299Z — P13-T05
+- PENDING → IN_PROGRESS.
+
+## 2026-12-04T10:43:49.409Z — P13-T05
+- IN_PROGRESS → FAILED_REPAIR. 기본값 없는 선택 props 전달이 exactOptionalPropertyTypes 검사에서 실패해 SiteShell에서 기본값을 정했다.
+
+## 2026-12-04T10:46:35.336Z — P13-T05
+- FAILED_REPAIR → VERIFYING. 빌드와 패키지 경계를 통과했다. 브라우저 가상 시계에서 첫 모션을 관측하기 전에 프레임을 진행하도록 검사 절차를 수정했다.
+
+## 2026-12-04T10:47:47.682Z — P13-T01
+- DONE → FAILED_REPAIR. Code commit: 856f84dee17ee6e4dc4f22f67595d48cad79c3ec. Evidence: in progress.
+
+## 2026-12-04T10:47:47.726Z — P13-T01
+- FAILED_REPAIR → VERIFYING. Code commit: 856f84dee17ee6e4dc4f22f67595d48cad79c3ec. Evidence: in progress.
+
+## 2026-12-04T10:47:47.819Z — P13-T01
+- VERIFYING → DONE. Code commit: 8ac2b61be6b88d511948952864b30db09b6519a1. Evidence: evidence/qa/interactive-redesign/restored/index.json, evidence/qa/interactive-redesign/restored/01-post-office.png, evidence/qa/interactive-redesign/restored/02-station.png, evidence/qa/interactive-redesign/restored/mobile.png.
+
+사용자 요청으로 P13-T05의 미완료 워드마크 모션을 취소하고 기존 우체국·역 오프닝을 복원했다. 3D 책장 코드는 유지했다.
+
+## 2026-12-04T10:49:56.115Z — P13-T05
+- 사용자 확인으로 복원된 우체국·역 오프닝 위의 상단 로고에만 모션을 적용한다. 브라우저에서 복원된 홈과 모션을 함께 검증한다.
+
+## 2026-12-04T10:50:54.421Z — P13-T05
+- VERIFYING → DONE. 코드 커밋 2ac39f2e2177f1b4e35a572a2fde4470836f5959. Chromium과 WebKit 각 18건, 1440px·390px·320px 화면, 60초·120초 반복과 동작 줄이기 전환을 확인했다. [검증 기록](evidence/qa/interactive-redesign/wordmark.json)
+
+## 2026-12-04T10:54:59.875Z — P13-T02
+- DONE → IN_PROGRESS. Code commit: 7b8fa1fb616abc61bc17a4dd0d99a47ea11d8d87. Evidence: in progress.
+
+## 2026-12-04T10:54:59.923Z — P13-T02
+- IN_PROGRESS → VERIFYING. Code commit: 7b8fa1fb616abc61bc17a4dd0d99a47ea11d8d87. Evidence: in progress.
+
+## 2026-12-04T10:54:59.997Z — P13-T02
+- VERIFYING → DONE. Code commit: 5127500e91a280a1eb83791add8d63648bc1f256. Evidence: evidence/qa/interactive-redesign/bookshelves.json, evidence/qa/interactive-redesign/shelf-motion/index.json, evidence/qa/interactive-redesign/shelf-motion/coverage.json, evidence/qa/interactive-redesign/shelf-motion/entry-1440.png, evidence/qa/interactive-redesign/shelf-motion/classics-1440.png, evidence/qa/interactive-redesign/shelf-motion/upcoming-390.png.
+
+## 2026-12-04T10:56:40.119Z — P13-T05
+- 로고 반복 간격을 검수용 5초로 임시 설정했다. Chromium·WebKit 각 2건과 로컬 미리보기의 실제 5초 간격을 확인했다. 코드 fb603def1c8f3cfea70d147a7d6da25aeff39413. [검증 기록](evidence/qa/interactive-redesign/wordmark-5s.json)
+
+## 2026-12-04T11:02:13.483Z — P13-T05
+- 반복 모션에 복귀 거리 80%에서 이어지는 글자 순서를 적용했다. 생산 빌드, Chromium·WebKit 각 2건과 390px에서 11개 글자의 시작 순서를 확인했다. 코드 3490be11f35c0cc8fde47894285bc02a3b24c480. [검증 기록](evidence/qa/interactive-redesign/wordmark-sequence.json)
+
+## 2026-12-04T11:06:38.330Z — P13-T05
+- 다음 글자의 시작 기준을 복귀 거리 60%로 조정했다. 공유 작업공간의 책장 수정과 분리해 생산 빌드, Chromium·WebKit 각 2건, 390px 미리보기에서 실제 타이밍을 확인했다. 코드 b61f2ea4e0daded12ba5127a75757dd3f4c8c469. [검증 기록](evidence/qa/interactive-redesign/wordmark-return-60.json)
+
+## 2026-12-04T11:09:58.819Z — P13-T05
+- 상단 로고 반복 간격을 30초로 설정했다. Chromium과 WebKit 각 2건에서 30초·60초의 시작 시점과 글자 복귀 거리 60% 기준을 확인했다. 코드 476853b296c867222d4bb2723a6e01742e92a4ab. [검증 기록](evidence/qa/interactive-redesign/wordmark-30s.json)
+
+## 2026-12-04T11:24:05.869Z — P13-T02
+- DONE → IN_PROGRESS. Code commit: 5127500e91a280a1eb83791add8d63648bc1f256. Evidence: in progress.
+
+## 2026-12-04T11:24:05.923Z — P13-T02
+- IN_PROGRESS → VERIFYING. Code commit: 5127500e91a280a1eb83791add8d63648bc1f256. Evidence: in progress.
+
+## 2026-12-04T11:24:06.020Z — P13-T02
+- VERIFYING → DONE. Code commit: bd56087b000a0862f4f0f2900e4ea56e4e725806. Evidence: evidence/qa/interactive-redesign/shelf-selection/index.json, evidence/qa/interactive-redesign/shelf-materials/index.json, evidence/qa/interactive-redesign/shelf-spine/index.json, evidence/qa/interactive-redesign/shelf-spine/classics-1440.png, evidence/qa/interactive-redesign/shelf-spine/classics-390.png, evidence/qa/interactive-redesign/shelf-spine/text-layout.json.
+
+## 2026-12-04T11:30:35.913Z — P13-T02
+- DONE → IN_PROGRESS. Code commit: bd56087b000a0862f4f0f2900e4ea56e4e725806. Evidence: in progress.
+
+## 2026-12-04T11:30:35.961Z — P13-T02
+- IN_PROGRESS → VERIFYING. Code commit: bd56087b000a0862f4f0f2900e4ea56e4e725806. Evidence: in progress.
+
+## 2026-12-04T11:30:36.048Z — P13-T02
+- VERIFYING → DONE. Code commit: bf92cae2fc7480cf49a313a9ab0ccc2c4e2b796c. Evidence: evidence/qa/interactive-redesign/shelf-contact/index.json, evidence/qa/interactive-redesign/shelf-contact/visual-checks.json, evidence/qa/interactive-redesign/shelf-contact/shelf-1440.png, evidence/qa/interactive-redesign/shelf-contact/shelf-390.png, evidence/qa/interactive-redesign/shelf-spine/index.json.
+
+## 2026-12-04T11:45:04.899Z — P13-T02
+- DONE → IN_PROGRESS. Code commit: bf92cae2fc7480cf49a313a9ab0ccc2c4e2b796c. Evidence: in progress.
+
+## 2026-12-04T11:45:04.948Z — P13-T02
+- IN_PROGRESS → VERIFYING. Code commit: bf92cae2fc7480cf49a313a9ab0ccc2c4e2b796c. Evidence: in progress.
+
+## 2026-12-04T11:45:05.034Z — P13-T02
+- VERIFYING → DONE. Code commit: 4100d49f6e059e75700d1c68487c418af1b83915. Evidence: evidence/qa/interactive-redesign/shelf-static/index.json, evidence/qa/interactive-redesign/shelf-static/dimensions.json, evidence/qa/interactive-redesign/shelf-static/rest.png, evidence/qa/interactive-redesign/shelf-static/hover.png, evidence/qa/interactive-redesign/shelf-contact/index.json.
+
+## 2026-12-04T11:48:15.683Z — P13-T02
+- DONE → IN_PROGRESS. Code commit: 4100d49f6e059e75700d1c68487c418af1b83915. Evidence: in progress.
+
+## 2026-12-04T11:48:15.734Z — P13-T02
+- IN_PROGRESS → VERIFYING. Code commit: 4100d49f6e059e75700d1c68487c418af1b83915. Evidence: in progress.
+
+## 2026-12-04T11:48:26.485Z — P13-T02
+- VERIFYING → DONE. Code commit: 0834c2a44716226518769bdaca34977b317d8fc9. Evidence: evidence/qa/interactive-redesign/shelf-hover-scale/index.json, evidence/qa/interactive-redesign/shelf-hover-scale/dimension-check.json, evidence/qa/interactive-redesign/shelf-hover-scale/hover.png, evidence/qa/interactive-redesign/shelf-static/index.json.

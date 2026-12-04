@@ -2094,6 +2094,212 @@
       "updatedAt": "2026-12-03T20:30:48.819Z",
       "branch": "codex/compact-header-icons",
       "actorType": "agent"
+    },
+    {
+      "id": "P13-T01",
+      "phase": "P13",
+      "title": "홈 시네마틱 오프닝",
+      "dependencies": [
+        "P12-T13"
+      ],
+      "outputs": [
+        "apps/web/components/CinematicPrologue.tsx",
+        "apps/web/lib/cinematic-scroll.ts"
+      ],
+      "commandIds": [
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-WEBKIT",
+        "CMD-VISUAL"
+      ],
+      "acceptance": [
+        "종이 접힘과 우체국·역의 색면 전환을 데스크톱과 모바일에서 확인한다.",
+        "초기 링크·순역 스크롤·정적 모드·장르 앵커 회귀를 검증한다."
+      ],
+      "requirementIds": [
+        "R01",
+        "R06"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "evidence/qa/interactive-redesign/restored/index.json",
+        "evidence/qa/interactive-redesign/restored/01-post-office.png",
+        "evidence/qa/interactive-redesign/restored/02-station.png",
+        "evidence/qa/interactive-redesign/restored/mobile.png"
+      ],
+      "startedAt": "2026-12-04T09:33:30.150Z",
+      "branch": "codex/interactive-redesign",
+      "actorType": "agent",
+      "updatedAt": "2026-12-04T10:47:47.819Z",
+      "commit": "8ac2b61be6b88d511948952864b30db09b6519a1"
+    },
+    {
+      "id": "P13-T02",
+      "phase": "P13",
+      "title": "고전과 예정작 Three.js 책장",
+      "dependencies": [
+        "P13-T01"
+      ],
+      "outputs": [
+        "apps/web/components/HomeBookshelf.tsx"
+      ],
+      "commandIds": [
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-WEBKIT",
+        "CMD-VISUAL"
+      ],
+      "acceptance": [
+        "고전 4권과 예정작 5권을 우측에서 좌측으로 정렬하며 책등에 표지 중앙을 사용한다.",
+        "모바일 기본 재생과 WebGL 실패·효과 줄이기에서도 책 링크를 검증한다."
+      ],
+      "requirementIds": [
+        "R01",
+        "R06"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 6,
+      "blockers": [],
+      "evidence": [
+        "evidence/qa/interactive-redesign/shelf-hover-scale/index.json",
+        "evidence/qa/interactive-redesign/shelf-hover-scale/dimension-check.json",
+        "evidence/qa/interactive-redesign/shelf-hover-scale/hover.png",
+        "evidence/qa/interactive-redesign/shelf-static/index.json"
+      ],
+      "startedAt": "2026-12-04T09:38:00.518Z",
+      "branch": "codex/interactive-redesign",
+      "actorType": "agent",
+      "updatedAt": "2026-12-04T11:48:26.485Z",
+      "commit": "0834c2a44716226518769bdaca34977b317d8fc9"
+    },
+    {
+      "id": "P13-T03",
+      "phase": "P13",
+      "title": "오리지널 두 편의 리더 시각 연출",
+      "dependencies": [
+        "P13-T02"
+      ],
+      "outputs": [
+        "apps/web/app/read/[storyId]",
+        "packages/reader-react"
+      ],
+      "commandIds": [
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-WEBKIT",
+        "CMD-VISUAL"
+      ],
+      "acceptance": [
+        "두 작품의 첫 장과 전환점에서 각 작품의 시각 연출을 재생한다.",
+        "본문·문단 앵커·읽기 모드·저장 흐름을 회귀 검증한다."
+      ],
+      "requirementIds": [
+        "R01",
+        "R06"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "evidence/qa/interactive-redesign/reader.json"
+      ],
+      "startedAt": "2026-12-04T09:44:26.527Z",
+      "branch": "codex/interactive-redesign",
+      "actorType": "agent",
+      "updatedAt": "2026-12-04T09:49:41.020Z",
+      "commit": "2c70bfd0d7c2c6c3795c26770407764d1995639d"
+    },
+    {
+      "id": "P13-T04",
+      "phase": "P13",
+      "title": "리디자인 통합 회귀 및 최종 검수",
+      "dependencies": [
+        "P13-T03"
+      ],
+      "outputs": [
+        "evidence/qa/interactive-redesign"
+      ],
+      "commandIds": [
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-WEBKIT",
+        "CMD-VISUAL"
+      ],
+      "acceptance": [
+        "전체 변경을 반응형 화면에서 실제 렌더링하고 핵심 회귀 및 성능 기준을 검수한다."
+      ],
+      "requirementIds": [
+        "R01",
+        "R06"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "evidence/qa/interactive-redesign/index.json",
+        "evidence/qa/interactive-redesign/visual-review.md"
+      ],
+      "startedAt": "2026-12-04T09:49:41.140Z",
+      "branch": "codex/interactive-redesign",
+      "actorType": "agent",
+      "updatedAt": "2026-12-04T10:15:42.468Z",
+      "commit": "a82b34126370a07403c4dd4dd7bd54152960d9c6"
+    },
+    {
+      "id": "P13-T05",
+      "phase": "P13",
+      "title": "랜딩 상단 FirstScene 글자 애니메이션",
+      "dependencies": [
+        "P13-T01"
+      ],
+      "outputs": [
+        "apps/web/components/LandingWordmarkMotion.tsx",
+        "apps/web/components/landing-wordmark-motion.css",
+        "apps/web/lib/landing-wordmark-motion.ts",
+        "tests/e2e/landing-wordmark.spec.ts"
+      ],
+      "commandIds": [
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-WEBKIT",
+        "CMD-VISUAL"
+      ],
+      "acceptance": [
+        "랜딩 상단 로고에만 첫 진입과 순차 반복 모션을 적용한다. 앞 글자가 원래 자리까지 60% 돌아오면 다음 글자가 시작한다. 30초마다 반복한다.",
+        "기기 동작 줄이기와 스크립트 없는 환경에서 홈 링크를 읽고 사용할 수 있다.",
+        "데스크톱과 모바일에서 헤더 안의 로고와 메뉴를 확인하고 우체국·역 소개를 보존한다."
+      ],
+      "requirementIds": [
+        "R01",
+        "R06"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 5,
+      "blockers": [],
+      "evidence": [
+        "evidence/qa/interactive-redesign/wordmark.json",
+        "evidence/qa/interactive-redesign/wordmark-5s.json",
+        "evidence/qa/interactive-redesign/wordmark-sequence.json",
+        "evidence/qa/interactive-redesign/wordmark-return-60.json",
+        "evidence/qa/interactive-redesign/wordmark-30s.json"
+      ],
+      "startedAt": "2026-12-04T10:41:58.299Z",
+      "branch": "codex/interactive-redesign",
+      "actorType": "agent",
+      "updatedAt": "2026-12-04T11:09:58.819Z",
+      "commit": "476853b296c867222d4bb2723a6e01742e92a4ab"
     }
   ]
 }

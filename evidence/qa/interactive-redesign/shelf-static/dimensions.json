@@ -1,0 +1,38 @@
+{
+  "dimensions": [
+    {
+      "width": 1.1704572098475967,
+      "height": 1.56,
+      "depth": 0.36,
+      "z": 0
+    },
+    {
+      "width": 1.0879249706916765,
+      "height": 1.45,
+      "depth": 0.296,
+      "z": 0
+    },
+    {
+      "width": 1.1329425556858148,
+      "height": 1.51,
+      "depth": 0.336,
+      "z": 0
+    },
+    {
+      "width": 1.192966002344666,
+      "height": 1.59,
+      "depth": 0.392,
+      "z": 0
+    }
+  ],
+  "focusZ": 0.575,
+  "rendererStates": [
+    "inactive",
+    "static",
+    "static",
+    "webgl2",
+    "settled",
+    "settled"
+  ],
+  "entranceAnimation": false
+}

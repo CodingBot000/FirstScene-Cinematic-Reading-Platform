@@ -1,7 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { LandingWordmarkMotion } from "./LandingWordmarkMotion";
 import { NavigationLink } from "./NavigationLink";
-export function SiteHeader() {
+
+const wordmark = "FirstScene";
+
+export function SiteHeader({
+  animateWordmark = false,
+}: { animateWordmark?: boolean } = {}) {
   return (
     <>
       <a href="#main" className="skip-link">
@@ -9,8 +15,17 @@ export function SiteHeader() {
       </a>
       <header className="site-header">
         <div className="site-header-inner">
-          <Link href="/" className="wordmark">
-            FirstScene<span aria-hidden="true">.</span>
+          <Link href="/" className="wordmark" aria-label={wordmark}>
+            {animateWordmark ? (
+              <LandingWordmarkMotion text={wordmark} />
+            ) : (
+              <>
+                {wordmark}
+                <span className="wordmark-dot" aria-hidden="true">
+                  .
+                </span>
+              </>
+            )}
           </Link>
           <nav aria-label="주 메뉴">
             <NavigationLink to="discover" />
@@ -34,10 +49,16 @@ export function SiteFooter() {
     </footer>
   );
 }
-export function SiteShell({ children }: { children: ReactNode }) {
+export function SiteShell({
+  children,
+  animateWordmark = false,
+}: {
+  children: ReactNode;
+  animateWordmark?: boolean;
+}) {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader animateWordmark={animateWordmark} />
       <main id="main" className="site-main">
         {children}
       </main>

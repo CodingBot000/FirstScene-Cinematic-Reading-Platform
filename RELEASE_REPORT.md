@@ -46,3 +46,11 @@
 이 문서는 기능 PR 병합과 자동 검증을 재현 가능한 링크로 기록합니다. `LOCAL_PRODUCT_READY` 또는 `PUBLIC_RELEASE_READY`를 선언하지 않습니다. 제품 완료율 원장([PROGRESS.md](PROGRESS.md))의 별도 외부 차단 항목도 임의로 완료 처리하지 않습니다.
 
 Vercel 접근/대상과 실제 운영 smoke가 검증되기 전에는 프로덕션 링크를 만들어 기재하거나 배포 성공으로 보고하지 않습니다. 배포가 수행되면 대상 커밋, 빌드/배포 ID, 공개 URL, health/작품/상태변경/rollback 검증 결과를 증거로 추가해야 합니다.
+
+## FirstScene 인터랙티브 리디자인
+
+2026-12-04 KST 기준 로컬 브랜치 `codex/interactive-redesign`에서 홈의 종이 접힘과 사선 전환, 고전 4편과 예정작 5편의 Three.js 책장, 오리지널 두 편의 네 문단 연출을 검증했다. WebGL2가 지원되고 효과 줄이기가 꺼진 모바일에서 책장이 기본으로 동작한다. 작품·장르 링크, 원문, 읽기 기록과 API는 기존 계약을 사용한다.
+
+최종 소스의 기능 검사 17그룹이 통과했다. 같은 제품 소스 지문에서 성능과 시각 캡처 2그룹을 확인했다. Chromium 141건, Linux WebKit 135건, 단위 테스트 194건이 성공했다. 초기 Linux WebKit의 장면 전환 프레임 간헐 실패는 개편 이전 소스에서도 재현했고, 최종 실행에는 실패·스킵이 없었다. 에이전트 시각 검수는 320·390·1024·1440px에서 10/12였다. [검증 원장](evidence/qa/interactive-redesign/index.json) · [시각 검수](evidence/qa/interactive-redesign/visual-review.md)
+
+이 변경의 실기기 확인과 사람 평가 결과는 미확인이다. 공개 환경 배포는 미실행 상태다.

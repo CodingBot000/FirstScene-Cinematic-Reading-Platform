@@ -9,7 +9,17 @@ import { spawn, execFileSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { parseEnv } from "node:util";
 import { sourceFingerprint } from "./visual/fingerprint.mjs";
-const args = process.argv.slice(2).filter((arg) => arg !== "--");
+import { ciSuiteGroups, ciSuiteIds } from "./ci-suite-groups.mjs";
+const flags = process.argv.slice(2).filter((arg) => arg !== "--");
+const groupFlag = flags.find((arg) => arg.startsWith("--group="));
+const group = groupFlag?.slice("--group=".length);
+const args = flags.filter((arg) => arg !== groupFlag);
+if (
+  flags.length - args.length > 1 ||
+  (groupFlag &&
+    (!args.includes("--ci") || !Object.hasOwn(ciSuiteGroups, group)))
+)
+  throw new Error("CI_GROUP_INVALID");
 if (
   args.some((arg) => !["--collect", "--ci", "--qa"].includes(arg)) ||
   args.length > 1
@@ -101,6 +111,7 @@ const report = {
   schemaVersion: 1,
   status: "IN_PROGRESS",
   mode: ci ? "ci" : qa ? "qa" : collect ? "collect" : "strict",
+  group: group ?? null,
   startedAt: new Date().toISOString(),
   commit: execFileSync("git", ["rev-parse", "HEAD"], {
     encoding: "utf8",
@@ -122,7 +133,7 @@ const save = () =>
     directory + "/index.json",
     JSON.stringify(report, null, 2) + "\n",
   );
-const specs = [
+const allSpecs = [
   ["lint", ["lint"]],
   ["type", ["typecheck"]],
   ["boundaries", ["check:boundaries"]],
@@ -189,6 +200,15 @@ const specs = [
   ],
   ["ledger", ["check:state"]],
 ];
+if (
+  ci &&
+  (allSpecs.length !== ciSuiteIds.length ||
+    allSpecs.some(([id], index) => id !== ciSuiteIds[index]))
+)
+  throw new Error("CI_SUITE_CATALOG_MISMATCH");
+const specs = group
+  ? allSpecs.filter(([id]) => ciSuiteGroups[group].includes(id))
+  : allSpecs;
 save();
 for (const [id, commandArgs, artifact, kind] of specs) {
   const row = {
@@ -399,6 +419,8 @@ for (const [id, commandArgs, artifact, kind] of specs) {
   console.log(
     JSON.stringify({
       suite: id,
+      durationSeconds:
+        (Date.parse(row.finishedAt) - Date.parse(row.startedAt)) / 1000,
       exitCode: row.exitCode,
       reportVerified: row.reportVerified,
       report: directory + "/index.json",

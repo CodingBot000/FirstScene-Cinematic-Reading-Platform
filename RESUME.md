@@ -114,3 +114,39 @@
 `codex/compact-header-icons`의 `e03180b`에 사이트·리더 우측 아이콘 간격을 반영했다. 브라우저 검사 20건을 확인했다. 로컬 커밋 상태다.
 
 읽기 재개 확인·공통 버튼 정렬과 아이콘 간격을 `codex/compact-header-icons`의 PR #56에서 통합한다. `15a3699`에서 로컬 재개 및 저장 검증을 마쳤다.
+
+## 인터랙티브 리디자인
+
+홈 오프닝의 종이 접힘과 사선 전환, 읽기 링크 겹침 수정을 검증했다. Chromium과 WebKit 각각 17건 및 데스크톱·390px 화면을 확인했다. 다음 작업은 P13-T02의 Three.js 책장이다. [검증 결과](evidence/qa/interactive-redesign/opening.json)
+
+고전·예정작 Three.js 책장을 데스크톱과 390px에서 확인했다. Chromium·WebKit 각 11건에 책장과 홈 링크, 효과 줄이기, 컨텍스트 유실 대체 화면을 포함했다. 모바일 실기기 성능 측정은 남아 있다. 다음 작업은 P13-T03이다. [검증 결과](evidence/qa/interactive-redesign/bookshelves.json)
+
+두 오리지널의 지정 문단에 종이 접힘, 빛의 창, 수위선, 파문 효과를 적용했다. Chromium·Linux WebKit 각 15건으로 모션·일반 읽기, 장면 효과, 북마크와 이탈 저장을 확인했다. 다음 작업은 P13-T04 통합 회귀다. [검증 결과](evidence/qa/interactive-redesign/reader.json)
+
+리디자인 P13 네 작업의 로컬 구현과 검증을 완료했다. 최종 기능 검사 17그룹과 동일 소스의 성능·시각 검사 2그룹이 통과했다. 공개 배포와 물리 모바일 기기 계측은 별도다. [통합 증거](evidence/qa/interactive-redesign/index.json)
+
+홈 오프닝을 화면 전체를 덮는 다섯 면 전환으로 수정했다. Chromium과 WebKit 각각 11개 홈 회귀 검사, 1440px와 390px 첫 장면 및 스크롤 복귀를 확인했다. [검증 결과](evidence/qa/interactive-redesign/paper/index.json)
+
+첫 장면의 우체국 이미지와 작품 문구를 FirstScene 소개로 바꾸고 작품 직접 읽기는 오리지널 목록에 배치했다. 로컬 3100에서 데스크톱·390px를 확인했고 Chromium·WebKit 홈 검사 각 17건이 통과했다. [검증 결과](evidence/qa/interactive-redesign/brand/index.json)
+
+사용자 요청에 따라 홈 오프닝을 리디자인 이전 우체국·역 순서로 복원했다. Chromium·WebKit 각 20건을 통과했다. [복원 검증](evidence/qa/interactive-redesign/restored/index.json)
+
+상단 FirstScene 로고의 첫 진입과 60초 반복 모션은 `2ac39f2`에 적용했다. 우체국·역 오프닝을 복원한 커밋 위에서 Chromium과 WebKit 각 18건을 확인했다. [검증 결과](evidence/qa/interactive-redesign/wordmark.json)
+
+3D 책장만 확대했다. 1440px와 390px에서 책장의 가로 너비 82.5~92%를 채우고, 오른쪽에서 왼쪽으로 들어오는 프레임을 확인했다. 로컬 미리보기는 복원한 홈 기준에 책장 수정만 적용했다. Chromium·WebKit 각 10건을 통과했다. [검증 결과](evidence/qa/interactive-redesign/shelf-motion/index.json)
+
+상단 로고 반복 간격은 사용자 요청에 따라 임시로 5초다. [검증 기록](evidence/qa/interactive-redesign/wordmark-5s.json)
+
+5초마다 상단 로고가 왼쪽부터 움직이며 앞 글자가 복귀 거리의 80%에 도달하면 다음 글자가 시작한다. [검증 결과](evidence/qa/interactive-redesign/wordmark-sequence.json)
+
+상단 로고에서 다음 글자는 앞 글자가 복귀 거리의 60%에 도달하면 시작한다. [검증 결과](evidence/qa/interactive-redesign/wordmark-return-60.json)
+
+상단 로고 반복 간격은 30초다. [검증 결과](evidence/qa/interactive-redesign/wordmark-30s.json)
+
+책등에 위에서 아래로 읽는 제목과 하단의 가로 저자명을 표시했다. 책장 배경은 임시로 투명하게 두었다. 1440px·390px에서 책등에 삽화가 그려지지 않는 점을 확인했고 Chromium·WebKit 각 12건이 통과했다. [검증 결과](evidence/qa/interactive-redesign/shelf-spine/index.json)
+
+투명한 3D 책장에 책 아래 접촉 그림자를 더하고 고전·예정작의 홈 중복 2D 목록을 임시로 접었다. 키보드 초점, 장르 주소 직접 진입과 3D 대체 표시를 검증했다. [검증 결과](evidence/qa/interactive-redesign/shelf-contact/index.json)
+
+책장 입장 슬라이드를 제거하고 선택 전진 거리는 50%, 책 두께는 80%로 줄였다. 앞표지 가로·세로와 카메라 구도를 유지했으며 Chromium·WebKit 각 12건을 통과했다. [검증 결과](evidence/qa/interactive-redesign/shelf-static/index.json)
+
+마우스 호버로 늘어나는 배율만 절반으로 줄였다. 1440px에서 첫 책은 기본 배율 1에서 선택 배율 1.06으로 움직였다. 기본 크기·두께와 모바일 탭 확대는 유지했다. [검증 결과](evidence/qa/interactive-redesign/shelf-hover-scale/index.json)

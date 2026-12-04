@@ -1,0 +1,64 @@
+{
+  "commit": "3490be11f35c0cc8fde47894285bc02a3b24c480",
+  "temporaryIntervalMs": 5000,
+  "targetReturnFraction": 0.8,
+  "productionBuild": "passed",
+  "browserRegressionPassed": {
+    "chromium": 2,
+    "webkit": 2
+  },
+  "previewUrl": "http://127.0.0.1:3112/",
+  "preview": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "starts": [
+      {
+        "glyph": "F",
+        "elapsedMs": 96
+      },
+      {
+        "glyph": "i",
+        "elapsedMs": 288
+      },
+      {
+        "glyph": "r",
+        "elapsedMs": 496
+      },
+      {
+        "glyph": "s",
+        "elapsedMs": 704
+      },
+      {
+        "glyph": "t",
+        "elapsedMs": 912
+      },
+      {
+        "glyph": "S",
+        "elapsedMs": 1120
+      },
+      {
+        "glyph": "c",
+        "elapsedMs": 1312
+      },
+      {
+        "glyph": "e",
+        "elapsedMs": 1520
+      },
+      {
+        "glyph": "n",
+        "elapsedMs": 1728
+      },
+      {
+        "glyph": "e",
+        "elapsedMs": 1936
+      },
+      {
+        "glyph": ".",
+        "elapsedMs": 2144
+      }
+    ],
+    "estimatedReturnFractionAtSecondStart": 0.799001989316639
+  }
+}

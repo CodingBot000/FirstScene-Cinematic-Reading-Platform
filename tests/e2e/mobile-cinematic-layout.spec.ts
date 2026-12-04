@@ -87,11 +87,11 @@ test("each narrow-screen scene pairs its own art, text, and working destination"
   }
 });
 
-test("featured preview card copy stays visible during scrolling", async ({
+test("featured 2D preview cards stay visible during scrolling with motion reduced", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
   const first = page.locator(".preview-featured-card").first();
@@ -102,6 +102,7 @@ test("featured preview card copy stays visible during scrolling", async ({
       .poll(() => tile.evaluate((element) => getComputedStyle(element).opacity))
       .toBe("1");
     await tile.scrollIntoViewIfNeeded();
+    await expect(tile).toBeInViewport();
     await expect
       .poll(() => tile.evaluate((element) => getComputedStyle(element).opacity))
       .toBe("1");

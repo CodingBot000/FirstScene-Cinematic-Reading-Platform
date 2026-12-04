@@ -1,0 +1,135 @@
+{
+  "commit": "2ac39f2e2177f1b4e35a572a2fde4470836f5959",
+  "scope": "Landing header wordmark. Restored post office and station opening verified.",
+  "productionPreview": "http://127.0.0.1:3112/",
+  "productionBuild": "passed",
+  "lintAndBoundaries": "passed",
+  "browserRegressionPassed": {
+    "chromium": 18,
+    "webkit": 18
+  },
+  "browserTests": [
+    "landing-wordmark.spec.ts",
+    "creative-showcase.spec.ts",
+    "mobile-cinematic-layout.spec.ts",
+    "scroll-chapters.spec.ts"
+  ],
+  "motionChecked": [
+    "one entrance",
+    "first pulse at 60 seconds",
+    "second pulse at 120 seconds",
+    "live reduced motion change",
+    "keyboard home navigation without JavaScript"
+  ],
+  "timingMethod": "Playwright browser clock",
+  "visual": [
+    {
+      "engine": "chromium",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": 200,
+      "title": "FirstScene — 문장을 읽고, 장면에 머물다.",
+      "captures": [
+        {
+          "phase": "opening",
+          "logoWithinViewport": true,
+          "gapToNavigation": 901,
+          "horizontalOverflow": 0,
+          "sha256": "4cde054f96bce912e382143f390abd705461833544684f1c2b10b12d3ae3cfe0",
+          "capture": "opening-1440.png"
+        },
+        {
+          "phase": "settled",
+          "logoWithinViewport": true,
+          "gapToNavigation": 898,
+          "horizontalOverflow": 0,
+          "sha256": "b6a434ce28e356a8bd450dd71943706c2b4c2e9d0b227034027031e88894d27d",
+          "capture": "settled-1440.png"
+        },
+        {
+          "phase": "pulse",
+          "logoWithinViewport": true,
+          "gapToNavigation": 898,
+          "horizontalOverflow": 0,
+          "sha256": "cb625342c1855f8d20cc496d821d3320526d946bc24f59aab1bfb1b6213a02d3",
+          "capture": "pulse-1440.png"
+        }
+      ],
+      "consoleErrors": 0
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "title": "FirstScene — 문장을 읽고, 장면에 머물다.",
+      "captures": [
+        {
+          "phase": "opening",
+          "logoWithinViewport": true,
+          "gapToNavigation": 103,
+          "horizontalOverflow": 0,
+          "sha256": "3d0a35156e5a215d1d9581cce6b04cb54c0ca344de2fa9fc7936ede1e1720c15",
+          "capture": "opening-390.png"
+        },
+        {
+          "phase": "settled",
+          "logoWithinViewport": true,
+          "gapToNavigation": 100,
+          "horizontalOverflow": 0,
+          "sha256": "80e573c399d5c465d393e6bd3185a1f888bfdb8f5dcdc2c9f8765cab28ef7245",
+          "capture": "settled-390.png"
+        },
+        {
+          "phase": "pulse",
+          "logoWithinViewport": true,
+          "gapToNavigation": 100,
+          "horizontalOverflow": 0,
+          "sha256": "56981f4c0aa5924f73d8e80f11beeea971b5c38df41af2fd1aed0d25fa2b92d7",
+          "capture": "pulse-390.png"
+        }
+      ],
+      "consoleErrors": 0
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      },
+      "status": 200,
+      "title": "FirstScene — 문장을 읽고, 장면에 머물다.",
+      "captures": [
+        {
+          "phase": "opening",
+          "logoWithinViewport": true,
+          "gapToNavigation": 55,
+          "horizontalOverflow": 0,
+          "sha256": "b1c39922e1df1c86801991601a60acc421db62fc6670cfefecfb0b70fd428201",
+          "capture": "opening-320.png"
+        },
+        {
+          "phase": "settled",
+          "logoWithinViewport": true,
+          "gapToNavigation": 53,
+          "horizontalOverflow": 0,
+          "sha256": "cb415a66725ef2e39cb920a6f8663af3e223bbd33b54a636aa20053dfff3c3c1",
+          "capture": "settled-320.png"
+        },
+        {
+          "phase": "pulse",
+          "logoWithinViewport": true,
+          "gapToNavigation": 53,
+          "horizontalOverflow": 0,
+          "sha256": "18014f73dcb9eb8dae56bb054c8f51ed0e1de32c208fde1ed36554334583cf0e",
+          "capture": "pulse-320.png"
+        }
+      ],
+      "consoleErrors": 0
+    }
+  ]
+}
