@@ -31,12 +31,29 @@ function animateEntrance(letters: HTMLElement[], dot: HTMLElement) {
 }
 
 function animatePulse(letters: HTMLElement[], dot: HTMLElement) {
-  return gsap
-    .timeline({
-      defaults: { duration: 0.17, ease: "sine.inOut", repeat: 1, yoyo: true },
-    })
-    .to(letters, { yPercent: -8, stagger: 0.024 }, 0)
-    .to(dot, { yPercent: -15, scale: 1.12 }, 0.22);
+  const legDuration = 0.12;
+  const returnDistanceAtNextStart = 0.8;
+  // Invert sine.inOut to turn the return distance into a time offset.
+  const returnTimeFraction =
+    Math.acos(1 - 2 * returnDistanceAtNextStart) / Math.PI;
+  const letterDelay = legDuration * (1 + returnTimeFraction);
+  const pulse = gsap.timeline({
+    defaults: {
+      duration: legDuration,
+      ease: "sine.inOut",
+      repeat: 1,
+      yoyo: true,
+    },
+  });
+
+  letters.forEach((letter, index) => {
+    pulse.to(letter, { yPercent: -8 }, index * letterDelay);
+  });
+  return pulse.to(
+    dot,
+    { yPercent: -15, scale: 1.12 },
+    letters.length * letterDelay,
+  );
 }
 
 export function mountLandingWordmarkMotion(
