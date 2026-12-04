@@ -1,0 +1,23 @@
+{
+  "taskId": "P13-T02",
+  "commit": "11a5761fb5b7a6f461f964d0efab1322f1f91077",
+  "status": "PASS",
+  "observedAt": "2026-12-04T14:39:14.220Z",
+  "productionBuildExitCode": 0,
+  "browserChecks": {
+    "projects": [
+      "chromium",
+      "webkit"
+    ],
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "verified": [
+    "desktop click starts page turning before the URL changes",
+    "390px touch emulation starts page turning before the URL changes",
+    "back navigation returns to a settled shelf"
+  ],
+  "visualObservation": "The browser showed several curved paper sheets offset in the open Camellias book before the introduction loaded."
+}
