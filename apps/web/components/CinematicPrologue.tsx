@@ -63,10 +63,11 @@ function SceneArtwork({
         />
       )}
       <figcaption>{scene.artworkCaption}</figcaption>
-      {index === 0 && <span className="cinematic-opening-fold" />}
     </figure>
   );
 }
+
+const paperPanels = ["west", "north", "east", "south", "center"] as const;
 
 function CinematicScene({
   scene,
@@ -90,6 +91,16 @@ function CinematicScene({
       data-layout={index === 1 ? "reverse" : "normal"}
       aria-labelledby={`cinematic-heading-${scene.id}`}
     >
+      {index === 0 && (
+        <div
+          className="cinematic-paper cinematic-paper--opening"
+          aria-hidden="true"
+        >
+          {paperPanels.map((panel) => (
+            <span key={panel} data-paper-panel={panel} />
+          ))}
+        </div>
+      )}
       <div className="cinematic-beat" data-cinematic-beat={index}>
         <p className="cinematic-kicker">{scene.eyebrow}</p>
         {index === 0 ? (
@@ -231,7 +242,14 @@ export function CinematicPrologue({
             />
           ))}
         </div>
-        <div className="cinematic-scene-cut" aria-hidden="true" />
+        <div
+          className="cinematic-paper cinematic-paper--scroll"
+          aria-hidden="true"
+        >
+          {paperPanels.map((panel) => (
+            <span key={panel} data-paper-panel={panel} />
+          ))}
+        </div>
 
         <div className="cinematic-rail" aria-hidden="true">
           <span className="cinematic-rail-label">SCROLL TO UNFOLD</span>

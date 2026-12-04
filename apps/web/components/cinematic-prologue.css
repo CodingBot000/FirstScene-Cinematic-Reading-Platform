@@ -102,7 +102,6 @@
 }
 .cinematic-scenes {
   position: relative;
-  z-index: 2;
   display: grid;
   min-width: 0;
 }
@@ -124,7 +123,7 @@
   position: relative;
   min-width: 0;
   max-width: 720px;
-  z-index: 2;
+  z-index: 4;
 }
 .cinematic-kicker {
   margin: 0 0 20px;
@@ -338,7 +337,7 @@
 .cinematic-ready .cinematic-rail {
   display: flex;
 }
-.cinematic-ready .cinematic-scene,
+.cinematic-ready .cinematic-beat,
 .cinematic-ready .cinematic-visual,
 .cinematic-ready .cinematic-atmosphere {
   will-change: transform, opacity;
@@ -491,37 +490,81 @@
   }
 }
 
-/* The fold and the cut sit outside the input and text layers. */
-.cinematic-opening-fold,
-.cinematic-scene-cut {
+/* The five faces share their edges like an opened envelope. */
+.cinematic-paper {
   position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: clip;
   pointer-events: none;
+}
+.cinematic-paper > span {
+  position: absolute;
+  inset: 0;
+  background: var(--paper-color);
+  transform: scale(0);
+}
+.cinematic-paper [data-paper-panel="west"] {
+  --paper-color: #713629;
+  clip-path: polygon(0 0, 43% 44%, 0 100%);
+  transform-origin: 0 49%;
+}
+.cinematic-paper [data-paper-panel="north"] {
+  --paper-color: #d58e4e;
+  clip-path: polygon(0 0, 100% 0, 58% 45%, 43% 44%);
+  transform-origin: 51% 0;
+}
+.cinematic-paper [data-paper-panel="east"] {
+  --paper-color: #a75734;
+  clip-path: polygon(100% 0, 100% 100%, 58% 45%);
+  transform-origin: 100% 43%;
+}
+.cinematic-paper [data-paper-panel="south"] {
+  --paper-color: #261c1b;
+  clip-path: polygon(0 100%, 43% 44%, 52% 64%, 58% 45%, 100% 100%);
+  transform-origin: 50% 100%;
+}
+.cinematic-paper [data-paper-panel="center"] {
+  --paper-color: #f1c88f;
+  clip-path: polygon(43% 44%, 58% 45%, 52% 64%);
+  transform-origin: 51% 50%;
+}
+.cinematic-paper--opening {
   opacity: 0;
 }
-.cinematic-opening-fold {
-  z-index: 1;
-  inset: 0;
-  transform-origin: 100% 40%;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 23% 100%);
-  background: linear-gradient(120deg, #5e3024 0%, #bd7040 40%, #e4ad6e 62%, #784333 100%);
+.cinematic-ready .cinematic-paper--opening {
+  inset: calc(-1 * var(--cinematic-gutter));
 }
-.cinematic-scene-cut {
-  z-index: 3;
-  inset: 0 -10%;
-  background: linear-gradient(108deg, transparent 27%, #8d462c 38%, #dd9052 52%, #164354 54%, #116072 63%, transparent 76%);
-  clip-path: polygon(17% 0, 83% 0, 71% 100%, 3% 100%);
-  mask-image: linear-gradient(90deg, transparent 27%, black 56%);
+.cinematic-prologue:not([data-scene="0"]) .cinematic-paper--opening {
   visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cinematic-prologue[data-opening="play"] .cinematic-opening-fold {
-    animation: firstscene-opening-fold .82s cubic-bezier(.32, .02, .2, 1) both;
+  .cinematic-prologue[data-opening="play"] .cinematic-paper--opening {
+    animation: firstscene-opening-light 1.52s both;
   }
-  @keyframes firstscene-opening-fold {
-    0% { opacity: .95; transform: perspective(520px) rotateY(-10deg) translateX(-4%); }
-    53% { opacity: .88; }
-    100% { opacity: 0; transform: perspective(520px) rotateY(-81deg) translateX(32%); }
+  .cinematic-prologue[data-opening="play"] .cinematic-paper--opening > span {
+    animation: firstscene-opening-paper 1.18s cubic-bezier(.65,0,.24,1) var(--paper-delay, 0ms) both;
   }
+  .cinematic-paper--opening [data-paper-panel="west"] { --paper-delay: 35ms; }
+  .cinematic-paper--opening [data-paper-panel="north"] { --paper-delay: 110ms; }
+  .cinematic-paper--opening [data-paper-panel="east"] { --paper-delay: 175ms; }
+  .cinematic-paper--opening [data-paper-panel="south"] { --paper-delay: 225ms; }
+  .cinematic-paper--opening [data-paper-panel="center"] { --paper-delay: 280ms; }
+  @keyframes firstscene-opening-light {
+    0%, 96% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes firstscene-opening-paper {
+    0%, 27% { transform: scale(1.015); }
+    100% { transform: scale(0); }
+  }
+}
+.cinematic-stage .cinematic-rail { z-index: 5; }
+.cinematic-ready .cinematic-beat {
+  text-shadow: 0 1px 8px #160b08, 0 2px 22px #160b08;
+}
+.cinematic-ready .cinematic-scene-action {
+  text-shadow: none;
 }
 
 .cinematic-ready {
@@ -557,7 +600,7 @@
 .cinematic-ready .cinematic-scene:is([data-cinematic-scene="0"], [data-cinematic-scene="1"]) figcaption {
   position: absolute;
   right: calc(var(--cinematic-gutter) + 20px);
-  bottom: 24px;
+  bottom: calc(var(--cinematic-gutter) + 20px);
   margin: 0;
   text-shadow: 0 1px 6px #000;
 }
