@@ -1013,3 +1013,13 @@ PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 
 
 ## 2026-12-04T16:08:13.371Z — P13-T02
 - VERIFYING → DONE. Code commit: 0d193b7d23930d770e912c416661ac079f6ea87d. Evidence: evidence/qa/interactive-redesign/shelf-centered-opening/index.json, evidence/qa/interactive-redesign/shelf-paper-riffle/index.json, evidence/qa/interactive-redesign/shelf-back-navigation/index.json.
+
+## 2026-12-04T16:23:56.691Z — P13-T02
+- DONE → IN_PROGRESS. Code commit: 0d193b7d23930d770e912c416661ac079f6ea87d. Evidence: in progress.
+
+## 2026-12-04T16:25:25.988Z — P13-T02
+- IN_PROGRESS → VERIFYING. Code commit: 0d193b7d23930d770e912c416661ac079f6ea87d. Evidence: in progress.
+
+## 2026-12-04T16:25:26.088Z — P13-T02
+- VERIFYING → DONE. Code commit: 4a40e0adde8779d09059ff2685850ea803174eff. Evidence: WORK_LOG.md, tests/e2e/home-bookshelf.spec.ts, evidence/qa/interactive-redesign/shelf-centered-opening/index.json.
+- Each bookshelf shows two rows of four at 1440px and one row of four at 390px. Desktop fills both rows from existing cover assets. Mobile legacy fragment links can display the row containing their target in place of the default row. Production build and 24 Chromium/WebKit regression checks passed.
