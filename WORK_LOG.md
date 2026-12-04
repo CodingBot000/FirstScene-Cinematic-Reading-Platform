@@ -912,3 +912,12 @@ PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 
 
 ## 2026-12-04T11:09:58.819Z — P13-T05
 - 상단 로고 반복 간격을 30초로 설정했다. Chromium과 WebKit 각 2건에서 30초·60초의 시작 시점과 글자 복귀 거리 60% 기준을 확인했다. 코드 476853b296c867222d4bb2723a6e01742e92a4ab. [검증 기록](evidence/qa/interactive-redesign/wordmark-30s.json)
+
+## 2026-12-04T11:24:05.869Z — P13-T02
+- DONE → IN_PROGRESS. Code commit: 5127500e91a280a1eb83791add8d63648bc1f256. Evidence: in progress.
+
+## 2026-12-04T11:24:05.923Z — P13-T02
+- IN_PROGRESS → VERIFYING. Code commit: 5127500e91a280a1eb83791add8d63648bc1f256. Evidence: in progress.
+
+## 2026-12-04T11:24:06.020Z — P13-T02
+- VERIFYING → DONE. Code commit: bd56087b000a0862f4f0f2900e4ea56e4e725806. Evidence: evidence/qa/interactive-redesign/shelf-selection/index.json, evidence/qa/interactive-redesign/shelf-materials/index.json, evidence/qa/interactive-redesign/shelf-spine/index.json, evidence/qa/interactive-redesign/shelf-spine/classics-1440.png, evidence/qa/interactive-redesign/shelf-spine/classics-390.png, evidence/qa/interactive-redesign/shelf-spine/text-layout.json.

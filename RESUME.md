@@ -142,3 +142,5 @@
 상단 로고에서 다음 글자는 앞 글자가 복귀 거리의 60%에 도달하면 시작한다. [검증 결과](evidence/qa/interactive-redesign/wordmark-return-60.json)
 
 상단 로고 반복 간격은 30초다. [검증 결과](evidence/qa/interactive-redesign/wordmark-30s.json)
+
+책등에 위에서 아래로 읽는 제목과 하단의 가로 저자명을 표시했다. 책장 배경은 임시로 투명하게 두었다. 1440px·390px에서 책등에 삽화가 그려지지 않는 점을 확인했고 Chromium·WebKit 각 12건이 통과했다. [검증 결과](evidence/qa/interactive-redesign/shelf-spine/index.json)
