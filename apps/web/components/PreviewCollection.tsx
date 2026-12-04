@@ -18,6 +18,21 @@ export function PreviewCollection() {
           ]
         : [],
   );
+  const extraCovers = previewShelves
+    .flatMap(({ id, genre, stories }) => {
+      const story = stories.slice(1).find(({ artworkAsset }) => artworkAsset);
+      return story?.artworkAsset
+        ? [
+            {
+              src: story.artworkAsset,
+              title: story.title,
+              href: upcomingHref + "&genre=" + id,
+              linkLabel: `${story.title}, ${genre} 예정작 보기`,
+            },
+          ]
+        : [];
+    })
+    .slice(0, 3);
   return (
     <section className="preview-collection" aria-labelledby="coming-soon">
       <div className="preview-collection-heading">
@@ -29,7 +44,10 @@ export function PreviewCollection() {
         </a>
       </div>
 
-      <HomeBookshelf covers={previewCovers} tone="upcoming" />
+      <HomeBookshelf
+        covers={[...previewCovers, ...extraCovers]}
+        tone="upcoming"
+      />
       {/* TODO: Remove this duplicate 2D list during the final refactor.
       <div className="preview-featured-grid home-bookshelf-list">
         {previewShelves.map(({ id, genre, stories: [story] }) => {

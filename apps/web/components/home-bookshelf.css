@@ -8,6 +8,17 @@
   margin-block: 16px 22px;
   border-radius: 6px;
 }
+.home-bookshelf-rows {
+  display: flow-root;
+}
+@media (max-width: 640px) {
+  .home-bookshelf-rows > [data-bookshelf-row="2"]:not(:has(:target)) {
+    display: none;
+  }
+  .home-bookshelf-rows:has(> [data-bookshelf-row="2"] :target) > [data-bookshelf-row="1"] {
+    display: none;
+  }
+}
 .home-bookshelf canvas {
   position: absolute;
   inset: 0;

@@ -15,6 +15,21 @@ export function HomeBookshelf({
   covers: readonly BookshelfCover[];
   tone: "classics" | "upcoming";
 }) {
+  return (
+    <div className="home-bookshelf-rows" data-bookshelf={tone}>
+      <BookshelfRow covers={covers.slice(0, 4)} row={1} />
+      <BookshelfRow covers={covers.slice(4, 8)} row={2} />
+    </div>
+  );
+}
+
+function BookshelfRow({
+  covers,
+  row,
+}: {
+  covers: readonly BookshelfCover[];
+  row: 1 | 2;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const router = useRouter();
   const beginFade = useContext(BeginBookshelfFade);
@@ -81,7 +96,7 @@ export function HomeBookshelf({
 
   if (!covers.length) return null;
   return (
-    <div className="home-bookshelf" data-bookshelf={tone}>
+    <div className="home-bookshelf" data-bookshelf-row={row}>
       <canvas ref={canvasRef} data-renderer="static" aria-hidden="true" />
       <div className="home-bookshelf-still">
         {covers.map(({ src, title, author, href, anchor, linkLabel }) => {
@@ -89,7 +104,7 @@ export function HomeBookshelf({
             <img src={src} alt="" loading="lazy" decoding="async" />
           );
           return anchor ? (
-            <article key={href} aria-labelledby={anchor}>
+            <article key={src} aria-labelledby={anchor}>
               <h3 id={anchor} tabIndex={-1}>
                 {title}
               </h3>
@@ -98,11 +113,11 @@ export function HomeBookshelf({
               </a>
             </article>
           ) : (
-            <div key={href}>
+            <div key={src}>
               <Link
                 href={href}
                 prefetch={false}
-                aria-label={`${title}, ${author} 작품 소개`}
+                aria-label={linkLabel ?? `${title}, ${author} 작품 소개`}
               >
                 {cover}
               </Link>
