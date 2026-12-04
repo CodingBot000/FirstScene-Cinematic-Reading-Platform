@@ -36,6 +36,11 @@
 }
 .home-bookshelf canvas:is([data-renderer="entering"], [data-renderer="settled"]) {
   visibility: visible;
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom;
+}
+.home-bookshelf canvas[data-active-book] {
+  cursor: pointer;
 }
 .home-bookshelf canvas[data-shelf-ready] + .home-bookshelf-still {
   visibility: hidden;

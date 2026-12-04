@@ -85,3 +85,45 @@ test("without WebGL2 the upcoming anchor and all-books destination still work", 
   await page.getByRole("link", { name: "공개 예정작 34편 모두 보기" }).click();
   await expect(page).toHaveURL(/\/discover\?status=coming$/);
 });
+
+test("hover brings the hit book forward and click opens its existing introduction", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#classic-home-heading");
+  const canvas = page.locator('[data-bookshelf="classics"] canvas');
+  await expect(canvas).toHaveAttribute("data-renderer", "settled");
+  const bounds = await canvas.boundingBox();
+  expect(bounds).toBeTruthy();
+  const x = bounds!.x + bounds!.width * 0.17;
+  const y = bounds!.y + bounds!.height * 0.54;
+  await page.mouse.move(x, y);
+  await expect(canvas).toHaveAttribute("data-active-book", "0");
+  await page.mouse.move(bounds!.x - 4, y);
+  await expect(canvas).not.toHaveAttribute("data-active-book");
+  await page.mouse.move(x, y);
+  await expect(canvas).toHaveAttribute("data-active-book", "0");
+  await page.mouse.click(x, y);
+  await expect(page).toHaveURL(/\/stories\/classic-lucky-day$/);
+});
+
+test.describe("touch shelf selection", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test("a single tap animates the upcoming book and opens its genre", async ({
+    page,
+  }) => {
+    await page.goto("/#coming-soon");
+    const canvas = page.locator('[data-bookshelf="upcoming"] canvas');
+    await expect(canvas).toHaveAttribute("data-renderer", "settled");
+    const bounds = await canvas.boundingBox();
+    expect(bounds).toBeTruthy();
+    await page.touchscreen.tap(
+      bounds!.x + bounds!.width * 0.13,
+      bounds!.y + bounds!.height * 0.54,
+    );
+    await expect(canvas).toHaveAttribute("data-book-opening", "");
+    await expect(canvas).toHaveAttribute("data-active-book", "0");
+    await expect(page).toHaveURL(/\/discover\?status=coming&genre=time$/);
+  });
+});

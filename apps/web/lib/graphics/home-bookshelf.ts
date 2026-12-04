@@ -7,9 +7,11 @@ import {
   Mesh,
   MeshLambertMaterial,
   OrthographicCamera,
+  Raycaster,
   Scene,
   SRGBColorSpace,
   TextureLoader,
+  Vector2,
   WebGLRenderer,
   type Texture,
 } from "three";
@@ -18,6 +20,7 @@ export type BookshelfCover = {
   src: string;
   title: string;
   author?: string;
+  href: string;
 };
 
 function titleLines(
@@ -90,6 +93,7 @@ export async function mountBookshelf(
   canvas: HTMLCanvasElement,
   covers: readonly BookshelfCover[],
   signal: AbortSignal,
+  openBook: (href: string) => void,
 ) {
   const context = canvas.getContext("webgl2", {
     alpha: true,
@@ -109,6 +113,7 @@ export async function mountBookshelf(
   const materials: MeshLambertMaterial[] = [];
   const geometries: BoxGeometry[] = [];
   let animation: gsap.core.Timeline | undefined;
+  let emphasis: gsap.core.Tween | undefined;
   let observer: IntersectionObserver | undefined;
   let sizes: ResizeObserver | undefined;
   let disposed = false;
@@ -117,14 +122,23 @@ export async function mountBookshelf(
   let shelfWidth = 3;
   let restingAngle = 1.05;
   let rowStart = 0;
+  let active = -1;
+  let opening = false;
+  let pressed:
+    | { index: number; x: number; y: number; pointerId: number; touch: boolean }
+    | undefined;
   const gap = 0.075;
   const books: {
     mesh: Mesh;
+    restHitArea: Mesh;
     width: number;
     depth: number;
     height: number;
     motion: { progress: number };
+    pose: { focus: number; recede: number };
   }[] = [];
+  const ray = new Raycaster();
+  const pointer = new Vector2();
 
   function footprint({ width, depth }: { width: number; depth: number }) {
     return width * Math.cos(restingAngle) + depth * Math.sin(restingAngle);
@@ -143,18 +157,115 @@ export async function mountBookshelf(
       const progress = book.motion.progress;
       const entranceX = shelfWidth + book.width * 0.64;
       const tilt = 1 - progress;
+      const { focus, recede } = book.pose;
+      const focusScale = Math.max(
+        1.12,
+        Math.min(
+          1.32,
+          ((camera.top - camera.bottom) * 0.99) / (book.height + 0.12),
+        ),
+      );
       book.mesh.position.set(
-        entranceX + (destination - entranceX) * progress,
-        book.height / 2 + tilt * 0.12,
-        tilt * 0.24,
+        entranceX + (destination * (1 - focus * 0.24) - entranceX) * progress,
+        book.height / 2 + tilt * 0.12 + focus * 0.25 - recede * 0.07,
+        tilt * 0.24 + focus * 1.15 - recede * 0.55,
       );
       book.mesh.rotation.set(
-        tilt * 0.08,
-        restingAngle - tilt * (0.54 + index * 0.025),
+        tilt * 0.08 - focus * 0.045,
+        restingAngle -
+          tilt * (0.54 + index * 0.025) -
+          focus * (restingAngle - 0.085),
         -tilt * 0.12,
       );
+      book.mesh.scale.setScalar(1 + focus * (focusScale - 1) - recede * 0.11);
     }
     renderer.render(scene, camera);
+  }
+  function bookAt(event: PointerEvent) {
+    if (!shouldDraw()) return -1;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return -1;
+    pointer.set(
+      ((event.clientX - rect.left) / rect.width) * 2 - 1,
+      1 - ((event.clientY - rect.top) / rect.height) * 2,
+    );
+    ray.setFromCamera(pointer, camera);
+    const hit = ray.intersectObjects(
+      books.map(({ mesh }) => mesh),
+      false,
+    )[0];
+    if (hit) return books.findIndex(({ mesh }) => mesh === hit.object);
+    // As the hovered book lifts away, keep its original spot live too.
+    const current = books[active];
+    return current && ray.intersectObject(current.restHitArea, false).length
+      ? active
+      : -1;
+  }
+  function focusBook(index: number, complete?: () => void) {
+    if (index === active && !complete) return;
+    active = index;
+    if (index < 0) delete canvas.dataset.activeBook;
+    else canvas.dataset.activeBook = String(index);
+    emphasis?.kill();
+    emphasis = gsap.to(
+      books.map(({ pose }) => pose),
+      {
+        focus: (i: number) => Number(i === index),
+        recede: (i: number) => Number(index >= 0 && i !== index),
+        duration: 0.43,
+        ease: "power3.out",
+        onUpdate: draw,
+        onComplete: () => complete?.(),
+      },
+    );
+  }
+  function hoverBook(event: PointerEvent) {
+    if (!opening && event.pointerType === "mouse" && !event.buttons)
+      focusBook(bookAt(event));
+  }
+  function leaveBook() {
+    if (!opening) focusBook(-1);
+  }
+  function pressBook(event: PointerEvent) {
+    if (opening || event.button !== 0 || !event.isPrimary) return;
+    const index = bookAt(event);
+    if (index >= 0) {
+      const touch = event.pointerType === "touch";
+      pressed = {
+        index,
+        x: event.clientX,
+        y: event.clientY,
+        pointerId: event.pointerId,
+        touch,
+      };
+      if (touch) focusBook(index);
+    }
+  }
+  function releaseBook(event: PointerEvent) {
+    const start = pressed;
+    pressed = undefined;
+    if (!start || opening || start.pointerId !== event.pointerId) return;
+    if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > 12) {
+      if (start.touch) focusBook(-1);
+      return;
+    }
+    const cover = covers[start.index];
+    if (!cover) return;
+    opening = true;
+    if (!start.touch) {
+      openBook(cover.href);
+      return;
+    }
+    canvas.dataset.bookOpening = "";
+    if (active !== start.index)
+      focusBook(start.index, () => openBook(cover.href));
+    else if (emphasis && emphasis.progress() < 1)
+      emphasis?.eventCallback("onComplete", () => openBook(cover.href));
+    else openBook(cover.href);
+  }
+  function cancelPress() {
+    if (pressed?.touch && !opening) focusBook(-1);
+    pressed = undefined;
   }
   function updatePlayback() {
     if (shouldDraw()) {
@@ -177,6 +288,14 @@ export async function mountBookshelf(
       books.reduce((sum, book) => sum + footprint(book), 0) +
       gap * Math.max(0, books.length - 1);
     rowStart = -rowWidth / 2;
+    let hitEdge = rowStart;
+    for (const book of books) {
+      const extent = footprint(book);
+      book.restHitArea.position.set(hitEdge + extent / 2, book.height / 2, 0);
+      book.restHitArea.rotation.y = restingAngle;
+      book.restHitArea.updateMatrixWorld();
+      hitEdge += extent + gap;
+    }
     const halfHeight = Math.max(0.92, rowWidth / (2 * aspect * 0.92));
     shelfWidth = aspect * halfHeight;
     camera.left = -shelfWidth;
@@ -198,9 +317,17 @@ export async function mountBookshelf(
     if (disposed) return;
     disposed = true;
     delete canvas.dataset.shelfReady;
+    delete canvas.dataset.activeBook;
+    delete canvas.dataset.bookOpening;
     observer?.disconnect();
     sizes?.disconnect();
     animation?.kill();
+    emphasis?.kill();
+    canvas.removeEventListener("pointermove", hoverBook);
+    canvas.removeEventListener("pointerleave", leaveBook);
+    canvas.removeEventListener("pointerdown", pressBook);
+    canvas.removeEventListener("pointerup", releaseBook);
+    canvas.removeEventListener("pointercancel", cancelPress);
     canvas.removeEventListener("webglcontextlost", loseContext);
     document.removeEventListener("visibilitychange", updatePlayback);
     signal.removeEventListener("abort", dispose);
@@ -287,7 +414,15 @@ export async function mountBookshelf(
         back,
       ]);
       const motion = { progress: 0 };
-      books.push({ mesh: book, width, depth, height, motion });
+      books.push({
+        mesh: book,
+        restHitArea: book.clone(),
+        width,
+        depth,
+        height,
+        motion,
+        pose: { focus: 0, recede: 0 },
+      });
       scene.add(book);
       entrance.to(
         motion,
@@ -308,6 +443,11 @@ export async function mountBookshelf(
     canvas.dataset.shelfReady = "";
     observer.observe(canvas);
     sizes.observe(canvas);
+    canvas.addEventListener("pointermove", hoverBook);
+    canvas.addEventListener("pointerleave", leaveBook);
+    canvas.addEventListener("pointerdown", pressBook);
+    canvas.addEventListener("pointerup", releaseBook);
+    canvas.addEventListener("pointercancel", cancelPress);
     document.addEventListener("visibilitychange", updatePlayback);
   } catch (error) {
     dispose();

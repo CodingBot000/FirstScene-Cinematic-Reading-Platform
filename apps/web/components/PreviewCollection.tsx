@@ -5,9 +5,15 @@ import { previewCount, previewShelves } from "../lib/preview-catalog";
 const upcomingHref = "/discover?status=coming";
 
 export function PreviewCollection() {
-  const previewCovers = previewShelves.flatMap(({ stories: [story] }) =>
+  const previewCovers = previewShelves.flatMap(({ id, stories: [story] }) =>
     story?.artworkAsset
-      ? [{ src: story.artworkAsset, title: story.title }]
+      ? [
+          {
+            src: story.artworkAsset,
+            title: story.title,
+            href: upcomingHref + "&genre=" + id,
+          },
+        ]
       : [],
   );
   return (

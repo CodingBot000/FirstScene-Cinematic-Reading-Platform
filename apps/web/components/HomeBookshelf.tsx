@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import type { BookshelfCover } from "../lib/graphics/home-bookshelf";
 import { reducedMotionMedia } from "../lib/motion-policy";
 import "./home-bookshelf.css";
@@ -13,6 +14,7 @@ export function HomeBookshelf({
   tone: "classics" | "upcoming";
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const router = useRouter();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -29,7 +31,14 @@ export function HomeBookshelf({
         void import("../lib/graphics/home-bookshelf")
           .then(({ mountBookshelf }) => {
             if (!controller.signal.aborted)
-              return mountBookshelf(canvas, covers, controller.signal);
+              return mountBookshelf(
+                canvas,
+                covers,
+                controller.signal,
+                (href) => {
+                  router.push(href);
+                },
+              );
           })
           .catch(() => {
             if (!controller.signal.aborted)
@@ -56,7 +65,7 @@ export function HomeBookshelf({
       loading?.abort();
       motion.removeEventListener("change", configure);
     };
-  }, [covers]);
+  }, [covers, router]);
 
   if (!covers.length) return null;
   return (

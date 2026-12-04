@@ -19,7 +19,14 @@ export default function Home() {
       ({ width, format }) => width === 320 && format === "webp",
     );
     return texture
-      ? [{ src: texture.path, title: story.title, author: story.author }]
+      ? [
+          {
+            src: texture.path,
+            title: story.title,
+            author: story.author,
+            href: `/stories/${story.id}`,
+          },
+        ]
       : [];
   });
   return (
