@@ -15,9 +15,13 @@ export default function Home() {
     cover: classicCover(story.id, "card"),
   }));
   const classicsShelf = featuredClassics.flatMap(({ story, cover }) => {
-    const texture = cover?.variants.find(
-      ({ width, format }) => width === 320 && format === "webp",
-    );
+    const texture =
+      cover?.variants.find(
+        ({ width, format }) => width === 640 && format === "webp",
+      ) ??
+      cover?.variants.find(
+        ({ width, format }) => width === 320 && format === "webp",
+      );
     return texture
       ? [
           {

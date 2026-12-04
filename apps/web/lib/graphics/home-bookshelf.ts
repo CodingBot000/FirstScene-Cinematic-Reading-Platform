@@ -5,6 +5,7 @@ import {
   CanvasTexture,
   DirectionalLight,
   Mesh,
+  MeshBasicMaterial,
   MeshLambertMaterial,
   OrthographicCamera,
   Raycaster,
@@ -13,8 +14,10 @@ import {
   TextureLoader,
   Vector2,
   WebGLRenderer,
+  type Material,
   type Texture,
 } from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 export type BookshelfCover = {
   src: string;
@@ -45,7 +48,7 @@ function frontCoverTexture(
   { title, author }: BookshelfCover,
 ) {
   const canvas = document.createElement("canvas");
-  canvas.width = 512;
+  canvas.width = Math.max(768, image.naturalWidth);
   canvas.height = Math.round(
     (canvas.width * image.naturalHeight) / image.naturalWidth,
   );
@@ -54,16 +57,19 @@ function frontCoverTexture(
   const { width, height } = canvas;
   context.drawImage(image, 0, 0, width, height);
 
-  const shade = context.createLinearGradient(0, height * 0.44, 0, height);
-  shade.addColorStop(0, "transparent");
-  shade.addColorStop(0.42, "rgba(13, 15, 21, .74)");
-  shade.addColorStop(1, "rgba(13, 15, 21, .97)");
+  const shade = context.createLinearGradient(0, 0, 0, height);
+  shade.addColorStop(0, "rgba(8, 14, 18, .15)");
+  shade.addColorStop(0.54, "rgba(8, 14, 18, .08)");
+  shade.addColorStop(1, "rgba(8, 14, 18, .79)");
   context.fillStyle = shade;
-  context.fillRect(0, height * 0.44, width, height * 0.56);
+  context.fillRect(0, 0, width, height);
   context.textAlign = "center";
   context.textBaseline = "middle";
   const usableWidth = width * 0.84;
-  const titleSize = 64;
+  const titleSize = Math.round(width * 0.125);
+  context.shadowColor = "#0d1019";
+  context.shadowBlur = width * 0.017;
+  context.shadowOffsetY = width * 0.004;
   context.fillStyle = "#fff7e8";
   context.font = `bold ${titleSize}px "Noto Serif KR", "AppleMyungjo", Batang, serif`;
   const lines = titleLines(context, title, usableWidth);
@@ -79,9 +85,36 @@ function frontCoverTexture(
   );
   if (author) {
     context.fillStyle = "#e9dcc8";
-    context.font =
-      'bold 42px "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+    context.font = `bold ${Math.round(width * 0.082)}px "Noto Sans KR", "Apple SD Gothic Neo", sans-serif`;
     context.fillText(author, width / 2, height * 0.9, usableWidth);
+  }
+
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  return texture;
+}
+
+function pageEdgeTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 192;
+  const context = canvas.getContext("2d");
+  if (!context) return undefined;
+  const { width, height } = canvas;
+  const paper = context.createLinearGradient(0, 0, 0, height);
+  paper.addColorStop(0, "#d1bf9e");
+  paper.addColorStop(0.14, "#eee2c8");
+  paper.addColorStop(0.72, "#f3e7ce");
+  paper.addColorStop(1, "#cbb896");
+  context.fillStyle = paper;
+  context.fillRect(0, 0, width, height);
+
+  for (let y = 2, index = 0; y < height; y += 3 + (index++ % 3)) {
+    context.fillStyle =
+      index % 6 === 0 ? "rgba(98,73,49,.35)" : "rgba(106,82,54,.17)";
+    context.fillRect(0, y, width, index % 6 === 0 ? 1.5 : 0.6);
+    context.fillStyle = "rgba(255,250,228,.42)";
+    context.fillRect((index * 17) % 50, y + 1.6, width, 0.6);
   }
 
   const texture = new CanvasTexture(canvas);
@@ -110,7 +143,7 @@ export async function mountBookshelf(
   camera.lookAt(0, 0.82, 0);
 
   const textures: Texture[] = [];
-  const materials: MeshLambertMaterial[] = [];
+  const materials: Material[] = [];
   const geometries: BoxGeometry[] = [];
   let animation: gsap.core.Timeline | undefined;
   let emphasis: gsap.core.Tween | undefined;
@@ -192,9 +225,12 @@ export async function mountBookshelf(
     ray.setFromCamera(pointer, camera);
     const hit = ray.intersectObjects(
       books.map(({ mesh }) => mesh),
-      false,
+      true,
     )[0];
-    if (hit) return books.findIndex(({ mesh }) => mesh === hit.object);
+    if (hit)
+      return books.findIndex(
+        ({ mesh }) => mesh === hit.object || mesh === hit.object.parent,
+      );
     // As the hovered book lifts away, keep its original spot live too.
     const current = books[active];
     return current && ray.intersectObject(current.restHitArea, false).length
@@ -305,9 +341,9 @@ export async function mountBookshelf(
     camera.updateProjectionMatrix();
     const pixelRatio = Math.min(
       devicePixelRatio,
-      1.35,
-      1100 / width,
-      450 / height,
+      width <= 640 ? 1.8 : 1.55,
+      1650 / width,
+      700 / height,
     );
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(width, height, false);
@@ -361,9 +397,27 @@ export async function mountBookshelf(
     light.position.set(-2.5, 4, 5);
     scene.add(new AmbientLight("#e8e9ff", 1.3), light);
 
-    const paper = new MeshLambertMaterial({ color: "#d8c8ab" });
-    materials.push(paper);
     const coverTextures = [...textures];
+    const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const pages = pageEdgeTexture();
+    const sidePages = pages?.clone();
+    if (pages && sidePages) {
+      pages.anisotropy = anisotropy;
+      sidePages.anisotropy = anisotropy;
+      sidePages.center.set(0.5, 0.5);
+      sidePages.rotation = Math.PI / 2;
+      sidePages.needsUpdate = true;
+      textures.push(pages, sidePages);
+    }
+    const paper = new MeshLambertMaterial({
+      color: "#f1e5d0",
+      map: pages ?? null,
+    });
+    const foreEdge = new MeshLambertMaterial({
+      color: "#f1e5d0",
+      map: sidePages ?? null,
+    });
+    materials.push(paper, foreEdge);
     const dimensions = coverTextures.map((_, i) => ({
       height: [1.56, 1.45, 1.51, 1.59, 1.48][i % 5]!,
       depth: [0.45, 0.37, 0.42, 0.49, 0.39][i % 5]!,
@@ -383,40 +437,75 @@ export async function mountBookshelf(
       const image = cover.image as HTMLImageElement;
       const width = (image.naturalWidth / image.naturalHeight) * height;
       cover.colorSpace = SRGBColorSpace;
-      const spine = cover.clone();
-      // Both maps share the same image. The spine takes only the center UV strip.
-      spine.repeat.x = Math.min(1, depth / width);
-      spine.offset.x = (1 - spine.repeat.x) / 2;
-      spine.needsUpdate = true;
-      textures.push(spine);
+      cover.anisotropy = anisotropy;
 
       const front = frontCoverTexture(image, covers[i]!);
       if (front) {
-        front.anisotropy = Math.min(
-          8,
-          renderer.capabilities.getMaxAnisotropy(),
-        );
+        front.anisotropy = anisotropy;
         textures.push(front);
       }
-      const artwork = new MeshLambertMaterial({ map: front ?? cover });
-      const back = new MeshLambertMaterial({ map: cover });
-      const binding = new MeshLambertMaterial({ map: spine });
+      const artwork = new MeshBasicMaterial({ map: front ?? cover });
+      const back = new MeshBasicMaterial({ map: cover });
+      const bindingColors = [
+        "#3e2726",
+        "#30374a",
+        "#4b3831",
+        "#3c483b",
+        "#394052",
+      ];
+      const binding = new MeshLambertMaterial({
+        color: bindingColors[i % bindingColors.length]!,
+      });
       materials.push(artwork, back, binding);
-      const shape = new BoxGeometry(width, height, depth);
-      geometries.push(shape);
-      // BoxGeometry uses right, left, top, bottom, front, back material order.
-      const book = new Mesh(shape, [
-        paper,
+      const boardThickness = 0.024;
+      const pageBlock = new BoxGeometry(
+        width - 0.035,
+        height - 0.054,
+        depth - boardThickness * 2,
+      );
+      const board = new RoundedBoxGeometry(
+        width,
+        height,
+        boardThickness,
+        1,
+        0.007,
+      );
+      const spine = new RoundedBoxGeometry(0.12, height, depth - 0.01, 2, 0.035);
+      geometries.push(pageBlock, board, spine);
+      // Each hard cover wraps a recessed paper block. The spine is solid binding.
+      const book = new Mesh(pageBlock, [
+        foreEdge,
         binding,
         paper,
         paper,
+        paper,
+        paper,
+      ]);
+      const frontBoard = new Mesh(board, [
+        binding,
+        binding,
+        binding,
+        binding,
         artwork,
+        binding,
+      ]);
+      const backBoard = new Mesh(board, [
+        binding,
+        binding,
+        binding,
+        binding,
+        binding,
         back,
       ]);
+      const spineBoard = new Mesh(spine, binding);
+      frontBoard.position.z = (depth - boardThickness) / 2;
+      backBoard.position.z = -frontBoard.position.z;
+      spineBoard.position.x = (0.12 - width) / 2;
+      book.add(frontBoard, backBoard, spineBoard);
       const motion = { progress: 0 };
       books.push({
         mesh: book,
-        restHitArea: book.clone(),
+        restHitArea: book.clone(false),
         width,
         depth,
         height,
