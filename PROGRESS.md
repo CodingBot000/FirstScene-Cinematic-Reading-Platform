@@ -1,8 +1,8 @@
 # PROGRESS
 
 - 제품 상태: **IN_PROGRESS**
-- 제품 작업 완료: **49 / 53**
-- local gate: 49 / 50; public gate: 0 / 3
+- 제품 작업 완료: **50 / 54**
+- local gate: 50 / 51; public gate: 0 / 3
 - 현재: 없음
 - 다음 실행 가능:
 - 실제 제품 QA·생성 이미지·DB·배포의 완료는 각 작업 증거로만 확인한다.
@@ -62,6 +62,7 @@
 | P13-T02 고전과 예정작 Three.js 책장 | DONE |
 | P13-T03 오리지널 두 편의 리더 시각 연출 | DONE |
 | P13-T04 리디자인 통합 회귀 및 최종 검수 | DONE |
+| P13-T05 랜딩 상단 FirstScene 글자 애니메이션 | DONE |
 
 ## 아키텍처 리팩토링
 

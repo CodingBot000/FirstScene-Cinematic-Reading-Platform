@@ -2251,6 +2251,48 @@
       "actorType": "agent",
       "updatedAt": "2026-12-04T10:15:42.468Z",
       "commit": "a82b34126370a07403c4dd4dd7bd54152960d9c6"
+    },
+    {
+      "id": "P13-T05",
+      "phase": "P13",
+      "title": "랜딩 상단 FirstScene 글자 애니메이션",
+      "dependencies": [
+        "P13-T01"
+      ],
+      "outputs": [
+        "apps/web/components/LandingWordmarkMotion.tsx",
+        "apps/web/components/landing-wordmark-motion.css",
+        "apps/web/lib/landing-wordmark-motion.ts",
+        "tests/e2e/landing-wordmark.spec.ts"
+      ],
+      "commandIds": [
+        "CMD-BUILD",
+        "CMD-E2E",
+        "CMD-WEBKIT",
+        "CMD-VISUAL"
+      ],
+      "acceptance": [
+        "랜딩 좌측 상단 로고에만 첫 진입과 60초 간격의 짧은 글자 모션을 적용한다.",
+        "기기 동작 줄이기와 스크립트 없는 환경에서 홈 링크를 읽고 사용할 수 있다.",
+        "데스크톱과 모바일에서 헤더 안의 로고와 메뉴를 확인하고 우체국·역 소개를 보존한다."
+      ],
+      "requirementIds": [
+        "R01",
+        "R06"
+      ],
+      "gate": "local",
+      "weight": 1,
+      "status": "DONE",
+      "attempts": 1,
+      "blockers": [],
+      "evidence": [
+        "evidence/qa/interactive-redesign/wordmark.json"
+      ],
+      "startedAt": "2026-12-04T10:41:58.299Z",
+      "branch": "codex/interactive-redesign",
+      "actorType": "agent",
+      "updatedAt": "2026-12-04T10:50:54.421Z",
+      "commit": "2ac39f2e2177f1b4e35a572a2fde4470836f5959"
     }
   ]
 }

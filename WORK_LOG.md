@@ -885,3 +885,9 @@ PR #56의 통합 검사에서 18개 원격 단계가 통과했고 원격 성능 
 - VERIFYING → DONE. Code commit: 8ac2b61be6b88d511948952864b30db09b6519a1. Evidence: evidence/qa/interactive-redesign/restored/index.json, evidence/qa/interactive-redesign/restored/01-post-office.png, evidence/qa/interactive-redesign/restored/02-station.png, evidence/qa/interactive-redesign/restored/mobile.png.
 
 사용자 요청으로 P13-T05의 미완료 워드마크 모션을 취소하고 기존 우체국·역 오프닝을 복원했다. 3D 책장 코드는 유지했다.
+
+## 2026-12-04T10:49:56.115Z — P13-T05
+- 사용자 확인으로 복원된 우체국·역 오프닝 위의 상단 로고에만 모션을 적용한다. 브라우저에서 복원된 홈과 모션을 함께 검증한다.
+
+## 2026-12-04T10:50:54.421Z — P13-T05
+- VERIFYING → DONE. 코드 커밋 2ac39f2e2177f1b4e35a572a2fde4470836f5959. Chromium과 WebKit 각 18건, 1440px·390px·320px 화면, 60초·120초 반복과 동작 줄이기 전환을 확인했다. [검증 기록](evidence/qa/interactive-redesign/wordmark.json)
