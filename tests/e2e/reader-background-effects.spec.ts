@@ -6,6 +6,84 @@ const motifs = [
   ["post-office", "folded-light", "mail-s02-b03"],
 ] as const;
 
+for (const [story, beatId, nextBeat] of [
+  ["tide-station", "tide-s03-b04", "tide-s04-b01"],
+  ["post-office", "mail-s01-b04", "mail-s02-b01"],
+] as const) {
+  test(`${story} text starts a timed backdrop shake`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(`/read/${story}`);
+    await expect(page.locator('[data-reader-ready="true"]')).toBeVisible();
+    const pulse = page.locator(".fs-reader-backdrop-pulse");
+    const observation = await pulse.evaluate(
+      async (element, { beatId, nextBeat }) => {
+        const echo = document.getElementById(beatId)!;
+        const nextScene = document.getElementById(nextBeat)!;
+        const top = (target: HTMLElement) =>
+          scrollY + target.getBoundingClientRect().top;
+        const target = top(nextScene);
+        const frame = () => new Promise<number>(requestAnimationFrame);
+        scrollTo(0, top(echo) - innerHeight * 0.55);
+        let animation: Animation | undefined;
+        for (let i = 0; i < 120 && !animation; i++) {
+          await frame();
+          if (echo.querySelector(".fs-effect-clone"))
+            animation = element.getAnimations().at(-1);
+        }
+        if (!animation) return null;
+        const textWasPlaying = !!echo.querySelector(".fs-effect-clone");
+        const frames = (animation.effect as KeyframeEffect).getKeyframes();
+        const positionOnly =
+          frames.some(
+            (frame) =>
+              frame["--fs-reader-shake-x"] ===
+              (innerWidth > 1024 ? "6.6px" : "3.6px"),
+          ) && frames.every((frame) => !("opacity" in frame));
+        const behindContent = !!element.closest(
+          ".fs-reader-background-viewport",
+        );
+        scrollTo(0, target);
+        await frame();
+        const stillRunning = element.getAnimations().includes(animation);
+        const max = innerWidth > 1024 ? 6.6 : 3.6;
+        const samples: number[] = [];
+        while (animation.playState === "running") {
+          await frame();
+          samples.push(new DOMMatrix(getComputedStyle(element).transform).m41);
+        }
+        await animation.finished;
+        return {
+          textWasPlaying,
+          stillRunning,
+          state: animation.playState,
+          positionOnly,
+          behindContent,
+          moved: samples.some((position) => Math.abs(position) > 0.5),
+          capped: samples.every((position) => Math.abs(position) <= max + 0.01),
+          duration: animation.effect?.getTiming().duration,
+        };
+      },
+      { beatId, nextBeat },
+    );
+    expect(observation).toEqual({
+      textWasPlaying: true,
+      stillRunning: true,
+      state: "finished",
+      positionOnly: true,
+      behindContent: true,
+      moved: true,
+      capped: true,
+      duration: page.viewportSize()!.width > 1024 ? 1360 : 1120,
+    });
+    await expect(page.locator(".fs-reader")).toHaveAttribute(
+      "data-active-scene",
+      nextBeat.slice(0, -4),
+    );
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(pulse).toHaveCount(0);
+  });
+}
+
 async function scrollToPassage(page: Page, id: string, offset: number) {
   return page.locator("#" + id).evaluate((element, offset) => {
     const top =
@@ -108,6 +186,7 @@ test("OS motion, reader motion and plain mode remove the overlay", async ({
   await page.getByRole("button", { name: "설정", exact: true }).click();
   await page.getByRole("radio", { name: "효과 줄이기", exact: true }).check();
   await expect(layer).toHaveCount(0);
+  await expect(page.locator(".fs-reader-backdrop-pulse")).toHaveCount(0);
   await page.getByRole("radio", { name: "기본 효과", exact: true }).check();
   await expect(layer).toBeVisible();
   await expect(layer).toHaveCSS("--fs-background-origin", origin);

@@ -23,6 +23,7 @@ export function useReaderTextEffects(
   story: Story,
   preferences: ReaderPrefs,
   reduced: boolean,
+  onEffectStart?: (beatId: string) => void,
 ) {
   const enabled =
     preferences.mode === "cinematic" &&
@@ -150,7 +151,10 @@ export function useReaderTextEffects(
             },
             { replay: returningToPassage },
           );
-          if (stop) running.current.set(id, stop);
+          if (stop) {
+            running.current.set(id, stop);
+            onEffectStart?.(id);
+          }
           seen.add(id);
         }
         if (seen.has(id)) paragraph.removeAttribute("data-text-effect-pending");
@@ -164,7 +168,7 @@ export function useReaderTextEffects(
         skipOwner.current = nextSkip;
       }
     },
-    [player, story.contentHash],
+    [onEffectStart, player, story.contentHash],
   );
 
   return prepared ? onTextFrame : undefined;

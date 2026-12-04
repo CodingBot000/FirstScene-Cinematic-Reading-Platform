@@ -17,6 +17,10 @@ import { useReaderMotion } from "./use-reader-motion.js";
 import { useReaderTextEffects } from "./use-reader-text-effects.js";
 import { useInlineSceneMotion } from "./inline-scene-motion.js";
 import { ReaderBackground, useReaderBackground } from "./reader-background.js";
+import {
+  ReaderBackdropPulse,
+  playReaderBackdropPulse,
+} from "./reader-backdrop-pulse.js";
 import type { ReaderBackgroundEffect } from "./reader-background.js";
 export type { ReaderBackgroundEffect } from "./reader-background.js";
 import { SceneIllustration } from "./scene-illustration.js";
@@ -103,7 +107,18 @@ export function StoryReader({
   const backdrop =
     preferences.mode === "cinematic" && !reduced ? backgroundEffect : undefined;
   const background = useReaderBackground(story, backdrop);
-  const onTextFrame = useReaderTextEffects(root, story, preferences, reduced);
+  const pulseLayer = useRef<HTMLDivElement>(null);
+  const pulseOnTextEffect = backdrop?.pulseOnTextEffect;
+  const onEffectStart = useCallback(() => {
+    playReaderBackdropPulse(pulseLayer.current);
+  }, []);
+  const onTextFrame = useReaderTextEffects(
+    root,
+    story,
+    preferences,
+    reduced,
+    pulseOnTextEffect ? onEffectStart : undefined,
+  );
   const onBackgroundFrame = background.onReadingFrame;
   const onReadingFrame = useCallback<ReadingFrame>(
     (anchor, anchorY, layout, ready, allowReplay) => {
@@ -265,7 +280,19 @@ export function StoryReader({
     >
       {backdrop ? (
         <>
-          <ReaderBackground attach={background.attach} motif={backdrop.motif} />
+          <ReaderBackground
+            attach={background.attach}
+            motif={backdrop.motif}
+            wrapShape={
+              pulseOnTextEffect
+                ? (shape) => (
+                    <ReaderBackdropPulse layer={pulseLayer}>
+                      {shape}
+                    </ReaderBackdropPulse>
+                  )
+                : undefined
+            }
+          />
           <div className="fs-reader-moment-edges" aria-hidden="true" />
         </>
       ) : null}

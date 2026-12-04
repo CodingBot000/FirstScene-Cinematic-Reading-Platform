@@ -5,6 +5,7 @@ export const readerBackgroundEffects: Readonly<
 > = {
   "tide-station": {
     motif: "contours",
+    pulseOnTextEffect: true,
     scenes: {
       "tide-s01": {
         opacity: 0.13,
@@ -24,6 +25,7 @@ export const readerBackgroundEffects: Readonly<
   },
   "post-office": {
     motif: "folded-light",
+    pulseOnTextEffect: true,
     scenes: {
       "mail-s01": {
         opacity: 0.15,
