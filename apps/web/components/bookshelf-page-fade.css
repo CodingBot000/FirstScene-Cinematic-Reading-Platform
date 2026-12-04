@@ -5,7 +5,7 @@
   background: #fff5e3;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 180ms ease-out;
+  transition: opacity 250ms ease-out;
 }
 
 .bookshelf-page-fade[data-phase="covering"] {
